@@ -13,6 +13,13 @@ final case class StorageConfig(
 ) derives ReadWriter
 final case class NeptuneConfig(endpoint: String, port: Int, queryTimeoutMs: Int, iamAuth: Boolean)
     derives ReadWriter
+
+/** Client policy of the Neptune bulk-loader calls only; the graph and query services keep the
+  * transport default connect timeout. `maxAttempts` counts the first try; the wait before retry `n`
+  * is `retryBackoffMs * 2^(n-1)`. Only a failure that was certainly not sent may be retried.
+  */
+final case class NeptuneLoaderConfig(connectTimeoutMs: Int, maxAttempts: Int, retryBackoffMs: Int)
+    derives ReadWriter
 final case class DynamoConfig(
     runLedgerTable: String,
     entityLinkCacheTable: String,
@@ -107,6 +114,7 @@ final case class ScholarChainConfig(
     application: ApplicationConfig,
     storage: StorageConfig,
     neptune: NeptuneConfig,
+    neptuneLoader: NeptuneLoaderConfig,
     dynamo: DynamoConfig,
     vectors: VectorConfig,
     entityResolution: EntityResolutionConfig,
@@ -239,6 +247,9 @@ object ConfigLoader:
     }
     val atLeastOne = Vector(
       "neptune.queryTimeoutMs" -> c.neptune.queryTimeoutMs.toLong,
+      "neptuneLoader.connectTimeoutMs" -> c.neptuneLoader.connectTimeoutMs.toLong,
+      "neptuneLoader.maxAttempts" -> c.neptuneLoader.maxAttempts.toLong,
+      "neptuneLoader.retryBackoffMs" -> c.neptuneLoader.retryBackoffMs.toLong,
       "vectors.dimension" -> c.vectors.dimension.toLong,
       "entityResolution.maxBlockSize" -> er.maxBlockSize.toLong,
       "graph.representativeWorkLimit" -> g.representativeWorkLimit.toLong,

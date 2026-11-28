@@ -50,6 +50,144 @@ above. Model: sonnet, medium (standard tier). Result: APPROVE, 0 CRITICAL, 0 MAJ
 3 MINOR, carried unrepaired (`review-repair.md`). The configured EMR release is
 `emr-spark-8.0.0`, not 7.x as the human's work order said.
 
+Step 11: the human committed the repair, 6493ab9719ee1856f8c103d5fc777a9d6d783ab2 (the
+chat message held the placeholder `<short SHA>`; the hash was read from git).
+`human-gate.md` APPROVED-COMMIT equals HEAD. The stray files are gone. The human accepts
+the 3 MINOR findings as recorded; none is repaired in Phase 14. Work order: plan
+foundation at this HEAD and stop at READY-FOR-APPROVAL. HEAD stays at this commit until
+the re-applies are done (this replaces the 8e62b2a statements below).
+
+Step 11 result (deploy-engineer, opus high, `step-11-deploy-engineer-report.md`):
+BLOCKED-ON. The foundation plan exited 1: the deployment role lacks `iam:GetRole` on
+AWSServiceRoleForEMRCleanup, which refresh now reads because the role is in state
+(`foundation.json` create_emr_service_linked_role=true). No plan checksum. The partial output
+(`plan-foundation-2.txt`) shows 0 add, 3 change, 0 destroy: deploy-edge, deploy-runtime,
+the revision parameter. Waiting on the human: plan with admin credentials, or a new repair.
+
+Step 12: human-reported (chat, 2026-11-27), the human planned foundation with admin
+credentials (`AWS_PROFILE=default`), text in `plan-foundation-3.txt`. The chat message held
+the placeholder `<code>` for the exit code, so no exit code is recorded from the human.
+- DEVIATION (human decision): the foundation plan at 6493ab9 was made by the human with
+  admin credentials. `prompt.md` has deploy-engineer run `scripts/plan.sh`.
+- CARRIED, Phase 15 / limitations: the deployment role lacks `iam:GetRole` on
+  AWSServiceRoleForEMRCleanup, so it cannot plan foundation. Not repaired in Phase 14.
+  To move into STATUS.md and the limitations document through documentation-engineer once
+  the applies are done (editing them now would dirty the tree).
+
+Step 12 result (deploy-engineer, opus high, `step-12-deploy-engineer-report.md`):
+READY-FOR-APPROVAL foundation, plan
+bdf909445075edb39a680570662656011094955e5f4348209bf44f62d34d86c5: 0 add, 3 change,
+0 destroy, matching the repair diff. This apply adds about $0/h (prices not re-read).
+Waiting on the human (no polling): gate line and admin apply.
+
+Step 13: the human applied foundation with admin credentials; `deploy-foundation-2.txt` shows
+"Apply complete! Resources: 0 added, 3 changed, 0 destroyed", the revision verify OK,
+applied-at 2026-11-28T01:58:12Z. The chat message held the placeholders `<code>` and
+`<number>`: no exit code is recorded from the human, and the budget figure is read from the
+gate: BUDGET-REMAINING-USD 13.43 (human: Billing console minus a lag allowance),
+COST-ESTIMATE-USD 13.43. Work order: verify foundation, plan compute, stop at
+READY-FOR-APPROVAL.
+
+Step 13 result (deploy-engineer, opus high, `step-13-deploy-engineer-report.md`):
+foundation verified. READY-FOR-APPROVAL compute (window on), plan
+a3b8d4b18915c771f778d4675d5b8edd5431d083dbc8e28f4bd3993b7ba2bb93: 0 add, 1 change
+(deploy/revision), 0 destroy. BUDGET FLAG: estimate equals remaining (13.43), no margin;
+recorded burn $0.231–0.472/h now. The agent found `AWS_PROFILE=default` in its shell and
+set the deployment role for its own commands. Waiting on the human (no polling).
+
+Step 14: compute applied by the human; `deploy-compute-2.txt` shows deployment-role caller,
+0 added, 1 changed, 0 destroyed, revision verify OK, applied-at 2026-11-28T02:34:08Z (chat
+held the placeholder `<code>`; no exit code recorded from the human). Gate:
+BUDGET-REMAINING-USD 23.00 (human: console shows no charges yet, $2 assumed for lag),
+COST-ESTIMATE-USD 13.43. Human-reported Bedrock check: Haiku agreement AVAILABLE, still
+NOT_AUTHORIZED, so app is planned with LLM_ENABLED=false. The human will run app, the 25k
+pipeline and the smoke test back to back tonight, then scale the services to zero. Work
+order: plan app, stop at READY-FOR-APPROVAL.
+
+Step 14 result (deploy-engineer, opus high, `step-14-deploy-engineer-report.md`):
+READY-FOR-APPROVAL app, plan
+1a5cc44bfb65105ab1a4bff0f13be6a80132f2712878f00cfa1cb787b7091fd3: 48 add, 0 change,
+1 destroy (the tainted Cognito domain, replaced), no IAM or stateful change. It serves the OLD
+run manifest. The agent recommends not signing it: pipeline first, replan app with the new
+manifest, then apply, smoke test, scale to zero (commands in the report). Waiting on the
+human's choice of option (no polling). Scaling services to zero does not stop NAT, EIP,
+Neptune or the interface endpoints. A release record is still owed after the smoke test.
+Resume point for a fresh session: this entry and that report.
+
+Step 15 (2026-11-28), pipeline `run-20261128t052312z-6493ab9`, run by the human at 6493ab9
+(human-reported; `pipeline-start-2.txt`, `pipeline-finish-2.txt`): hadoop-ingest,
+entity-resolution and spark-analytics COMPLETED; neptune-load FAILED. The Java 17 fix worked
+(/usr/lib/jvm/jre-17/bin/java). Export written, rejected=0, 10 files. Failure:
+HttpConnectTimeoutException on POST to the Neptune endpoint, port 8182, from the EMR node.
+- Defect 2 ("a failed step leaves the cluster running") was NOT reproduced: the cluster
+  terminated itself after the failure; no active cluster remains (human-reported; the finish
+  guard also reports no active cluster for this run).
+- SERVING-MANIFEST:
+  `s3://scholarchain-dev-graph-eba597a055d07f12cc4abf7208/runs/run-20261128t052312z-6493ab9/spark/run-manifests/run-3acbb5c9ee6ef0cb.json`
+- HUMAN DECISION: a SECOND bounded repair round, the EMR-to-Neptune network path only:
+  (1) read-only diagnosis and the exact gap; (2) fix only that gap and check the step's other
+  targets (load-dynamo, the Neptune loader endpoint) the same way; (3) `sbt check`, a
+  narrowed code-reviewer pass on this diff, the commit command. After the commit: plan the
+  owning stack (foundation: the human plans and applies as admin), then compute for the
+  revision, stopping at each READY-FOR-APPROVAL.
+
+Step 15 result (infra-engineer, opus high, `step-15-infra-engineer-report.md`): BLOCKED-ON.
+No network gap established: SG rules on 8182 both ways, subnets, routes, NACL and VPC DNS
+read live match Terraform. No file changed, so no `sbt check`, no review, no commit.
+Neptune SG has no egress rule (whether the loader's S3 fetch needs one is unverified).
+UNVERIFIED hypothesis: the Neptune instance was not accepting connections 05:59–06:01Z.
+Not read: rds:DescribeDBInstances and EMR describe calls (denied); the deployment session
+then expired. The agent reports it also tried the `scholarchain-tf` profile and the
+permission classifier refused the call; nothing ran. Waiting on the human (no polling):
+admin read-only Neptune checks. The agent's optional evidence-only commit is NOT advised
+now: it would move HEAD away from APPROVED-COMMIT and the applied revisions.
+
+Step 16: human checks (admin, read-only, human-reported): Neptune cluster available, attached
+to sg-09774b8e678a42e76, whose 8182 ingress allows both EMR groups; both have egress 8182 to
+it, plus 443 to the endpoints and the S3 prefix list; the failed cluster ran in
+subnet-0bd266b71fab70fd3 (a Neptune subnet) with no additional security groups; no Neptune
+events 05:30–06:10Z. Human conclusion: the network path is open both ways and the cause is
+in the client or JVM environment. Work order: read-only code inspection, no AWS calls, no
+code change. Routed to storage-engineer (owner of the loader client).
+
+Step 16 result (storage-engineer, sonnet medium, `step-16-storage-engineer-report.md`): the
+code does NOT establish a client or JVM cause. URL, signing and settings show no mismatch
+with Neptune's requirements; S3 and Neptune share one HttpClient, and the S3 writes worked.
+The logged exception class does not prove a TCP connect failure (it can also, by inference,
+come from a TLS stall at the 30 s request timeout), so step 15's "no TCP answer for 5 s" is
+overstated. Leading class, LOW confidence: the connection to 8182 did not complete. No
+proven functional fix; proposed diagnostics (domain-engineer, then storage-engineer).
+No code changed. Waiting on the human (no polling).
+
+Step 17: free checks (human, admin, human-reported): no "Picked up", proxy, timeout,
+resolve or UnknownHost lines in stderr, stdout or controller, apart from the one
+HttpConnectTimeoutException line. The cluster endpoint from describe-db-clusters and SSM
+pipeline/neptune-endpoint are identical.
+HUMAN DECISION: bounded repair round 3, neptune-load only: (1) diagnostics on failure: DNS,
+TCP connect, TLS handshake and proxy selection as separate checks, plus the full exception
+chain and elapsed time, no credentials or signatures in logs; (2) bounded retries for
+connection-level failures only: 3 attempts, exponential backoff, connect timeout 20 s; no
+retry on HTTP 4xx. Offline tests for both, `sbt check`, narrowed code-reviewer pass, commit
+command. After the commit: plan compute (revision only), stop at READY-FOR-APPROVAL. The
+human reruns the 25k pipeline once. App is planned once, after a loaded run. FALLBACK if the
+rerun fails: record the Neptune load as a Phase 14 limitation with the diagnostics, plan app
+with the latest manifest, finish the phase.
+Tasks: 17a domain-engineer (core transport), 17b storage-engineer (loader, retries,
+diagnostics, `sbt check`), 17c code-reviewer. STATUS.md is not edited (tree rule above).
+
+Step 17 results: 17a domain-engineer (sonnet medium) COMPLETE; 17b storage-engineer
+(sonnet medium) COMPLETE, `sbt check` 1172 passed, 0 failed, 1 ignored (agent-observed);
+17c code-reviewer (sonnet medium) APPROVE, 0 CRITICAL, 0 MAJOR, 4 MINOR, carried
+unrepaired (`review-repair-3.md`). Limits: a TLS stall is not retried (delivery MaybeSent);
+any 4xx on the status poll, 429 included, now ends the step although the Neptune load may
+still run (check the loadId first). The root cause is unknown; this change does not claim
+to fix it. No repair round (no CRITICAL). Orchestrator check: HEAD 6493ab9; the source
+changes are 6 modified and 4 new files; none under modules, tests, build.sbt or project is
+newer than the test marker. A scan of this directory (12-digit numbers, access key IDs,
+email addresses, JWT prefixes, signed-URL signature or token parameters) found no match; a
+secret-key-name pattern was left out because guard-dangerous blocks the command that names
+it. Next: human commit, then the compute plan.
+
 ## Partial app apply and repair authorization
 
 Human-reported: the app apply failed partway (`deploy.sh` exit 1, `deploy-app.txt`):

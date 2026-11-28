@@ -134,7 +134,7 @@ object CliFx:
     val queue: InMemoryQueueSender = new InMemoryQueueSender
     var slept = 0L
     def embedder: Either[String, Embedder] = Right(new HashingEmbedder(cfg.vectors.dimension))
-    def neptuneLoader(role: String): NeptuneBulkLoader =
+    def neptuneLoader(role: String, log: String => Unit): NeptuneBulkLoader =
       new NeptuneBulkLoader(
         new AwsHttp(
           "us-east-2",

@@ -1,0 +1,76 @@
+==> [deploy] STEP preflight: env=dev stack=compute phase=14
+==> [deploy] INFO: plan ~/.scholarchain/plans/dev/compute.tfplan copied to a private directory; only the copy is checked and applied
+==> [deploy] STEP tree: refuse a dirty source tree
+==> [deploy] OK: source tree is clean at 6493ab9719ee1856f8c103d5fc777a9d6d783ab2 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [deploy] STEP gate: read the human gate
+==> [deploy] OK: human gate phase-14: commit=6493ab9719ee1856f8c103d5fc777a9d6d783ab2 env=dev cost=13.43 remaining=23.00 approved-plans=6
+==> [deploy] STEP plan-check: plan SHA-256 against APPROVED-PLAN-SHA256
+==> [deploy] OK: plan a3b8d4b18915c771f778d4675d5b8edd5431d083dbc8e28f4bd3993b7ba2bb93 approved for dev/compute at 6493ab9719ee1856f8c103d5fc777a9d6d783ab2
+==> [deploy] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [deploy] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [deploy] OK: caller is the deployment role scholarchain-dev-deployment (covered by the budget deny action)
+==> [deploy] STEP init: terraform init (S3 backend)
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+==> [deploy] STEP apply-check: re-verify the plan copy against the signed SHA-256 immediately before the apply
+==> [deploy] OK: applying exactly a3b8d4b18915c771f778d4675d5b8edd5431d083dbc8e28f4bd3993b7ba2bb93
+==> [deploy] STEP apply: terraform apply of the approved saved plan (full output follows)
+module.published.aws_ssm_parameter.string["deploy/revision"]: Modifying... [id=/scholarchain/dev/compute/deploy/revision]
+module.published.aws_ssm_parameter.string["deploy/revision"]: Modifications complete after 1s [id=/scholarchain/dev/compute/deploy/revision]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+ecr_repository_urls = {
+  "embedding-worker" = "<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-embedding-worker"
+  "graph-service" = "<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-graph-service"
+  "query-service" = "<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-query-service"
+}
+embedding_queue_url = "https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs"
+emr_endpoint_enabled = true
+ssm_parameter_names = [
+  "/scholarchain/dev/compute/deploy/revision",
+  "/scholarchain/dev/compute/ecr/embedding-worker/name",
+  "/scholarchain/dev/compute/ecr/embedding-worker/repository-url",
+  "/scholarchain/dev/compute/ecr/graph-service/name",
+  "/scholarchain/dev/compute/ecr/graph-service/repository-url",
+  "/scholarchain/dev/compute/ecr/query-service/name",
+  "/scholarchain/dev/compute/ecr/query-service/repository-url",
+  "/scholarchain/dev/compute/emr/endpoint-enabled",
+  "/scholarchain/dev/compute/emr/idle-timeout-seconds",
+  "/scholarchain/dev/compute/emr/max-instances",
+  "/scholarchain/dev/compute/emr/release-label",
+  "/scholarchain/dev/compute/emr/security-configuration",
+  "/scholarchain/dev/compute/pipeline/artifacts-uri",
+  "/scholarchain/dev/compute/pipeline/log-group",
+  "/scholarchain/dev/compute/pipeline/neptune-endpoint",
+  "/scholarchain/dev/compute/pipeline/state-machine-arn",
+  "/scholarchain/dev/compute/pipeline/state-machine-name",
+  "/scholarchain/dev/compute/sqs/embedding-dlq-name",
+  "/scholarchain/dev/compute/sqs/embedding-dlq-url",
+  "/scholarchain/dev/compute/sqs/embedding-queue-arn",
+  "/scholarchain/dev/compute/sqs/embedding-queue-name",
+  "/scholarchain/dev/compute/sqs/embedding-queue-url",
+  "/scholarchain/dev/compute/sqs/endpoint-enabled",
+]
+state_machine_arn = "arn:aws:states:us-east-2:<account-id>:stateMachine:scholarchain-dev-pipeline"
+==> [deploy] STEP verify: landed revision
+==> [deploy] OK: SSM /scholarchain/dev/compute/deploy/revision == 6493ab9719ee1856f8c103d5fc777a9d6d783ab2
+==> RELEASE env=dev
+==> RELEASE stack=compute
+==> RELEASE commit=6493ab9719ee1856f8c103d5fc777a9d6d783ab2
+==> RELEASE plan-sha256=a3b8d4b18915c771f778d4675d5b8edd5431d083dbc8e28f4bd3993b7ba2bb93
+==> RELEASE phase=14
+==> RELEASE applied-at=2026-11-28T02:34:08Z
+==> [deploy] OK: deployed dev/compute at 6493ab9719ee1856f8c103d5fc777a9d6d783ab2

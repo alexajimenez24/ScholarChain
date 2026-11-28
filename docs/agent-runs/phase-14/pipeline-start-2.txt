@@ -1,0 +1,89 @@
+==> [run-bounded-pipeline] STEP preflight: env=dev phase=14 snapshot=2026-11-24-25k embed-units=0 neptune-load=true
+==> [run-bounded-pipeline] OK: snapshot 2026-11-24-25k: 4 files match retrieval.json, 99 MB in total
+==> [run-bounded-pipeline] STEP tree: refuse a dirty source tree
+==> [run-bounded-pipeline] OK: source tree is clean at 6493ab9719ee1856f8c103d5fc777a9d6d783ab2 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [run-bounded-pipeline] STEP gate: the human gate approves this commit, environment and cost
+==> [run-bounded-pipeline] OK: human gate phase-14: commit=6493ab9719ee1856f8c103d5fc777a9d6d783ab2 env=dev cost=13.43 remaining=23.00 approved-plans=6
+==> [run-bounded-pipeline] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [run-bounded-pipeline] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [run-bounded-pipeline] OK: caller is the deployment role scholarchain-dev-deployment (covered by the budget deny action)
+==> [run-bounded-pipeline] INFO: exit guard armed: every exit from here on runs the EMR cluster check and the ECS scale to zero
+==> [run-bounded-pipeline] STEP preconditions: deployed revision, pipeline endpoints, Neptune
+==> [run-bounded-pipeline] OK: preconditions hold
+==> [run-bounded-pipeline] STEP input: upload the snapshot, create-only, to the raw prefixes
+==> [run-bounded-pipeline] SKIP: s3://scholarchain-dev-raw-df2295a7ba87fe3c71639ffe24/dblp/snapshot_date=2026-11-24-25k/dblp-sample.xml already holds this file (sha256 matches)
+==> [run-bounded-pipeline] SKIP: s3://scholarchain-dev-raw-df2295a7ba87fe3c71639ffe24/openalex/snapshot_date=2026-11-24-25k/openalex-works.jsonl already holds this file (sha256 matches)
+==> [run-bounded-pipeline] SKIP: s3://scholarchain-dev-raw-df2295a7ba87fe3c71639ffe24/crossref/snapshot_date=2026-11-24-25k/crossref-works.jsonl already holds this file (sha256 matches)
+==> [run-bounded-pipeline] SKIP: s3://scholarchain-dev-raw-df2295a7ba87fe3c71639ffe24/dblp/snapshot_date=2026-11-24-25k/dblp.dtd already holds this file (sha256 matches)
+==> [run-bounded-pipeline] SKIP: s3://scholarchain-dev-raw-df2295a7ba87fe3c71639ffe24/dblp/snapshot_date=2026-11-24-25k/retrieval.json already holds this file (sha256 matches)
+==> [run-bounded-pipeline] STEP package: scripts/package.sh --jars-only (one sbt run)
+==> [package] STEP preflight: mode=jars
+==> [package] STEP build: one sbt run: packageJobs queryService/assembly
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] compiling 1 Scala source to /home/ajcreator/scholarchain/project/target/scala-2.12/sbt-1.0/classes ...
+[info] done compiling
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+[info] compiling 10 Scala sources to /home/ajcreator/scholarchain/modules/core/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] compiling 15 Scala sources to /home/ajcreator/scholarchain/modules/hadoop/target/scala-3.3.9/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/jobs/hadoop-0.1.0-SNAPSHOT.jar
+[info] Jar hash: 2f5ee80cf3934102c3508dae3cddeef9cd04f9f5
+[success] Total time: 47 s, completed Nov 27, 2026, 11:22:08 PM
+[info] compiling 18 Scala sources to /home/ajcreator/scholarchain/modules/entity-resolution/target/scala-3.3.9/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/jobs/entityResolution-0.1.0-SNAPSHOT.jar
+[info] Jar hash: c9f4f6549ac557dced6e263ecff63d3a07ce1599
+[success] Total time: 15 s, completed Nov 27, 2026, 11:22:23 PM
+[info] compiling 15 Scala sources to /home/ajcreator/scholarchain/modules/spark/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] 1 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 11 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar
+[info] Jar hash: d9507cb9e17221efa64505b6375ba83c1cd41c20
+[success] Total time: 5 s, completed Nov 27, 2026, 11:22:28 PM
+[info] compiling 7 Scala sources to /home/ajcreator/scholarchain/modules/services/common/target/scala-3.3.9/classes ...
+[info] compiling 20 Scala sources to /home/ajcreator/scholarchain/modules/storage/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] done compiling
+[info] compiling 15 Scala sources to /home/ajcreator/scholarchain/modules/rag/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] compiling 5 Scala sources to /home/ajcreator/scholarchain/modules/services/query/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] 5 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 51 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/services/query-service/queryService-0.1.0-SNAPSHOT.jar
+[info] Jar hash: c70ea53b51b8d683693ebe1883a68683aedad30d
+[success] Total time: 24 s, completed Nov 27, 2026, 11:22:52 PM
+==> [package] OK: sbt packageJobs queryService/assembly finished
+==> [package] STEP provider: the query-service assembly holds exactly one RendererProvider entry
+==> [package] OK: one provider entry: scholarchain.rag.SemanticRendererProvider
+==> [package] STEP checksums: SHA-256 of every jar built by this run
+==> PACKAGE jar hadoop sha256=705cccfcbfa5fb0ee25a1f25ce9936fcbef37476a5a68514ecbb04cbf810919f target/jobs/hadoop-0.1.0-SNAPSHOT.jar
+==> PACKAGE jar entity-resolution sha256=3019f1696cc796a9aaa8dc199361da96a155888865b4bcd7a2e8b39c0fbd4856 target/jobs/entityResolution-0.1.0-SNAPSHOT.jar
+==> PACKAGE jar spark sha256=e3cbafdcfa6474dfa42c66c24a81ce95c736b8b24da82e829f948fee8a6d535f target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar
+==> PACKAGE jar query-service sha256=e5542bf5047ed0c82e7ff3dd87b1d7814ca6955595708dd56df5e7d41e2d8f86 target/services/query-service/queryService-0.1.0-SNAPSHOT.jar
+==> [package] SKIP: images (--jars-only)
+==> PACKAGE record target/package/6493ab9719ee1856f8c103d5fc777a9d6d783ab2/package-manifest.txt
+==> [package] OK: packaged 6493ab9719ee1856f8c103d5fc777a9d6d783ab2 (mode=jars)
+==> [run-bounded-pipeline] STEP upload: jars and the EMR step helper to s3://scholarchain-dev-artifacts-e2a55cb43bc316046869462f99/pipeline/6493ab9719ee1856f8c103d5fc777a9d6d783ab2/
+==> [run-bounded-pipeline] OK: artifacts uploaded
+==> [run-bounded-pipeline] STEP start: one execution of the pipeline
+==> PIPELINE-STARTED env=dev run=run-20261128t052312z-6493ab9 commit=6493ab9719ee1856f8c103d5fc777a9d6d783ab2 snapshot=2026-11-24-25k cost-estimate-usd=13.43
+==> EXECUTION arn:aws:states:us-east-2:<account-id>:execution:scholarchain-dev-pipeline:run-20261128t052312z-6493ab9
+==> RECORD target/pipeline-evidence/run-20261128t052312z-6493ab9/run-start.txt
+==> NEXT scripts/run-bounded-pipeline.sh --env dev --status run-20261128t052312z-6493ab9; when it has ended: --finish run-20261128t052312z-6493ab9
+==> [run-bounded-pipeline] STEP exit-guard: exit=0; EMR cluster check, then ECS scale to zero
+==> CLUSTER-ACTIVE j-01095771JOO7TIFM46CZ (the running execution owns it and terminates it; --finish checks it)
+==> SERVICES-KEPT env=dev: the ECS services keep running (--keep-services); scale them to zero with --finish <run> (without --keep-services) when done
+==> [run-bounded-pipeline] EXIT-GUARD exit=0 guard=ok

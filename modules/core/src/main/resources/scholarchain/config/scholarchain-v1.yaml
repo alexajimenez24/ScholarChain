@@ -34,6 +34,11 @@
     "queryTimeoutMs": 5000,
     "iamAuth": true
   },
+  "neptuneLoader": {
+    "connectTimeoutMs": 20000,
+    "maxAttempts": 3,
+    "retryBackoffMs": 1000
+  },
   "dynamo": {
     "runLedgerTable": "${DDB_RUN_LEDGER:-}",
     "entityLinkCacheTable": "${DDB_ENTITY_LINK_CACHE:-}",

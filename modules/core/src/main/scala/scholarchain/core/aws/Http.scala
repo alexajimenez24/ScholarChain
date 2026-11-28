@@ -30,13 +30,22 @@ final case class HttpResponse(status: Int, body: String, headers: Map[String, St
 trait HttpTransport:
   def execute(request: HttpRequest): Either[String, HttpResponse]
 
+/** A transport that also reports a failure as a typed [[TransportFailure]]. [[execute]] returns
+  * only its summary; a caller that needs the diagnostics or a safe-retry decision calls
+  * [[attempt]].
+  */
+trait DetailedHttpTransport extends HttpTransport:
+  def attempt(request: HttpRequest): Either[TransportFailure, HttpResponse]
+  final def execute(request: HttpRequest): Either[String, HttpResponse] =
+    attempt(request).left.map(_.summary)
+
 /** The JDK `java.net.http.HttpClient`. No redirects, no retries; timeouts are parameters. The
   * `host`, `content-length`, `connection`, `expect` and `upgrade` headers are restricted by the
   * JDK, which derives them from the URI and body, so they are skipped here (SigV4 signs the same
   * host).
   */
 final class JdkHttpTransport(connectTimeout: Duration = Duration.ofSeconds(5))
-    extends HttpTransport:
+    extends DetailedHttpTransport:
   private val client = jnet.HttpClient
     .newBuilder()
     .connectTimeout(connectTimeout)
@@ -44,7 +53,10 @@ final class JdkHttpTransport(connectTimeout: Duration = Duration.ofSeconds(5))
     .build()
   private val Restricted = Set("host", "content-length", "connection", "expect", "upgrade")
 
-  def execute(request: HttpRequest): Either[String, HttpResponse] =
+  def attempt(request: HttpRequest): Either[TransportFailure, HttpResponse] =
+    val started = System.nanoTime()
+    def failed(e: Throwable) =
+      Left(TransportFailure.from(request, e, (System.nanoTime() - started) / 1000000L))
     try
       val publisher =
         if request.body.isEmpty then jnet.HttpRequest.BodyPublishers.noBody()
@@ -58,14 +70,10 @@ final class JdkHttpTransport(connectTimeout: Duration = Duration.ofSeconds(5))
       val hs = r.headers().map().asScala.map((k, v) => k.toLowerCase -> v.asScala.mkString(","))
       Right(HttpResponse(r.statusCode(), r.body(), hs.toMap))
     catch
-      case _: InterruptedException =>
+      case e: InterruptedException =>
         Thread.currentThread().interrupt()
-        Left("request interrupted")
-      case NonFatal(e) =>
-        Left(s"${request.method} ${hostOf(request.url)}: ${e.getClass.getSimpleName}")
-
-  private def hostOf(url: String): String =
-    scala.util.Try(URI.create(url).getAuthority).toOption.flatMap(Option(_)).getOrElse("?")
+        failed(e)
+      case NonFatal(e) => failed(e)
 
 /** A response as the AWS adapters see it. */
 type AwsResponse = HttpResponse

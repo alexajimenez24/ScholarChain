@@ -19,9 +19,12 @@ trait PipelineDeps:
   def vectors: VectorStore
   def embedder: Either[String, Embedder]
   def queue: QueueSender
-  def neptuneLoader(loaderRoleArn: String): NeptuneBulkLoader
+
+  /** `log` receives one line per loader attempt and the failure diagnostics. */
+  def neptuneLoader(loaderRoleArn: String, log: String => Unit): NeptuneBulkLoader
   def renderer: Either[String, DocumentRenderer]
   def sleep(millis: Long): Unit = Thread.sleep(millis)
+  def monotonicMillis(): Long = System.nanoTime() / 1000000L
 
 /** The AWS adapters. Credentials come from the environment or the ECS container endpoint (core
   * `EnvironmentCredentials`; it does not read the EC2 instance profile). Building makes no call.
@@ -29,7 +32,11 @@ trait PipelineDeps:
 final class AwsPipelineDeps(
     cfg: ScholarChainConfig,
     env: Map[String, String],
-    transport: HttpTransport = new JdkHttpTransport()
+    transport: HttpTransport = new JdkHttpTransport(),
+    loaderConnection: java.time.Duration => DetailedHttpTransport = new JdkHttpTransport(_),
+    loaderProbe: (String, String, Int) => Vector[ProbeCheck] = (s, h, p) =>
+      new LoaderProbe().run(s, h, p),
+    loaderSleep: Long => Unit = ms => Thread.sleep(ms)
 ) extends PipelineDeps:
   private val region = cfg.application.region
   private val credentials = new EnvironmentCredentials(env, transport)
@@ -46,8 +53,23 @@ final class AwsPipelineDeps(
     BedrockEmbedder.fromConfig(single, region, cfg.models, cfg.vectors)
   lazy val queue: QueueSender =
     new SqsQueueSender(single, region, cfg.services.worker.embeddingQueueUrl)
-  def neptuneLoader(loaderRoleArn: String): NeptuneBulkLoader =
-    new NeptuneBulkLoader(single, cfg.neptune, region, loaderRoleArn)
+  // The loader has its own connection (connect timeout) and its own connection-level retry.
+  // Its AwsHttp keeps one attempt: AwsHttp would also repeat 429, 5xx and ambiguous POSTs.
+  def neptuneLoader(loaderRoleArn: String, log: String => Unit): NeptuneBulkLoader =
+    val connect = java.time.Duration.ofMillis(cfg.neptuneLoader.connectTimeoutMs.toLong)
+    val loaderTransport = new LoaderTransport(
+      loaderConnection(connect),
+      cfg.neptuneLoader,
+      log,
+      loaderProbe,
+      loaderSleep
+    )
+    new NeptuneBulkLoader(
+      new AwsHttp(region, credentials, transport = loaderTransport),
+      cfg.neptune,
+      region,
+      loaderRoleArn
+    )
   def renderer: Either[String, DocumentRenderer] =
     java.util.ServiceLoader.load(classOf[RendererProvider]).asScala.toVector match
       case Vector(one) => one.renderer(cfg.vectors)
@@ -187,7 +209,11 @@ object PipelineCli:
 
   def main(args: Array[String]): Unit =
     val env = ConfigLoader.processEnvironment
-    sys.exit(run(args.toList, env, new AwsPipelineDeps(_, env), println(_)))
+    // Flushed per line, so the lines before a killed or hung process reach the step log.
+    def line(s: String): Unit =
+      println(s)
+      Console.flush()
+    sys.exit(run(args.toList, env, new AwsPipelineDeps(_, env), line))
 
   def run(
       args: List[String],
@@ -370,7 +396,7 @@ object PipelineCli:
               else
                 load(
                   deps,
-                  deps.neptuneLoader(env(LoaderRoleEnv).trim),
+                  deps.neptuneLoader(env(LoaderRoleEnv).trim, out),
                   written.sourcePrefix,
                   a.waitSeconds,
                   out
@@ -380,8 +406,11 @@ object PipelineCli:
 
   private val Running = Set("LOAD_NOT_STARTED", "LOAD_IN_QUEUE", "LOAD_IN_PROGRESS")
 
-  /** Starts one bulk load and polls it. The start is not retried; a failed status read is retried
-    * on the next poll until the wait ends. `waitSeconds` 0 starts without waiting.
+  /** Starts one bulk load and polls it. Within one request only [[LoaderTransport]] retries, on
+    * connection-level failures. A status read that still fails with no response, a 5xx or an
+    * unreadable reply is read again on the next poll until the wait ends; a 4xx ends the step at
+    * once. The wait counts the time spent in status reads as well as the pauses. `waitSeconds` 0
+    * starts without waiting.
     */
   private def load(
       deps: PipelineDeps,
@@ -393,19 +422,24 @@ object PipelineCli:
     loader.start(source).flatMap { id =>
       out(s"loadId=$id")
       def poll(waited: Long): Either[String, Int] =
-        loader.status(id) match
+        val before = deps.monotonicMillis()
+        val read = loader.status(id)
+        val spent = waited + (deps.monotonicMillis() - before)
+        read match
           case Right(s) if s.completedClean =>
             out(s"load ${s.status} records=${s.totalRecords} duplicates=${s.totalDuplicates}")
             Right(Ok)
           case Right(s) if !Running(s.status) =>
             Left(s"load $id ended with ${s.status}, errors=${s.errors}")
+          case Left(e) if e.startsWith(NeptuneBulkLoader.StatusClientError) =>
+            Left(s"load $id: status read refused, not retried: $e")
           case other =>
-            if waited >= waitSeconds * 1000L then
+            if spent >= waitSeconds * 1000L then
               out(s"load $id not finished after $waitSeconds s: ${other.fold(identity, _.status)}")
               Right(LoaderPending)
             else
               deps.sleep(PollMillis)
-              poll(waited + PollMillis)
+              poll(spent + PollMillis)
       if waitSeconds == 0 then Right(Ok) else poll(0L)
     }
 

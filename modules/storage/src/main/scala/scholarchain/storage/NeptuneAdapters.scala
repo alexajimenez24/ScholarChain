@@ -71,6 +71,10 @@ final case class LoaderStatus(
   def errors: Long = parsingErrors + datatypeMismatchErrors + insertErrors
   def completedClean: Boolean = status == "LOAD_COMPLETED" && errors == 0
 
+object NeptuneBulkLoader:
+  /** How the `Left` of [[NeptuneBulkLoader.status]] starts for a 4xx reply. */
+  val StatusClientError = "loader status HTTP 4"
+
 /** Neptune bulk loader (openCypher CSV). Loader role only: the runtime services never receive this
   * class. The load is idempotent because IDs are the Spark IDs and `mode = AUTO` resumes or starts
   * a load of the same source, `updateSingleCardinalityProperties` makes a changed property of an

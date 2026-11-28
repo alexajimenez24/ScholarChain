@@ -1,0 +1,355 @@
+module.budget_guard.data.aws_partition.current: Reading...
+module.interface_endpoints.data.aws_region.current: Reading...
+module.deployment_iam.data.aws_caller_identity.current: Reading...
+module.deployment_iam.data.aws_region.current: Reading...
+module.budget_guard.data.aws_caller_identity.current: Reading...
+module.deployment_iam.data.aws_partition.current: Reading...
+module.network.data.aws_availability_zones.this: Reading...
+module.workload_identities.data.aws_partition.current: Reading...
+module.workload_identities.data.aws_region.current: Reading...
+module.deployment_iam.data.aws_region.current: Read complete after 0s [id=us-east-2]
+module.deployment_iam.data.aws_partition.current: Read complete after 0s [id=aws]
+module.interface_endpoints.data.aws_region.current: Read complete after 0s [id=us-east-2]
+module.workload_identities.data.aws_region.current: Read complete after 0s [id=us-east-2]
+module.budget_guard.data.aws_partition.current: Read complete after 0s [id=aws]
+module.workload_identities.data.aws_partition.current: Read complete after 0s [id=aws]
+module.budget_guard.aws_budgets_budget.project: Refreshing state... [id=<account-id>:scholarchain-dev-project-cap]
+module.workload_identities.data.aws_caller_identity.current: Reading...
+aws_iam_service_linked_role.emr_cleanup[0]: Refreshing state... [id=arn:aws:iam::<account-id>:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup]
+module.network.data.aws_region.current: Reading...
+module.budget_guard.data.aws_iam_policy_document.deny_billable: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0cfb39bb8f63d532b]
+module.network.data.aws_region.current: Read complete after 0s [id=us-east-2]
+module.budget_guard.data.aws_iam_policy_document.deny_billable: Read complete after 0s [id=3397371425]
+module.budget_guard.aws_iam_policy.deny_billable: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-budget-deny-billable]
+module.deployment_iam.data.aws_caller_identity.current: Read complete after 0s [id=<account-id>]
+module.deployment_iam.data.aws_iam_policy_document.trust: Reading...
+module.deployment_iam.data.aws_iam_policy_document.trust: Read complete after 0s [id=1271309357]
+module.deployment_iam.data.aws_iam_policy_document.data: Reading...
+module.deployment_iam.data.aws_iam_policy_document.runtime: Reading...
+module.deployment_iam.data.aws_iam_policy_document.boundary: Reading...
+module.deployment_iam.data.aws_iam_policy_document.data: Read complete after 0s [id=774608611]
+module.deployment_iam.data.aws_iam_policy_document.runtime: Read complete after 0s [id=2709693283]
+module.deployment_iam.data.aws_iam_policy_document.network: Reading...
+module.deployment_iam.data.aws_iam_policy_document.boundary: Read complete after 0s [id=319390764]
+module.deployment_iam.data.aws_iam_policy_document.emr_service_boundary: Reading...
+module.deployment_iam.data.aws_iam_policy_document.network: Read complete after 0s [id=3450950406]
+module.deployment_iam.data.aws_iam_policy_document.pipeline_boundary: Reading...
+module.deployment_iam.data.aws_iam_policy_document.emr_service_boundary: Read complete after 0s [id=4203598301]
+module.deployment_iam.aws_iam_role.deployment: Refreshing state... [id=scholarchain-dev-deployment]
+module.deployment_iam.data.aws_iam_policy_document.control: Reading...
+module.budget_guard.data.aws_caller_identity.current: Read complete after 1s [id=<account-id>]
+module.deployment_iam.data.aws_iam_policy_document.pipeline_boundary: Read complete after 0s [id=2408626571]
+module.deployment_iam.aws_iam_policy.boundary: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-workload-boundary]
+module.deployment_iam.data.aws_iam_policy_document.guards: Reading...
+module.deployment_iam.data.aws_iam_policy_document.control: Read complete after 0s [id=2681337199]
+module.deployment_iam.aws_iam_policy.emr_service_boundary: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-emr-service-boundary]
+module.deployment_iam.data.aws_iam_policy_document.guards: Read complete after 0s [id=2255392479]
+module.deployment_iam.aws_iam_policy.pipeline_boundary: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-pipeline-boundary]
+module.workload_identities.data.aws_caller_identity.current: Read complete after 1s [id=<account-id>]
+module.budget_guard.data.aws_iam_policy_document.action_trust: Reading...
+module.budget_guard.data.aws_iam_policy_document.action_trust: Read complete after 0s [id=2867036710]
+module.budget_guard.aws_iam_role.action: Refreshing state... [id=scholarchain-dev-budget-action]
+module.network.data.aws_availability_zones.this: Read complete after 1s [id=us-east-2]
+module.workload_identities.data.aws_iam_policy_document.trust["runtime-query"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["runtime-query"]: Read complete after 0s [id=62044556]
+module.workload_identities.data.aws_iam_policy_document.trust["step-functions"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["step-functions"]: Read complete after 0s [id=4218704941]
+module.workload_identities.data.aws_iam_policy_document.trust["runtime-worker"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["runtime-worker"]: Read complete after 0s [id=62044556]
+module.workload_identities.data.aws_iam_policy_document.trust["ecs-execution"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["ecs-execution"]: Read complete after 0s [id=62044556]
+module.workload_identities.data.aws_iam_policy_document.trust["emr-instance"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["emr-instance"]: Read complete after 0s [id=2851119427]
+module.workload_identities.data.aws_iam_policy_document.trust["neptune-loader"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["neptune-loader"]: Read complete after 0s [id=2777163908]
+module.workload_identities.data.aws_iam_policy_document.trust["emr-service"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["emr-service"]: Read complete after 0s [id=421601745]
+module.workload_identities.data.aws_iam_policy_document.trust["runtime-graph"]: Reading...
+module.workload_identities.data.aws_iam_policy_document.trust["runtime-graph"]: Read complete after 0s [id=62044556]
+module.workload_identities.aws_iam_role.this["neptune-loader"]: Refreshing state... [id=scholarchain-dev-neptune-loader]
+module.workload_identities.aws_iam_role.this["emr-service"]: Refreshing state... [id=scholarchain-dev-emr-service]
+module.workload_identities.aws_iam_role.this["step-functions"]: Refreshing state... [id=scholarchain-dev-step-functions]
+module.workload_identities.aws_iam_role.this["emr-instance"]: Refreshing state... [id=scholarchain-dev-emr-instance]
+module.workload_identities.aws_iam_role.this["runtime-graph"]: Refreshing state... [id=scholarchain-dev-runtime-graph]
+module.workload_identities.aws_iam_role.this["runtime-query"]: Refreshing state... [id=scholarchain-dev-runtime-query]
+module.workload_identities.aws_iam_role.this["runtime-worker"]: Refreshing state... [id=scholarchain-dev-runtime-worker]
+module.workload_identities.aws_iam_role.this["ecs-execution"]: Refreshing state... [id=scholarchain-dev-ecs-execution]
+module.budget_guard.data.aws_iam_policy_document.action: Reading...
+module.budget_guard.data.aws_iam_policy_document.action: Read complete after 0s [id=3827149860]
+module.budget_guard.aws_iam_role_policy.action: Refreshing state... [id=scholarchain-dev-budget-action:attach-deny-to-deployment-role]
+module.workload_identities.aws_iam_role_policy_attachment.emr_service: Refreshing state... [id=scholarchain-dev-emr-service/arn:aws:iam::aws:policy/service-role/AmazonEMRServicePolicy_v2]
+module.workload_identities.aws_iam_instance_profile.emr: Refreshing state... [id=scholarchain-dev-emr-instance]
+module.workload_identities.data.aws_iam_policy_document.emr_service_pass: Reading...
+module.workload_identities.data.aws_iam_policy_document.emr_service_pass: Read complete after 0s [id=3420148903]
+module.workload_identities.aws_iam_role_policy.emr_service_pass: Refreshing state... [id=scholarchain-dev-emr-service:pass-instance-role]
+module.network.aws_route_table.private: Refreshing state... [id=rtb-0afce99a0fd802452]
+module.network.aws_default_security_group.this: Refreshing state... [id=sg-0377963a99bcabf68]
+module.network.aws_subnet.private[1]: Refreshing state... [id=subnet-0041e7d35836348ad]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-043f8cd494f13b678]
+module.network.aws_subnet.private[0]: Refreshing state... [id=subnet-0bd266b71fab70fd3]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-0ae66a72f690385ca]
+module.network.aws_subnet.public[0]: Refreshing state... [id=subnet-0bc6cbe4f53771e14]
+module.network.aws_subnet.public[1]: Refreshing state... [id=subnet-0d7f9e729d0e5b84f]
+module.security_groups.aws_security_group.this["endpoints"]: Refreshing state... [id=sg-01a138af47d825071]
+module.security_groups.aws_security_group.this["emr-service-access"]: Refreshing state... [id=sg-07e530281f5256f55]
+module.security_groups.aws_security_group.this["query-service"]: Refreshing state... [id=sg-0d9f2bcace5eaf51c]
+module.security_groups.aws_security_group.this["neptune"]: Refreshing state... [id=sg-09774b8e678a42e76]
+module.security_groups.aws_security_group.this["vpc-link"]: Refreshing state... [id=sg-0b976b747209472b9]
+module.security_groups.aws_security_group.this["embedding-worker"]: Refreshing state... [id=sg-08a1ccc877574d7d4]
+module.security_groups.aws_security_group.this["emr-primary"]: Refreshing state... [id=sg-03349a94b75a9bf17]
+module.security_groups.aws_security_group.this["emr-core"]: Refreshing state... [id=sg-026b6fbec6b4c3c06]
+module.security_groups.aws_security_group.this["graph-service"]: Refreshing state... [id=sg-0d9264ce085bf4f60]
+module.deployment_iam.data.aws_iam_policy_document.edge: Reading...
+module.deployment_iam.data.aws_iam_policy_document.edge: Read complete after 0s [id=2912036467]
+module.network.aws_vpc_endpoint.gateway["dynamodb"]: Refreshing state... [id=vpce-0b9767f69b50e9e59]
+module.network.aws_route.public_internet: Refreshing state... [id=r-rtb-043f8cd494f13b6781080289494]
+module.network.aws_vpc_endpoint.gateway["s3"]: Refreshing state... [id=vpce-0a53c9f4cd5ff8a1f]
+module.network.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0fabcff17786093ae]
+module.network.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0b16a4d141a4f6256]
+module.network.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0e5ef728e4293b931]
+module.network.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-05d1940e4ff8b3e7b]
+module.deployment_iam.aws_iam_policy.deployment["guards"]: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-guards]
+module.deployment_iam.aws_iam_policy.deployment["control"]: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-control]
+module.deployment_iam.aws_iam_policy.deployment["runtime"]: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-runtime]
+module.deployment_iam.aws_iam_policy.deployment["data"]: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-data]
+module.deployment_iam.aws_iam_policy.deployment["edge"]: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-edge]
+module.deployment_iam.aws_iam_policy.deployment["network"]: Refreshing state... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-network]
+module.published.aws_ssm_parameter.list["subnets/private"]: Refreshing state... [id=/scholarchain/dev/foundation/subnets/private]
+module.published.aws_ssm_parameter.list["vpc/azs"]: Refreshing state... [id=/scholarchain/dev/foundation/vpc/azs]
+module.published.aws_ssm_parameter.list["subnets/public"]: Refreshing state... [id=/scholarchain/dev/foundation/subnets/public]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_intra_cluster["emr-primary-to-emr-core"]: Refreshing state... [id=sgr-045412f028863e04d]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_intra_cluster["emr-core-to-emr-core"]: Refreshing state... [id=sgr-0fd74d2be935017bd]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_intra_cluster["emr-primary-to-emr-primary"]: Refreshing state... [id=sgr-041f1a6d4873eea73]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_intra_cluster["emr-core-to-emr-primary"]: Refreshing state... [id=sgr-0948645ef761e5e3c]
+module.security_groups.aws_vpc_security_group_egress_rule.client_to_neptune["query-service"]: Refreshing state... [id=sgr-019499ce5c621d9ec]
+module.security_groups.aws_vpc_security_group_egress_rule.client_to_neptune["emr-primary"]: Refreshing state... [id=sgr-007614d5885fa7a16]
+module.security_groups.aws_vpc_security_group_egress_rule.client_to_neptune["graph-service"]: Refreshing state... [id=sgr-02a702d6d59ff31ca]
+module.security_groups.aws_vpc_security_group_egress_rule.client_to_neptune["emr-core"]: Refreshing state... [id=sgr-0a0c3f634acab3034]
+module.security_groups.aws_vpc_security_group_egress_rule.service_https["embedding-worker"]: Refreshing state... [id=sgr-06f8d736fadbfb065]
+module.security_groups.aws_vpc_security_group_egress_rule.service_https["graph-service"]: Refreshing state... [id=sgr-0fb737bd55c569bdb]
+module.security_groups.aws_vpc_security_group_egress_rule.vpc_link_to_service["query-service"]: Refreshing state... [id=sgr-03b3b4752aeb8db46]
+module.security_groups.aws_vpc_security_group_egress_rule.service_https["query-service"]: Refreshing state... [id=sgr-038ddac2f3b945c12]
+module.security_groups.aws_vpc_security_group_egress_rule.vpc_link_to_service["graph-service"]: Refreshing state... [id=sgr-06bcce644960c7717]
+module.security_groups.aws_vpc_security_group_ingress_rule.service_from_vpc_link["query-service"]: Refreshing state... [id=sgr-054301b4bd7aced10]
+module.security_groups.aws_vpc_security_group_ingress_rule.service_from_vpc_link["graph-service"]: Refreshing state... [id=sgr-0a2fa6c232ec4568a]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_to_endpoints["emr-primary"]: Refreshing state... [id=sgr-0709df598db9fb016]
+module.security_groups.aws_vpc_security_group_ingress_rule.neptune_from_client["graph-service"]: Refreshing state... [id=sgr-0010cd7ba090f4332]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_to_endpoints["emr-core"]: Refreshing state... [id=sgr-0eb3a49ac84372b32]
+module.security_groups.aws_vpc_security_group_ingress_rule.neptune_from_client["emr-core"]: Refreshing state... [id=sgr-0609631fe9acdb1ae]
+module.security_groups.aws_vpc_security_group_ingress_rule.neptune_from_client["query-service"]: Refreshing state... [id=sgr-00f48ddd5d94cc9a3]
+module.security_groups.aws_vpc_security_group_ingress_rule.endpoints_from_client["embedding-worker"]: Refreshing state... [id=sgr-03fa053e2ce8d8556]
+module.security_groups.aws_vpc_security_group_ingress_rule.endpoints_from_client["emr-core"]: Refreshing state... [id=sgr-07f996e7a31648ae2]
+module.security_groups.aws_vpc_security_group_ingress_rule.endpoints_from_client["emr-primary"]: Refreshing state... [id=sgr-05421e2d9d3eab08f]
+module.security_groups.aws_vpc_security_group_ingress_rule.endpoints_from_client["graph-service"]: Refreshing state... [id=sgr-0fd58774982592396]
+module.security_groups.aws_vpc_security_group_ingress_rule.neptune_from_client["emr-primary"]: Refreshing state... [id=sgr-063b31aad13449834]
+module.security_groups.aws_vpc_security_group_ingress_rule.endpoints_from_client["query-service"]: Refreshing state... [id=sgr-0e552b5a562d5db20]
+module.deployment_iam.aws_iam_role_policy_attachment.deployment["guards"]: Refreshing state... [id=scholarchain-dev-deployment/arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-guards]
+module.deployment_iam.aws_iam_role_policy_attachment.deployment["control"]: Refreshing state... [id=scholarchain-dev-deployment/arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-control]
+module.deployment_iam.aws_iam_role_policy_attachment.deployment["data"]: Refreshing state... [id=scholarchain-dev-deployment/arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-data]
+module.deployment_iam.aws_iam_role_policy_attachment.deployment["edge"]: Refreshing state... [id=scholarchain-dev-deployment/arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-edge]
+module.deployment_iam.aws_iam_role_policy_attachment.deployment["network"]: Refreshing state... [id=scholarchain-dev-deployment/arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-network]
+module.deployment_iam.aws_iam_role_policy_attachment.deployment["runtime"]: Refreshing state... [id=scholarchain-dev-deployment/arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-runtime]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_to_s3["emr-primary"]: Refreshing state... [id=sgr-0a796e2aad7825e05]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_to_s3["emr-core"]: Refreshing state... [id=sgr-082f6334d5386fb22]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_to_dynamodb["emr-primary"]: Refreshing state... [id=sgr-073c09c486adb60dd]
+module.security_groups.aws_vpc_security_group_egress_rule.emr_to_dynamodb["emr-core"]: Refreshing state... [id=sgr-0c7bd3f0a65d60159]
+module.budget_guard.aws_budgets_budget_action.deny_at_threshold: Refreshing state... [id=<account-id>:fd39fb66-1f8c-40c9-be24-aa6a67627c42:scholarchain-dev-project-cap]
+module.published.aws_ssm_parameter.string["iam/roles/step-functions-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/step-functions-arn]
+module.published.aws_ssm_parameter.string["iam/roles/ecs-execution-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/ecs-execution-arn]
+module.published.aws_ssm_parameter.string["env/persistent"]: Refreshing state... [id=/scholarchain/dev/foundation/env/persistent]
+module.published.aws_ssm_parameter.string["iam/roles/runtime-query-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/runtime-query-arn]
+module.published.aws_ssm_parameter.string["sg/vpc-link"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/vpc-link]
+module.published.aws_ssm_parameter.string["iam/roles/runtime-graph-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/runtime-graph-arn]
+module.published.aws_ssm_parameter.string["budget/name"]: Refreshing state... [id=/scholarchain/dev/foundation/budget/name]
+module.published.aws_ssm_parameter.string["iam/deployment-role-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/deployment-role-arn]
+module.published.aws_ssm_parameter.string["iam/roles/runtime-worker-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/runtime-worker-arn]
+module.published.aws_ssm_parameter.string["iam/roles/neptune-loader-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/neptune-loader-arn]
+module.published.aws_ssm_parameter.string["sg/emr-primary"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/emr-primary]
+module.published.aws_ssm_parameter.string["sg/endpoints"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/endpoints]
+module.published.aws_ssm_parameter.string["network/private-route-table"]: Refreshing state... [id=/scholarchain/dev/foundation/network/private-route-table]
+module.published.aws_ssm_parameter.string["sg/neptune"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/neptune]
+module.published.aws_ssm_parameter.string["sg/graph-service"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/graph-service]
+module.published.aws_ssm_parameter.string["sg/embedding-worker"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/embedding-worker]
+module.published.aws_ssm_parameter.string["iam/emr-instance-profile-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/emr-instance-profile-arn]
+module.published.aws_ssm_parameter.string["vpc/cidr"]: Refreshing state... [id=/scholarchain/dev/foundation/vpc/cidr]
+module.published.aws_ssm_parameter.string["deploy/revision"]: Refreshing state... [id=/scholarchain/dev/foundation/deploy/revision]
+module.published.aws_ssm_parameter.string["iam/emr-instance-profile-name"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/emr-instance-profile-name]
+module.published.aws_ssm_parameter.string["sg/emr-service-access"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/emr-service-access]
+module.published.aws_ssm_parameter.string["sg/query-service"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/query-service]
+module.published.aws_ssm_parameter.string["vpc/id"]: Refreshing state... [id=/scholarchain/dev/foundation/vpc/id]
+module.published.aws_ssm_parameter.string["network/dynamodb-prefix-list"]: Refreshing state... [id=/scholarchain/dev/foundation/network/dynamodb-prefix-list]
+module.published.aws_ssm_parameter.string["iam/permissions-boundary-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/permissions-boundary-arn]
+module.published.aws_ssm_parameter.string["iam/roles/emr-instance-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/emr-instance-arn]
+module.published.aws_ssm_parameter.string["network/s3-prefix-list"]: Refreshing state... [id=/scholarchain/dev/foundation/network/s3-prefix-list]
+module.published.aws_ssm_parameter.string["iam/roles/emr-service-arn"]: Refreshing state... [id=/scholarchain/dev/foundation/iam/roles/emr-service-arn]
+module.published.aws_ssm_parameter.string["sg/emr-core"]: Refreshing state... [id=/scholarchain/dev/foundation/sg/emr-core]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform planned the following actions, but then encountered a problem:
+
+  # module.deployment_iam.aws_iam_policy.deployment["edge"] will be updated in-place
+  ~ resource "aws_iam_policy" "deployment" {
+        id               = "arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-edge"
+        name             = "scholarchain-dev-deploy-edge"
+      ~ policy           = jsonencode(
+          ~ {
+              ~ Statement = [
+                    # (2 unchanged elements hidden)
+                    {
+                        Action    = [
+                            "servicediscovery:CreateService",
+                            "cognito-idp:TagResource",
+                        ]
+                        Condition = {
+                            StringEquals = {
+                                "aws:RequestTag/environment" = "dev"
+                                "aws:RequestTag/project"     = "scholarchain"
+                            }
+                        }
+                        Effect    = "Allow"
+                        Resource  = [
+                            "arn:aws:servicediscovery:us-east-2:<account-id>:service/*",
+                            "arn:aws:cognito-idp:us-east-2:<account-id>:userpool/*",
+                        ]
+                        Sid       = "CreateTaggedPoolTagsAndServices"
+                    },
+                  ~ {
+                      ~ Action    = [
+                            # (2 unchanged elements hidden)
+                            "servicediscovery:GetService",
+                          - "servicediscovery:GetOperation",
+                          - "servicediscovery:GetNamespace",
+                          + "servicediscovery:DeregisterInstance",
+                            "servicediscovery:DeleteService",
+                            # (10 unchanged elements hidden)
+                            "cognito-idp:GetUserPoolMfaConfig",
+                          - "cognito-idp:DescribeUserPoolDomain",
+                            "cognito-idp:DescribeUserPoolClient",
+                            # (9 unchanged elements hidden)
+                        ]
+                        # (4 unchanged attributes hidden)
+                    },
+                  + {
+                      + Action   = [
+                          + "servicediscovery:GetOperation",
+                          + "servicediscovery:GetNamespace",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:servicediscovery:us-east-2:<account-id>:service/*",
+                          + "arn:aws:servicediscovery:us-east-2:<account-id>:namespace/*",
+                        ]
+                      + Sid      = "ReadNamespacesAndOperations"
+                    },
+                  + {
+                      + Action    = "cognito-idp:DescribeUserPoolDomain"
+                      + Condition = {
+                          + StringEquals = {
+                              + "aws:RequestedRegion" = "us-east-2"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Resource  = "*"
+                      + Sid       = "DescribeDomainsNoResourceType"
+                    },
+                    {
+                        Action    = [
+                            "route53:DisassociateVPCFromHostedZone",
+                            "route53:AssociateVPCWithHostedZone",
+                        ]
+                        Condition = {
+                            "ForAllValues:StringEquals" = {
+                                "route53:VPCs" = "VPCId=vpc-0cfb39bb8f63d532b,VPCRegion=us-east-2"
+                            }
+                            Null                        = {
+                                "route53:VPCs" = "false"
+                            }
+                        }
+                        Effect    = "Allow"
+                        Resource  = "arn:aws:route53:::hostedzone/*"
+                        Sid       = "AssociateOnlyProjectVpc"
+                    },
+                    # (4 unchanged elements hidden)
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        tags             = {}
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.deployment_iam.aws_iam_policy.deployment["runtime"] will be updated in-place
+  ~ resource "aws_iam_policy" "deployment" {
+        id               = "arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-runtime"
+        name             = "scholarchain-dev-deploy-runtime"
+      ~ policy           = jsonencode(
+          ~ {
+              ~ Statement = [
+                    # (3 unchanged elements hidden)
+                    {
+                        Action    = [
+                            "application-autoscaling:RegisterScalableTarget",
+                            "application-autoscaling:PutScalingPolicy",
+                            "application-autoscaling:DeregisterScalableTarget",
+                            "application-autoscaling:DeleteScalingPolicy",
+                        ]
+                        Condition = {
+                            StringEquals = {
+                                "application-autoscaling:service-namespace" = "ecs"
+                            }
+                        }
+                        Effect    = "Allow"
+                        Resource  = "arn:aws:application-autoscaling:us-east-2:<account-id>:scalable-target/*"
+                        Sid       = "EcsServiceScaling"
+                    },
+                  + {
+                      + Action   = [
+                          + "cloudwatch:PutMetricAlarm",
+                          + "cloudwatch:DescribeAlarms",
+                          + "cloudwatch:DeleteAlarms",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = "arn:aws:cloudwatch:us-east-2:<account-id>:alarm:TargetTracking-service/scholarchain-dev/*"
+                      + Sid      = "TargetTrackingAlarmsOfProjectServices"
+                    },
+                    {
+                        Action   = [
+                            "application-autoscaling:UntagResource",
+                            "application-autoscaling:TagResource",
+                            "application-autoscaling:ListTagsForResource",
+                        ]
+                        Effect   = "Allow"
+                        Resource = "arn:aws:application-autoscaling:us-east-2:<account-id>:scalable-target/*"
+                        Sid      = "EcsScalingTargetTags"
+                    },
+                    # (1 unchanged element hidden)
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        tags             = {}
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.published.aws_ssm_parameter.string["deploy/revision"] will be updated in-place
+  ~ resource "aws_ssm_parameter" "string" {
+        id              = "/scholarchain/dev/foundation/deploy/revision"
+      ~ insecure_value  = "8e62b2a7c3521d9deffbd4671410046e39a3ed5e" -> "6493ab9719ee1856f8c103d5fc777a9d6d783ab2"
+        name            = "/scholarchain/dev/foundation/deploy/revision"
+        tags            = {}
+      + value           = (sensitive value)
+        # (12 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 3 to change, 0 to destroy.
+
+Error: reading IAM Service Linked Role (arn:aws:iam::<account-id>:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup): operation error IAM: GetRole, https response error StatusCode: 403, RequestID: f5059eb7-11dd-421f-9b56-bc279513da39, api error AccessDenied: User: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/botocore-session-1795829850 is not authorized to perform: iam:GetRole on resource: role AWSServiceRoleForEMRCleanup because no identity-based policy allows the iam:GetRole action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/be2ti13p5f1n5j90n7mt9iqz2 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: be2ti13p5f1n5j90n7mt9iqz2
+
+  with aws_iam_service_linked_role.emr_cleanup[0],
+  on main.tf line 98, in resource "aws_iam_service_linked_role" "emr_cleanup":
+  98: resource "aws_iam_service_linked_role" "emr_cleanup" {
+

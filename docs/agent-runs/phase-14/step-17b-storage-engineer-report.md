@@ -1,0 +1,36 @@
+HARNESS: claude-code
+MODEL: sonnet (claude-sonnet-5-5), standard tier, effort medium. S=modules/storage/src/main/scala/scholarchain/storage; T=tests/module-unit/storage
+STATUS: COMPLETE | OWNER: storage-engineer | WORK ORDER: Phase 14 step 17b, neptune-load connection retry and failure diagnostics (HEAD 6493ab9)
+FILES CREATED: S/LoaderTransport.scala; T/LoaderTransportSuite.scala
+FILES MODIFIED: S/PipelineCli.scala; S/NeptuneAdapters.scala (StatusClientError constant); T/PipelineCliSuite.scala (fake signature)
+COMMANDS RUN (exit 0): `timeout 30m sbt fmt storage/test`; `timeout 45m sbt check` (1673 s in its last sbt command). The harness backgrounded the check after 180 s. No second sbt ran; the agent read its output and log while waiting. guard-dangerous blocked one read-only grep that named *.tfvars; those files were not read.
+TEST RESULTS: storage 240 passed, 0 failed, 1 ignored (23 new: transport 10, probe 7, CLI 6). Full check: 11 blocks, 1172 passed, 0 failed, 0 errors, 1 ignored. No live network beyond loopback; backoff is injected (probe limit tests wait under 1 s).
+OLD BEHAVIOUR (by reading, not run on old code; the new suites use new APIs and would not compile): old code made one attempt with a 5 s connect timeout and no probe; it kept polling after a 4xx status read (exit 4, now 1); its wait counted only pauses. The CLI tests for these would fail.
+VALIDATION RESULTS: policy is 20 s connect (loader only), 3 attempts, waits 1 s and 2 s. S3, DynamoDB and credentials transports unchanged, as are proxy, TLS and HTTP version. The loader's AwsHttp stays at one attempt. Keys, schemas and loader body unchanged.
+- POST and GET: retried inside a request only if safeToRetry; no HTTP status or MaybeSent failure is retried, including on the idempotent GET. The existing 30 s poll still re-reads after no response (any delivery), 5xx or an unreadable reply. Changed: any 4xx, including 429, now ends the step; request time now counts against the wait. Without that, repeated connect failures could exceed the 4500 s helper limit.
+- Signature: no retry starts if it could end more than 240 s after the first attempt. AWS says a request must arrive within 5 min in most cases (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html). Defaults end within about 91 s.
+- Probe: runs after a final no-response failure, at most once each for POST and GET, on the same host and port. Limits are DNS 5 s, TCP 10 s, TLS 20 s, proxy 2 s (about 38 s with grace). It only logs, so the original error stands. Non-2xx bodies are sanitized; proxy shows type only.
+- Worst case (calculated): one request about 91 s, about 129 s with probe (about 101 s if each attempt times out at 20 s). Polling at wait 3600 is at most about 3760 s, plus POST 129 = 3889 of the helper's 4500, leaving about 610 s for JVM start, S3 reads and writes. Jar copy 600 + endpoint and Java checks about 150 + 4500 = 5250 < step timeout 5400. Pipeline timeout is 14400; per-step maxima could already sum past it. A grep of run-bounded-pipeline.sh found no wait loop.
+LOG: in the EMR step's stdout (flushed per line); the stderr FAILED line remains. Sample observed from a test (synthetic failure, fake probe):
+ neptune-loader POST /loader attempt 1/3 failed: POST https://db.test.invalid:8182 failed after 20001 ms (delivery=NotSent): java.net.http.HttpConnectTimeoutException: HTTP connect timed out <- java.net.ConnectException: HTTP connect timed out
+ neptune-loader POST /loader retry in 1000 ms (connection-level failure, nothing was sent)
+ [attempt 2, retry in 2000 ms, attempt 3]
+ neptune-loader POST /loader not retried: attempts exhausted
+ neptune-loader POST /loader probe db.test.invalid:8182 dns outcome=ok elapsedMs=1 addresses=1
+ Real format: one line each for dns, tcp, tls, proxy: `<name> outcome=ok|failed|skipped elapsedMs=N <detail or reason=...>`. The step ends `==> STEP neptune-load FAILED: ... failed after N attempt(s), M ms: <chain>`.
+HOW TO READ:
+- dns failed: name resolution; tcp and tls are skipped.
+- tcp failed: "timed out" suggests route, security group or no answer; "refused" means the connection was rejected, for example no listener.
+- tcp ok, tls failed: a read timeout or "no result" is a handshake stall; SSLHandshakeException points to certificate or protocol.
+- all ok: the fault may be intermittent, after the handshake, or in how the real client differs.
+- proxy other than DIRECT: investigate; the real client uses the selector, but the TCP and TLS checks go direct.
+ASSUMPTIONS: the node's Java 17 behaves like local JDK 17; a 4xx on status includes 429, per "never on 4xx".
+RISKS: this does not establish or fix the root cause. A TLS stall is deliberately not retried: from 17a's local test, expect about 30000 ms, delivery=MaybeSent, one attempt, then tcp ok and tls failed at about 20000 ms if it persists. The probe runs later and is not the real client (separate socket, first address only, direct), so it can differ; a handshake over 20 s shows as failed. A 429 on status fails the step although the Neptune load may continue; check the loadId before any rerun. Believed, not verified: JDK 17's request timeout may not cover a stalled response body; the helper's process timeout would then be the bound. Redaction is pattern-based and cannot guarantee removal of an unknown short secret. sbt check took about 29 of its 45 minutes. Not done: live AWS, terraform, pipeline, deploy, commit, modules/core, MODULE.md, docs. State: changes uncommitted.
+ For modules/storage/MODULE.md: new LoaderTransport, LoaderProbe, ProbeNetwork, ProbeCheck, ProbeLimits; PipelineDeps.neptuneLoader(role, log) and monotonicMillis; new optional AwsPipelineDeps connection, probe and sleep parameters; status 4xx and wait changes; never run against live Neptune. docs/service-limits.md could record the SigV4 window (documentation-engineer).
+MANUAL ACTION REQUIRED: after review, the human commits (check the evidence files for secrets first; the agent did not review them; human-gate.md changes are included):
+git add modules/core/src/main/resources/scholarchain/config/scholarchain-v1.yaml modules/core/src/main/scala/scholarchain/core/Config.scala modules/core/src/main/scala/scholarchain/core/aws/Http.scala modules/core/src/main/scala/scholarchain/core/aws/TransportFailure.scala tests/module-unit/core/TransportFailureSuite.scala modules/storage/src/main/scala/scholarchain/storage/LoaderTransport.scala modules/storage/src/main/scala/scholarchain/storage/PipelineCli.scala modules/storage/src/main/scala/scholarchain/storage/NeptuneAdapters.scala tests/module-unit/storage/LoaderTransportSuite.scala tests/module-unit/storage/PipelineCliSuite.scala docs/agent-runs/phase-14
+git commit -m "fix(storage): retry unsent Neptune loader calls and diagnose connection failures" -m "phase 14, domain-engineer, storage-engineer"
+BLOCKED-ON OWNER: none
+BLOCKED-ON EVIDENCE: none
+NEXT GATE: fresh code-reviewer, then the human's commit; any replan or pipeline rerun stays behind the human gate.
+Note: the aws-api MCP server (not used) is nearing end of development; migration guide: https://github.com/awslabs/mcp/blob/main/src/aws-api-mcp-server/MIGRATION.md. The github MCP server failed to connect (bad Authorization header); not needed.
