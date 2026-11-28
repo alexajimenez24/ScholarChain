@@ -18,8 +18,12 @@
 #                  checksums and sizes); scripts/lib/plan_summary.py compiles
 #   terraform      terraform fmt -check -recursive infra, then for each of the five stacks
 #                  terraform init -backend=false -lockfile=readonly (providers from the
-#                  registry into a shared plugin cache, no backend, no AWS call) and
-#                  terraform validate
+#                  registry into a shared plugin cache, no backend, no AWS call),
+#                  terraform validate, and terraform test where the stack has a tests/
+#                  directory (offline plan tests: mock or placeholder-key providers, no
+#                  AWS call, no state; foundation: deployment IAM, app: token validity)
+#   scripts        offline script tests: scripts/emr/test-scholarchain-step.sh (Java 17
+#                  selection of the EMR step helper, stub Java homes)
 #   sbt            ONE sbt run: `sbt check` = scalafmt check (sources and build), compile,
 #                  Test/compile, every project's tests including tests/contracts and
 #                  tests/adversarial (no AWS), and markTestRun
@@ -119,8 +123,13 @@ check_terraform() {
     printf -- '--- %s\n' "$s"
     timeout 900s terraform -chdir="infra/stacks/$s" init -backend=false -input=false -lockfile=readonly -no-color >/dev/null || return 1
     timeout 900s terraform -chdir="infra/stacks/$s" validate -no-color || return 1
+    if [[ -d "infra/stacks/$s/tests" ]]; then
+      timeout 900s terraform -chdir="infra/stacks/$s" test -no-color || return 1
+    fi
   done
 }
+
+check_scripts() { timeout 300s bash scripts/emr/test-scholarchain-step.sh; }
 
 check_sbt() { timeout 45m sbt -batch check; }
 
@@ -130,10 +139,11 @@ gate hooks check_hooks
 gate shell check_shell
 gate schema check_schema
 gate terraform check_terraform
+gate scripts check_scripts
 gate sbt check_sbt
 
 if [[ "${#FAILED[@]}" -gt 0 ]]; then
-  printf '==> [check] RESULT FAIL: %s of 7 gates failed: %s\n' "${#FAILED[@]}" "$(IFS=' ' && printf '%s' "${FAILED[*]}")"
+  printf '==> [check] RESULT FAIL: %s of 8 gates failed: %s\n' "${#FAILED[@]}" "$(IFS=' ' && printf '%s' "${FAILED[*]}")"
   exit 1
 fi
-printf '==> [check] RESULT PASS: 7 of 7 gates passed at %s\n' "$(sc_head)"
+printf '==> [check] RESULT PASS: 8 of 8 gates passed at %s\n' "$(sc_head)"

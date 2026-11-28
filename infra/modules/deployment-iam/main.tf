@@ -746,6 +746,18 @@ data "aws_iam_policy_document" "runtime" {
     }
   }
 
+  # Phase 14 step 09: a target-tracking PutScalingPolicy (and its DeleteScalingPolicy)
+  # creates and deletes the CloudWatch alarms of the policy with the caller's rights
+  # (Application Auto Scaling User Guide, identity-based policy examples, "ECS services",
+  # read 2026-11-27). AWS names them TargetTracking-service/<cluster>/<service>-Alarm*-<id>,
+  # so they are outside the alarm:<name>-* scope below: the cluster name scopes them.
+  statement {
+    sid       = "TargetTrackingAlarmsOfProjectServices"
+    effect    = "Allow"
+    actions   = ["cloudwatch:PutMetricAlarm", "cloudwatch:DescribeAlarms", "cloudwatch:DeleteAlarms"]
+    resources = ["arn:${local.partition}:cloudwatch:${local.region}:${local.account}:alarm:TargetTracking-service/${var.name}/*"]
+  }
+
   # The tag actions have no service-namespace key, and tag-on-create runs before the
   # target carries a tag: account and Region scope (the target ARN is a generated ID).
   statement {
@@ -857,10 +869,11 @@ data "aws_iam_policy_document" "edge" {
       "cognito-idp:DescribeResourceServer", "cognito-idp:UpdateResourceServer", "cognito-idp:GetUserPoolMfaConfig",
       "cognito-idp:SetUserPoolMfaConfig", "cognito-idp:TagResource", "cognito-idp:UntagResource",
       "cognito-idp:ListTagsForResource", "cognito-idp:CreateUserPoolDomain", "cognito-idp:DeleteUserPoolDomain",
-      "cognito-idp:DescribeUserPoolDomain", "cognito-idp:UpdateUserPoolDomain",
+      "cognito-idp:UpdateUserPoolDomain",
       "servicediscovery:CreateService", "servicediscovery:DeleteService", "servicediscovery:GetService",
-      "servicediscovery:UpdateService", "servicediscovery:DeleteNamespace", "servicediscovery:GetNamespace",
-      "servicediscovery:GetOperation", "servicediscovery:ListInstances",
+      "servicediscovery:UpdateService", "servicediscovery:DeleteNamespace", "servicediscovery:ListInstances",
+      # Phase 14 step 09: force_destroy on the Cloud Map services deregisters leftover instances.
+      "servicediscovery:DeregisterInstance",
     ]
     resources = ["${local.cognit}:userpool/*", "${local.cmap}:namespace/*", "${local.cmap}:service/*"]
     dynamic "condition" {
@@ -872,6 +885,37 @@ data "aws_iam_policy_document" "edge" {
       }
     }
   }
+
+  # Phase 14 step 09 (deploy-app.txt): the create waiters poll before the new resource
+  # carries its tags, so an aws:ResourceTag condition cannot match them.
+  # - servicediscovery:GetOperation and GetNamespace (Read; namespace*, GetOperation also
+  #   service): the namespace create is asynchronous and GetOperation is evaluated on the
+  #   namespace ARN while it does not exist yet. Account and Region scope, no tag key.
+  # - cognito-idp:DescribeUserPoolDomain (Read) has no resource type in the Service
+  #   Authorization Reference (list_cognito-idp.html, read 2026-11-27): "*" in this Region.
+  statement {
+    sid       = "ReadNamespacesAndOperations"
+    effect    = "Allow"
+    actions   = ["servicediscovery:GetOperation", "servicediscovery:GetNamespace"]
+    resources = ["${local.cmap}:namespace/*", "${local.cmap}:service/*"]
+  }
+
+  statement {
+    sid       = "DescribeDomainsNoResourceType"
+    effect    = "Allow"
+    actions   = ["cognito-idp:DescribeUserPoolDomain"]
+    resources = ["*"]
+    condition {
+      test     = local.in_region.test
+      variable = local.in_region.variable
+      values   = local.in_region.values
+    }
+  }
+
+  # No route53 health check action: the Cloud Map API permissions reference lists
+  # route53:*HealthCheck for DeregisterInstance and UpdateService, which applies to a
+  # service with a Route 53 health check; these services use health_check_custom_config
+  # only, and a health check ARN carries no account, Region or tag key to scope it.
 
   # Route 53 hosted zone and change ARNs carry no account, Region or tag condition key;
   # zone membership is limited to the project VPC and record names to the namespace.

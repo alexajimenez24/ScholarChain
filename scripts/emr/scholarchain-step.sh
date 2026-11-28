@@ -18,7 +18,9 @@
 #       NAME=VALUE words set only the allow-listed configuration names below, each
 #       checked against its own pattern. The CLI's own exit code is the step's exit code
 #       (0 ok, 1 failed, 2 arguments or configuration, 3 rejected records, 4 load not
-#       finished in time).
+#       finished in time). The CLI runs on Java 17 (java17_bin below), never the PATH java.
+#   java17
+#       print the Java 17 binary pipeline-cli uses, or fail (diagnostic, offline test).
 #
 # Credentials for pipeline-cli (Phase 13 MINOR-3): the storage CLI reads AWS credentials
 # only from the environment or a container credentials endpoint, not from the EC2
@@ -157,6 +159,38 @@ print(server.server_address[1], TOKEN, re.sub(r"[^0-9A-Za-z:.-]", "", str(expire
 server.serve_forever(poll_interval=1)
 server.server_close()'
 
+# Java 17 for PipelineCli (Phase 14 step 09). The loaders jar is compiled for class file
+# version 61 (Java 17), and `java` on the node PATH is Java 8, so the run of
+# run-20261127t213754z failed with UnsupportedClassVersionError. emr-spark-8.0.0 ships
+# Amazon Corretto 17 (EMR Release Guide, "emr-spark-8.0.0", default Java versions: Spark
+# 17; Hadoop and Livy 17, 11, 8; read 2026-11-27). /usr/lib/jvm/jre-17 is the Java 17
+# home the Release Guide's JVM override example uses ("Configure applications to use a
+# specific Java Virtual Machine"); the Corretto package directories follow it as
+# fallbacks (m6g nodes are aarch64). The first candidate whose bin/java reports major
+# version 17 wins; none is a hard failure, never a silent fallback to the PATH java.
+# SC_JAVA17_HOMES (colon-separated) exists only so the offline test
+# (scripts/emr/test-scholarchain-step.sh) can point it at stub Java homes.
+JAVA17_HOMES_DEFAULT="/usr/lib/jvm/jre-17:/usr/lib/jvm/java-17-amazon-corretto.aarch64:/usr/lib/jvm/java-17-amazon-corretto.x86_64:/usr/lib/jvm/java-17-amazon-corretto"
+
+# Prints the java binary of the first Java 17 home, or fails.
+java17_bin() {
+  local homes="${SC_JAVA17_HOMES:-$JAVA17_HOMES_DEFAULT}" rest="" home="" out="" ver=""
+  rest="$homes:"
+  while [[ -n "$rest" ]]; do
+    home="${rest%%:*}"
+    rest="${rest#*:}"
+    [[ -n "$home" && -x "$home/bin/java" ]] || continue
+    out="$(timeout 30s "$home/bin/java" -version 2>&1 || true)"
+    ver="$(printf '%s\n' "$out" | sed -n -E 's/^[^ ]+ version "([0-9]+)[."].*$/\1/p' | head -n 1)"
+    if [[ "$ver" == "17" ]]; then
+      printf '%s' "$home/bin/java"
+      return 0
+    fi
+  done
+  printf '==> [emr-step] FAILED: no Java 17 runtime found in %s (PipelineCli needs class file version 61)\n' "$homes" >&2
+  return 1
+}
+
 CRED_PID="" CRED_IN="" CRED_PORT="" CRED_TOKEN=""
 # Starts the endpoint for a CLI run bounded by $1 seconds (lifetime: $1 + 120).
 start_credential_endpoint() {
@@ -246,6 +280,8 @@ case "$cmd" in
       [[ "$value" =~ ${CONF_PATTERN[$name]} ]] || die "invalid value for $name"
       export "$name=$value"
     done
+    java_bin="$(java17_bin)" || die "PipelineCli needs Java 17"
+    say "java: $java_bin"
     work="$(mktemp -d)"
     trap 'stop_credential_endpoint; rm -rf -- "$work"' EXIT
     redacted timeout 600s aws s3 cp --only-show-errors --region us-east-2 "$jar_uri" "$work/loaders.jar"
@@ -258,14 +294,21 @@ case "$cmd" in
     rc=0
     AWS_CONTAINER_CREDENTIALS_FULL_URI="http://127.0.0.1:$CRED_PORT/credentials" \
       AWS_CONTAINER_AUTHORIZATION_TOKEN="$CRED_TOKEN" \
-      redacted timeout "${max_seconds}s" java -Xmx4g -cp "$work/loaders.jar" scholarchain.storage.PipelineCli \
+      redacted timeout "${max_seconds}s" "$java_bin" -Xmx4g -cp "$work/loaders.jar" scholarchain.storage.PipelineCli \
       "$command" --spark-output "$spark_out" "${flags[@]}" || rc=$?
     stop_credential_endpoint
     [[ "$rc" -eq 0 ]] || die "PipelineCli $command exited $rc (0 ok, 1 failed, 2 arguments or configuration, 3 rejected records, 4 load not finished in time, 124 timeout)"
     say "PipelineCli $command finished"
     ;;
 
+  java17)
+    # Diagnostic and offline test hook: prints the Java 17 binary pipeline-cli would use.
+    [[ $# -eq 0 ]] || die "java17 takes no arguments"
+    java_bin="$(java17_bin)" || die "PipelineCli needs Java 17"
+    printf '%s\n' "$java_bin"
+    ;;
+
   *)
-    die "unknown command: ${cmd:-<none>} (install | spark | pipeline-cli)"
+    die "unknown command: ${cmd:-<none>} (install | spark | pipeline-cli | java17)"
     ;;
 esac

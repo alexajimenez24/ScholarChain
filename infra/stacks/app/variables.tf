@@ -159,8 +159,25 @@ variable "api_throttle_burst" {
 }
 
 variable "access_token_minutes" {
-  type    = number
-  default = 60
+  description = "Access and ID token validity of the service client, in minutes (Cognito range 5 to 1440)."
+  type        = number
+  default     = 60
+
+  validation {
+    condition     = var.access_token_minutes >= 5 && var.access_token_minutes <= 1440 && floor(var.access_token_minutes) == var.access_token_minutes
+    error_message = "access_token_minutes must be a whole number from 5 to 1440 (Cognito: 5 minutes to 1 day)."
+  }
+}
+
+variable "refresh_token_days" {
+  description = "Refresh token validity of the service client, in days (Cognito range 60 minutes to 10 years, Cognito default 30; the client_credentials grant issues none)."
+  type        = number
+  default     = 30
+
+  validation {
+    condition     = var.refresh_token_days >= 1 && var.refresh_token_days <= 3650 && floor(var.refresh_token_days) == var.refresh_token_days
+    error_message = "refresh_token_days must be a whole number from 1 to 3650 (Cognito: 60 minutes to 10 years)."
+  }
 }
 
 variable "log_retention_days" {

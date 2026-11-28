@@ -1,0 +1,426 @@
+==> [deploy] STEP preflight: env=dev stack=app phase=14
+==> [deploy] INFO: plan ~/.scholarchain/plans/dev/app.tfplan copied to a private directory; only the copy is checked and applied
+==> [deploy] STEP tree: refuse a dirty source tree
+==> [deploy] OK: source tree is clean at 8e62b2a7c3521d9deffbd4671410046e39a3ed5e (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [deploy] STEP gate: read the human gate
+==> [deploy] OK: human gate phase-14: commit=8e62b2a7c3521d9deffbd4671410046e39a3ed5e env=dev cost=13.43 remaining=25.00 approved-plans=4
+==> [deploy] STEP plan-check: plan SHA-256 against APPROVED-PLAN-SHA256
+==> [deploy] OK: plan 0296ceff3a1e395dca31dc764ce46089ef35716e8da917aad609c104c16a39b3 approved for dev/app at 8e62b2a7c3521d9deffbd4671410046e39a3ed5e
+==> [deploy] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [deploy] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [deploy] OK: caller is the deployment role scholarchain-dev-deployment (covered by the budget deny action)
+==> [deploy] STEP images: build (scripts/package.sh --images-only), tag by Git SHA, push and read the digests
+==> [package] STEP preflight: mode=images
+==> [package] STEP build: one sbt run: queryService/assembly graphService/assembly embeddingWorker/assembly
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+[info] 5 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 51 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/services/query-service/queryService-0.1.0-SNAPSHOT.jar
+[info] Jar hash: c70ea53b51b8d683693ebe1883a68683aedad30d
+[success] Total time: 18 s, completed Nov 27, 2026, 5:06:08 PM
+[info] 5 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 51 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/services/graph-service/graphService-0.1.0-SNAPSHOT.jar
+[info] Jar hash: f24db31a38c131def378738617e0c8a4bace5dd2
+[success] Total time: 10 s, completed Nov 27, 2026, 5:06:18 PM
+[info] 5 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 51 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/services/embedding-worker/embeddingWorker-0.1.0-SNAPSHOT.jar
+[info] Jar hash: 04c2bc733e1607ed0407b56b61340bbbe544104d
+[success] Total time: 10 s, completed Nov 27, 2026, 5:06:28 PM
+==> [package] OK: sbt queryService/assembly graphService/assembly embeddingWorker/assembly finished
+==> [package] STEP image-query-service: sbt queryService/dockerLocalBuild (timeout 20m): scholarchain-query-service:local
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+[info] 5 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 51 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /home/ajcreator/scholarchain/target/services/query-service/queryService-0.1.0-SNAPSHOT.jar
+[info] Jar hash: c70ea53b51b8d683693ebe1883a68683aedad30d
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 30B 0.1s
+#1 transferring dockerfile: 1.52kB 0.2s done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#2 DONE 2.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 resolve docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c 0.1s done
+#5 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 38.86MB 3.0s done
+#4 DONE 3.1s
+
+#5 [1/3] FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 CACHED
+
+#6 [2/3] COPY --chown=0:0 --chmod=0644 app.jar /opt/scholarchain/app.jar
+#6 DONE 3.3s
+
+#7 [3/3] WORKDIR /opt/scholarchain
+#7 DONE 0.2s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 4.8s done
+#8 exporting manifest sha256:ef07cf2d7e721464c6b4847d6fe8b1a7a2ec3fd3c9ced9e5450bfb9b4c31cfc0 0.1s done
+#8 exporting config sha256:33b50e4f7ad86507255c3a3de2d6126c76cd3ad413811de0b6970e4291310a10
+#8 exporting config sha256:33b50e4f7ad86507255c3a3de2d6126c76cd3ad413811de0b6970e4291310a10 0.1s done
+#8 exporting attestation manifest sha256:4f81c947b66648c233bd94f309e4f35e1d68b5a5c21ebf19fdd2b12b1a5cde6b
+#8 exporting attestation manifest sha256:4f81c947b66648c233bd94f309e4f35e1d68b5a5c21ebf19fdd2b12b1a5cde6b 0.1s done
+#8 exporting manifest list sha256:9e03f6e5b9f2cafb910ecc7fca5dabc441c162c3fb9f650eeff8a992accce37a 0.1s done
+#8 naming to docker.io/library/scholarchain-query-service:local
+#8 naming to docker.io/library/scholarchain-query-service:local 0.2s done
+#8 unpacking to docker.io/library/scholarchain-query-service:local
+#8 unpacking to docker.io/library/scholarchain-query-service:local 1.7s done
+#8 DONE 7.7s
+[info] built local image scholarchain-query-service:local
+[success] Total time: 53 s, completed Nov 27, 2026, 5:07:48 PM
+==> [package] OK: built scholarchain-query-service:local
+==> [package] STEP image-graph-service: sbt graphService/dockerLocalBuild (timeout 20m): scholarchain-graph-service:local
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+[info] Assembly jar up to date: /home/ajcreator/scholarchain/target/services/graph-service/graphService-0.1.0-SNAPSHOT.jar
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.52kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B 0.3s done
+#3 DONE 1.7s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 resolve docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 resolve docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c 0.2s done
+#5 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 26.58MB 4.0s
+#4 transferring context: 37.38MB 6.0s done
+#4 DONE 6.1s
+
+#5 [1/3] FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 CACHED
+
+#6 [2/3] COPY --chown=0:0 --chmod=0644 app.jar /opt/scholarchain/app.jar
+#6 DONE 1.3s
+
+#7 [3/3] WORKDIR /opt/scholarchain
+#7 DONE 0.3s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 6.9s done
+#8 exporting manifest sha256:6e47ed1649da14df35b9fbbb7d6ab623c8ca451b32547736b3eb7c633561984f 0.1s done
+#8 exporting config sha256:bc9d175bfdd66ddf77291d0ba0610f77b90079c0409fb6f95422798c0a7b162e 0.1s done
+#8 exporting attestation manifest sha256:f43370134f497a6ad37543fe7376b19dbf8a14862965d801aa17f07cbfc990f8 0.1s done
+#8 exporting manifest list sha256:c690e7d45e2f1fd6b3740707bd6a9248072ef6678d75dd207751ea44ec3b1764 0.1s done
+#8 naming to docker.io/library/scholarchain-graph-service:local 0.0s done
+#8 unpacking to docker.io/library/scholarchain-graph-service:local
+#8 unpacking to docker.io/library/scholarchain-graph-service:local 1.1s done
+#8 DONE 8.6s
+[info] built local image scholarchain-graph-service:local
+[success] Total time: 33 s, completed Nov 27, 2026, 5:08:56 PM
+==> [package] OK: built scholarchain-graph-service:local
+==> [package] STEP image-embedding-worker: sbt embeddingWorker/dockerLocalBuild (timeout 20m): scholarchain-embedding-worker:local
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+[info] Assembly jar up to date: /home/ajcreator/scholarchain/target/services/embedding-worker/embeddingWorker-0.1.0-SNAPSHOT.jar
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.52kB 0.1s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/3] FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 resolve docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 resolve docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c 0.2s done
+#5 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 37.39MB 1.8s done
+#4 DONE 1.8s
+
+#5 [1/3] FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c
+#5 CACHED
+
+#6 [2/3] COPY --chown=0:0 --chmod=0644 app.jar /opt/scholarchain/app.jar
+#6 DONE 0.8s
+
+#7 [3/3] WORKDIR /opt/scholarchain
+#7 DONE 0.2s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 5.8s done
+#8 exporting manifest sha256:2be12d725a1549f24f3c8d4f4d9f77b83ac51b9bb1a0e39c637b93f165555aff 0.1s done
+#8 exporting config sha256:ff0c82b9dbf45ddb486db91dcc077f640c7782699db0bd2bd89a7e30fcbfa40a 0.1s done
+#8 exporting attestation manifest sha256:a592be1499f5a27ca8ef2684e66f2c41a8826b088fbb3503f4482f777e0bb0ff 0.1s done
+#8 exporting manifest list sha256:2f370e66844f37412236ba58aa83309fc435ac2307b8b33459d3af6c69e686bd 0.1s done
+#8 naming to docker.io/library/scholarchain-embedding-worker:local 0.0s done
+#8 unpacking to docker.io/library/scholarchain-embedding-worker:local
+#8 unpacking to docker.io/library/scholarchain-embedding-worker:local 1.0s done
+#8 DONE 7.3s
+[info] built local image scholarchain-embedding-worker:local
+[success] Total time: 35 s, completed Nov 27, 2026, 5:09:56 PM
+==> [package] OK: built scholarchain-embedding-worker:local
+==> [package] STEP provider: the query-service assembly holds exactly one RendererProvider entry
+==> [package] OK: one provider entry: scholarchain.rag.SemanticRendererProvider
+==> [package] STEP checksums: SHA-256 of every jar built by this run
+==> PACKAGE jar query-service sha256=e5542bf5047ed0c82e7ff3dd87b1d7814ca6955595708dd56df5e7d41e2d8f86 target/services/query-service/queryService-0.1.0-SNAPSHOT.jar
+==> PACKAGE jar graph-service sha256=01a02e667f7f50f67daf1f19f56bfbe7d59ed372cc51288eb5ecc12cbeeede60 target/services/graph-service/graphService-0.1.0-SNAPSHOT.jar
+==> PACKAGE jar embedding-worker sha256=40b24f55847c12a42b6abf8feac532dda9de6a19e8c4bb470c128f23e2734249 target/services/embedding-worker/embeddingWorker-0.1.0-SNAPSHOT.jar
+==> [package] STEP images: tag the three local images :8e62b2a7c3521d9deffbd4671410046e39a3ed5e and record their image IDs
+==> PACKAGE image query-service scholarchain-query-service:8e62b2a7c3521d9deffbd4671410046e39a3ed5e id=sha256:9e03f6e5b9f2cafb910ecc7fca5dabc441c162c3fb9f650eeff8a992accce37a
+==> PACKAGE image graph-service scholarchain-graph-service:8e62b2a7c3521d9deffbd4671410046e39a3ed5e id=sha256:c690e7d45e2f1fd6b3740707bd6a9248072ef6678d75dd207751ea44ec3b1764
+==> PACKAGE image embedding-worker scholarchain-embedding-worker:8e62b2a7c3521d9deffbd4671410046e39a3ed5e id=sha256:2f370e66844f37412236ba58aa83309fc435ac2307b8b33459d3af6c69e686bd
+==> PACKAGE record target/package/8e62b2a7c3521d9deffbd4671410046e39a3ed5e/package-manifest.txt
+==> [package] OK: packaged 8e62b2a7c3521d9deffbd4671410046e39a3ed5e (mode=images)
+
+WARNING! Your credentials are stored unencrypted in '/home/ajcreator/snap/docker/3618/.docker/config.json'.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/go/credential-store/
+
+The push refers to repository [<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-query-service]
+30ea4fa7e08c: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+30ea4fa7e08c: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+30ea4fa7e08c: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+30ea4fa7e08c: Waiting
+44136fa355b3: Waiting
+acf45eb5187f: Waiting
+30ea4fa7e08c: Pushed
+44136fa355b3: Pushed
+acf45eb5187f: Waiting
+4f4fb700ef54: Waiting
+4f4fb700ef54: Pushed
+48c7a3aa33f8: Pushed
+acf45eb5187f: Pushed
+ae049f09b382: Pushed
+8e62b2a7c3521d9deffbd4671410046e39a3ed5e: digest: sha256:9e03f6e5b9f2cafb910ecc7fca5dabc441c162c3fb9f650eeff8a992accce37a size: 856
+==> [deploy] OK: pushed query-service:8e62b2a7c3521d9deffbd4671410046e39a3ed5e
+==> [deploy] OK: query-service digest sha256:9e03f6e5b9f2cafb910ecc7fca5dabc441c162c3fb9f650eeff8a992accce37a
+The push refers to repository [<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-graph-service]
+48c7a3aa33f8: Waiting
+82aa227cd994: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+82aa227cd994: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+82aa227cd994: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+82aa227cd994: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+a8ffcc0efafb: Waiting
+44136fa355b3: Pushed
+a8ffcc0efafb: Waiting
+4f4fb700ef54: Waiting
+82aa227cd994: Pushed
+4f4fb700ef54: Waiting
+a8ffcc0efafb: Waiting
+4f4fb700ef54: Pushed
+a8ffcc0efafb: Pushed
+48c7a3aa33f8: Pushed
+ae049f09b382: Pushed
+8e62b2a7c3521d9deffbd4671410046e39a3ed5e: digest: sha256:c690e7d45e2f1fd6b3740707bd6a9248072ef6678d75dd207751ea44ec3b1764 size: 856
+==> [deploy] OK: pushed graph-service:8e62b2a7c3521d9deffbd4671410046e39a3ed5e
+==> [deploy] OK: graph-service digest sha256:c690e7d45e2f1fd6b3740707bd6a9248072ef6678d75dd207751ea44ec3b1764
+The push refers to repository [<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-embedding-worker]
+62f166aa712e: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+62f166aa712e: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+62f166aa712e: Waiting
+62f166aa712e: Waiting
+44136fa355b3: Waiting
+ae049f09b382: Waiting
+48c7a3aa33f8: Waiting
+ae049f09b382: Waiting
+62f166aa712e: Waiting
+44136fa355b3: Waiting
+ad3bd5a1fe60: Waiting
+ad3bd5a1fe60: Waiting
+4f4fb700ef54: Waiting
+62f166aa712e: Pushed
+44136fa355b3: Pushed
+4f4fb700ef54: Waiting
+4f4fb700ef54: Pushed
+48c7a3aa33f8: Pushed
+ad3bd5a1fe60: Pushed
+ae049f09b382: Pushed
+8e62b2a7c3521d9deffbd4671410046e39a3ed5e: digest: sha256:2f370e66844f37412236ba58aa83309fc435ac2307b8b33459d3af6c69e686bd size: 856
+==> [deploy] OK: pushed embedding-worker:8e62b2a7c3521d9deffbd4671410046e39a3ed5e
+==> [deploy] OK: embedding-worker digest sha256:2f370e66844f37412236ba58aa83309fc435ac2307b8b33459d3af6c69e686bd
+==> [deploy] STEP init: terraform init (S3 backend)
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+==> [deploy] STEP apply-check: re-verify the plan copy against the signed SHA-256 immediately before the apply
+==> [deploy] OK: applying exactly 0296ceff3a1e395dca31dc764ce46089ef35716e8da917aad609c104c16a39b3
+==> [deploy] STEP apply: terraform apply of the approved saved plan (full output follows)
+aws_cloudwatch_log_group.service["embedding-worker"]: Creating...
+aws_cloudwatch_log_group.api: Creating...
+aws_cloudwatch_log_group.service["graph-service"]: Creating...
+aws_eip.nat[0]: Creating...
+aws_cloudwatch_log_group.service["query-service"]: Creating...
+aws_apigatewayv2_api.this: Creating...
+aws_cognito_user_pool.this: Creating...
+aws_ecs_cluster.this: Creating...
+aws_apigatewayv2_vpc_link.this: Creating...
+aws_service_discovery_private_dns_namespace.this: Creating...
+aws_cloudwatch_log_group.service["query-service"]: Creation complete after 1s [id=/scholarchain/dev/services/query-service]
+aws_cloudwatch_log_group.service["graph-service"]: Creation complete after 1s [id=/scholarchain/dev/services/graph-service]
+aws_cloudwatch_log_group.service["embedding-worker"]: Creation complete after 1s [id=/scholarchain/dev/services/embedding-worker]
+data.aws_iam_policy_document.execution: Reading...
+aws_cloudwatch_log_group.api: Creation complete after 1s [id=/scholarchain/dev/api/access]
+data.aws_iam_policy_document.execution: Read complete after 0s [id=3872419740]
+aws_iam_role_policy.execution: Creating...
+aws_apigatewayv2_api.this: Creation complete after 1s [id=2p4jirn032]
+aws_apigatewayv2_stage.default: Creating...
+aws_iam_role_policy.execution: Creation complete after 0s [id=scholarchain-dev-ecs-execution:least-privilege]
+aws_eip.nat[0]: Creation complete after 1s [id=eipalloc-04e37792734ab3800]
+aws_nat_gateway.this[0]: Creating...
+aws_cognito_user_pool.this: Creation complete after 2s [id=us-east-2_dss3Rhm4S]
+aws_cognito_user_pool_domain.this: Creating...
+aws_cognito_resource_server.this: Creating...
+aws_apigatewayv2_stage.default: Creation complete after 1s [id=$default]
+aws_cognito_resource_server.this: Creation complete after 0s [id=us-east-2_dss3Rhm4S|scholarchain]
+aws_cognito_user_pool_client.service: Creating...
+aws_ecs_cluster.this: Still creating... [00m10s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [00m10s elapsed]
+aws_service_discovery_private_dns_namespace.this: Still creating... [00m10s elapsed]
+aws_ecs_cluster.this: Creation complete after 11s [id=arn:aws:ecs:us-east-2:<account-id>:cluster/scholarchain-dev]
+aws_nat_gateway.this[0]: Still creating... [00m10s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [00m20s elapsed]
+aws_service_discovery_private_dns_namespace.this: Still creating... [00m21s elapsed]
+aws_nat_gateway.this[0]: Still creating... [00m20s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [00m29s elapsed]
+aws_service_discovery_private_dns_namespace.this: Still creating... [00m29s elapsed]
+aws_nat_gateway.this[0]: Still creating... [00m29s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [00m39s elapsed]
+aws_service_discovery_private_dns_namespace.this: Still creating... [00m39s elapsed]
+aws_nat_gateway.this[0]: Still creating... [00m39s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [00m49s elapsed]
+aws_nat_gateway.this[0]: Still creating... [00m49s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [00m59s elapsed]
+aws_nat_gateway.this[0]: Still creating... [00m59s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [01m09s elapsed]
+aws_nat_gateway.this[0]: Still creating... [01m08s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [01m17s elapsed]
+aws_nat_gateway.this[0]: Still creating... [01m18s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [01m28s elapsed]
+aws_nat_gateway.this[0]: Still creating... [01m28s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [01m38s elapsed]
+aws_nat_gateway.this[0]: Still creating... [01m38s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [01m46s elapsed]
+aws_nat_gateway.this[0]: Still creating... [01m47s elapsed]
+aws_apigatewayv2_vpc_link.this: Still creating... [01m56s elapsed]
+aws_nat_gateway.this[0]: Still creating... [01m57s elapsed]
+aws_nat_gateway.this[0]: Creation complete after 2m1s [id=nat-0fe0d2c035ed4c40b]
+aws_route.private_default[0]: Creating...
+aws_route.private_default[0]: Creation complete after 1s [id=r-rtb-0afce99a0fd8024521080289494]
+aws_apigatewayv2_vpc_link.this: Still creating... [02m06s elapsed]
+aws_apigatewayv2_vpc_link.this: Creation complete after 2m11s [id=tzo7yy]
+
+Error: waiting for Cognito User Pool Domain (scholarchain-dev-c5f71be0) create: operation error Cognito Identity Provider: DescribeUserPoolDomain, https response error StatusCode: 400, RequestID: c64889e6-c981-4eda-8ef5-b84dd680e3d8, AccessDeniedException: User: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/botocore-session-1795820701 is not authorized to perform: cognito-idp:DescribeUserPoolDomain on resource: * because no identity-based policy allows the cognito-idp:DescribeUserPoolDomain action
+
+  with aws_cognito_user_pool_domain.this,
+  on edge.tf line 79, in resource "aws_cognito_user_pool_domain" "this":
+  79: resource "aws_cognito_user_pool_domain" "this" {
+
+
+Error: creating Cognito User Pool Client (scholarchain-dev-service-client)
+
+  with aws_cognito_user_pool_client.service,
+  on edge.tf line 84, in resource "aws_cognito_user_pool_client" "service":
+  84: resource "aws_cognito_user_pool_client" "service" {
+
+operation error Cognito Identity Provider: CreateUserPoolClient, https
+response error StatusCode: 400, RequestID:
+5006cfd1-f230-4ece-ab8d-0d8221afddb8, InvalidParameterException: Invalid
+range for token validity.
+
+Error: waiting for Service Discovery Private DNS Namespace (dev.scholarchain.internal) create: operation error ServiceDiscovery: GetOperation, https response error StatusCode: 400, RequestID: eae84fcd-ce98-4456-8bef-1d2247fbd2f6, api error AccessDeniedException: User: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/botocore-session-1795820701 is not authorized to perform: servicediscovery:GetOperation on resource: arn:aws:servicediscovery:us-east-2:<account-id>:namespace/ns-jy5h6xmgqv5qzuuv because no identity-based policy allows the servicediscovery:GetOperation action
+
+  with aws_service_discovery_private_dns_namespace.this,
+  on main.tf line 250, in resource "aws_service_discovery_private_dns_namespace" "this":
+ 250: resource "aws_service_discovery_private_dns_namespace" "this" {
+
+==> [deploy] FAILED step=apply line=245 exit=1 command: terraform -chdir=infra/stacks/app apply
+==> [deploy] FAILED step=apply line=229 exit=1 command: sc_redact

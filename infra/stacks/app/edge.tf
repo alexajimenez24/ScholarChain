@@ -92,7 +92,17 @@ resource "aws_cognito_user_pool_client" "service" {
   explicit_auth_flows                  = ["ALLOW_REFRESH_TOKEN_AUTH"]
   prevent_user_existence_errors        = "ENABLED"
   enable_token_revocation              = true
-  access_token_validity                = var.access_token_minutes
+
+  # Phase 14 step 09: every validity is set explicitly in its unit below. With the units
+  # block set and id_token_validity and refresh_token_validity left unset, CreateUserPoolClient
+  # failed with "Invalid range for token validity" (deploy-app.txt). Ranges (provider
+  # aws_cognito_user_pool_client 6.74.0 and the CreateUserPoolClient API reference, read
+  # 2026-11-27): access and ID tokens 5 minutes to 1 day, refresh tokens 60 minutes to 10
+  # years. The client_credentials grant issues only access tokens; the ID and refresh values
+  # exist so that every value Cognito checks is in range. Checked by tests/app.tftest.hcl.
+  access_token_validity  = var.access_token_minutes
+  id_token_validity      = var.access_token_minutes
+  refresh_token_validity = var.refresh_token_days
 
   token_validity_units {
     access_token  = "minutes"

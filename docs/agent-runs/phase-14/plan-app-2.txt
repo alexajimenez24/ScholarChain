@@ -1,0 +1,1834 @@
+data.aws_partition.current: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/vectors/dimension"]: Reading...
+data.aws_ssm_parameter.egress["subnets/public"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/evidence-bundle"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/run-ledger"]: Reading...
+data.aws_partition.current: Read complete after 0s [id=aws]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/embedding-worker"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/embedding-worker/name"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/models/embedding-model-id"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/raw"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/graph"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/artifact-registry"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/models/embedding-model-id"]: Read complete after 0s [id=/scholarchain/dev/data/models/embedding-model-id]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/embedding-worker"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/embedding-worker]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/evidence-bundle"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/evidence-bundle]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/graph"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/graph]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/graph-service"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/artifact-registry"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/artifact-registry]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/runtime-query-arn"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/embedding-worker/name"]: Read complete after 0s [id=/scholarchain/dev/compute/ecr/embedding-worker/name]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/vectors/dimension"]: Read complete after 0s [id=/scholarchain/dev/data/vectors/dimension]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/subnets/private"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/researcher-metric"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/vpc/id"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/query-service/name"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/run-ledger"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/run-ledger]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/query-session"]: Reading...
+data.aws_ssm_parameter.egress["subnets/public"]: Read complete after 0s [id=/scholarchain/dev/foundation/subnets/public]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/raw"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/raw]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/vectors/bucket-name"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/runtime-worker-arn"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/embedding-worker/repository-url"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/graph-service"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/graph-service]
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/sqs/embedding-queue-url"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/vpc/id"]: Read complete after 0s [id=/scholarchain/dev/foundation/vpc/id]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/researcher-metric"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/researcher-metric]
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/query-service/name"]: Read complete after 0s [id=/scholarchain/dev/compute/ecr/query-service/name]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/subnets/private"]: Read complete after 0s [id=/scholarchain/dev/foundation/subnets/private]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/query-session"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/query-session]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/runtime-query-arn"]: Read complete after 0s [id=/scholarchain/dev/data/roles/runtime-query-arn]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/curated"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/graph-service/repository-url"]: Reading...
+data.aws_ssm_parameter.egress["network/private-route-table"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/entity-link-cache"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/embedding-worker/repository-url"]: Read complete after 0s [id=/scholarchain/dev/compute/ecr/embedding-worker/repository-url]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/rag"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/vectors/bucket-name"]: Read complete after 0s [id=/scholarchain/dev/data/vectors/bucket-name]
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/query-service/repository-url"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/runtime-worker-arn"]: Read complete after 0s [id=/scholarchain/dev/data/roles/runtime-worker-arn]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/query-service"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/endpoint"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/graph-service/name"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/graph-service/repository-url"]: Read complete after 0s [id=/scholarchain/dev/compute/ecr/graph-service/repository-url]
+data.aws_ssm_parameter.egress["network/private-route-table"]: Read complete after 0s [id=/scholarchain/dev/foundation/network/private-route-table]
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/query-service/repository-url"]: Read complete after 0s [id=/scholarchain/dev/compute/ecr/query-service/repository-url]
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/sqs/embedding-queue-url"]: Read complete after 0s [id=/scholarchain/dev/compute/sqs/embedding-queue-url]
+data.aws_ssm_parameter.in["/scholarchain/dev/compute/ecr/graph-service/name"]: Read complete after 0s [id=/scholarchain/dev/compute/ecr/graph-service/name]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/curated"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/curated]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/entity-link-cache"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/entity-link-cache]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/query-service"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/query-service]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/endpoint"]: Read complete after 0s [id=/scholarchain/dev/data/neptune/endpoint]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/rag"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/rag]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/iam/roles/ecs-execution-arn"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/runtime-graph-arn"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/port"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/vpc-link"]: Reading...
+data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Read complete after 0s [id=<account-id>]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/iam/roles/ecs-execution-arn"]: Read complete after 0s [id=/scholarchain/dev/foundation/iam/roles/ecs-execution-arn]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/port"]: Read complete after 0s [id=/scholarchain/dev/data/neptune/port]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/vpc-link"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/vpc-link]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/runtime-graph-arn"]: Read complete after 0s [id=/scholarchain/dev/data/roles/runtime-graph-arn]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.execution will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "execution" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "ecr:GetAuthorizationToken",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + "*",
+            ]
+          + sid       = "EcrToken"
+        }
+      + statement {
+          + actions   = [
+              + "ecr:BatchCheckLayerAvailability",
+              + "ecr:BatchGetImage",
+              + "ecr:GetDownloadUrlForLayer",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + "arn:aws:ecr:us-east-2:<account-id>:repository/scholarchain-dev-embedding-worker",
+              + "arn:aws:ecr:us-east-2:<account-id>:repository/scholarchain-dev-graph-service",
+              + "arn:aws:ecr:us-east-2:<account-id>:repository/scholarchain-dev-query-service",
+            ]
+          + sid       = "PullProjectImages"
+        }
+      + statement {
+          + actions   = [
+              + "logs:CreateLogStream",
+              + "logs:PutLogEvents",
+            ]
+          + effect    = "Allow"
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "WriteServiceLogs"
+        }
+    }
+
+  # aws_apigatewayv2_api.this will be created
+  + resource "aws_apigatewayv2_api" "this" {
+      + api_endpoint                 = (known after apply)
+      + api_key_selection_expression = "$request.header.x-api-key"
+      + arn                          = (known after apply)
+      + description                  = "ScholarChain dev query and graph API"
+      + execution_arn                = (known after apply)
+      + id                           = (known after apply)
+      + ip_address_type              = (known after apply)
+      + name                         = "scholarchain-dev-api"
+      + protocol_type                = "HTTP"
+      + region                       = "us-east-2"
+      + route_selection_expression   = "$request.method $request.path"
+      + tags_all                     = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_apigatewayv2_authorizer.jwt will be created
+  + resource "aws_apigatewayv2_authorizer" "jwt" {
+      + api_id                           = (known after apply)
+      + authorizer_result_ttl_in_seconds = (known after apply)
+      + authorizer_type                  = "JWT"
+      + id                               = (known after apply)
+      + identity_sources                 = [
+          + "$request.header.Authorization",
+        ]
+      + name                             = "cognito-jwt"
+      + region                           = "us-east-2"
+
+      + jwt_configuration {
+          + audience = (known after apply)
+          + issuer   = (known after apply)
+        }
+    }
+
+  # aws_apigatewayv2_integration.service["graph-service"] will be created
+  + resource "aws_apigatewayv2_integration" "service" {
+      + api_id                                    = (known after apply)
+      + connection_id                             = (known after apply)
+      + connection_type                           = "VPC_LINK"
+      + description                               = "Private integration to graph-service through Cloud Map"
+      + id                                        = (known after apply)
+      + integration_method                        = "ANY"
+      + integration_response_selection_expression = (known after apply)
+      + integration_type                          = "HTTP_PROXY"
+      + integration_uri                           = (known after apply)
+      + payload_format_version                    = "1.0"
+      + region                                    = "us-east-2"
+      + timeout_milliseconds                      = 29000
+    }
+
+  # aws_apigatewayv2_integration.service["query-service"] will be created
+  + resource "aws_apigatewayv2_integration" "service" {
+      + api_id                                    = (known after apply)
+      + connection_id                             = (known after apply)
+      + connection_type                           = "VPC_LINK"
+      + description                               = "Private integration to query-service through Cloud Map"
+      + id                                        = (known after apply)
+      + integration_method                        = "ANY"
+      + integration_response_selection_expression = (known after apply)
+      + integration_type                          = "HTTP_PROXY"
+      + integration_uri                           = (known after apply)
+      + payload_format_version                    = "1.0"
+      + region                                    = "us-east-2"
+      + timeout_milliseconds                      = 29000
+    }
+
+  # aws_apigatewayv2_route.this["GET /v1/evidence/{evidenceId}"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/evidence.read",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "GET /v1/evidence/{evidenceId}"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.this["GET /v1/explain/{queryId}"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/query.run",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "GET /v1/explain/{queryId}"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.this["GET /v1/graph/nodes/{nodeId}"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/graph.read",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "GET /v1/graph/nodes/{nodeId}"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.this["GET /v1/graph/nodes/{nodeId}/neighbors"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/graph.read",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "GET /v1/graph/nodes/{nodeId}/neighbors"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.this["GET /v1/jobs/{jobId}"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/query.run",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "GET /v1/jobs/{jobId}"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.this["GET /v1/jobs/{jobId}/result"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/query.run",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "GET /v1/jobs/{jobId}/result"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.this["POST /v1/query"] will be created
+  + resource "aws_apigatewayv2_route" "this" {
+      + api_id               = (known after apply)
+      + api_key_required     = false
+      + authorization_scopes = [
+          + "scholarchain/query.run",
+        ]
+      + authorization_type   = "JWT"
+      + authorizer_id        = (known after apply)
+      + id                   = (known after apply)
+      + region               = "us-east-2"
+      + route_key            = "POST /v1/query"
+      + target               = (known after apply)
+    }
+
+  # aws_apigatewayv2_stage.default will be created
+  + resource "aws_apigatewayv2_stage" "default" {
+      + api_id        = (known after apply)
+      + arn           = (known after apply)
+      + auto_deploy   = true
+      + deployment_id = (known after apply)
+      + execution_arn = (known after apply)
+      + id            = (known after apply)
+      + invoke_url    = (known after apply)
+      + name          = "$default"
+      + region        = "us-east-2"
+      + tags_all      = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+
+      + access_log_settings {
+          + destination_arn = (known after apply)
+          + format          = jsonencode(
+                {
+                  + authorizerError    = "$context.authorizer.error"
+                  + clientId           = "$context.authorizer.claims.client_id"
+                  + integrationLatency = "$context.integration.latency"
+                  + integrationStatus  = "$context.integration.status"
+                  + latencyMs          = "$context.responseLatency"
+                  + requestId          = "$context.requestId"
+                  + requestTime        = "$context.requestTimeEpoch"
+                  + routeKey           = "$context.routeKey"
+                  + status             = "$context.status"
+                }
+            )
+        }
+
+      + default_route_settings {
+          + data_trace_enabled       = false
+          + detailed_metrics_enabled = false
+          + logging_level            = (known after apply)
+          + throttling_burst_limit   = 20
+          + throttling_rate_limit    = 10
+        }
+    }
+
+  # aws_apigatewayv2_vpc_link.this will be created
+  + resource "aws_apigatewayv2_vpc_link" "this" {
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + name               = "scholarchain-dev-vpc-link"
+      + region             = "us-east-2"
+      + security_group_ids = [
+          + "sg-0b976b747209472b9",
+        ]
+      + subnet_ids         = [
+          + "subnet-0041e7d35836348ad",
+          + "subnet-0bd266b71fab70fd3",
+        ]
+      + tags_all           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_cloudwatch_log_group.api will be created
+  + resource "aws_cloudwatch_log_group" "api" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/scholarchain/dev/api/access"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-2"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_cloudwatch_log_group.service["embedding-worker"] will be created
+  + resource "aws_cloudwatch_log_group" "service" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/scholarchain/dev/services/embedding-worker"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-2"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_cloudwatch_log_group.service["graph-service"] will be created
+  + resource "aws_cloudwatch_log_group" "service" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/scholarchain/dev/services/graph-service"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-2"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_cloudwatch_log_group.service["query-service"] will be created
+  + resource "aws_cloudwatch_log_group" "service" {
+      + arn                         = (known after apply)
+      + deletion_protection_enabled = (known after apply)
+      + id                          = (known after apply)
+      + log_group_class             = (known after apply)
+      + name                        = "/scholarchain/dev/services/query-service"
+      + name_prefix                 = (known after apply)
+      + region                      = "us-east-2"
+      + retention_in_days           = 14
+      + skip_destroy                = false
+      + tags_all                    = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_cognito_resource_server.this will be created
+  + resource "aws_cognito_resource_server" "this" {
+      + id                = (known after apply)
+      + identifier        = "scholarchain"
+      + name              = "ScholarChain API"
+      + region            = "us-east-2"
+      + scope_identifiers = (known after apply)
+      + user_pool_id      = (known after apply)
+
+      + scope {
+          + scope_description = "Read bounded graph neighbourhoods"
+          + scope_name        = "graph.read"
+        }
+      + scope {
+          + scope_description = "Read evidence items by ID"
+          + scope_name        = "evidence.read"
+        }
+      + scope {
+          + scope_description = "Run collaboration queries and read their jobs and explanations"
+          + scope_name        = "query.run"
+        }
+    }
+
+  # aws_cognito_user_pool.this will be created
+  + resource "aws_cognito_user_pool" "this" {
+      + arn                        = (known after apply)
+      + creation_date              = (known after apply)
+      + custom_domain              = (known after apply)
+      + deletion_protection        = "INACTIVE"
+      + domain                     = (known after apply)
+      + email_verification_message = (known after apply)
+      + email_verification_subject = (known after apply)
+      + endpoint                   = (known after apply)
+      + estimated_number_of_users  = (known after apply)
+      + id                         = (known after apply)
+      + last_modified_date         = (known after apply)
+      + mfa_configuration          = "OFF"
+      + name                       = "scholarchain-dev-users"
+      + region                     = "us-east-2"
+      + sms_verification_message   = (known after apply)
+      + tags_all                   = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + user_pool_tier             = "LITE"
+
+      + account_recovery_setting {
+          + recovery_mechanism {
+              + name     = "admin_only"
+              + priority = 1
+            }
+        }
+
+      + admin_create_user_config {
+          + allow_admin_create_user_only = true
+        }
+
+      + password_policy {
+          + minimum_length                   = 14
+          + require_lowercase                = true
+          + require_numbers                  = true
+          + require_symbols                  = true
+          + require_uppercase                = true
+          + temporary_password_validity_days = 1
+        }
+
+      + sign_in_policy (known after apply)
+
+      + sms_configuration (known after apply)
+
+      + username_configuration (known after apply)
+
+      + verification_message_template (known after apply)
+    }
+
+  # aws_cognito_user_pool_client.service will be created
+  + resource "aws_cognito_user_pool_client" "service" {
+      + access_token_validity                         = 60
+      + allowed_oauth_flows                           = [
+          + "client_credentials",
+        ]
+      + allowed_oauth_flows_user_pool_client          = true
+      + allowed_oauth_scopes                          = [
+          + "scholarchain/evidence.read",
+          + "scholarchain/graph.read",
+          + "scholarchain/query.run",
+        ]
+      + auth_session_validity                         = (known after apply)
+      + callback_urls                                 = (known after apply)
+      + client_secret                                 = (sensitive value)
+      + default_redirect_uri                          = (known after apply)
+      + enable_propagate_additional_user_context_data = (known after apply)
+      + enable_token_revocation                       = true
+      + explicit_auth_flows                           = [
+          + "ALLOW_REFRESH_TOKEN_AUTH",
+        ]
+      + generate_secret                               = true
+      + id                                            = (known after apply)
+      + id_token_validity                             = (known after apply)
+      + logout_urls                                   = (known after apply)
+      + name                                          = "scholarchain-dev-service-client"
+      + prevent_user_existence_errors                 = "ENABLED"
+      + read_attributes                               = (known after apply)
+      + refresh_token_validity                        = (known after apply)
+      + region                                        = "us-east-2"
+      + supported_identity_providers                  = [
+          + "COGNITO",
+        ]
+      + user_pool_id                                  = (known after apply)
+      + write_attributes                              = (known after apply)
+
+      + token_validity_units {
+          + access_token  = "minutes"
+          + id_token      = "minutes"
+          + refresh_token = "days"
+        }
+    }
+
+  # aws_cognito_user_pool_domain.this will be created
+  + resource "aws_cognito_user_pool_domain" "this" {
+      + aws_account_id                  = (known after apply)
+      + cloudfront_distribution         = (known after apply)
+      + cloudfront_distribution_arn     = (known after apply)
+      + cloudfront_distribution_zone_id = (known after apply)
+      + domain                          = (known after apply)
+      + id                              = (known after apply)
+      + managed_login_version           = (known after apply)
+      + region                          = "us-east-2"
+      + s3_bucket                       = (known after apply)
+      + user_pool_id                    = (known after apply)
+      + version                         = (known after apply)
+    }
+
+  # aws_ecs_cluster.this will be created
+  + resource "aws_ecs_cluster" "this" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + name     = "scholarchain-dev"
+      + region   = "us-east-2"
+      + tags_all = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+
+      + setting {
+          + name  = "containerInsights"
+          + value = "disabled"
+        }
+    }
+
+  # aws_eip.nat[0] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + region               = "us-east-2"
+      + tags                 = {
+          + "Name" = "scholarchain-dev-nat"
+        }
+      + tags_all             = {
+          + "Name"        = "scholarchain-dev-nat"
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+    }
+
+  # aws_iam_role_policy.execution will be created
+  + resource "aws_iam_role_policy" "execution" {
+      + id          = (known after apply)
+      + name        = "least-privilege"
+      + name_prefix = (known after apply)
+      + policy      = (known after apply)
+      + role        = "scholarchain-dev-ecs-execution"
+    }
+
+  # aws_nat_gateway.this[0] will be created
+  + resource "aws_nat_gateway" "this" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + auto_provision_zones               = (known after apply)
+      + auto_scaling_ips                   = (known after apply)
+      + availability_mode                  = "zonal"
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + region                             = "us-east-2"
+      + regional_nat_gateway_address       = (known after apply)
+      + regional_nat_gateway_auto_mode     = (known after apply)
+      + route_table_id                     = (known after apply)
+      + secondary_allocation_ids           = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = "subnet-0bc6cbe4f53771e14"
+      + tags                               = {
+          + "Name" = "scholarchain-dev-nat"
+        }
+      + tags_all                           = {
+          + "Name"        = "scholarchain-dev-nat"
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + vpc_id                             = (known after apply)
+    }
+
+  # aws_route.private_default[0] will be created
+  + resource "aws_route" "private_default" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-2"
+      + route_table_id         = "rtb-0afce99a0fd802452"
+      + state                  = (known after apply)
+    }
+
+  # aws_service_discovery_private_dns_namespace.this will be created
+  + resource "aws_service_discovery_private_dns_namespace" "this" {
+      + arn         = (known after apply)
+      + description = "ScholarChain dev internal service discovery"
+      + hosted_zone = (known after apply)
+      + id          = (known after apply)
+      + name        = "dev.scholarchain.internal"
+      + region      = "us-east-2"
+      + tags_all    = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + vpc         = "vpc-0cfb39bb8f63d532b"
+    }
+
+  # aws_service_discovery_service.http["graph-service"] will be created
+  + resource "aws_service_discovery_service" "http" {
+      + arn           = (known after apply)
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "graph-service"
+      + namespace_id  = (known after apply)
+      + region        = "us-east-2"
+      + tags_all      = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + type          = (known after apply)
+
+      + dns_config {
+          + namespace_id   = (known after apply)
+          + routing_policy = "MULTIVALUE"
+
+          + dns_records {
+              + ttl  = 10
+              + type = "SRV"
+            }
+        }
+
+      + health_check_custom_config {}
+    }
+
+  # aws_service_discovery_service.http["query-service"] will be created
+  + resource "aws_service_discovery_service" "http" {
+      + arn           = (known after apply)
+      + force_destroy = true
+      + id            = (known after apply)
+      + name          = "query-service"
+      + namespace_id  = (known after apply)
+      + region        = "us-east-2"
+      + tags_all      = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + type          = (known after apply)
+
+      + dns_config {
+          + namespace_id   = (known after apply)
+          + routing_policy = "MULTIVALUE"
+
+          + dns_records {
+              + ttl  = 10
+              + type = "SRV"
+            }
+        }
+
+      + health_check_custom_config {}
+    }
+
+  # module.published.aws_ssm_parameter.string["api/access-log-group"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "/scholarchain/dev/api/access"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/api/access-log-group"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["api/endpoint"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/api/endpoint"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["api/id"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/api/id"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["auth/client-id"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/auth/client-id"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["auth/issuer"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/auth/issuer"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["auth/scopes"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "scholarchain/evidence.read scholarchain/graph.read scholarchain/query.run"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/auth/scopes"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["auth/token-url"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/auth/token-url"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["auth/user-pool-id"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/auth/user-pool-id"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["deploy/image-tag"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "8e62b2a7c3521d9deffbd4671410046e39a3ed5e"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/deploy/image-tag"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["deploy/revision"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "8e62b2a7c3521d9deffbd4671410046e39a3ed5e"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/deploy/revision"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["discovery/namespace"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "dev.scholarchain.internal"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/discovery/namespace"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/cluster-name"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "scholarchain-dev"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/cluster-name"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/parked"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "false"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/parked"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/service/embedding-worker"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "embedding-worker"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/service/embedding-worker"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/service/graph-service"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "graph-service"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/service/graph-service"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/service/query-service"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "query-service"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/service/query-service"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/task-family/embedding-worker"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "scholarchain-dev-embedding-worker"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/task-family/embedding-worker"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/task-family/graph-service"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "scholarchain-dev-graph-service"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/task-family/graph-service"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["ecs/task-family/query-service"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "scholarchain-dev-query-service"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/ecs/task-family/query-service"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["network/nat-enabled"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "true"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/network/nat-enabled"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.published.aws_ssm_parameter.string["query/serving-run"] will be created
+  + resource "aws_ssm_parameter" "string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Published by Terraform for later stacks; not a secret."
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = "s3://scholarchain-dev-graph-eba597a055d07f12cc4abf7208/runs/run-20261127t213754z-8e62b2a/spark/run-manifests/run-241faa7cd30f19a7.json"
+      + key_id         = (known after apply)
+      + name           = "/scholarchain/dev/app/query/serving-run"
+      + region         = "us-east-2"
+      + tags_all       = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + tier           = "Standard"
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.service["embedding-worker"].aws_appautoscaling_policy.cpu will be created
+  + resource "aws_appautoscaling_policy" "cpu" {
+      + alarm_arns         = (known after apply)
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + name               = "scholarchain-dev-embedding-worker-cpu"
+      + policy_type        = "TargetTrackingScaling"
+      + region             = "us-east-2"
+      + resource_id        = "service/scholarchain-dev/embedding-worker"
+      + scalable_dimension = "ecs:service:DesiredCount"
+      + service_namespace  = "ecs"
+
+      + target_tracking_scaling_policy_configuration {
+          + disable_scale_in   = false
+          + scale_in_cooldown  = 120
+          + scale_out_cooldown = 60
+          + target_value       = 60
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ECSServiceAverageCPUUtilization"
+            }
+        }
+    }
+
+  # module.service["embedding-worker"].aws_appautoscaling_target.this will be created
+  + resource "aws_appautoscaling_target" "this" {
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + max_capacity       = 3
+      + min_capacity       = 1
+      + region             = "us-east-2"
+      + resource_id        = "service/scholarchain-dev/embedding-worker"
+      + role_arn           = (known after apply)
+      + scalable_dimension = "ecs:service:DesiredCount"
+      + service_namespace  = "ecs"
+      + tags_all           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+
+      + suspended_state (known after apply)
+    }
+
+  # module.service["embedding-worker"].aws_ecs_service.this will be created
+  + resource "aws_ecs_service" "this" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = true
+      + enable_execute_command             = false
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "embedding-worker"
+      + platform_version                   = "LATEST"
+      + propagate_tags                     = "SERVICE"
+      + region                             = "us-east-2"
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + deployment_configuration (known after apply)
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = [
+              + "sg-08a1ccc877574d7d4",
+            ]
+          + subnets          = [
+              + "subnet-0041e7d35836348ad",
+              + "subnet-0bd266b71fab70fd3",
+            ]
+        }
+    }
+
+  # module.service["embedding-worker"].aws_ecs_task_definition.this will be created
+  + resource "aws_ecs_task_definition" "this" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "512"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::<account-id>:role/scholarchain-dev-ecs-execution"
+      + family                   = "scholarchain-dev-embedding-worker"
+      + id                       = (known after apply)
+      + memory                   = "1024"
+      + network_mode             = "awsvpc"
+      + region                   = "us-east-2"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = true
+      + tags_all                 = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + task_role_arn            = "arn:aws:iam::<account-id>:role/scholarchain-dev-runtime-worker"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "X86_64"
+          + operating_system_family = "LINUX"
+        }
+
+      + volume {
+          + configure_at_launch = (known after apply)
+          + name                = "tmp"
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.service["graph-service"].aws_appautoscaling_policy.cpu will be created
+  + resource "aws_appautoscaling_policy" "cpu" {
+      + alarm_arns         = (known after apply)
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + name               = "scholarchain-dev-graph-service-cpu"
+      + policy_type        = "TargetTrackingScaling"
+      + region             = "us-east-2"
+      + resource_id        = "service/scholarchain-dev/graph-service"
+      + scalable_dimension = "ecs:service:DesiredCount"
+      + service_namespace  = "ecs"
+
+      + target_tracking_scaling_policy_configuration {
+          + disable_scale_in   = false
+          + scale_in_cooldown  = 120
+          + scale_out_cooldown = 60
+          + target_value       = 60
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ECSServiceAverageCPUUtilization"
+            }
+        }
+    }
+
+  # module.service["graph-service"].aws_appautoscaling_target.this will be created
+  + resource "aws_appautoscaling_target" "this" {
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + max_capacity       = 3
+      + min_capacity       = 1
+      + region             = "us-east-2"
+      + resource_id        = "service/scholarchain-dev/graph-service"
+      + role_arn           = (known after apply)
+      + scalable_dimension = "ecs:service:DesiredCount"
+      + service_namespace  = "ecs"
+      + tags_all           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+
+      + suspended_state (known after apply)
+    }
+
+  # module.service["graph-service"].aws_ecs_service.this will be created
+  + resource "aws_ecs_service" "this" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = true
+      + enable_execute_command             = false
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "graph-service"
+      + platform_version                   = "LATEST"
+      + propagate_tags                     = "SERVICE"
+      + region                             = "us-east-2"
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + deployment_configuration (known after apply)
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = [
+              + "sg-0d9264ce085bf4f60",
+            ]
+          + subnets          = [
+              + "subnet-0041e7d35836348ad",
+              + "subnet-0bd266b71fab70fd3",
+            ]
+        }
+
+      + service_registries (known after apply)
+    }
+
+  # module.service["graph-service"].aws_ecs_task_definition.this will be created
+  + resource "aws_ecs_task_definition" "this" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "512"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::<account-id>:role/scholarchain-dev-ecs-execution"
+      + family                   = "scholarchain-dev-graph-service"
+      + id                       = (known after apply)
+      + memory                   = "1024"
+      + network_mode             = "awsvpc"
+      + region                   = "us-east-2"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = true
+      + tags_all                 = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + task_role_arn            = "arn:aws:iam::<account-id>:role/scholarchain-dev-runtime-graph"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "X86_64"
+          + operating_system_family = "LINUX"
+        }
+
+      + volume {
+          + configure_at_launch = (known after apply)
+          + name                = "tmp"
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.service["query-service"].aws_appautoscaling_policy.cpu will be created
+  + resource "aws_appautoscaling_policy" "cpu" {
+      + alarm_arns         = (known after apply)
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + name               = "scholarchain-dev-query-service-cpu"
+      + policy_type        = "TargetTrackingScaling"
+      + region             = "us-east-2"
+      + resource_id        = "service/scholarchain-dev/query-service"
+      + scalable_dimension = "ecs:service:DesiredCount"
+      + service_namespace  = "ecs"
+
+      + target_tracking_scaling_policy_configuration {
+          + disable_scale_in   = false
+          + scale_in_cooldown  = 120
+          + scale_out_cooldown = 60
+          + target_value       = 60
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ECSServiceAverageCPUUtilization"
+            }
+        }
+    }
+
+  # module.service["query-service"].aws_appautoscaling_target.this will be created
+  + resource "aws_appautoscaling_target" "this" {
+      + arn                = (known after apply)
+      + id                 = (known after apply)
+      + max_capacity       = 3
+      + min_capacity       = 1
+      + region             = "us-east-2"
+      + resource_id        = "service/scholarchain-dev/query-service"
+      + role_arn           = (known after apply)
+      + scalable_dimension = "ecs:service:DesiredCount"
+      + service_namespace  = "ecs"
+      + tags_all           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+
+      + suspended_state (known after apply)
+    }
+
+  # module.service["query-service"].aws_ecs_service.this will be created
+  + resource "aws_ecs_service" "this" {
+      + arn                                = (known after apply)
+      + availability_zone_rebalancing      = (known after apply)
+      + cluster                            = (known after apply)
+      + deployment_maximum_percent         = 200
+      + deployment_minimum_healthy_percent = 100
+      + desired_count                      = 1
+      + enable_ecs_managed_tags            = true
+      + enable_execute_command             = false
+      + iam_role                           = (known after apply)
+      + id                                 = (known after apply)
+      + launch_type                        = "FARGATE"
+      + name                               = "query-service"
+      + platform_version                   = "LATEST"
+      + propagate_tags                     = "SERVICE"
+      + region                             = "us-east-2"
+      + scheduling_strategy                = "REPLICA"
+      + tags_all                           = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + task_definition                    = (known after apply)
+      + triggers                           = (known after apply)
+      + wait_for_steady_state              = false
+
+      + deployment_circuit_breaker {
+          + enable   = true
+          + rollback = true
+        }
+
+      + deployment_configuration (known after apply)
+
+      + network_configuration {
+          + assign_public_ip = false
+          + security_groups  = [
+              + "sg-0d9f2bcace5eaf51c",
+            ]
+          + subnets          = [
+              + "subnet-0041e7d35836348ad",
+              + "subnet-0bd266b71fab70fd3",
+            ]
+        }
+
+      + service_registries (known after apply)
+    }
+
+  # module.service["query-service"].aws_ecs_task_definition.this will be created
+  + resource "aws_ecs_task_definition" "this" {
+      + arn                      = (known after apply)
+      + arn_without_revision     = (known after apply)
+      + container_definitions    = (known after apply)
+      + cpu                      = "512"
+      + enable_fault_injection   = (known after apply)
+      + execution_role_arn       = "arn:aws:iam::<account-id>:role/scholarchain-dev-ecs-execution"
+      + family                   = "scholarchain-dev-query-service"
+      + id                       = (known after apply)
+      + memory                   = "1024"
+      + network_mode             = "awsvpc"
+      + region                   = "us-east-2"
+      + requires_compatibilities = [
+          + "FARGATE",
+        ]
+      + revision                 = (known after apply)
+      + skip_destroy             = true
+      + tags_all                 = {
+          + "course"      = "cs441"
+          + "environment" = "dev"
+          + "expiration"  = "2026-12-31"
+          + "managed-by"  = "terraform"
+          + "owner"       = "alexa-jimenez"
+          + "project"     = "scholarchain"
+          + "stack"       = "app"
+        }
+      + task_role_arn            = "arn:aws:iam::<account-id>:role/scholarchain-dev-runtime-query"
+      + track_latest             = false
+
+      + runtime_platform {
+          + cpu_architecture        = "X86_64"
+          + operating_system_family = "LINUX"
+        }
+
+      + volume {
+          + configure_at_launch = (known after apply)
+          + name                = "tmp"
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+Plan: 62 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_endpoint        = (known after apply)
+  + client_id           = (known after apply)
+  + cluster_name        = "scholarchain-dev"
+  + services            = {
+      + embedding-worker = (known after apply)
+      + graph-service    = (known after apply)
+      + query-service    = (known after apply)
+    }
+  + ssm_parameter_names = [
+      + "/scholarchain/dev/app/api/access-log-group",
+      + "/scholarchain/dev/app/api/endpoint",
+      + "/scholarchain/dev/app/api/id",
+      + "/scholarchain/dev/app/auth/client-id",
+      + "/scholarchain/dev/app/auth/issuer",
+      + "/scholarchain/dev/app/auth/scopes",
+      + "/scholarchain/dev/app/auth/token-url",
+      + "/scholarchain/dev/app/auth/user-pool-id",
+      + "/scholarchain/dev/app/deploy/image-tag",
+      + "/scholarchain/dev/app/deploy/revision",
+      + "/scholarchain/dev/app/discovery/namespace",
+      + "/scholarchain/dev/app/ecs/cluster-name",
+      + "/scholarchain/dev/app/ecs/parked",
+      + "/scholarchain/dev/app/ecs/service/embedding-worker",
+      + "/scholarchain/dev/app/ecs/service/graph-service",
+      + "/scholarchain/dev/app/ecs/service/query-service",
+      + "/scholarchain/dev/app/ecs/task-family/embedding-worker",
+      + "/scholarchain/dev/app/ecs/task-family/graph-service",
+      + "/scholarchain/dev/app/ecs/task-family/query-service",
+      + "/scholarchain/dev/app/network/nat-enabled",
+      + "/scholarchain/dev/app/query/serving-run",
+    ]
+  + user_pool_id        = (known after apply)
+==> IAM-CHANGE aws_iam_role_policy.execution actions=create
+==> PLAN-SUMMARY add=62 change=0 destroy=0 replace=0 stateful-destroy=0 iam-changes=1 guard-changes=1 admin-changes=n/a
+==> PLAN-FILE ~/.scholarchain/plans/dev/app.tfplan
+==> PLAN-SHA256 0296ceff3a1e395dca31dc764ce46089ef35716e8da917aad609c104c16a39b3
+==> PLAN-REVISION 8e62b2a7c3521d9deffbd4671410046e39a3ed5e dirty=false window=on

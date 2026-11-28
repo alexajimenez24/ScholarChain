@@ -1,0 +1,16 @@
+==> [run-bounded-pipeline] INFO: exit guard armed: every exit from here on runs the EMR cluster check and the ECS scale to zero
+==> [run-bounded-pipeline] STEP identity: caller identity
+==> [run-bounded-pipeline] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [run-bounded-pipeline] STEP ended: the execution must have ended
+==> [run-bounded-pipeline] OK: execution run-20261127t214149z-8e62b2a ended with FAILED
+==> [run-bounded-pipeline] STEP evidence: archive the execution description and history
+==> [run-bounded-pipeline] OK: evidence in ~/scholarchain/target/pipeline-evidence/run-20261127t214149z-8e62b2a
+==> [run-bounded-pipeline] STEP run-manifests: run IDs: the run manifests the jobs wrote
+==> [run-bounded-pipeline] INFO: no single Spark run manifest for run-20261127t214149z-8e62b2a: nothing to serve from this run
+==> [run-bounded-pipeline] STEP leftovers: the exit guard checks the clusters of run-20261127t214149z-8e62b2a and scales ECS to zero
+==> [run-bounded-pipeline] STEP exit-guard: exit=0; EMR cluster check, then ECS scale to zero
+==> [run-bounded-pipeline] INFO: exit guard caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [run-bounded-pipeline] OK: no active EMR cluster (Name=='scholarchain-dev-run-20261127t214149z-8e62b2a')
+==> SERVICES-KEPT env=dev: the ECS services keep running (--keep-services); scale them to zero with --finish <run> (without --keep-services) when done
+==> PIPELINE-FINISHED env=dev run=run-20261127t214149z-8e62b2a status=FAILED
+==> [run-bounded-pipeline] EXIT-GUARD exit=0 guard=ok

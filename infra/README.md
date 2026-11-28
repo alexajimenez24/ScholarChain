@@ -221,6 +221,7 @@ lists no resource type for the action (pages read 2026-11-26), or because it is 
 | deploy-edge CreateTaggedPoolAndNamespace | `cognito-idp:CreateUserPool`, `servicediscovery:CreatePrivateDnsNamespace`, `servicediscovery:TagResource` (request must carry the project and environment tags) | list_cognito-idp.html, list_servicediscovery.html |
 | deploy-edge CreatePrivateZoneInProjectVpc | `route53:CreateHostedZone` (only with `route53:VPCs` = the project VPC) | list_route53.html; key format: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html |
 | deploy-edge NoResourceType, pipeline boundary and step-functions ExecutionLogDelivery | `logs:{Create,Get,Update,Delete}LogDelivery`, `ListLogDeliveries`, `PutResourcePolicy`, `DescribeResourcePolicies`, `DescribeLogGroups`; edge also `route53:ListHostedZonesByName`, `servicediscovery:List{Namespaces,Services,Operations,TagsForResource}`, `UntagResource` | list_logs.html (the `*LogDelivery` actions are not listed there; https://docs.aws.amazon.com/step-functions/latest/dg/cw-logs.html documents them on `*`), list_route53.html, list_servicediscovery.html |
+| deploy-edge DescribeDomainsNoResourceType (Phase 14 step 09) | `cognito-idp:DescribeUserPoolDomain` (Region condition; the domain create waiter and the refresh of the domain call it) | list_cognito-idp.html (read 2026-11-27: no resource type; Create, Delete and UpdateUserPoolDomain stay on `userpool/*` with the tags) |
 | deploy-control Identity | `sts:GetCallerIdentity` | list_sts.html |
 | workload boundary NoResourceType, app execution EcrToken | `ecr:GetAuthorizationToken` | list_ecr.html |
 | pipeline boundary StartClusters, step-functions StartClusters | `elasticmapreduce:RunJobFlow` (request tag `project=scholarchain`) | list_emr.html |
@@ -232,6 +233,14 @@ namespace names, VPC association to the project VPC), the Neptune data plane (ac
 Region: the cluster resource ID is assigned at creation), scalable targets, Cognito pools,
 Cloud Map namespaces and services, EC2 network resources and EMR clusters (generated IDs:
 account and Region plus the project and environment tags where a tag key exists),
+Cloud Map waiter reads (Phase 14 step 09, deploy-edge ReadNamespacesAndOperations:
+`servicediscovery:GetOperation` and `GetNamespace` on this account's `namespace/*` and
+`service/*` with no tag condition, because the asynchronous namespace create is polled
+before the namespace exists with its tags; list_servicediscovery.html, read 2026-11-27),
+the target-tracking alarms Application Auto Scaling creates with the caller's rights
+(deploy-runtime TargetTrackingAlarmsOfProjectServices: `cloudwatch:PutMetricAlarm`,
+`DescribeAlarms`, `DeleteAlarms` on `alarm:TargetTracking-service/<name>/*`; Application
+Auto Scaling User Guide, identity-based policy examples, "ECS services"),
 API Gateway (`/apis*`, `/vpclinks*`, `/tags/*` in this Region), Bedrock in-Region models
 and profiles (foundation-model in other Regions only through an inference profile of
 this account and Region).
