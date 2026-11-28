@@ -13,7 +13,19 @@
 #   EMR primary and core  -> S3 gateway endpoint            all tcp to the S3 prefix list
 #   EMR primary and core  -> DynamoDB gateway endpoint      tcp 443 to the DynamoDB prefix list
 #   EMR primary and core  -> EMR service endpoint           tcp 443 (compute stack, with the endpoint)
+#   Neptune               -> S3 gateway endpoint            tcp 443 to the S3 prefix list only
 # The embedding worker accepts no inbound traffic; it only drains SQS.
+# Neptune egress (Phase 14 repair round 4): the bulk loader reads the load files from S3
+# through the S3 gateway endpoint from Neptune's own network interfaces ("The Neptune
+# loader requires a Gateway VPC endpoint for Amazon S3", Neptune User Guide,
+# bulk-load-data.html), and "The security groups for these instances must allow traffic
+# to and from the service", with the example outbound rule prefix list / TCP / 443
+# (PrivateLink Guide, gateway-endpoints.html, Security); "If your security group has no
+# outbound rules, no outbound traffic is allowed" (VPC User Guide,
+# security-group-rules.html). Read 2026-11-28. That one rule is Neptune's only egress:
+# DNS to the Route 53 Resolver is not filtered by security groups (same page), replies to
+# its 8182 clients are allowed by connection tracking, and the STS interface endpoint the
+# loader needs only for chained roles is not used (one loader role).
 # EMR groups are EMR-managed groups. EMR adds only the missing INBOUND rules between them
 # at cluster start; it adds no egress rule to custom managed groups (Amazon EMR Management
 # Guide, "Working with Amazon EMR-managed security groups", read 2026-11-26:
@@ -64,7 +76,7 @@ variable "neptune_port" {
 }
 
 variable "s3_prefix_list_id" {
-  description = "Prefix list of the S3 gateway endpoint (EMR egress)."
+  description = "Prefix list of the S3 gateway endpoint (EMR and Neptune egress)."
   type        = string
 }
 
@@ -218,6 +230,18 @@ resource "aws_vpc_security_group_egress_rule" "emr_to_endpoints" {
   from_port                    = 443
   to_port                      = 443
   referenced_security_group_id = aws_security_group.this["endpoints"].id
+}
+
+# ----- Neptune egress (repair round 4; see the header) ----------------------------------
+# The bulk loader's S3 reads (GetObject, ListBucket over HTTPS) leave Neptune's ENIs for
+# the S3 gateway endpoint. HTTPS to the S3 prefix list only: no CIDR, no other port.
+resource "aws_vpc_security_group_egress_rule" "neptune_to_s3" {
+  security_group_id = aws_security_group.this["neptune"].id
+  description       = "HTTPS to the S3 gateway endpoint prefix list (Neptune bulk loader reads)"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+  prefix_list_id    = var.s3_prefix_list_id
 }
 
 # Interface endpoints accept HTTPS from workload groups only.

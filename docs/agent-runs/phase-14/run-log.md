@@ -188,6 +188,57 @@ email addresses, JWT prefixes, signed-URL signature or token parameters) found n
 secret-key-name pattern was left out because guard-dangerous blocks the command that names
 it. Next: human commit, then the compute plan.
 
+Step 18: the human committed round 3. Orchestrator check: HEAD
+48e171a1cf85c8b710da00cbee71233ebbae9d2e equals APPROVED-COMMIT; the commit changes the 10
+expected source and test files outside this directory; only the gate file is uncommitted.
+Gate BUDGET-REMAINING-USD is now 21.50, COST-ESTIMATE-USD 13.43. HUMAN DECISION: the 4
+minor findings are accepted; on any 4xx status result the load is treated as unknown and
+the human is consulted. The Bedrock status in the message was an unfilled placeholder:
+not reported; needed before the app plan. Task: deploy-engineer plans compute and stops at
+READY-FOR-APPROVAL.
+
+Step 18 results: deploy-engineer (opus high) COMPLETE (`step-18-deploy-engineer-report.md`,
+`plan-compute-3.txt`). READY-FOR-APPROVAL, plan
+3db1780cb01142ae45fb11f6872af862a68bf2b41f7048e09e48e0574e0d36e6: 0 add, 1 change (SSM
+compute deploy/revision 6493ab9 -> 48e171a), 0 destroy or replace, no IAM change. New jars
+are built and uploaded at pipeline start, not by this apply. No active EMR cluster; NAT,
+EIP, 2 interface endpoints and Neptune are still billing (about $0.23-0.47/h, prices not
+rechecked). Orchestrator check: HEAD, the plan file hash and the plan text lines match.
+Waiting on the human (no polling): gate line, compute apply, one pipeline rerun.
+
+Step 19: the human applied compute (`deploy-compute-3.txt`: 0 added, 1 changed, 0
+destroyed; revision OK at 48e171a; seen by the orchestrator) and ran the pipeline once:
+run-20261128t173716z-48e171a ended FAILED (`pipeline-finish-3.txt`). Human-reported:
+hadoop, entity resolution and spark COMPLETED; neptune-load FAILED; the loader connected,
+POST /loader attempt 1/3 returned HTTP 503 after 18986 ms (InternalFailureException,
+"Dependency Timeout"); the cluster terminated itself; no active cluster. SERVING-MANIFEST
+s3://scholarchain-dev-graph-eba597a055d07f12cc4abf7208/runs/run-20261128t173716z-48e171a/spark/run-manifests/run-0d7edcabde38565a.json
+Human diagnosis: the Neptune security group has no egress rule, so the bulk loader's S3
+requests from Neptune's interfaces time out.
+Correction: step 15 reported no network gap. It checked the EMR-to-Neptune path only;
+step 16 listed the missing Neptune egress as unverified, and the orchestrator did not
+raise it as a risk before either paid rerun.
+HUMAN DECISION: repair round 4, this only: (1) confirm from current AWS docs the loader's
+network needs, and that pl-7ba54012 is com.amazonaws.us-east-2.s3 (read-only); (2) add tcp
+443 egress from the Neptune group to the S3 prefix list plus anything else the docs require
+for the loader, nothing else; (3) check the Neptune subnets' route table has the S3
+gateway endpoint route. `sbt check` and terraform tests, narrowed code-reviewer, commit
+command. Then the human plans and applies foundation as admin; then compute plan (revision
+only) to READY-FOR-APPROVAL; then one 25k rerun.
+Tasks: 19a infra-engineer, 19b code-reviewer.
+
+Step 19 results: 19a infra-engineer (opus high) COMPLETE
+(`step-19a-infra-engineer-report.md`): one rule added (neptune_to_s3, tcp 443 to the S3
+prefix list) and one terraform test; agent-observed `scripts/check.sh` 8 of 8 gates, `sbt
+check` 1172 passed, 0 failed, 1 ignored, foundation terraform tests 2 passed; pl-7ba54012
+confirmed as the S3 list; Neptune subnet route table has the S3 gateway route; no other
+loader prerequisite found unmet (port 443 only: unverified). 19b code-reviewer (sonnet
+medium) APPROVE, 0 CRITICAL, 0 MAJOR, 3 MINOR, unrepaired (`review-repair-4.md`).
+The foundation plan is expected to be admin-changes=0, so deploy.sh requires the
+deployment role to apply it: the human plans as admin and applies as scholarchain-tf, not
+admin as the work order said. The role's saved-plan apply of foundation is unverified
+live. Deviation to record: foundation planned with admin. Next: human commit.
+
 ## Partial app apply and repair authorization
 
 Human-reported: the app apply failed partway (`deploy.sh` exit 1, `deploy-app.txt`):
