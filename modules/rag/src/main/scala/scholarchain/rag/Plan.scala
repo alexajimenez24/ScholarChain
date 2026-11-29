@@ -28,11 +28,29 @@ final case class AnalysisOptions(
     includePaths: Boolean = true
 ) derives ReadWriter
 
+/** Which retrievers one request uses (`retrieval-mode-v1`), for the graph-only, vector-only and
+  * fused comparison (Experiments E and G). FUSED is the default and the unchanged workflow.
+  *   - GRAPH_ONLY: graph and metric evidence only; no query embedding and no vector query.
+  *   - VECTOR_ONLY: S3 Vectors context only; no metric read and no graph query beyond identity
+  *     resolution (an ambiguous or unknown name still abstains with candidates). Vector similarity
+  *     never supplies a count, edge, path, component, community or bridge value, so a plan with any
+  *     structural operation abstains (its retrieved context stays in the bundle); a descriptive
+  *     plan can only yield descriptive claims, never VERIFIED (claim-verifier-v3).
+  * Every non-default mode adds a fixed note naming the mode and what it skipped, and the skipped
+  * stages are audited with status `skipped`.
+  */
+enum RetrievalMode derives ReadWriter:
+  case FUSED, GRAPH_ONLY, VECTOR_ONLY
+
+object RetrievalMode:
+  val Version = "retrieval-mode-v1"
+
 final case class RetrievalOptions(
     graphLimit: Int = 100,
     vectorLimit: Int = 30,
     maxPathDepth: Int = 6,
-    limit: Int = 10
+    limit: Int = 10,
+    mode: RetrievalMode = RetrievalMode.FUSED
 ) derives ReadWriter
 
 /** The runtime workflow input; the query service maps the POST /v1/query body onto it. */
@@ -369,10 +387,12 @@ object QueryPlanner:
     s"(?i)\\b(?:has|have|did)\\s+$QName\\s+(?:ever\\s+)?(?:collaborated|coauthored|co-authored|published|worked)\\s+(?:together\\s+)?with\\s+$QName$Stop".r
   val CollaborationBetween =
     s"(?i)\\b(?:collaborations?|joint\\s+(?:publications|papers|work)|co-?authored\\s+(?:publications|papers))\\s+between\\s+$QName\\s+and\\s+$QName$Stop".r
+  // Both accept a quoted name (QName): scripts/smoke-test.sh asks
+  // `Who are the most frequent collaborators of "<name>"?` (Phase 15 T5b).
   val CoauthorsOf =
-    s"(?i)\\b(?:coauthors|co-authors|collaborators|direct\\s+collaborators)\\s+(?:of|for)\\s+$NameText$Stop".r
+    s"(?i)\\b(?:coauthors|co-authors|collaborators|direct\\s+collaborators)\\s+(?:of|for)\\s+$QName$Stop".r
   val CollaboratedWith =
-    s"(?i)\\bwho\\s+(?:has|did|have)\\s+$NameText\\s+(?:collaborated|coauthored|co-authored|worked|published)\\s+with\\b".r
+    s"(?i)\\bwho\\s+(?:has|did|have)\\s+$QName\\s+(?:collaborated|coauthored|co-authored|worked|published)\\s+with\\b".r
 
   /** Direct-collaboration cues; with two names they plan a coauthor-pair check. */
   val DirectWords =

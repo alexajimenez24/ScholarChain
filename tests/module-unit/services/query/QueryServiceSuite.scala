@@ -265,6 +265,83 @@ class QueryServiceSuite extends munit.FunSuite:
     assertEquals(r5.status, Status.BadRequest)
   }
 
+  private def modeBody(mode: ujson.Value, q: String = AliceQ) =
+    body(q, "options" -> ujson.Obj("retrievalMode" -> mode))
+
+  test("options.retrievalMode maps to the rag enum; absent is the unchanged default") {
+    val seen = scala.collection.mutable.ArrayBuffer.empty[RetrievalOptions]
+    val rig = new Rig(engine = Some(new FnEngine((_, req) => {
+      seen += req.retrieval
+      Left(WorkflowError.Unsupported("captured"))
+    })))
+    send(rig.routes, post(body(AliceQ)))
+    send(rig.routes, post(body(AliceQ, "options" -> ujson.Obj("limit" -> 5))))
+    Seq("fused", "graph-only", "vector-only").foreach(m => send(rig.routes, post(modeBody(m))))
+    assertEquals(seen.take(2).toSeq, Seq(RetrievalOptions(), RetrievalOptions(limit = 5)))
+    assertEquals(
+      seen.drop(2).map(_.mode).toSeq,
+      Seq(RetrievalMode.FUSED, RetrievalMode.GRAPH_ONLY, RetrievalMode.VECTOR_ONLY)
+    )
+    assertEquals(seen(2), RetrievalOptions())
+  }
+
+  test("an unknown or mistyped options.retrievalMode is 422 with the field named") {
+    val rig = new Rig
+    val bad: Seq[ujson.Value] =
+      Seq("hybrid", "GRAPH_ONLY", "Fused", "", 1, true, ujson.Null, ujson.Arr("fused"), ujson.Obj())
+    bad.foreach { v =>
+      val (r, b) = send(rig.routes, post(modeBody(v)))
+      assertEquals(
+        (r.status, err(b)("code").str, err(b)("details")("field").str),
+        (Status.UnprocessableContent, "unsupported_constraint", "options.retrievalMode"),
+        v.toString
+      )
+      assertEquals(err(b)("traceId").str, hdr(r, "X-Trace-Id").get)
+    }
+    assertEquals(rig.counting.calls.get, 0)
+  }
+
+  test("an Idempotency-Key is bound to the retrieval mode; absent and fused are one request") {
+    val rig = new Rig
+    def keyed(b: String) = send(rig.routes, post(b, key = Some("key-mode-1")))
+    val (r1, _) = keyed(body(AliceQ))
+    val (r2, _) = keyed(modeBody("fused"))
+    assertEquals((r1.status, r2.status), (Status.Ok, Status.Ok))
+    assertEquals(hdr(r2, "Idempotent-Replayed"), Some("true"))
+    Seq("graph-only", "vector-only").foreach { m =>
+      val (r, b) = keyed(modeBody(m))
+      assertEquals((r.status, err(b)("code").str), (Status.Conflict, "conflict"), m)
+    }
+    assertEquals(rig.counting.calls.get, 1)
+    def fp(b: String) = QueryRequestParser.parse(ujson.read(b)).toOption.get.fingerprint
+    assertEquals(
+      Seq("fused", "graph-only", "vector-only").map(m => fp(modeBody(m))).distinct.size,
+      3
+    )
+    assertEquals(fp(body(AliceQ)), fp(modeBody("fused")))
+  }
+
+  test("a non-default mode runs the real workflow; explain shows the skipped stages in order") {
+    val rig = new Rig
+    def run(mode: String) =
+      val (r, b) = send(rig.routes, post(modeBody(mode)))
+      assertEquals(r.status, Status.Ok, b)
+      val e = ujson.read(send(rig.routes, get(s"/v1/explain/${ujson.read(b)("queryId").str}"))._2)
+      // Experiment G reads rank from this order: it is the stored bundle's order.
+      assertEquals(
+        e("evidence")("scoreComponents").arr.map(_("evidenceId").str).toSeq,
+        e("evidence")("ids").arr.map(_.str).toSeq
+      )
+      val skipped =
+        e("stages").arr.filter(_("status").str == "skipped").map(_("stage").str).toSet
+      (ujson.read(b)("answer"), skipped)
+    val (_, graphSkipped) = run("graph-only")
+    assert(graphSkipped("semantic") && !graphSkipped("metrics"), graphSkipped.toString)
+    val (vector, vectorSkipped) = run("vector-only")
+    assert(vectorSkipped("metrics") && !vectorSkipped("semantic"), vectorSkipped.toString)
+    assertEquals(vector("abstained").bool, true)
+  }
+
   test("an asynchronous replay returns the same job and schedules once") {
     val rig = new Rig
     val (_, b1) = send(rig.routes, post(asyncBody(), key = Some("key-async-1")))

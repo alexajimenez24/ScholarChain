@@ -152,7 +152,8 @@ final case class EvidenceStageResult(
     abstention: Option[String],
     graphCalls: Vector[GraphCall],
     semanticDropped: Vector[DroppedHit],
-    stages: Vector[StageTiming]
+    stages: Vector[StageTiming],
+    retrievalMode: RetrievalMode = RetrievalMode.FUSED
 )
 
 /** Stages 1 to 7 of the runtime workflow: plan, resolve, metrics, paths, communities, semantic
@@ -178,6 +179,8 @@ final class EvidencePipeline(
 
   def run(queryId: String, req: AnalysisRequest): Either[WorkflowError, EvidenceStageResult] =
     val stages = scala.collection.mutable.ArrayBuffer.empty[StageTiming]
+    val mode = req.retrieval.mode
+    val modeNote = ModeNotes.get(mode).toVector
     for
       plan <- timed(stages, "plan")(planner.plan(queryId, req))
       (window, windowNote) = WindowChoice.choose(plan.window, cfg.graph.windows)
@@ -199,15 +202,15 @@ final class EvidencePipeline(
                 Vector.empty,
                 Vector.empty,
                 b,
-                windowNote.toVector ++ n,
+                windowNote.toVector ++ modeNote ++ n,
                 Some(identityReason(unresolved)),
                 graph.executed,
                 Vector.empty,
                 Vector.empty
               )
             }
-        else gather(plan, window, windowNote, resolutions, identity, graph, stages)
-    yield result.copy(stages = stages.toVector)
+        else gather(plan, window, windowNote, resolutions, identity, graph, stages, mode)
+    yield result.copy(stages = stages.toVector, retrievalMode = mode)
 
   private def timed[A](stages: scala.collection.mutable.ArrayBuffer[StageTiming], name: String)(
       f: => Either[WorkflowError, A]
@@ -224,25 +227,38 @@ final class EvidencePipeline(
       resolutions: Vector[Resolution],
       identity: Vector[EvidenceItem],
       graph: GraphRunner,
-      stages: scala.collection.mutable.ArrayBuffer[StageTiming]
+      stages: scala.collection.mutable.ArrayBuffer[StageTiming],
+      mode: RetrievalMode
   ): Either[WorkflowError, EvidenceStageResult] =
     val ops = plan.operations.toSet
     val ids = resolutions.flatMap(_.researcherId).distinct
+    // FUSED runs every stage exactly as before retrieval-mode-v1; a skipped stage reads no store.
+    val graphOn = mode != RetrievalMode.VECTOR_ONLY
+    val vectorOn = mode != RetrievalMode.GRAPH_ONLY
+    def graphStage[A](name: String, empty: => A)(
+        f: => Either[WorkflowError, A]
+    ): Either[WorkflowError, A] =
+      if graphOn then timed(stages, name)(f)
+      else
+        stages += StageTiming(name, 0, "skipped")
+        Right(empty)
     import QueryOperation.*
     for
-      named <- timed(stages, "metrics")(
+      named <- graphStage("metrics", Vector.empty[MetricRecord])(
         seq(ids.map(metrics.forResearcher(_, window))).map(_.flatten)
       )
-      filter <- timed(stages, "filters")(candidateFilter(plan, window, graph))
+      filter <-
+        if graphOn then timed(stages, "filters")(candidateFilter(plan, window, graph))
+        else timed(stages, "filters")(directoryTopics(plan))
       (among, filterNotes, topicIds) = filter
-      primary <- timed(stages, "ranking")(
+      primary <- graphStage("ranking", Option.empty[(Vector[MetricRecord], EvidenceItem)])(
         if ops(RESEARCHER_RANKING) || (ids.isEmpty && (ops(MAX_TEAM_SIZE) || ops(
             COMPONENT_LOOKUP
           ) || ops(TEMPORAL_COMPARISON)))
         then metrics.ranked(window, plan.rankingMetric, plan.limit, among).map(Some(_))
         else Right(None)
       )
-      bridge <- timed(stages, "bridges")(
+      bridge <- graphStage("bridges", Option.empty[(Vector[MetricRecord], EvidenceItem)])(
         if !ops(
             BRIDGE_RANKING
           ) || plan.rankingMetric == CollaborationMetric.BRIDGE_SCORE && primary.nonEmpty
@@ -268,13 +284,13 @@ final class EvidencePipeline(
       ranked = (primary.toVector ++ bridge.toVector)
         .flatMap(_._1)
         .distinctBy(_.metrics.researcherId)
-      temporal <- timed(stages, "temporal")(
+      temporal <- graphStage("temporal", Vector.empty[MetricRecord])(
         if !ops(TEMPORAL_COMPARISON) then Right(Vector.empty)
         else
           val who = if ids.nonEmpty then ids.take(4) else ranked.take(3).map(_.metrics.researcherId)
           seq(who.map(metrics.temporal)).map(_.flatten)
       )
-      coauthors <- timed(stages, "coauthors")(
+      coauthors <- graphStage("coauthors", Vector.empty[EvidenceItem])(
         if !ops(DIRECT_COAUTHORS) then Right(Vector.empty)
         else
           val pairCheck =
@@ -285,12 +301,12 @@ final class EvidencePipeline(
             lists <- seq(ids.take(2).map(paths.directCoauthors(_, window, DirectLimit(cfg), graph)))
           yield p ++ lists.flatten
       )
-      pathEv <- timed(stages, "paths")(
+      pathEv <- graphStage("paths", Vector.empty[EvidenceItem])(
         if ops(SHORTEST_PATH) && ids.size >= 2 then
           paths.shortestPath(ids(0), ids(1), window, plan.maxPathDepth, graph)
         else Right(Vector.empty)
       )
-      views <- timed(stages, "communities")(
+      views <- graphStage("communities", Vector.empty[CommunityView])(
         if !(ops(COMMUNITY_COMPARISON) || ops(BRIDGE_RANKING)) then Right(Vector.empty)
         else
           val who = (named ++ bridge.toVector.flatMap(_._1) ++ primary.toVector.flatMap(_._1))
@@ -314,19 +330,25 @@ final class EvidencePipeline(
             .filter(_.nonEmpty)
             .take(1)
         )
-      pubs <- timed(stages, "publications")(
+      pubs <- graphStage("publications", Vector.empty[EvidenceItem])(
         if works.isEmpty then Right(Vector.empty)
         else metrics.publications(works, graph)
       )
-      sem = timed(stages, "semantic")(
-        semantic.context(
-          plan,
-          window,
-          if ids.nonEmpty then ids else ranked.take(4).map(_.metrics.researcherId),
-          (named ++ ranked).flatMap(_.metrics.communityId).distinct,
-          topicIds
-        )
-      )
+      sem =
+        if vectorOn then
+          timed(stages, "semantic")(
+            semantic.context(
+              plan,
+              window,
+              if ids.nonEmpty then ids else ranked.take(4).map(_.metrics.researcherId),
+              (named ++ ranked).flatMap(_.metrics.communityId).distinct,
+              topicIds
+            )
+          )
+        else
+          // GRAPH_ONLY: no query embedding and no vector query.
+          stages += StageTiming("semantic", 0, "skipped")
+          Right(SemanticContextAgent.Empty)
       semItems = sem.toOption.toVector.flatMap(_.context.items.map(_.toEvidence))
       deterministic = primary.toVector.map(_._2) ++ bridge.toVector.map(_._2) ++ named.map(
         _.evidence
@@ -338,13 +360,16 @@ final class EvidencePipeline(
       )
     yield
       val (b, buildNotes) = built
+      // VECTOR_ONLY reads no metrics row, so a missing row says nothing about the window.
       val missingNamed = ids
+        .filter(_ => graphOn)
         .filterNot(i => named.exists(_.metrics.researcherId == i))
         .map(i =>
           s"$i has no metrics row in window ${window.label} (no publication in that window)"
         )
       val notes =
-        windowNote.toVector ++ filterNotes ++ missingNamed ++ views.flatMap(_.notes).distinct ++
+        windowNote.toVector ++ ModeNotes.get(mode).toVector ++ filterNotes ++ missingNamed ++
+          views.flatMap(_.notes).distinct ++
           // C19: a fixed note; the vector store or embedder text never reaches notes, the model
           // prompt or the answer (the audit's "semantic" stage timing records "failed").
           sem.left.toOption.map(_ => SemanticUnavailableNote).toVector ++
@@ -354,7 +379,11 @@ final class EvidencePipeline(
       val structural =
         plan.operations.exists(o => !Set(SEMANTIC_EXPLANATION, TOPIC_FILTER, INSTITUTION_FILTER)(o))
       val abstain =
-        if b.deterministic.isEmpty && (structural || ids.nonEmpty) then
+        if !graphOn then
+          // Vector similarity never supplies a graph value; descriptive plans go on to synthesis,
+          // which can only draft descriptive (never VERIFIED) claims from the semantic partition.
+          Option.when(structural)(VectorOnlyAbstention)
+        else if b.deterministic.isEmpty && (structural || ids.nonEmpty) then
           Some(
             "no deterministic graph or metric evidence was found for the question in window " + window.label
           )
@@ -432,7 +461,7 @@ final class EvidencePipeline(
                   .get("properties")
                   .flatMap(_.objOpt)
                   .flatMap(_.get("year"))
-                  .flatMap(_.strOpt)
+                  .flatMap(scalarText) // a number from Neptune, a string locally (T5b)
                   .flatMap(_.toIntOption)
                   .exists(w.contains) =>
               wk
@@ -464,6 +493,22 @@ final class EvidencePipeline(
         case (a, b)             => a.orElse(b)
       (set.map(desc -> _), notes.result(), t.toVector.flatMap(_._2))
 
+  /** VECTOR_ONLY's topic targets: Topic entities matched by name in the in-memory directory only
+    * (no graph query), so the topic-summary index can still be targeted; no candidate set.
+    */
+  private def directoryTopics(
+      plan: QueryPlan
+  ): Either[WorkflowError, (Option[(String, Set[String])], Vector[String], Vector[String])] =
+    if !plan.operations.contains(QueryOperation.TOPIC_FILTER) then
+      Right((None, Vector.empty, Vector.empty))
+    else
+      seq(plan.topics.map { p =>
+        stores.directory
+          .entities(GraphLabels.Topic, p, MaxFilterEntities)
+          .left
+          .map(e => WorkflowError.Downstream("filters", e))
+      }).map(found => (None, Vector.empty, found.flatten.map(_.entityId).distinct))
+
   private def identityReason(rs: Vector[Resolution]): String =
     rs.map { r =>
       r.status match
@@ -480,6 +525,18 @@ object EvidencePipeline:
   /** The only note a failed semantic retrieval leaves (C19): no downstream error text. */
   val SemanticUnavailableNote =
     "semantic context unavailable: the vector index or embedding query failed, so the answer uses no descriptive context"
+
+  /** The fixed note of each non-default retrieval mode (FUSED has none, so its output is
+    * unchanged).
+    */
+  val ModeNotes: Map[RetrievalMode, String] = Map(
+    RetrievalMode.GRAPH_ONLY ->
+      "retrieval mode GRAPH_ONLY: no semantic context was retrieved (no query embedding, no vector query)",
+    RetrievalMode.VECTOR_ONLY ->
+      "retrieval mode VECTOR_ONLY: no metric or graph evidence was read (identity resolution only); vector similarity supplies no count, edge, path, component, community or bridge value"
+  )
+  val VectorOnlyAbstention =
+    "retrieval mode VECTOR_ONLY cannot answer this question: counts, edges, paths, components, communities and bridge values come only from the graph and metric stores, which this mode does not read"
   val ComponentNote =
     "component values are per researcher (componentId, componentSize in each metrics row); the Spark component table is not in any store the runtime reads, so no component list or largest-component record is available"
   val MaxCommunityViews = 5

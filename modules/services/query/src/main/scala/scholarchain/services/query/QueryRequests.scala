@@ -11,7 +11,10 @@ enum QueryMode(val wire: String):
 
 /** A validated `POST /v1/query` body, mapped onto the rag workflow's input. */
 final case class ParsedQuery(mode: QueryMode, request: AnalysisRequest):
-  /** What an Idempotency-Key is bound to: the same key with another request is a conflict. */
+  /** What an Idempotency-Key is bound to: the same key with another request is a conflict. upickle
+    * omits fields that hold their default, so an absent and an explicit `"fused"` retrieval mode
+    * are the same request, and any other mode is a different one.
+    */
   def fingerprint: String =
     Hashes.sha256Hex(s"${mode.wire}|${upickle.default.write(request)}")
 
@@ -28,7 +31,9 @@ object Hashes:
   * `unsupported_constraint`.
   *
   * Body: `{"question": str, "mode": "sync"|"async", "constraints": {yearFrom, yearTo, topics,
-  * institutions, venues, researchers, researcherIds}, "options": {limit, maxPathDepth}}`.
+  * institutions, venues, researchers, researcherIds}, "options": {limit, maxPathDepth,
+  * retrievalMode}}`. `retrievalMode` is `"fused"` (default), `"graph-only"` or `"vector-only"`; any
+  * other value, of any type, is 422.
   */
 object QueryRequestParser:
   val MaxQuestionChars = 1000
@@ -39,7 +44,12 @@ object QueryRequestParser:
   private val Top = Set("question", "mode", "constraints", "options")
   private val ConstraintKeys =
     Set("yearFrom", "yearTo", "topics", "institutions", "venues", "researchers", "researcherIds")
-  private val OptionKeys = Set("limit", "maxPathDepth")
+  private val OptionKeys = Set("limit", "maxPathDepth", "retrievalMode")
+  private val RetrievalModes = Map(
+    "fused" -> RetrievalMode.FUSED,
+    "graph-only" -> RetrievalMode.GRAPH_ONLY,
+    "vector-only" -> RetrievalMode.VECTOR_ONLY
+  )
 
   def parse(body: ujson.Value): Either[ApiError, ParsedQuery] =
     for
@@ -139,6 +149,23 @@ object QueryRequestParser:
           _ <- unknown(p, OptionKeys, "options", ApiError.unsupported)
           limit <- int(p, "limit", "options", 1, 20)
           depth <- int(p, "maxPathDepth", "options", 1, 6)
+          retrieval <- retrievalMode(p)
         yield
           val d = RetrievalOptions()
-          d.copy(limit = limit.getOrElse(d.limit), maxPathDepth = depth.getOrElse(d.maxPathDepth))
+          d.copy(
+            limit = limit.getOrElse(d.limit),
+            maxPathDepth = depth.getOrElse(d.maxPathDepth),
+            mode = retrieval.getOrElse(d.mode)
+          )
+
+  private def retrievalMode(o: ujson.Obj): Either[ApiError, Option[RetrievalMode]] =
+    o.value.get("retrievalMode") match
+      case None                                             => Right(None)
+      case Some(ujson.Str(s)) if RetrievalModes.contains(s) => Right(RetrievalModes.get(s))
+      case Some(_)                                          =>
+        Left(
+          ApiError.unsupported(
+            "options.retrievalMode must be \"fused\", \"graph-only\" or \"vector-only\"",
+            "options.retrievalMode"
+          )
+        )

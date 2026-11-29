@@ -622,7 +622,8 @@ final class CollaborationMetricsAgent(
         .map(_.headOption.map { row =>
           val props =
             row.value.get("properties").flatMap(_.objOpt).map(_.toMap).getOrElse(Map.empty)
-          def p(k: String) = props.get(k).flatMap(_.strOpt).getOrElse("")
+          // Neptune returns `year` (Int) as a number; a string read left it empty (T5b).
+          def p(k: String) = props.get(k).flatMap(scalarText).getOrElse("")
           ctx.evidence(
             EvidenceType.PUBLICATION,
             s"work|$w",
@@ -1060,3 +1061,22 @@ final class SemanticContextAgent(retriever: SemanticContextRetriever):
 
 object SemanticContextAgent:
   val Version = "semantic-agent-v1"
+
+  /** No retrieval (no targets, or GRAPH_ONLY). */
+  val Empty: SemanticRetrieval =
+    SemanticRetrieval(
+      SemanticContext(SemanticContext.Version, SemanticContext.Trust, "", Vector.empty),
+      Vector.empty
+    )
+
+/** A scalar graph property as text. Neptune's openCypher returns the export's Int, Long, Double and
+  * Bool columns (`NeptuneSchema`, for example Work `year:Int`) as JSON numbers and booleans, while
+  * the local [[TemplateGraph]] returns strings; both read the same. A whole number has no decimal
+  * point ("2019").
+  */
+private[rag] def scalarText(v: ujson.Value): Option[String] = v match
+  case ujson.Str(s)                                    => Some(s)
+  case ujson.Num(d) if d.isWhole && math.abs(d) < 1e15 => Some(d.toLong.toString)
+  case ujson.Num(d)                                    => Some(MetricValues.plain(d))
+  case ujson.Bool(b)                                   => Some(b.toString)
+  case _                                               => None
