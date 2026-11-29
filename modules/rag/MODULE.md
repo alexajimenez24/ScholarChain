@@ -421,6 +421,20 @@ Sources, in `docs/agent-runs/phase-11/`: `repair-01-rag-engineer.md`,
   there until the cloud wiring passes `communities`.
   No cross-stage test runs real Spark communities output through storage into rag.
 
+### Phase 15 changes
+
+Sources: `docs/agent-runs/phase-15/` (Part 1, task T5b; code in `Plan.scala`,
+`Evidence.scala`, `Agents.scala`; tests `RetrievalModeSuite` and `SmokeAnswerSuite`).
+- Retrieval mode: `RetrievalMode` (`FUSED` default, `GRAPH_ONLY`, `VECTOR_ONLY`) in
+  `Plan.scala`; `RetrievalOptions.mode` carries it.
+- `EvidenceStageResult.retrievalMode` records the mode a run used.
+- `EvidencePipeline.ModeNotes` gives the note for a non-fused mode, and
+  `EvidencePipeline.VectorOnlyAbstention` is the vector-only abstention text.
+- `SemanticContextAgent.Empty` is the empty semantic context value.
+- Smoke-answer fixes: quoted coauthor names and the numeric Neptune year.
+- Not done: the retrieval modes were not run against a deployed service.
+- Not done: the Phase 15 sc2 smoke answer is not yet evidenced.
+
 ## Done
 
 - R1 (step 01): templates, chunk policy and embedding version rule; 33 tests.

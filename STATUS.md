@@ -5,7 +5,184 @@ resume. -->
 
 ## Where things stand
 
-### Resume here: Phase 13, not committed, not applied, awaiting the human
+### Current: Phase 14 closed as a PARTIAL DEPLOYMENT; Part 1 COMPLETE, uncommitted
+Sources: `docs/agent-runs/phase-14/agent-report.md`, `docs/agent-runs/phase-15/prompt.md`.
+Harness: claude-code. This edit ran on claude-haiku-5-5 (low step-down, work order).
+Git at T0: HEAD 665a705; `docs/agent-runs/phase-15/` is untracked; nothing is committed.
+No agent has made an AWS call in Phase 15.
+
+Phase 14 outcome (gate NOT met; closed by the human on 2026-11-28, in chat):
+- Deployed HEAD was 69daf65; no service was healthy.
+- Observed: 3 services at desired 1, running 0, deployments failed.
+- Observed: query-service logged `Unable to access jarfile /opt/scholarchain/app.jar`.
+- Not verified: the cause is directory mode 0644 (carried as C-jar).
+- Smoke test not run; observability never planned or applied, so no alarm state was read.
+- Neptune 25k load COMPLETED with 8149564 records (human-reported).
+- Execution failed before load-dynamo, so DynamoDB metrics were not loaded.
+- `--finish` scaled services to 0; NAT gateway, Elastic IP, 2 interface endpoints and
+  Neptune Serverless were still billing at the last reading, not re-read since.
+- Estimate about $0.231 to $0.472 per hour, basis not rechecked. LLM_ENABLED=false.
+- Carried items C1 to C13: `docs/agent-runs/phase-14/agent-report.md`
+  ("Carried to Phase 15").
+
+Phase 15 plan (`docs/agent-runs/phase-15/prompt.md`, addendum):
+- Part 1 runs offline and unattended tonight: no AWS calls, no applies, no commit.
+- Part 2 deploys to account "sc2" (same organization, environment `dev`) with the human.
+- Part 2 then covers the Phase 14 gate items, manifests, runs, temp teardown and report.
+- Why sc2: Bedrock returns NOT_AUTHORIZED in account "temp" (human-reported).
+- sc2 answers Haiku 4.5 and Titan Text Embeddings V2 (human-verified, read-only).
+- sc2 EC2 On-Demand vCPU quota is 16; an increase to 32 was requested.
+- "temp" stays up as the fallback until sc2 gives its first evidence-backed answer.
+- Budget: $25 for the whole project across both accounts.
+- temp spent about $7 (addendum); the gate's BUDGET-REMAINING-USD 19.00 implies about $6.
+- The two human figures are not reconciled here.
+- sc2 budget limit $18; deny the deployment role at $14; Phase 15 sc2 spend cap $10.
+- Go/no-go: 15:00 on 2026-11-29 (timezone not stated).
+- No evidence-backed sc2 answer by then means stop and report.
+- Profiles: `sc2-admin` exists; `sc2-deploy` and `sc2-tf` follow the sc2 foundation apply.
+- `default`, `scholarchain-deploy` and `scholarchain-tf` stay on temp.
+
+Part 1 task list (one owner each; a task is done only when its check passes):
+- T0 STATUS outcome and plan. Owner: documentation-engineer. Done: this section.
+  Check: line length, em-dash and account-ID scan. Status: DONE.
+- T1 Migration prep. Owner: infra-engineer. Done: sc2 backend set; temp bucket recorded in
+  `infra/README.md` ("Account history"); account-specific strings fixed or reported; sc2
+  budget values set; temp teardown written (worktree at the Phase 14 close commit, which
+  T1 must confirm; what `scripts/cleanup.sh` lists and deletes; dry-run or not).
+  Check: `scripts/check.sh` offline gates. Status: DONE.
+  T1 results (from the infra-engineer report in the work order; not re-run here):
+  - Backend set to bucket scholarchain-tfstate-ae6f1d69 (sc2).
+  - sc2 budget limit $18; absolute alerts at $3.5, $7, $10 and $14; deny at $14.
+  - Foundation `terraform test`: 6 passed (agent-observed).
+  - Temp teardown worktree at 665a705, documented in `infra/README.md`
+    under "Temp teardown".
+  - Open for the human before the foundation apply: run
+    `aws iam get-role --role-name AWSServiceRoleForEMRCleanup` as sc2-admin;
+    if the role exists, set create_emr_service_linked_role to false.
+  - Open for the human: check sc2 month-to-date spend.
+- T2 C-jar. Owners: build-engineer (`docker/**`), infra-engineer (`scripts/**`).
+  Done: mode 0755 on `/opt/scholarchain`; a package-time check runs each image as uid
+  10001, reads the jar and fails the package step on error.
+  Check: local image build; the check must fail on a bad image.
+  Status: DONE. Observed: the 3 old images had `/opt/scholarchain` at 0644, so the
+  C-jar hypothesis is confirmed. Fix in `docker/services/Dockerfile`. `sbt check`
+  1172 passed, 0 failed, 1 ignored. `scripts/package.sh` checks each image as uid
+  10001: 3 new pass, 3 old fail.
+- T3 C-post-load. Owner: infra-engineer finds the failing state; the failing file's owner
+  fixes it. Done: state found in `target/pipeline-evidence/run-20261128t195548z-bc4d671/`
+  and fixed. Check (proposed, not in the work order): the fix's offline test.
+  Status: DONE, with a caveat. LoadDynamo failed because EMR idle auto-termination
+  (1800 s) shut the cluster down (observed in history). That the local loader JVM does
+  not reset the idle clock is inferred, not observed. Fix: idle heartbeat in
+  `scripts/emr/scholarchain-step.sh`; offline tests 9 of 9. NOT verified on a live node.
+  Part 2 check: step logs for "idle heartbeat: touching".
+- T4 C-neptune. Owner: infra-engineer, with owners of any code bound. Done: max 16 NCU,
+  min 1; loader wait, EMR step bound and state machine timeouts consistent for 100k.
+  Check (proposed): terraform fmt and validate, offline gates. Status: DONE (offline,
+  agent-observed; not re-run here). Values: Neptune 1 to 16 NCU; loader wait 10800 s;
+  neptune-load state 12600 s; other steps 7200 s; execution 25200 s.
+  Tests: terraform test data 5/5, compute 5/5, observability 1/1; step test 10/10.
+  OPEN HUMAN DECISION: one 100k run worst case about $14.77 (Phase 12 prices, not
+  rechecked) against the $10 Phase 15 sc2 cap and the $14 deny; expected about $4.5
+  with linear speed-up (unmeasured).
+- T5 Experiment manifests A, B, C, D, E+G, F; runners; collectors; analysis script.
+  Owner: experiment-engineer. Done: all exist in the experiment territory.
+  Check (proposed): offline validation, no AWS call. Status: DONE (offline,
+  agent-observed; not re-run here).
+  Facts: manifests A to G, runners, collectors and analysis script under `experiments/`;
+  22 of 22 offline tests on synthetic fixtures; cost bounds 7.30 + 2.70 deployment
+  = 10.00. Limitation: embedding worker autoscaling is CPU only, not SQS backlog
+  (human may be asked). Provenance: one usage-limit cut-off at 02:xx during T5;
+  resumed at 02:51.
+- T5b Retrieval mode, smoke answer, query-service memory. Owner: rag-engineer.
+  Done and check: not given in the work order; the orchestrator sets them before
+  the task runs. Status: DONE (agent-observed, not re-run here).
+  Facts: `sbt check` after rag changes 1185 passed, 0 failed, 1 ignored.
+  Smoke-question causes fixed: quoted names; numeric Neptune year.
+  Query-service memory, measured only on a 4x emulation of 25k: 1280m heap fails,
+  1536m passes; recommended 3072 MiB.
+  The 100k figure is not measured directly.
+- T5c Service exposes the retrieval mode; experiment-engineer uses it. Owners:
+  service-engineer, then experiment-engineer. Done and check: not given in the work
+  order. Status: DONE (agent-observed, not re-run here).
+  Facts: `POST /v1/query` takes `options.retrievalMode` with fused, graph-only or
+  vector-only; default fused, tested unchanged on 6 questions.
+  `queryService/test` 43 passed, 0 failed; the full `sbt check` is still owed (T7).
+  Experiments: 23 of 23 offline tests pass, on synthetic fixtures (was 22 of 22 at T5).
+  Manifest bounds (USD): A 0.70, B 4.75, C 0.20, D 0.45, E 0, F 0.05, G 1.15;
+  sum 7.30, plus 2.70 deployment = 10.00, with no margin.
+- T5d: NOT IN THE TASK LIST. The work order asks to mark it done, but this section
+  has no T5d and no owner, check or status for it. Not marked; the human or the
+  orchestrator must say what T5d was.
+- T6 C-dup; `LLM_ENABLED=true` with the Titan V2 path; C-iam and the dependent-actions
+  sweep. Owner: infra-engineer, after T5 so the sweep covers the experiment API calls.
+  Done: each added action listed with its source. Check (proposed): offline gates.
+  Also sets the query-service memory to 3072 MiB (from T5b).
+  Status: DONE (agent-observed offline; not re-run here).
+  Facts: pipeline start refuses a RUNNING execution; `llm_enabled` is true; the Titan
+  Text Embeddings V2 256-dim path is already consistent; query-service 3072 MiB.
+  IAM sweep listed in `infra/README.md` under "Phase 15 permissions sweep".
+  Deploy and smoke test fail on a denied list-tasks call (agent-observed offline).
+- T7 One code-reviewer pass on the Part 1 diff; at most one repair round for CRITICAL or
+  MAJOR findings; a final `sbt check`. Owners: code-reviewer, repair owners.
+  Check: `sbt check` exit 0. Status: DONE, with carried findings.
+  Facts: review 1 (`docs/agent-runs/phase-15/review-report-part1.md`): 1 MAJOR, fixed
+  (the deploy.sh digest query with 2 or more tasks; aws-guards 23 of 23 after the fix).
+  5 MINOR carried. The repair was not re-reviewed.
+  Final `sbt check`: run 1 FAILED (one GraphAlgorithmsSuite bridge-measure test hit its
+  30 s timeout; spark code unchanged; cause not recorded here). Run 2 (retry 1) PASSED
+  at 08:45, 1 ignored.
+- T8 Final STATUS update and Part 2 runbook. Owner: documentation-engineer (STATUS); the
+  runbook is assembled by the orchestrator (assumed; not in the work order).
+  Check: replay of documented commands; link check. Status: DONE for the note edits
+  (link and line-length checks in this task; no sbt, no AWS). The runbook replay is
+  the human's, in Part 2.
+
+State: Phase 15 Part 1 COMPLETE; nothing committed (HEAD 665a705).
+Tasks done: T0, T1, T2, T3 (T3 fix not verified on a live node), T4, T5 (offline only),
+T5b, T5c, T6 and T7 (agent-observed, not re-run here), T8 (this note).
+Half done: none recorded here.
+Next: the human's pre-commit checks and the Part 1 commit; then Part 2 by
+`docs/agent-runs/phase-15/part-2-runbook.md`.
+Part 2 rule: STATUS.md must NOT be edited between the commit and the end of the last
+run; a dirty tree makes the deploy, run and pipeline scripts refuse.
+Until then, notes go under `docs/agent-runs/phase-15/`.
+Open BLOCKED-ON: none.
+Open for the human (from T1): the EMR service-linked role check and the sc2 spend.
+Open for the human (from T4): the 100k run cost decision (see T4 above).
+Open for the human (from T5b and T5c): no margin in the $10 sc2 cap; the 100k memory
+figure is an extrapolation; T5d is unnamed.
+Open for the human (Part 1 close): 16 NCU worst case about $14.77 against the $10 cap;
+the EMR cleanup role check before the commit; the 15:00 go/no-go is at risk
+(`part-2-runbook.md` section 7).
+Limitations carried into Part 2:
+- The embedding worker scales on CPU only, not on SQS backlog.
+- The EMR heartbeat is unverified live.
+- The budget deny does not cover runtime Bedrock spend.
+- The manifest bounds sum to exactly $10.00, with no margin.
+- The query-service memory is sized from a 4x emulation of 25k, not measured at 100k.
+- The retrieval modes were not run against a deployed service.
+- Phase 14 carried items C1 to C13 that T1 to T8 do not name stay open.
+Uncommitted at the T0 checkpoint (`git status --short`, HEAD 665a705; nothing committed;
+re-run `git status --short` for the current list):
+- Modified: `STATUS.md`, `docker/services/Dockerfile`, `infra/README.md`,
+  `infra/backend/dev.s3.tfbackend`, `infra/environments/dev/*.json` (4 files),
+  `infra/modules/budget-guard/main.tf`, `infra/modules/neptune-serverless/main.tf`,
+  `infra/stacks/{compute,data,foundation,observability}/*.tf` (8 files),
+  `modules/rag/src/main/scala/scholarchain/rag/{Agents,Evidence,Plan}.scala`,
+  `modules/services/query/src/main/scala/scholarchain/services/query/QueryRequests.scala`,
+  `scripts/check.sh`, `scripts/package.sh`, `scripts/emr/scholarchain-step.sh`,
+  `scripts/emr/test-scholarchain-step.sh`, and
+  `tests/module-unit/services/query/QueryServiceSuite.scala`.
+- Untracked: `docs/agent-runs/phase-15/`, `experiments/` (README, `aws-api-calls.md`,
+  `lib/`, `analysis/`, and folders `a-` to `g-` in the experiment set),
+  `infra/stacks/{compute,data,observability}/tests/`,
+  `infra/stacks/foundation/tests/budget_guard.tftest.hcl`, `scripts/lib/image_check.sh`,
+  `scripts/lib/test-image-check.sh`, and `tests/module-unit/rag/` (3 new Scala files:
+  `RetrievalModeSuite.scala`, `ServingLoadProbe.scala`, `SmokeAnswerSuite.scala`).
+Harness: claude-code. Part 1 stops at its end or at a BLOCKED-ON.
+
+### Previous resume point (no longer current): Phase 13
 Sources: `docs/agent-runs/phase-13/`, read `run-log.md` section "Final round for the
 scripts" first, then `review-report-04.md`.
 - Next step: the human's decision on the open items below. No agent step is queued,

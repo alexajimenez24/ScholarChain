@@ -50,6 +50,9 @@ Summary by project:
 - Every service: `GET /healthz`, `GET /readyz`; `/metrics` is not served (EMF on stdout).
 - Auth: Cognito JWT verified in every service; scopes `scholarchain/query.run`,
   `scholarchain/graph.read`, `scholarchain/evidence.read`.
+- Phase 15 (not deployed): `POST /v1/query` takes optional `options.retrievalMode`,
+  `"fused"` (default), `"graph-only"` or `"vector-only"`; any other value is 422
+  `unsupported_constraint`. Details are in [docs/api.md](../../docs/api.md).
 
 ## Done
 

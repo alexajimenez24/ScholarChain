@@ -63,7 +63,8 @@ Request body, built by `QFx.body` in `QueryServiceSuite`:
 Async form (`asyncBody`): add `"mode": "async"`.
 Optional fields, as validated by the suite: `mode` (`sync` or `async`),
 `constraints` (`yearFrom`, `yearTo`, `topics`, `institutions`, `venues`, `researchers`,
-`researcherIds`) and `options` (`limit` 1 to 20, `maxPathDepth` 1 to 6).
+`researcherIds`) and `options` (`limit` 1 to 20, `maxPathDepth` 1 to 6,
+`retrievalMode`).
 `question` is 1 to 1000 characters.
 Unknown top-level fields are 400; unknown constraint or option keys are 422.
 
@@ -95,6 +96,12 @@ Also 422: `yearFrom` 2020 with `yearTo` 2016, `yearFrom` 1200, 11 topics, `limit
 `"yearFrom": "2015"` (a string) is 400.
 A workflow that answers `Unsupported` is also 422 (`unsupported_constraint`, asserted).
 `BudgetExceeded` mapping to 422 is a code fact, not asserted by a test.
+
+Retrieval mode (`options.retrievalMode`, Phase 15, code and tests only, not deployed):
+`"fused"` (default), `"graph-only"` or `"vector-only"`.
+Any other value, including a non-string, is 422 with `code` `unsupported_constraint`
+and `details.field` `options.retrievalMode`.
+Source: `QueryRequests.scala`; the status mapping is in `ApiError.scala`.
 
 ### Idempotency
 
