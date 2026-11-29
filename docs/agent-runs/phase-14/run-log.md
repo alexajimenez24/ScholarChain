@@ -239,6 +239,126 @@ deployment role to apply it: the human plans as admin and applies as scholarchai
 admin as the work order said. The role's saved-plan apply of foundation is unverified
 live. Deviation to record: foundation planned with admin. Next: human commit.
 
+Step 20: the human committed round 4 (HEAD bc4d6715ed213e57c85ceef9a86a52f66310a2b1, equals
+APPROVED-COMMIT; the 2 infra files outside this directory). Foundation plan, admin
+(`plan-foundation-4.txt`): add=1 change=1 destroy=0 replace=0 admin-changes=0, the two
+expected addresses, SHA-256
+41532a59a3bec24792566399a8b6746adf2e8a41fb188e243ff028de13bed9b5, dirty=false. The human
+reported the foundation apply as exit 0. MISMATCH: `deploy-foundation-3.txt` ends FAILED
+step=plan-check, because that SHA is not an APPROVED-PLAN-SHA256; the last such line in
+the gate file is still the unfilled placeholder. The gate file's modification time
+(13:35:14 local) is older than that output (13:35:22), so it was not changed afterwards.
+No successful foundation apply is on record. DEVIATION (to carry): foundation planned with
+admin. Bedrock (human-reported): agreement AVAILABLE, NOT_AUTHORIZED, unchanged, so
+LLM_ENABLED=false. Task: deploy-engineer reads the Neptune group's egress rules live
+(read-only) and plans compute, then stops at READY-FOR-APPROVAL.
+
+Step 20 results: deploy-engineer (opus high) COMPLETE (`step-20-deploy-engineer-report.md`,
+`plan-compute-4.txt`). Foundation NOT APPLIED (live, deployment role): the Neptune group
+has 4 ingress and 0 egress rules; SSM foundation deploy/revision is still 6493ab9. The
+saved foundation plan (41532a59…) is intact. Compute READY-FOR-APPROVAL, plan
+5091c62cb0971adefe674c4047c79df429b8b60909feb413b8ef05f60f73a3d1: 0 add, 1 change (SSM
+compute deploy/revision 48e171a -> bc4d671); stays valid after the foundation apply
+(verified from code, not by re-plan). The pipeline script checks only the compute
+revision, so foundation must be applied before the rerun. Orchestrator check: both saved
+plan file hashes and the compute plan text lines match. The owner tag in
+`plan-foundation-4.txt` is covered by the earlier decision above (the owner tag value
+stays in the evidence). Waiting on the human (no polling).
+
+Step 21: the human applied foundation (`deploy-foundation-4.txt`: 1 added, 1 changed, 0
+destroyed; revision OK) and compute (`deploy-compute-4.txt`: 0 added, 1 changed; revision
+OK), both at bc4d671 (seen by the orchestrator), and ran the pipeline:
+run-20261128t195548z-bc4d671, execution FAILED (`pipeline-finish-4.txt`). Human-reported:
+hadoop, ER and spark COMPLETED; neptune-load COMPLETED, "load LOAD_COMPLETED
+records=8149564 duplicates=0" (the S3 egress fix worked); the execution then failed
+(ScholarChain.PipelineFailed) before load-dynamo was added to EMR; the cluster
+terminated, none active; the 25k load took about 57 minutes pinned at 2.5 NCU.
+SERVING-MANIFEST s3://scholarchain-dev-graph-eba597a055d07f12cc4abf7208/runs/run-20261128t195548z-bc4d671/spark/run-manifests/run-8e24fa699faa456f.json
+HUMAN DECISION: (1) read-only, no AWS calls: from the archived execution history, find the
+exact failing state and error and the smallest fix; no code change, the fix goes to Phase
+15; (2) from code: can the smoke query return an evidence-backed answer with Neptune
+loaded and DynamoDB metrics empty, or does it abstain; (3) then plan app with this
+SERVING-MANIFEST and LLM_ENABLED=false, stop at READY-FOR-APPROVAL. No more pipeline runs
+in Phase 14. CARRY TO PHASE 15: the fix from (1); Neptune max NCU sized for 100k; the
+loader wait bound; the deployment role cannot plan foundation; duplicate starts are not
+blocked; the round 3 and round 4 review minors.
+Tasks: 21a infra-engineer (1), 21b rag-engineer (2), both read-only and in parallel; then
+21c deploy-engineer (3).
+
+Step 21 results.
+21a infra-engineer (opus high) COMPLETE (`step-21a-infra-engineer-report.md`). From the
+history: EMR's auto-termination policy ("after 1800 idle seconds") terminated the cluster;
+AddStep for load-dynamo failed because the cluster was shutting down. The neptune-load step
+took 48m04s (the human-reported 57 minutes differs; loader-only time is not in the
+history). Inferred, not verified: the local non-YARN loader does not reset the idle clock.
+PHASE 15 fix: an isbusy heartbeat in `scripts/emr/scholarchain-step.sh` with an offline
+test; 100k bound items P15-1 to P15-8 in that report.
+21b rag-engineer (opus high) COMPLETE (`step-21b-rag-engineer-report.md`). From code: the
+smoke query ABSTAINS, so smoke-test.sh is expected to fail at line 191; the quoted name
+stops the planner asking for coauthors (corrects step 07). An unquoted manual coauthors
+query would likely answer (not tested). PHASE 15: accept quoted names in the planner
+and/or run load-dynamo; inferred latent defect: Work year exported as Int, read as string.
+21c deploy-engineer (opus high) COMPLETE (`step-21c-deploy-engineer-report.md`,
+`plan-app-4.txt`). READY-FOR-APPROVAL, plan
+03d65c8daac467bf461b90b984454001a9255e4045ea7e1a0be5d92153c75df5: 48 add, 1 replace
+(tainted Cognito domain), 0 stateful destroy, no IAM change, LLM_ENABLED=false. deploy.sh
+runs no smoke test and no automatic rollback; rollback.sh would refuse (no earlier
+revision). Risk (inferred): query-service may run out of memory (about 185 MB of served
+input, heap about 768 MiB). Orchestrator check: HEAD, plan file hash and plan text lines
+match. Orchestrator correction to that report: `park_services` is an app variable, but
+plan.sh has no option for it and `infra/environments/dev/app.json` sets it false, so there
+is still no way to remove NAT and EIP without a commit, short of cleanup.sh. Waiting on
+the human (no polling). Still owed after the app apply: smoke test and query task memory,
+observability and alarm check, release record, deployment report, archive, review, docs.
+
+## Repair round 5 (human decision, the LAST permissions round)
+
+Human-reported and confirmed in `deploy-app-4.txt`: the app apply of 03d65c8d failed
+(exit 1) at `aws_service_discovery_private_dns_namespace.this`: operation FAIL,
+ACCESS_DENIED `route53:CreateHostedZone` for the deployment role. Created before the
+failure: the Cognito client, 3 task definitions, the JWT authorizer, and the Cognito
+domain (replaced). Human-reported: no namespace or hosted zone was created. The log shows
+the three images pushed before the apply.
+
+Correction: the step 21c report said deployment-iam grants CreateHostedZone scoped to the
+project VPC. It judged the Terraform text only; the live call was denied.
+
+HUMAN DECISION: repair round 5, time-boxed to 40 minutes of agent work. For every
+create, update and delete API of the remaining app resources and the observability stack,
+check the Service Authorization Reference "Dependent actions" column and the Cloud Map
+API permissions reference; add every missing action in one change, as tightly scoped as
+AWS allows, including delete-side actions for cleanup.sh; list each with its doc source.
+Then `sbt check`, terraform tests, a code-reviewer pass on this diff only, and the commit
+command. After the commit: the human plans foundation as admin and applies it as
+`scholarchain-tf`; then the app is planned (compute is skipped in Phase 14) and stops at
+READY-FOR-APPROVAL. Time box started 2026-11-29T03:51Z (infra-engineer deadline 04:21Z,
+the rest for code-reviewer).
+
+Round 5 results (agent work ended about 04:23Z, inside the time box):
+- 22a infra-engineer (opus high), `step-22a-infra-engineer-report.md`. The old grant was
+  live with the right VPC (agent-verified); the `Null route53:VPCs = false` check is the
+  inferred blocker (CloudTrail read denied, not worked around). Removed it for
+  CreateHostedZone only; added route53 Get/Update/DeleteHealthCheck and
+  servicediscovery:UpdatePrivateDnsNamespace. check.sh 8/8 (includes sbt check, 0 failed,
+  1 ignored); no separate second `sbt check` run. Foundation tests 2 passed. Not every
+  earlier grant was re-derived (the report lists which).
+- code-reviewer (fresh, sonnet), `review-repair-5.md`: CHANGES REQUIRED, no CRITICAL.
+  F1 MAJOR: the role can now create public hosted zones of any name; the budget deny
+  does not cover CreateHostedZone (human decision). F2 MAJOR: stale README and comment.
+  F3-F5 MINOR, not repaired.
+- F2 repaired by infra-engineer (documentation and comments only); fmt check and
+  foundation tests passed again. Not re-reviewed; check.sh was not rerun after it.
+  Orchestrator read the README diff and counted the non-comment changes in main.tf (50
+  diff lines, matching the reviewed policy change in kind; no earlier snapshot to
+  compare). Leak count on the files to commit (gate file excluded): no key or email
+  pattern; the only 12-digit matches are placeholders already in the test file.
+- (b) A foundation plan with the IAM change has admin-changes above 0, so deploy.sh
+  refuses it as `scholarchain-tf` (orchestrator read deploy.sh): the human applies it
+  with admin credentials, not as `scholarchain-tf` as the work order said.
+- (a) With compute left at bc4d671, app and observability plan and apply are not
+  blocked and `--finish` (scale to zero) does not check HEAD (agent-verified;
+  orchestrator read the branch's first part). Only a pipeline START would refuse.
+
 ## Partial app apply and repair authorization
 
 Human-reported: the app apply failed partway (`deploy.sh` exit 1, `deploy-app.txt`):

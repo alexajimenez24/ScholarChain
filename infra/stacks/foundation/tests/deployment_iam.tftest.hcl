@@ -117,6 +117,34 @@ run "deployment_policies" {
     error_message = "deploy-runtime must allow the target-tracking alarm actions on alarm:TargetTracking-service/<cluster>/*."
   }
 
+  # Repair round 5 (deploy-app-4.txt): Cloud Map's CreateHostedZone request did not meet a
+  # Null route53:VPCs = false check. The create keeps only the ForAllValues VPC check.
+  assert {
+    condition = anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.edge.json).Statement :
+      s.Effect == "Allow" && contains(flatten([try(s.Action, [])]), "route53:CreateHostedZone") &&
+      contains(flatten([try(s.Resource, [])]), "*") &&
+      try(s.Condition.Null, null) == null &&
+      try(s.Condition["ForAllValues:StringEquals"]["route53:VPCs"], null) == "VPCId=vpc-0123456789abcdef0,VPCRegion=us-east-2"
+    ])
+    error_message = "deploy-edge must allow route53:CreateHostedZone with only the ForAllValues project-VPC condition (no Null check)."
+  }
+
+  # Cloud Map DeregisterInstance and UpdateService read, update and delete health checks;
+  # CreateHealthCheck (billable, no resource type) is never granted.
+  assert {
+    condition = anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.edge.json).Statement :
+      s.Effect == "Allow" &&
+      length(setsubtract(toset(["route53:GetHealthCheck", "route53:UpdateHealthCheck", "route53:DeleteHealthCheck"]), toset(flatten([try(s.Action, [])])))) == 0 &&
+      flatten([try(s.Resource, [])]) == ["arn:aws:route53:::healthcheck/*"]
+      ]) && !strcontains(data.aws_iam_policy_document.edge.json, "route53:CreateHealthCheck") && anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.edge.json).Statement :
+      contains(flatten([try(s.Action, [])]), "servicediscovery:UpdatePrivateDnsNamespace")
+    ])
+    error_message = "deploy-edge must allow the Cloud Map health check reads and deletes on healthcheck/*, UpdatePrivateDnsNamespace, and never CreateHealthCheck."
+  }
+
   # The guards are unchanged by the repair: still six policies, and secret values denied.
   assert {
     condition     = length(aws_iam_policy.deployment) == 6 && strcontains(data.aws_iam_policy_document.guards.json, "secretsmanager:GetSecretValue")

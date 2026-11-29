@@ -872,6 +872,7 @@ data "aws_iam_policy_document" "edge" {
       "cognito-idp:UpdateUserPoolDomain",
       "servicediscovery:CreateService", "servicediscovery:DeleteService", "servicediscovery:GetService",
       "servicediscovery:UpdateService", "servicediscovery:DeleteNamespace", "servicediscovery:ListInstances",
+      "servicediscovery:UpdatePrivateDnsNamespace",
       # Phase 14 step 09: force_destroy on the Cloud Map services deregisters leftover instances.
       "servicediscovery:DeregisterInstance",
     ]
@@ -912,35 +913,59 @@ data "aws_iam_policy_document" "edge" {
     }
   }
 
-  # No route53 health check action: the Cloud Map API permissions reference lists
-  # route53:*HealthCheck for DeregisterInstance and UpdateService, which applies to a
-  # service with a Route 53 health check; these services use health_check_custom_config
-  # only, and a health check ARN carries no account, Region or tag key to scope it.
+  # Repair round 5: the Cloud Map API permissions reference lists route53:GetHealthCheck,
+  # UpdateHealthCheck and DeleteHealthCheck for DeregisterInstance and UpdateService
+  # (cloud-map-api-permissions-ref.html, read 2026-11-29). Scoped to the healthcheck
+  # resource type (no account, Region or tag key exists for it). CreateHealthCheck is
+  # not granted: these services use health_check_custom_config only, so Cloud Map never
+  # creates a Route 53 health check, and a new one would be a billable change.
+  statement {
+    sid       = "CloudMapHealthCheckCleanup"
+    effect    = "Allow"
+    actions   = ["route53:GetHealthCheck", "route53:UpdateHealthCheck", "route53:DeleteHealthCheck"]
+    resources = ["arn:${local.partition}:route53:::healthcheck/*"]
+  }
 
-  # Route 53 hosted zone and change ARNs carry no account, Region or tag condition key;
-  # zone membership is limited to the project VPC and record names to the namespace.
+  # Route 53 hosted zone and change ARNs carry no account, Region or tag condition key.
+  # Record names are limited to the namespace (NamespaceRecordsOnly) and VPC association
+  # to the project VPC. A create that names VPCs may name only the project VPC, but a
+  # create with no route53:VPCs key (a public hosted zone of any name) is allowed; no
+  # boundary, guard or budget deny covers CreateHostedZone.
   # route53:VPCs values are "VPCId=<id>,VPCRegion=<region>" (Route 53 Developer Guide,
   # "Specifying conditions", read 2026-11-26). CreateHostedZone has no resource type.
-  dynamic "statement" {
-    for_each = {
-      CreatePrivateZoneInProjectVpc = { actions = ["route53:CreateHostedZone"], resources = ["*"] }
-      AssociateOnlyProjectVpc       = { actions = ["route53:AssociateVPCWithHostedZone", "route53:DisassociateVPCFromHostedZone"], resources = ["arn:${local.partition}:route53:::hostedzone/*"] }
+  # Repair round 5 (deploy-app-4.txt): CreatePrivateDnsNamespace failed with "no
+  # identity-based policy allows route53:CreateHostedZone" although this statement was
+  # attached with the project VPC value. Cloud Map creates the zone asynchronously with
+  # the caller's identity, and that request did not satisfy Null route53:VPCs = false, so
+  # the key is not populated there (inferred; CloudTrail was not readable). The create
+  # keeps ForAllValues (a request that names a VPC must name only the project VPC) without
+  # the Null check. Association keeps both checks: Terraform and Cloud Map never call it.
+  statement {
+    sid       = "CreatePrivateZoneInProjectVpc"
+    effect    = "Allow"
+    actions   = ["route53:CreateHostedZone"]
+    resources = ["*"]
+    condition {
+      test     = "ForAllValues:StringEquals"
+      variable = "route53:VPCs"
+      values   = ["VPCId=${var.vpc_id},VPCRegion=${local.region}"]
     }
-    content {
-      sid       = statement.key
-      effect    = "Allow"
-      actions   = statement.value.actions
-      resources = statement.value.resources
-      condition {
-        test     = "ForAllValues:StringEquals"
-        variable = "route53:VPCs"
-        values   = ["VPCId=${var.vpc_id},VPCRegion=${local.region}"]
-      }
-      condition {
-        test     = "Null"
-        variable = "route53:VPCs"
-        values   = ["false"]
-      }
+  }
+
+  statement {
+    sid       = "AssociateOnlyProjectVpc"
+    effect    = "Allow"
+    actions   = ["route53:AssociateVPCWithHostedZone", "route53:DisassociateVPCFromHostedZone"]
+    resources = ["arn:${local.partition}:route53:::hostedzone/*"]
+    condition {
+      test     = "ForAllValues:StringEquals"
+      variable = "route53:VPCs"
+      values   = ["VPCId=${var.vpc_id},VPCRegion=${local.region}"]
+    }
+    condition {
+      test     = "Null"
+      variable = "route53:VPCs"
+      values   = ["false"]
     }
   }
 

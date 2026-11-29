@@ -1,0 +1,8 @@
+==> [deploy] STEP preflight: env=dev stack=foundation phase=14
+==> [deploy] INFO: plan ~/.scholarchain/plans/dev/foundation.tfplan copied to a private directory; only the copy is checked and applied
+==> [deploy] STEP tree: refuse a dirty source tree
+==> [deploy] OK: source tree is clean at bc4d6715ed213e57c85ceef9a86a52f66310a2b1 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [deploy] STEP gate: read the human gate
+==> [deploy] OK: human gate phase-14: commit=bc4d6715ed213e57c85ceef9a86a52f66310a2b1 env=dev cost=13.43 remaining=21.50 approved-plans=7
+==> [deploy] STEP plan-check: plan SHA-256 against APPROVED-PLAN-SHA256
+==> [deploy] FAILED step=plan-check: plan SHA-256 41532a59a3bec24792566399a8b6746adf2e8a41fb188e243ff028de13bed9b5 is not an APPROVED-PLAN-SHA256 in phase-14/human-gate.md

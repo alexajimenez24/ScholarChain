@@ -219,7 +219,7 @@ lists no resource type for the action (pages read 2026-11-26), or because it is 
 | deploy-data ListNoResourceType | `s3vectors:ListVectorBuckets`, `dynamodb:ListTables`, `ssm:DescribeParameters`, `rds:DescribeDBEngineVersions`, `rds:DescribeOrderableDBInstanceOptions` | list_s3vectors.html, list_dynamodb.html, list_ssm.html, list_rds.html |
 | deploy-runtime NoResourceType | `elasticmapreduce:{Create,Delete,Describe}SecurityConfiguration`, `ListClusters`, `GetBlockPublicAccessConfiguration`; `ecs:{Describe,Deregister}TaskDefinition`, `ListTaskDefinitions`; `application-autoscaling:Describe{ScalableTargets,ScalingPolicies,ScalingActivities}`; `ecr:GetAuthorizationToken`; `states:ValidateStateMachineDefinition`; `sqs:ListQueues` | list_emr.html, list_ecs.html, list_application-autoscaling.html, list_ecr.html, list_stepfunctions.html, list_sqs.html |
 | deploy-edge CreateTaggedPoolAndNamespace | `cognito-idp:CreateUserPool`, `servicediscovery:CreatePrivateDnsNamespace`, `servicediscovery:TagResource` (request must carry the project and environment tags) | list_cognito-idp.html, list_servicediscovery.html |
-| deploy-edge CreatePrivateZoneInProjectVpc | `route53:CreateHostedZone` (only with `route53:VPCs` = the project VPC) | list_route53.html; key format: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html |
+| deploy-edge CreatePrivateZoneInProjectVpc | `route53:CreateHostedZone` with `ForAllValues:StringEquals` `route53:VPCs` = the project VPC and, since repair round 5, no `Null` check: a request that names VPCs may name only the project VPC, but a request with NO `route53:VPCs` key is allowed (Cloud Map's own create request did not meet the `Null` check, deploy-app-4.txt), so the deployment role can create PUBLIC hosted zones of any name. Route 53 charges per hosted zone; a zone deleted within 12 hours of creation is not charged. Record changes stay limited to the namespace names (NamespaceRecordsOnly). No permissions boundary (the deployment role has none), guard statement or budget deny action covers `CreateHostedZone`. VPC association (AssociateOnlyProjectVpc) keeps both conditions | list_route53.html; key format: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html |
 | deploy-edge NoResourceType, pipeline boundary and step-functions ExecutionLogDelivery | `logs:{Create,Get,Update,Delete}LogDelivery`, `ListLogDeliveries`, `PutResourcePolicy`, `DescribeResourcePolicies`, `DescribeLogGroups`; edge also `route53:ListHostedZonesByName`, `servicediscovery:List{Namespaces,Services,Operations,TagsForResource}`, `UntagResource` | list_logs.html (the `*LogDelivery` actions are not listed there; https://docs.aws.amazon.com/step-functions/latest/dg/cw-logs.html documents them on `*`), list_route53.html, list_servicediscovery.html |
 | deploy-edge DescribeDomainsNoResourceType (Phase 14 step 09) | `cognito-idp:DescribeUserPoolDomain` (Region condition; the domain create waiter and the refresh of the domain call it) | list_cognito-idp.html (read 2026-11-27: no resource type; Create, Delete and UpdateUserPoolDomain stay on `userpool/*` with the tags) |
 | deploy-control Identity | `sts:GetCallerIdentity` | list_sts.html |
@@ -229,7 +229,13 @@ lists no resource type for the action (pages read 2026-11-26), or because it is 
 | every Deny on `*` (guards, boundaries, budget deny policy) | denies; a narrower resource would weaken them | - |
 Narrower than `*` but not a single named resource: hosted zones and Route 53 changes
 (`hostedzone/*`, `change/*`: no account, Region or tag key; record changes limited to the
-namespace names, VPC association to the project VPC), the Neptune data plane (account and
+namespace names, VPC association to the project VPC), Route 53 health checks (repair
+round 5, deploy-edge CloudMapHealthCheckCleanup: `route53:GetHealthCheck`,
+`UpdateHealthCheck`, `DeleteHealthCheck` on `healthcheck/*`, which reaches any health
+check in the account because the type has no account, Region or tag key; listed for Cloud
+Map DeregisterInstance and UpdateService in
+https://docs.aws.amazon.com/cloud-map/latest/dg/cloud-map-api-permissions-ref.html; no
+`CreateHealthCheck`), the Neptune data plane (account and
 Region: the cluster resource ID is assigned at creation), scalable targets, Cognito pools,
 Cloud Map namespaces and services, EC2 network resources and EMR clusters (generated IDs:
 account and Region plus the project and environment tags where a tag key exists),

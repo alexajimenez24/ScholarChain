@@ -1,0 +1,113 @@
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/researcher-metric"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/contract/embedding-queue-name"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/step-functions-arn"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/emr-primary"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/loader-role-arn"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/emr-service-arn"]: Reading...
+aws_ecr_repository.image["query-service"]: Refreshing state... [id=scholarchain-dev-query-service]
+aws_cloudwatch_log_group.pipeline: Refreshing state... [id=/scholarchain/dev/pipeline/states]
+aws_ecr_repository.image["embedding-worker"]: Refreshing state... [id=scholarchain-dev-embedding-worker]
+aws_ecr_repository.image["graph-service"]: Refreshing state... [id=scholarchain-dev-graph-service]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/step-functions-arn"]: Read complete after 0s [id=/scholarchain/dev/data/roles/step-functions-arn]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/emr-service-arn"]: Read complete after 0s [id=/scholarchain/dev/data/roles/emr-service-arn]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/emr-service-access"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/port"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/loader-role-arn"]: Read complete after 0s [id=/scholarchain/dev/data/neptune/loader-role-arn]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/emr-core"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/researcher-metric"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/researcher-metric]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/contract/embedding-queue-name"]: Read complete after 0s [id=/scholarchain/dev/data/contract/embedding-queue-name]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/emr-primary"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/emr-primary]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/graph"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/endpoint"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/logs"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/artifacts"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/emr-core"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/emr-core]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/curated"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/port"]: Read complete after 0s [id=/scholarchain/dev/data/neptune/port]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/subnets/private"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/emr-instance-profile-name"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/vpc/id"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/vectors/dimension"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/graph"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/graph]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/emr-service-access"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/emr-service-access]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/enabled"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/endpoint"]: Read complete after 0s [id=/scholarchain/dev/data/neptune/endpoint]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/logs"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/logs]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/run-ledger"]: Reading...
+aws_emr_security_configuration.this: Refreshing state... [id=scholarchain-dev-emr]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/endpoints"]: Reading...
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/curated"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/curated]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/buckets/artifacts"]: Read complete after 0s [id=/scholarchain/dev/data/buckets/artifacts]
+aws_ecr_lifecycle_policy.image["graph-service"]: Refreshing state... [id=scholarchain-dev-graph-service]
+aws_ecr_lifecycle_policy.image["query-service"]: Refreshing state... [id=scholarchain-dev-query-service]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/roles/emr-instance-profile-name"]: Read complete after 0s [id=/scholarchain/dev/data/roles/emr-instance-profile-name]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/vectors/dimension"]: Read complete after 0s [id=/scholarchain/dev/data/vectors/dimension]
+aws_ecr_lifecycle_policy.image["embedding-worker"]: Refreshing state... [id=scholarchain-dev-embedding-worker]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/vpc/id"]: Read complete after 0s [id=/scholarchain/dev/foundation/vpc/id]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/subnets/private"]: Read complete after 0s [id=/scholarchain/dev/foundation/subnets/private]
+data.aws_ssm_parameter.in["/scholarchain/dev/foundation/sg/endpoints"]: Read complete after 0s [id=/scholarchain/dev/foundation/sg/endpoints]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/neptune/enabled"]: Read complete after 0s [id=/scholarchain/dev/data/neptune/enabled]
+data.aws_ssm_parameter.in["/scholarchain/dev/data/dynamodb/run-ledger"]: Read complete after 0s [id=/scholarchain/dev/data/dynamodb/run-ledger]
+aws_vpc_security_group_egress_rule.emr_node_to_endpoint["core"]: Refreshing state... [id=sgr-0924e935beb670d51]
+aws_vpc_security_group_ingress_rule.emr_endpoint_from_node["core"]: Refreshing state... [id=sgr-0f6b42d758bb52ca6]
+aws_vpc_security_group_ingress_rule.emr_endpoint_from_node["primary"]: Refreshing state... [id=sgr-0140320cf837f377d]
+aws_vpc_security_group_egress_rule.emr_node_to_endpoint["primary"]: Refreshing state... [id=sgr-06913a9a9a7b967dc]
+aws_sqs_queue.embedding_dlq: Refreshing state... [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs-dlq]
+aws_vpc_endpoint.emr[0]: Refreshing state... [id=vpce-0b15b5ee7d3664041]
+aws_sqs_queue.embedding: Refreshing state... [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs]
+data.aws_iam_policy_document.tls_only["embedding"]: Reading...
+data.aws_iam_policy_document.sqs_endpoint: Reading...
+data.aws_iam_policy_document.tls_only["embedding_dlq"]: Reading...
+aws_sqs_queue_redrive_allow_policy.embedding_dlq: Refreshing state... [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs-dlq]
+aws_sfn_state_machine.pipeline: Refreshing state... [id=arn:aws:states:us-east-2:<account-id>:stateMachine:scholarchain-dev-pipeline]
+data.aws_iam_policy_document.tls_only["embedding"]: Read complete after 0s [id=3326618961]
+data.aws_iam_policy_document.tls_only["embedding_dlq"]: Read complete after 0s [id=2262857728]
+data.aws_iam_policy_document.sqs_endpoint: Read complete after 0s [id=229883595]
+aws_sqs_queue_policy.tls_only["embedding_dlq"]: Refreshing state... [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs-dlq]
+aws_sqs_queue_policy.tls_only["embedding"]: Refreshing state... [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs]
+aws_vpc_endpoint.sqs[0]: Refreshing state... [id=vpce-0b286c08809c4b183]
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-name"]: Refreshing state... [id=/scholarchain/dev/compute/sqs/embedding-queue-name]
+module.published.aws_ssm_parameter.string["emr/endpoint-enabled"]: Refreshing state... [id=/scholarchain/dev/compute/emr/endpoint-enabled]
+module.published.aws_ssm_parameter.string["sqs/embedding-dlq-name"]: Refreshing state... [id=/scholarchain/dev/compute/sqs/embedding-dlq-name]
+module.published.aws_ssm_parameter.string["emr/max-instances"]: Refreshing state... [id=/scholarchain/dev/compute/emr/max-instances]
+module.published.aws_ssm_parameter.string["emr/idle-timeout-seconds"]: Refreshing state... [id=/scholarchain/dev/compute/emr/idle-timeout-seconds]
+module.published.aws_ssm_parameter.string["ecr/query-service/repository-url"]: Refreshing state... [id=/scholarchain/dev/compute/ecr/query-service/repository-url]
+module.published.aws_ssm_parameter.string["ecr/embedding-worker/name"]: Refreshing state... [id=/scholarchain/dev/compute/ecr/embedding-worker/name]
+module.published.aws_ssm_parameter.string["ecr/graph-service/name"]: Refreshing state... [id=/scholarchain/dev/compute/ecr/graph-service/name]
+module.published.aws_ssm_parameter.string["ecr/graph-service/repository-url"]: Refreshing state... [id=/scholarchain/dev/compute/ecr/graph-service/repository-url]
+module.published.aws_ssm_parameter.string["pipeline/state-machine-name"]: Refreshing state... [id=/scholarchain/dev/compute/pipeline/state-machine-name]
+module.published.aws_ssm_parameter.string["sqs/embedding-dlq-url"]: Refreshing state... [id=/scholarchain/dev/compute/sqs/embedding-dlq-url]
+module.published.aws_ssm_parameter.string["emr/release-label"]: Refreshing state... [id=/scholarchain/dev/compute/emr/release-label]
+module.published.aws_ssm_parameter.string["ecr/query-service/name"]: Refreshing state... [id=/scholarchain/dev/compute/ecr/query-service/name]
+module.published.aws_ssm_parameter.string["deploy/revision"]: Refreshing state... [id=/scholarchain/dev/compute/deploy/revision]
+module.published.aws_ssm_parameter.string["pipeline/artifacts-uri"]: Refreshing state... [id=/scholarchain/dev/compute/pipeline/artifacts-uri]
+module.published.aws_ssm_parameter.string["pipeline/log-group"]: Refreshing state... [id=/scholarchain/dev/compute/pipeline/log-group]
+module.published.aws_ssm_parameter.string["pipeline/neptune-endpoint"]: Refreshing state... [id=/scholarchain/dev/compute/pipeline/neptune-endpoint]
+module.published.aws_ssm_parameter.string["ecr/embedding-worker/repository-url"]: Refreshing state... [id=/scholarchain/dev/compute/ecr/embedding-worker/repository-url]
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-arn"]: Refreshing state... [id=/scholarchain/dev/compute/sqs/embedding-queue-arn]
+module.published.aws_ssm_parameter.string["sqs/endpoint-enabled"]: Refreshing state... [id=/scholarchain/dev/compute/sqs/endpoint-enabled]
+module.published.aws_ssm_parameter.string["pipeline/state-machine-arn"]: Refreshing state... [id=/scholarchain/dev/compute/pipeline/state-machine-arn]
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-url"]: Refreshing state... [id=/scholarchain/dev/compute/sqs/embedding-queue-url]
+module.published.aws_ssm_parameter.string["emr/security-configuration"]: Refreshing state... [id=/scholarchain/dev/compute/emr/security-configuration]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.published.aws_ssm_parameter.string["deploy/revision"] will be updated in-place
+  ~ resource "aws_ssm_parameter" "string" {
+        id              = "/scholarchain/dev/compute/deploy/revision"
+      ~ insecure_value  = "48e171a1cf85c8b710da00cbee71233ebbae9d2e" -> "bc4d6715ed213e57c85ceef9a86a52f66310a2b1"
+        name            = "/scholarchain/dev/compute/deploy/revision"
+        tags            = {}
+      + value           = (sensitive value)
+        # (12 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+==> PLAN-SUMMARY add=0 change=1 destroy=0 replace=0 stateful-destroy=0 iam-changes=0 guard-changes=0 admin-changes=n/a
+==> PLAN-FILE ~/.scholarchain/plans/dev/compute.tfplan
+==> PLAN-SHA256 5091c62cb0971adefe674c4047c79df429b8b60909feb413b8ef05f60f73a3d1
+==> PLAN-REVISION bc4d6715ed213e57c85ceef9a86a52f66310a2b1 dirty=false window=on
