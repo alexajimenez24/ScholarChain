@@ -1,0 +1,100 @@
+==> [deploy] STEP preflight: env=dev stack=foundation phase=14
+==> [deploy] INFO: plan ~/.scholarchain/plans/dev/foundation.tfplan copied to a private directory; only the copy is checked and applied
+==> [deploy] STEP tree: refuse a dirty source tree
+==> [deploy] OK: source tree is clean at 69daf658fe54505aa9bc2631301096fca164add9 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [deploy] STEP gate: read the human gate
+==> [deploy] OK: human gate phase-14: commit=69daf658fe54505aa9bc2631301096fca164add9 env=dev cost=13.43 remaining=19.00 approved-plans=11
+==> [deploy] STEP plan-check: plan SHA-256 against APPROVED-PLAN-SHA256
+==> [deploy] OK: plan 4724efaca45ab4431f87ef740830775f50ac5f82dd873046846b57a8612c5546 approved for dev/foundation at 69daf658fe54505aa9bc2631301096fca164add9
+==> [deploy] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [deploy] INFO: caller: arn:aws:sts::<account-id>:assumed-role/AccountFullAccessRole/<session>
+==> [deploy] STEP init: terraform init (S3 backend)
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+==> [deploy] STEP guard-check: changes the deployment role may not apply, in the signed foundation plan
+==> ADMIN-CHANGE module.deployment_iam.aws_iam_policy.deployment["edge"] actions=update
+==> PLAN-SUMMARY add=0 change=2 destroy=0 replace=0 stateful-destroy=0 iam-changes=1 guard-changes=1 admin-changes=1
+==> [deploy] INFO: foundation plan has 1 admin change(s): applied with the human's administrator credentials (bootstrap, role, IAM, budget or network change); the budget deny action does not cover this caller
+==> [deploy] STEP apply-check: re-verify the plan copy against the signed SHA-256 immediately before the apply
+==> [deploy] OK: applying exactly 4724efaca45ab4431f87ef740830775f50ac5f82dd873046846b57a8612c5546
+==> [deploy] STEP apply: terraform apply of the approved saved plan (full output follows)
+module.published.aws_ssm_parameter.string["deploy/revision"]: Modifying... [id=/scholarchain/dev/foundation/deploy/revision]
+module.deployment_iam.aws_iam_policy.deployment["edge"]: Modifying... [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-edge]
+module.published.aws_ssm_parameter.string["deploy/revision"]: Modifications complete after 0s [id=/scholarchain/dev/foundation/deploy/revision]
+module.deployment_iam.aws_iam_policy.deployment["edge"]: Modifications complete after 0s [id=arn:aws:iam::<account-id>:policy/scholarchain-dev-deploy-edge]
+
+Apply complete! Resources: 0 added, 2 changed, 0 destroyed.
+
+Outputs:
+
+deployment_role_arn = "arn:aws:iam::<account-id>:role/scholarchain-dev-deployment"
+permissions_boundary_arn = "arn:aws:iam::<account-id>:policy/scholarchain-dev-workload-boundary"
+private_subnet_ids = [
+  "subnet-0bd266b71fab70fd3",
+  "subnet-0041e7d35836348ad",
+]
+security_group_ids = {
+  "embedding-worker" = "sg-08a1ccc877574d7d4"
+  "emr-core" = "sg-026b6fbec6b4c3c06"
+  "emr-primary" = "sg-03349a94b75a9bf17"
+  "emr-service-access" = "sg-07e530281f5256f55"
+  "endpoints" = "sg-01a138af47d825071"
+  "graph-service" = "sg-0d9264ce085bf4f60"
+  "neptune" = "sg-09774b8e678a42e76"
+  "query-service" = "sg-0d9f2bcace5eaf51c"
+  "vpc-link" = "sg-0b976b747209472b9"
+}
+ssm_parameter_names = [
+  "/scholarchain/dev/foundation/budget/name",
+  "/scholarchain/dev/foundation/deploy/revision",
+  "/scholarchain/dev/foundation/env/persistent",
+  "/scholarchain/dev/foundation/iam/deployment-role-arn",
+  "/scholarchain/dev/foundation/iam/emr-instance-profile-arn",
+  "/scholarchain/dev/foundation/iam/emr-instance-profile-name",
+  "/scholarchain/dev/foundation/iam/permissions-boundary-arn",
+  "/scholarchain/dev/foundation/iam/roles/ecs-execution-arn",
+  "/scholarchain/dev/foundation/iam/roles/emr-instance-arn",
+  "/scholarchain/dev/foundation/iam/roles/emr-service-arn",
+  "/scholarchain/dev/foundation/iam/roles/neptune-loader-arn",
+  "/scholarchain/dev/foundation/iam/roles/runtime-graph-arn",
+  "/scholarchain/dev/foundation/iam/roles/runtime-query-arn",
+  "/scholarchain/dev/foundation/iam/roles/runtime-worker-arn",
+  "/scholarchain/dev/foundation/iam/roles/step-functions-arn",
+  "/scholarchain/dev/foundation/network/dynamodb-prefix-list",
+  "/scholarchain/dev/foundation/network/private-route-table",
+  "/scholarchain/dev/foundation/network/s3-prefix-list",
+  "/scholarchain/dev/foundation/sg/embedding-worker",
+  "/scholarchain/dev/foundation/sg/emr-core",
+  "/scholarchain/dev/foundation/sg/emr-primary",
+  "/scholarchain/dev/foundation/sg/emr-service-access",
+  "/scholarchain/dev/foundation/sg/endpoints",
+  "/scholarchain/dev/foundation/sg/graph-service",
+  "/scholarchain/dev/foundation/sg/neptune",
+  "/scholarchain/dev/foundation/sg/query-service",
+  "/scholarchain/dev/foundation/sg/vpc-link",
+  "/scholarchain/dev/foundation/vpc/cidr",
+  "/scholarchain/dev/foundation/vpc/id",
+  "/scholarchain/dev/foundation/subnets/private",
+  "/scholarchain/dev/foundation/subnets/public",
+  "/scholarchain/dev/foundation/vpc/azs",
+]
+vpc_id = "vpc-0cfb39bb8f63d532b"
+==> [deploy] STEP verify: landed revision
+==> [deploy] OK: SSM /scholarchain/dev/foundation/deploy/revision == 69daf658fe54505aa9bc2631301096fca164add9
+==> RELEASE env=dev
+==> RELEASE stack=foundation
+==> RELEASE commit=69daf658fe54505aa9bc2631301096fca164add9
+==> RELEASE plan-sha256=4724efaca45ab4431f87ef740830775f50ac5f82dd873046846b57a8612c5546
+==> RELEASE phase=14
+==> RELEASE applied-at=2026-11-29T04:49:01Z
+==> [deploy] OK: deployed dev/foundation at 69daf658fe54505aa9bc2631301096fca164add9

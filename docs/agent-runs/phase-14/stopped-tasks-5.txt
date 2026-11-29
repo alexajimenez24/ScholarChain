@@ -1,0 +1,3 @@
+      4 service:embedding-worker	Essential container in task exited	None	1
+      4 service:graph-service	Essential container in task exited	None	1
+      4 service:query-service	Essential container in task exited	None	1

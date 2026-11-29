@@ -1,0 +1,4 @@
+2026-11-29T05:11:41.639000+00:00 query-service/query-service/bd083f213fdc458e84bcc5342278e51a Error: Unable to access jarfile /opt/scholarchain/app.jar
+2026-11-29T05:12:45.686000+00:00 query-service/query-service/8c7dc91d8a424076930ecee63adf21e1 Error: Unable to access jarfile /opt/scholarchain/app.jar
+2026-11-29T05:13:22.147000+00:00 query-service/query-service/79c2ea50d9684c9e8530fe476cdbd48b Error: Unable to access jarfile /opt/scholarchain/app.jar
+2026-11-29T05:14:24.722000+00:00 query-service/query-service/ae58322776204a7d982b3a3170642909 Error: Unable to access jarfile /opt/scholarchain/app.jar

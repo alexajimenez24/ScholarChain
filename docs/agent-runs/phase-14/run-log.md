@@ -358,6 +358,29 @@ Round 5 results (agent work ended about 04:23Z, inside the time box):
 - (a) With compute left at bc4d671, app and observability plan and apply are not
   blocked and `--finish` (scale to zero) does not check HEAD (agent-verified;
   orchestrator read the branch's first part). Only a pipeline START would refuse.
+- HUMAN DECISION: both round-5 risks accepted (public hosted-zone creation; broad
+  health-check access), to be tightened in Phase 15. Committed as
+  69daf658fe54505aa9bc2631301096fca164add9.
+- Foundation applied by the human with admin credentials. The message left the plan
+  summary and exit code as placeholders; read from the files instead:
+  `plan-foundation-5.txt` add=0 change=2 destroy=0 replace=0 iam-changes=1
+  guard-changes=1 admin-changes=1, SHA-256 4724efac…, dirty=false; `deploy-foundation-5.txt`
+  0 added, 2 changed, 0 destroyed, SSM revision == HEAD, RELEASE lines printed
+  (applied-at 2026-11-29T04:49:01Z; the file holds no exit code).
+- Step 23: deploy-engineer plans the app only (compute skipped).
+
+Step 23 results: deploy-engineer (opus high) COMPLETE
+(`step-23-deploy-engineer-report.md`, `plan-app-5.txt`). READY-FOR-APPROVAL, plan
+00d35d0da97dd2df882dfa78b44e981008badfdf1e654f02d9f09420841db8e0: 45 add, 3 task
+definition replacements (new image tag), nothing tainted, 0 stateful destroy, no IAM
+change, LLM_ENABLED=false. Live policy has the round-5 change (agent-verified). The
+namespace fix cannot be tested before apply. NEW: the deployment role has no
+ecs:ListTasks or ecs:DescribeTasks, so deploy.sh silently skips the running-task digest
+check and smoke-test.sh run as that role dies at its health step. Orchestrator check:
+HEAD, plan file hash, .meta, plan summary lines; neither action is in deployment-iam;
+read deploy.sh:238-256 and smoke-test.sh:105-130; grep found no deployment-role
+requirement in smoke-test.sh. Carry to Phase 15: add both reads to the deployment role
+and make deploy.sh fail, not skip, when list-tasks is denied. Waiting on the human.
 
 ## Partial app apply and repair authorization
 
@@ -460,3 +483,86 @@ whether to apply it although the smoke query is expected to abstain
 (`step-07-deploy-engineer-report.md`). App and observability are not applied.
 HEAD stays `8e62b2a7c3521d9deffbd4671410046e39a3ed5e`. No active EMR cluster at step 07.
 Nothing half done.
+
+(The section above is the step 07 checkpoint, kept as written. The current state is in
+"Close" below.)
+
+## Last app apply and scale to zero (run by the human)
+
+The signed gate and `deploy-app-5.txt`: plan 00d35d0d… at 69daf65, deployment role. The
+three images were built and pushed; the apply completed (45 added, 0 changed, 3
+destroyed: task definition replacements); the SSM revision equals HEAD. Then `deploy.sh`
+ended `FAILED step=verify: ECS services did not become stable within 20 minutes`.
+
+Saved evidence: `services-5.txt` (all three services desired 1, running 0, "tasks failed
+to start"); `stopped-tasks-5.txt` (4 stopped tasks per service, exit code 1);
+`query-service-startup-5.txt` (`Error: Unable to access jarfile
+/opt/scholarchain/app.jar`; query-service only). The cause of the jar error is not
+verified (`agent-report.md`).
+
+`pipeline-finish-5.txt` (`--finish`, exit 0, saved 2026-11-28 23:25 local): no active
+EMR cluster for run-20261128t195548z-bc4d671; the three services scaled to 0. NAT still
+bills and the app stack now shows drift. This run was `--finish` only, not a new
+pipeline run.
+
+No smoke test, rollback, release record or observability plan or apply is on record.
+
+## Close
+
+HUMAN DECISION (chat, 2026-11-28): close Phase 14 as a PARTIAL DEPLOYMENT. No more
+applies or pipeline runs. Write the phase report and `versions.md`, finish this log,
+scan this folder, and give the commit command for the evidence only. The human adds the
+`human-gate.md` notes.
+
+Closing session: orchestrator, `claude-sonnet-5-5`. No agent spawned, no AWS call, no
+apply, no pipeline run, no source edit. Wrote `agent-report.md` and `versions.md`.
+
+Not done at close: the fresh code-reviewer check of the report (`review-report.md`),
+`archive-evidence.sh`, the smoke test, the release record, observability, and the
+`STATUS.md` and notes update (documentation-engineer). `test-report.md` is absent: no
+test-engineer step ran. `commit.txt` is the human's, after the commit.
+
+State left: HEAD 69daf658fe54505aa9bc2631301096fca164add9. ECS services at 0. NAT, EIP,
+2 interface endpoints and Neptune were billing at the last reading (step 23), about
+$0.231 to $0.472/h by earlier price figures, not rechecked. Carried items C1 to C13 are
+in `agent-report.md`.
+
+## Step table, all steps
+
+This completes the table at the top (README: one row per step). Harness: claude-code for
+all. "Saved" is the report file's modification time, local (UTC-6); start times were not
+recorded. Steps 10 and 17c, 19b and the round 5 review are code-reviewer steps. Steps
+that were only a human action or decision have no report and are described above.
+
+| Step | Agent | Model, effort | Saved | Report | Result |
+|---|---|---|---|---|---|
+| 01 | deploy-engineer | opus, high | 11-27 11:59 | step-01-deploy-engineer-report.md | BLOCKED-ON |
+| 02 | deploy-engineer | opus, high | 11-27 12:29 | step-02-deploy-engineer-report.md | COMPLETE |
+| 03 | deploy-engineer | opus, high | 11-27 13:26 | step-03-deploy-engineer-report.md | BLOCKED-ON |
+| 04 | deploy-engineer | opus, high | 11-27 13:34 | step-04-deploy-engineer-report.md | COMPLETE |
+| 05 | deploy-engineer | opus, high | 11-27 14:35 | step-05-deploy-engineer-report.md | COMPLETE |
+| 06 | deploy-engineer | opus, high | 11-27 15:06 | step-06-deploy-engineer-report.md | COMPLETE |
+| 07 | deploy-engineer | opus, high | 11-27 16:54 | step-07-deploy-engineer-report.md | COMPLETE |
+| 08 | deploy-engineer | opus, high | 11-27 17:28 | step-08-deploy-engineer-report.md | COMPLETE |
+| 09 | infra-engineer | opus, high | 11-27 18:19 | step-09-infra-engineer-report.md | COMPLETE |
+| 10 | code-reviewer | sonnet, medium | 11-27 18:25 | review-repair.md | APPROVE, 3 MINOR |
+| 11 | deploy-engineer | opus, high | 11-27 19:40 | step-11-deploy-engineer-report.md | BLOCKED-ON |
+| 12 | deploy-engineer | opus, high | 11-27 19:54 | step-12-deploy-engineer-report.md | COMPLETE |
+| 13 | deploy-engineer | opus, high | 11-27 20:24 | step-13-deploy-engineer-report.md | COMPLETE |
+| 14 | deploy-engineer | opus, high | 11-27 21:11 | step-14-deploy-engineer-report.md | COMPLETE |
+| 15 | infra-engineer | opus, high | 11-28 00:20 | step-15-infra-engineer-report.md | BLOCKED-ON |
+| 16 | storage-engineer | sonnet, medium | 11-28 00:38 | step-16-storage-engineer-report.md | COMPLETE |
+| 17a | domain-engineer | sonnet, medium | 11-28 01:21 | step-17a-domain-engineer-report.md | COMPLETE |
+| 17b | storage-engineer | sonnet, medium | 11-28 01:57 | step-17b-storage-engineer-report.md | COMPLETE |
+| 17c | code-reviewer | sonnet, medium | 11-28 02:00 | review-repair-3.md | APPROVE, 4 MINOR |
+| 18 | deploy-engineer | opus, high | 11-28 11:32 | step-18-deploy-engineer-report.md | COMPLETE |
+| 19a | infra-engineer | opus 5.5, high | 11-28 13:10 | step-19a-infra-engineer-report.md | COMPLETE |
+| 19b | code-reviewer | sonnet, medium | 11-28 13:13 | review-repair-4.md | APPROVE, 3 MINOR |
+| 20 | deploy-engineer | opus 5.5, high | 11-28 13:44 | step-20-deploy-engineer-report.md | COMPLETE |
+| 21a | infra-engineer | opus, high | 11-28 15:38 | step-21a-infra-engineer-report.md | COMPLETE |
+| 21b | rag-engineer | opus 5.5, high | 11-28 15:41 | step-21b-rag-engineer-report.md | COMPLETE |
+| 21c | deploy-engineer | opus, high | 11-28 15:48 | step-21c-deploy-engineer-report.md | COMPLETE |
+| 22a | infra-engineer | opus, high | 11-28 22:18 | step-22a-infra-engineer-report.md | COMPLETE |
+| 22b | code-reviewer | sonnet, medium | 11-28 22:21 | review-repair-5.md | CHANGES REQUIRED (F1 accepted by the human; F2 repaired, no separate report, not re-reviewed) |
+| 23 | deploy-engineer | opus 5.5, high | 11-28 23:01 | step-23-deploy-engineer-report.md | COMPLETE |
+| close | orchestrator | claude-sonnet-5-5 | 11-28 | agent-report.md | PARTIAL |

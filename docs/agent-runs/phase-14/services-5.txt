@@ -1,0 +1,3 @@
+embedding-worker	1	0	(service embedding-worker) (deployment ecs-svc/<account-id>5505065) deployment failed: tasks failed to start.
+graph-service	1	0	(service graph-service) (deployment ecs-svc/<account-id>9982435) deployment failed: tasks failed to start.
+query-service	1	0	(service query-service) (deployment ecs-svc/<account-id>9885404) deployment failed: tasks failed to start.
