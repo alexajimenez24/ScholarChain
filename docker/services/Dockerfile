@@ -12,9 +12,14 @@ FROM docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa
 # The jar is explicitly root-owned and mode 0644 (world-readable, enough for `java -jar`),
 # so the runtime user cannot overwrite it; nothing in the image is writable by it except
 # /tmp.
+#
+# Order matters: WORKDIR comes before COPY, so the directory is created root-owned with
+# mode 0755. If COPY creates it, BuildKit applies --chmod=0644 to the directory too, uid
+# 10001 cannot enter it, and java exits "Unable to access jarfile". WORKDIR also stays
+# above USER, which would otherwise make the runtime user own the directory.
+WORKDIR /opt/scholarchain
 COPY --chown=0:0 --chmod=0644 app.jar /opt/scholarchain/app.jar
 USER 10001:10001
-WORKDIR /opt/scholarchain
 
 # Memory is a percentage of the container limit, never a fixed -Xmx, so the same image
 # fits any task size. No secrets and no endpoints here: configuration arrives at runtime
