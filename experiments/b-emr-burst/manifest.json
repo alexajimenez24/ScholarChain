@@ -1,0 +1,25 @@
+{
+  "id": "b-emr-burst",
+  "description": "B: Hadoop and Spark burst, 100k snapshot with Neptune load and 8000 embedding units per type. Watches the pipeline run the human started and shows EMR capacity over time.",
+  "entrypoint": "run.sh",
+  "entrypointSha256": "a22b1f79af64ddf17dfd797a9cefeb5610e39e6522e6c4ce41872addc5bf6ab5",
+  "args": [
+    "config-sha256=883f4b4a79c7e0800fa5cefffd1337919bc31cb7420abc9fb11c71b1c4b2a0ba"
+  ],
+  "limits": {
+    "maxMinutes": 240,
+    "maxEcsTasks": 0,
+    "maxEmrInstances": 4,
+    "costEstimateUsd": 4.75
+  },
+  "metrics": [
+    "AWS/ElasticMapReduce:TotalNodesRequested",
+    "AWS/ElasticMapReduce:TotalNodesRunning",
+    "AWS/ElasticMapReduce:ContainerPending",
+    "AWS/Neptune:ServerlessDatabaseCapacity",
+    "emr:list-instance-groups",
+    "emr:list-instances",
+    "s3:run-manifests",
+    "s3:emr-step-logs"
+  ]
+}

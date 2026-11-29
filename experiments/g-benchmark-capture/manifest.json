@@ -1,0 +1,23 @@
+{
+  "id": "g-benchmark-capture",
+  "description": "G: the Phase 09 benchmark question set v1 (33 questions) against the deployed POST /v1/query, each in fused, graph-only and vector-only mode; raw answers, retrieved items with ranks, evidence IDs and latencies. No scoring.",
+  "entrypoint": "run.sh",
+  "entrypointSha256": "a22b1f79af64ddf17dfd797a9cefeb5610e39e6522e6c4ce41872addc5bf6ab5",
+  "args": [
+    "config-sha256=7b6177dbe926a5ecd8b3e9adf676bdc1c8fad60bb5193468e84080d90080507b"
+  ],
+  "limits": {
+    "maxMinutes": 60,
+    "maxEcsTasks": 1,
+    "maxEmrInstances": 0,
+    "costEstimateUsd": 1.15
+  },
+  "metrics": [
+    "client:latency",
+    "api:/v1/explain",
+    "api:/v1/evidence",
+    "AWS/ApiGateway:Latency",
+    "AWS/Bedrock:InputTokenCount",
+    "AWS/Neptune:ServerlessDatabaseCapacity"
+  ]
+}

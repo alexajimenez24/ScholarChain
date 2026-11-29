@@ -1,0 +1,26 @@
+{
+  "id": "c-embedding-backlog",
+  "description": "C: drain of the embedding backlog enqueued by B (at most the 31341 chunks of the Phase 08 sample, never padded). Fills the vector indexes that G uses.",
+  "entrypoint": "run.sh",
+  "entrypointSha256": "a22b1f79af64ddf17dfd797a9cefeb5610e39e6522e6c4ce41872addc5bf6ab5",
+  "args": [
+    "config-sha256=1345e58345eed81f37f15a0b35c195772675e58f120423fa91835bca34828b82"
+  ],
+  "limits": {
+    "maxMinutes": 200,
+    "maxEcsTasks": 3,
+    "maxEmrInstances": 0,
+    "costEstimateUsd": 0.2
+  },
+  "metrics": [
+    "AWS/SQS:ApproximateNumberOfMessagesVisible",
+    "AWS/SQS:ApproximateAgeOfOldestMessage",
+    "AWS/SQS:NumberOfMessagesReceived",
+    "AWS/SQS:NumberOfMessagesDeleted",
+    "ScholarChain/Services:VectorsWritten",
+    "AWS/ECS:CPUUtilization",
+    "ecs:describe-services",
+    "application-autoscaling:describe-scaling-activities",
+    "AWS/Bedrock:InputTokenCount"
+  ]
+}

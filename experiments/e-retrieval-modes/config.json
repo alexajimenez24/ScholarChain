@@ -1,0 +1,36 @@
+{
+  "schema": "scholarchain-experiment-config-v1",
+  "commitSha": "${COMMIT_SHA}",
+  "region": "us-east-2",
+  "environment": "dev",
+  "snapshot": {
+    "label": "2026-11-24",
+    "dir": "datasets/samples/local/2026-11-24",
+    "dblpRecords": 100000,
+    "openalexWorks": 49749,
+    "crossrefWorks": 4516,
+    "dblpSha256": "6f62a0ef27505759372e15b885fcad65402454d0918160e856420cd29a60a15d",
+    "note": "the app serves experiment B's pipeline run of this snapshot; its run label is in B's raw data and in the app stack's SERVING_RUN_MANIFEST_URI"
+  },
+  "costBoundUsd": 0,
+  "concurrency": "none",
+  "durations": {
+    "minutes": 0
+  },
+  "stopConditions": [
+    "none"
+  ],
+  "prices": {
+    "emrNodeHourUsd": 0.1925,
+    "neptuneNcuHourUsd": 0.1608,
+    "llmInputPerMTokUsd": 1.1,
+    "llmOutputPerMTokUsd": 5.5,
+    "source": "EMR m6g.xlarge node-hour (EC2 plus EMR fee) and Neptune NCU-hour: Phase 12 prices read 2026-11-26, derived from the T4 hand-off figures. LLM per-million-token prices for Claude Haiku 4.5 through the US profile: NOT verified offline; check https://aws.amazon.com/bedrock/pricing/ before approval."
+  },
+  "runner": "derived",
+  "note": "E has no runner: analysis/analyze.py computes e-retrieval-modes.csv (fused, graph-only, vector-only) from G's raw data.",
+  "derivedFrom": "g-benchmark-capture",
+  "resourceLimits": {},
+  "watchMinutes": 1,
+  "experimentId": "e-retrieval-modes"
+}

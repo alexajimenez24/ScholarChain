@@ -1,0 +1,18 @@
+{
+  "id": "e-retrieval-modes",
+  "description": "E: retrieval-mode comparison, computed offline from experiment G's raw capture by analysis/analyze.py. No cloud load of its own and no need to run it.",
+  "entrypoint": "run.sh",
+  "entrypointSha256": "a22b1f79af64ddf17dfd797a9cefeb5610e39e6522e6c4ce41872addc5bf6ab5",
+  "args": [
+    "config-sha256=7c3ca59c5d0bc5bdee1be0797649117ad2d624043fd60e5b5a8e147bbd7725f9"
+  ],
+  "limits": {
+    "maxMinutes": 5,
+    "maxEcsTasks": 0,
+    "maxEmrInstances": 0,
+    "costEstimateUsd": 0
+  },
+  "metrics": [
+    "derived:from-g-benchmark-capture"
+  ]
+}

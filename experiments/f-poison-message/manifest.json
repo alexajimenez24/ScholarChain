@@ -1,0 +1,23 @@
+{
+  "id": "f-poison-message",
+  "description": "F: one poison message into the embedding queue; shows redelivery, the dead-letter queue after 5 receives, no side effect, and recovery.",
+  "entrypoint": "run.sh",
+  "entrypointSha256": "a22b1f79af64ddf17dfd797a9cefeb5610e39e6522e6c4ce41872addc5bf6ab5",
+  "args": [
+    "config-sha256=83216ddde13dc8ba2d3b71d7b97e5220892821cdfef3253580fa0676bc4b0e16"
+  ],
+  "limits": {
+    "maxMinutes": 60,
+    "maxEcsTasks": 1,
+    "maxEmrInstances": 0,
+    "costEstimateUsd": 0.05
+  },
+  "metrics": [
+    "AWS/SQS:ApproximateNumberOfMessagesVisible",
+    "AWS/SQS:NumberOfMessagesReceived",
+    "ScholarChain/Services:Malformed",
+    "ScholarChain/Services:VectorsWritten",
+    "sqs:ApproximateReceiveCount",
+    "cloudwatch:describe-alarms"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "scholarchain-experiment-config-v1",
+  "commitSha": "${COMMIT_SHA}",
+  "region": "us-east-2",
+  "environment": "dev",
+  "snapshot": {
+    "label": "2026-11-24",
+    "dir": "datasets/samples/local/2026-11-24",
+    "dblpRecords": 100000,
+    "openalexWorks": 49749,
+    "crossrefWorks": 4516,
+    "dblpSha256": "6f62a0ef27505759372e15b885fcad65402454d0918160e856420cd29a60a15d",
+    "note": "the app serves experiment B's pipeline run of this snapshot; its run label is in B's raw data and in the app stack's SERVING_RUN_MANIFEST_URI"
+  },
+  "costBoundUsd": 1.15,
+  "concurrency": 1,
+  "durations": {
+    "watchMinutes": 50
+  },
+  "stopConditions": [
+    "embedding queue not drained (refused)",
+    "LLM token cost estimate reaches 1.05 USD (the loop is per question across the three modes, so a partial run stays paired)",
+    "any 401 or 403, or 422 unsupported_constraint on retrievalMode",
+    "a retrieval mode with no answered query",
+    "time limit 50 min"
+  ],
+  "prices": {
+    "emrNodeHourUsd": 0.1925,
+    "neptuneNcuHourUsd": 0.1608,
+    "llmInputPerMTokUsd": 1.1,
+    "llmOutputPerMTokUsd": 5.5,
+    "source": "EMR m6g.xlarge node-hour (EC2 plus EMR fee) and Neptune NCU-hour: Phase 12 prices read 2026-11-26, derived from the T4 hand-off figures. LLM per-million-token prices for Claude Haiku 4.5 through the US profile: NOT verified offline; check https://aws.amazon.com/bedrock/pricing/ before approval."
+  },
+  "runner": "capture",
+  "benchmark": {
+    "path": "tests/adversarial/resources/benchmark/questions-v1.json",
+    "sha256": "8584d275357c0b64445d60a7c7edcfb4e24a12d7b1b09d5b7407d25905b58e65"
+  },
+  "modesRequested": [
+    "fused",
+    "graph-only",
+    "vector-only"
+  ],
+  "probeQuestion": "How many distinct coauthors does \"Zzqx Nonexistentperson\" have in 2015-2026?",
+  "readySeconds": 900,
+  "tokenSeconds": 3000,
+  "maxQueries": 99,
+  "maxEvidenceFetch": 40,
+  "pauseSeconds": 0.25,
+  "llmBudgetUsd": 1.05,
+  "priorUsdPerQuery": 0.05,
+  "settleSeconds": 240,
+  "watchMinutes": 50,
+  "resourceLimits": {
+    "ecsTasksPerService": 1,
+    "taskCpu": 512,
+    "taskMemoryMiB": 3072
+  },
+  "experimentId": "g-benchmark-capture",
+  "rankBasis": "position in explain evidence.scoreComponents (bundle order)",
+  "costBasis": "99 queries; vector-only abstentions call no model, so about 66 model calls or a few more; about 0.87 USD at an ASSUMED 8000 input and 800 output tokens each (unmeasured)"
+}

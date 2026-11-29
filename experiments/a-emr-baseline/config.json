@@ -1,0 +1,58 @@
+{
+  "schema": "scholarchain-experiment-config-v1",
+  "commitSha": "${COMMIT_SHA}",
+  "region": "us-east-2",
+  "environment": "dev",
+  "snapshot": {
+    "label": "2026-11-24-25k",
+    "dir": "datasets/samples/local/2026-11-24-25k",
+    "dblpRecords": 25000,
+    "openalexWorks": 12433,
+    "crossrefWorks": 1137,
+    "dblpSha256": "9acfd36f11aa8fcd154d090174f509082d25fe692bef514f5e5fd6f429ae6a84"
+  },
+  "costBoundUsd": 0.7,
+  "concurrency": "one pipeline execution",
+  "durations": {
+    "expectedMinutes": 50,
+    "maxElapsedMinutes": 90
+  },
+  "stopConditions": [
+    "human abort at estimated EMR cost 0.65 USD",
+    "human abort when the execution is older than 90 min",
+    "human abort when more than 4 EMR instances are active",
+    "state machine timeouts and EMR idle auto-termination (automatic)"
+  ],
+  "prices": {
+    "emrNodeHourUsd": 0.1925,
+    "neptuneNcuHourUsd": 0.1608,
+    "llmInputPerMTokUsd": 1.1,
+    "llmOutputPerMTokUsd": 5.5,
+    "source": "EMR m6g.xlarge node-hour (EC2 plus EMR fee) and Neptune NCU-hour: Phase 12 prices read 2026-11-26, derived from the T4 hand-off figures. LLM per-million-token prices for Claude Haiku 4.5 through the US profile: NOT verified offline; check https://aws.amazon.com/bedrock/pricing/ before approval."
+  },
+  "runner": "pipeline",
+  "pipeline": {
+    "snapshotLabel": "2026-11-24-25k",
+    "neptuneLoad": "false",
+    "embedUnits": "0",
+    "command": "scripts/run-bounded-pipeline.sh --env dev --phase 15 --snapshot-dir datasets/samples/local/2026-11-24-25k --neptune-load false --embed-units 0"
+  },
+  "resourceLimits": {
+    "primary": 1,
+    "core": 2,
+    "maxInstances": 4,
+    "instanceType": "m6g.xlarge",
+    "vcpuQuotaAssumed": 16,
+    "managedScaling": "units=instances, min 2 max 3 (core and task), core capped at 2; set in Terraform, never raised"
+  },
+  "sampleSeconds": 60,
+  "settleSeconds": 300,
+  "watchMinutes": 130,
+  "stop": {
+    "warnCostUsd": 0.55,
+    "abortCostUsd": 0.65,
+    "maxElapsedMinutes": 90,
+    "maxInstances": 4
+  },
+  "experimentId": "a-emr-baseline"
+}
