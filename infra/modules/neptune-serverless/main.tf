@@ -1,4 +1,5 @@
-# Neptune Serverless: one cluster, ONE db.serverless instance, 1 to 2.5 NCU.
+# Neptune Serverless: one cluster, ONE db.serverless instance, 1 to 8 NCU (Phase 15
+# C-neptune: the 25k bulk load sat at the old 2.5 NCU maximum for its whole run).
 # - Created only while enabled = true (inside a cloud window); it bills per NCU-hour
 #   while it exists, and never scales below min_ncu.
 # - Loaded only by the Neptune bulk loader from the graph bucket (through the S3 gateway
@@ -72,13 +73,15 @@ variable "min_ncu" {
   }
 }
 
+# Neptune accepts 1 to 128 NCU in steps of 0.5; the project caps it at 8 (Phase 15 cost
+# bound, human decision 2026-11-29: 8 x $0.1608 = $1.29 per hour, Phase 12 price).
 variable "max_ncu" {
   type    = number
-  default = 2.5
+  default = 8
 
   validation {
-    condition     = var.max_ncu == 2.5
-    error_message = "max_ncu is fixed at 2.5 by the Phase 12 cost bound."
+    condition     = var.max_ncu >= 2.5 && var.max_ncu <= 8 && floor(var.max_ncu * 2) == var.max_ncu * 2 && var.max_ncu >= var.min_ncu
+    error_message = "max_ncu must be 2.5 to 8 NCU in steps of 0.5, and at least min_ncu (Phase 15 cost bound)."
   }
 }
 
@@ -216,4 +219,9 @@ output "cluster_resource_id" {
 
 output "loader_role_arn" {
   value = var.loader_role_arn
+}
+
+output "capacity" {
+  description = "Serverless scaling bounds in NCU (the cluster's own values when it exists)."
+  value       = { min = var.min_ncu, max = var.max_ncu }
 }

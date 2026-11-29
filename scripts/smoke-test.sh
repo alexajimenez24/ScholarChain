@@ -10,7 +10,14 @@
 #   1. revision: SSM app/deploy/image-tag and the image of every ECS service equal the
 #      expected commit (default HEAD); every service has its desired tasks running.
 #   2. health: every running task of the three services is RUNNING and HEALTHY (the
-#      container health check probes the service's own GET /healthz, liveness).
+#      container health check probes the service's own GET /healthz, liveness). A failed
+#      or denied ecs list-tasks or describe-tasks fails this step (Phase 15 C2).
+#
+# Identity (Phase 15): any caller with the read-only calls above (SSM app parameters, ecs
+# describe-services, describe-task-definition, list-tasks and describe-tasks). In sc2 that
+# is the deployment role (AWS_PROFILE=sc2-deploy) once the Phase 15 foundation is applied
+# (deploy-control ListProjectClusterTasks and DescribeProjectClusterTasks), or the human's
+# sc2-admin. The token is always obtained by the human (experiments/README.md, API token).
 #   3. edge: a request without a token is refused with 401 by the JWT authorizer, and
 #      the health routes are not exposed through the API.
 #   4. authenticated (needs SCHOLARCHAIN_SMOKE_TOKEN with the scopes scholarchain/query.run,
@@ -117,15 +124,16 @@ for svc in "${SERVICES[@]}"; do
 done
 
 sc_step health "every running task is RUNNING and HEALTHY"
+# Phase 15 C2: a failed or denied ecs list-tasks or describe-tasks FAILS here with its own
+# message (Phase 14 step 23: a denied ListTasks read as "has no running task").
 for svc in "${SERVICES[@]}"; do
-  mapfile -t tasks < <(sc_aws ecs list-tasks --cluster "$cluster" --service-name "$svc" --desired-status RUNNING \
-    --query 'taskArns[]' --output text | tr '\t' '\n' | grep -v -E '^(None)?$' || true)
-  [[ "${#tasks[@]}" -ge 1 ]] || sc_die "$svc has no running task"
-  mapfile -t states < <(sc_aws ecs describe-tasks --cluster "$cluster" --tasks "${tasks[@]}" \
-    --query 'tasks[].[lastStatus,healthStatus]' --output text | tr '\t' ' ' | sort -u)
+  sc_running_tasks "$cluster" "$svc"
+  [[ "${#SC_TASKS[@]}" -ge 1 ]] || sc_die "$svc has no RUNNING task (ecs list-tasks succeeded and listed none)"
+  sc_describe_tasks "$cluster" 'tasks[].[lastStatus,healthStatus]'
+  mapfile -t states < <(printf '%s\n' "${SC_TASK_ROWS[@]}" | tr '\t' ' ' | sort -u)
   [[ "${#states[@]}" -eq 1 && "${states[0]}" == "RUNNING HEALTHY" ]] ||
     sc_die "$svc tasks are not all RUNNING HEALTHY: $(IFS=',' && printf '%s' "${states[*]}")"
-  sc_ok "$svc: ${#tasks[@]} task(s) RUNNING HEALTHY"
+  sc_ok "$svc: ${#SC_TASKS[@]} task(s) RUNNING HEALTHY"
 done
 
 WORK="$(mktemp -d)"

@@ -5,7 +5,8 @@
 # SSM parameters under
 # /scholarchain/<env>/foundation/ and publishes its own under /scholarchain/<env>/data/.
 #
-# Hourly cost while it exists: Neptune Serverless (at least min_ncu = 1 NCU per hour)
+# Hourly cost while it exists: Neptune Serverless (at least min_ncu = 1 NCU per hour, at
+# most neptune_max_ncu = 8 NCU per hour, $0.16 to $1.29 per hour at the Phase 12 price)
 # only while enable_neptune = true. Everything else bills per request or per GB-month
 # (S3, DynamoDB on-demand, S3 Vectors storage and queries) and is near zero at the
 # bounded scale. Price figures and sources are in the phase report.
@@ -86,6 +87,8 @@ module "neptune" {
   security_group_id = local.neptune_sg_id
   graph_bucket_arn  = module.data_lake.bucket_arns["graph"]
   loader_role_arn   = local.role_arns["neptune-loader"]
+  min_ncu           = 1
+  max_ncu           = var.neptune_max_ncu
 }
 
 module "vectors" {
@@ -134,6 +137,7 @@ module "published" {
     {
       "reports/location"                = "s3://${module.data_lake.bucket_names["curated"]}/reports/"
       "neptune/enabled"                 = tostring(var.enable_neptune)
+      "neptune/max-ncu"                 = tostring(var.neptune_max_ncu)
       "neptune/port"                    = tostring(module.neptune.port)
       "neptune/loader-role-arn"         = module.neptune.loader_role_arn
       "vectors/bucket-name"             = module.vectors.vector_bucket_name

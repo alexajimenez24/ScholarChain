@@ -43,6 +43,9 @@ variables {
   expiration  = "2026-12-31"
   revision    = "0123456789abcdef0123456789abcdef01234567"
   image_tag   = "0123456789abcdef0123456789abcdef01234567"
+
+  # Phase 15: the committed dev environment file (the values plan.sh passes with -var-file).
+  env = jsondecode(file("../../environments/dev/app.json"))
 }
 
 run "token_validity_in_range" {
@@ -95,4 +98,70 @@ run "refresh_token_above_range_rejected" {
   }
 
   expect_failures = [var.refresh_token_days]
+}
+
+# Phase 15 (LLM and query-service memory): the dev environment file plans LLM_ENABLED=true
+# with Haiku 4.5 through the US geographic inference profile, and query-service at 512 CPU
+# and 3072 MiB. Grant shape: Bedrock User Guide, "Geographic cross-Region inference"; US
+# profile destinations from us-east-2 (model card "Claude Haiku 4.5", Regional
+# availability, read 2026-11-29): us-east-1, us-east-2, us-west-2.
+run "dev_environment_file_llm_and_query_memory" {
+  command = plan
+
+  variables {
+    llm_enabled                   = var.env.llm_enabled
+    synthesis_model_id            = var.env.synthesis_model_id
+    synthesis_destination_regions = var.env.synthesis_destination_regions
+    task_size                     = var.env.task_size
+  }
+
+  assert {
+    condition     = var.llm_enabled && var.synthesis_model_id == "us.anthropic.claude-haiku-4-5-20251001-v1:0" && length(aws_iam_role_policy.synthesis) == 1
+    error_message = "dev must plan LLM_ENABLED=true with us.anthropic.claude-haiku-4-5-20251001-v1:0 and create the synthesis grant."
+  }
+
+  assert {
+    condition = (
+      toset(data.aws_iam_policy_document.synthesis[0].statement[0].resources) == toset(["arn:aws:bedrock:us-east-2:111122223333:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0"]) &&
+      toset(data.aws_iam_policy_document.synthesis[0].statement[1].resources) == toset([
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+        "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+      ]) &&
+      tolist(data.aws_iam_policy_document.synthesis[0].statement[1].condition)[0].variable == "bedrock:InferenceProfileArn" &&
+      toset(tolist(data.aws_iam_policy_document.synthesis[0].statement[1].condition)[0].values) == toset(["arn:aws:bedrock:us-east-2:111122223333:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0"])
+    )
+    error_message = "The synthesis grant must name the US profile in us-east-2 and the base model in us-east-1, us-east-2 and us-west-2, only through that profile."
+  }
+
+  assert {
+    condition = (
+      var.task_size["query-service"].cpu == 512 && var.task_size["query-service"].memory == 3072 &&
+      var.task_size["graph-service"].memory == 1024 && var.task_size["embedding-worker"].memory == 1024
+    )
+    error_message = "dev must size query-service at 512 CPU / 3072 MiB and leave the other two services at 1024 MiB."
+  }
+}
+
+run "llm_off_has_no_synthesis_grant" {
+  command = plan
+
+  assert {
+    condition     = !var.llm_enabled && length(aws_iam_role_policy.synthesis) == 0
+    error_message = "With llm_enabled false there must be no synthesis grant."
+  }
+}
+
+run "invalid_fargate_size_rejected" {
+  command = plan
+
+  variables {
+    task_size = {
+      query-service    = { cpu = 512, memory = 5120 }
+      graph-service    = { cpu = 512, memory = 1024 }
+      embedding-worker = { cpu = 512, memory = 1024 }
+    }
+  }
+
+  expect_failures = [var.task_size]
 }

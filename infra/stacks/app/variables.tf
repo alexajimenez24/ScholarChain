@@ -93,12 +93,28 @@ variable "max_tasks" {
 }
 
 variable "task_size" {
-  description = "Fargate CPU units and memory MiB per service."
+  description = "Fargate CPU units and memory MiB per service. Phase 15: dev sets query-service to 512 CPU and 3072 MiB (infra/environments/dev/app.json; 1024 MiB ran out of memory on an emulated 100k load, 3072 is an estimate)."
   type        = map(object({ cpu = number, memory = number }))
   default = {
     query-service    = { cpu = 512, memory = 1024 }
     graph-service    = { cpu = 512, memory = 1024 }
     embedding-worker = { cpu = 512, memory = 1024 }
+  }
+
+  # Valid Linux task-level combinations up to 1 vCPU (Amazon ECS Developer Guide, "Fargate
+  # task CPU and memory", https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.html,
+  # read 2026-11-29): 256 with 512, 1024 or 2048 MiB; 512 with 1 to 4 GB; 1024 with 2 to
+  # 8 GB, in whole GB. Larger sizes are refused here on purpose (bounded cost).
+  validation {
+    condition = alltrue([
+      for s in values(var.task_size) :
+      contains(lookup({
+        "256"  = [512, 1024, 2048]
+        "512"  = [1024, 2048, 3072, 4096]
+        "1024" = [2048, 3072, 4096, 5120, 6144, 7168, 8192]
+      }, tostring(s.cpu), []), s.memory)
+    ])
+    error_message = "Every task_size must be a valid Fargate combination of at most 1 vCPU: 256 with 512, 1024 or 2048 MiB; 512 with 1024 to 4096 MiB in 1024 steps; 1024 with 2048 to 8192 MiB in 1024 steps."
   }
 }
 
@@ -109,7 +125,7 @@ variable "service_port" {
 }
 
 variable "llm_enabled" {
-  description = "Model-written answers (config LLM_ENABLED). Off: the services have no model synthesizer wired yet (modules/services/MODULE.md); turning it on also creates the synthesis grant."
+  description = "Model-written answers (config LLM_ENABLED; query-service builds rag's Bedrock synthesizer with SYNTHESIS_MODEL_ID when true). Turning it on also creates the synthesis grant (main.tf). Phase 15: true in infra/environments/dev/app.json for account sc2, where the human verified Haiku 4.5 through the US profile."
   type        = bool
   default     = false
 }

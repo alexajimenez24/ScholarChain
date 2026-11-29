@@ -3,5 +3,7 @@
 #   -backend-config=key=scholarchain/dev/STACK/terraform.tfstate (STACK = the stack name)
 # Locking is S3-native (use_lockfile = true in each stack's backend block); there is no
 # DynamoDB lock table.
-bucket = "scholarchain-tfstate-30a68cd5"
+# Account sc2 (Phase 15). The Phase 14 account "temp" used scholarchain-tfstate-30a68cd5
+# (infra/README.md, "Account history"); its teardown runs from a worktree at 665a705.
+bucket = "scholarchain-tfstate-ae6f1d69"
 region = "us-east-2"

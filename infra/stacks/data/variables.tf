@@ -64,6 +64,17 @@ variable "enable_neptune" {
   default     = false
 }
 
+variable "neptune_max_ncu" {
+  description = "Neptune Serverless maximum NCU (minimum stays 1). Published as neptune/max-ncu for the observability capacity alarm. Phase 15: 8 (human decision 2026-11-29; was 16)."
+  type        = number
+  default     = 8
+
+  validation {
+    condition     = var.neptune_max_ncu >= 2.5 && var.neptune_max_ncu <= 8 && floor(var.neptune_max_ncu * 2) == var.neptune_max_ncu * 2
+    error_message = "neptune_max_ncu must be 2.5 to 8 NCU in steps of 0.5 (Phase 15 cost bound)."
+  }
+}
+
 variable "embedding_model_id" {
   description = "Bedrock embedding model (core config EMBEDDING_MODEL_ID). Verified in us-east-2 on 2026-11-26."
   type        = string

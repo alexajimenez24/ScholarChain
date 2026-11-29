@@ -21,9 +21,16 @@
 #                  registry into a shared plugin cache, no backend, no AWS call),
 #                  terraform validate, and terraform test where the stack has a tests/
 #                  directory (offline plan tests: mock or placeholder-key providers, no
-#                  AWS call, no state; foundation: deployment IAM, app: token validity)
+#                  AWS call, no state; foundation: deployment IAM, budget guard, security
+#                  groups; data: Neptune capacity; compute: pipeline time bounds; app:
+#                  token validity; observability: Neptune capacity alarm)
 #   scripts        offline script tests: scripts/emr/test-scholarchain-step.sh (Java 17
-#                  selection of the EMR step helper, stub Java homes)
+#                  selection and the idle heartbeat of the EMR step helper, stub Java
+#                  homes, stub IMDS and aws), scripts/lib/test-image-check.sh (the
+#                  package-time image check, stub docker) and scripts/lib/test-aws-guards.sh
+#                  (Phase 15 C2 and C-dup: denied ECS task reads fail deploy.sh and
+#                  smoke-test.sh; a RUNNING or unlistable execution refuses a pipeline
+#                  start; stub aws and curl)
 #   sbt            ONE sbt run: `sbt check` = scalafmt check (sources and build), compile,
 #                  Test/compile, every project's tests including tests/contracts and
 #                  tests/adversarial (no AWS), and markTestRun
@@ -129,7 +136,10 @@ check_terraform() {
   done
 }
 
-check_scripts() { timeout 300s bash scripts/emr/test-scholarchain-step.sh; }
+check_scripts() {
+  timeout 300s bash scripts/emr/test-scholarchain-step.sh && timeout 300s bash scripts/lib/test-image-check.sh &&
+    timeout 300s bash scripts/lib/test-aws-guards.sh
+}
 
 check_sbt() { timeout 45m sbt -batch check; }
 

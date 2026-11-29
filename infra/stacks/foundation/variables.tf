@@ -82,9 +82,56 @@ variable "vpc_cidr" {
 }
 
 variable "budget_limit_usd" {
-  description = "Whole-project cap from AGENTS.md."
+  description = "This account's budget limit (USD). The $25 project cap covers every account, so a second account gets what is left (infra/README.md, \"Budget\")."
   type        = number
   default     = 25
+
+  validation {
+    condition     = var.budget_limit_usd > 0 && var.budget_limit_usd <= 25
+    error_message = "budget_limit_usd must be above 0 and at most the 25 USD project cap."
+  }
+}
+
+# Every threshold below is an ABSOLUTE_VALUE in USD (modules/budget-guard), not a
+# percentage of budget_limit_usd.
+variable "budget_actual_thresholds_usd" {
+  description = "Email alerts on ACTUAL spend, USD, ascending (at most 4: with the forecast alert, 5 notifications)."
+  type        = list(number)
+  default     = [5, 10, 15, 20]
+
+  validation {
+    condition = (
+      length(var.budget_actual_thresholds_usd) >= 1 &&
+      length(var.budget_actual_thresholds_usd) <= 4 &&
+      alltrue([for t in var.budget_actual_thresholds_usd : t > 0 && t <= var.budget_limit_usd]) &&
+      # sort() orders strings, so ascending order is checked pairwise.
+      alltrue([for i in range(1, length(var.budget_actual_thresholds_usd)) :
+      var.budget_actual_thresholds_usd[i - 1] < var.budget_actual_thresholds_usd[i]])
+    )
+    error_message = "budget_actual_thresholds_usd: 1 to 4 ascending values, each above 0 and at most budget_limit_usd."
+  }
+}
+
+variable "budget_forecast_threshold_usd" {
+  description = "Email alert on FORECASTED spend, USD."
+  type        = number
+  default     = 20
+
+  validation {
+    condition     = var.budget_forecast_threshold_usd > 0 && var.budget_forecast_threshold_usd <= var.budget_limit_usd
+    error_message = "budget_forecast_threshold_usd must be above 0 and at most budget_limit_usd."
+  }
+}
+
+variable "budget_action_threshold_usd" {
+  description = "ACTUAL spend, USD, at which the budget action attaches the deny policy to the deployment role."
+  type        = number
+  default     = 20
+
+  validation {
+    condition     = var.budget_action_threshold_usd > 0 && var.budget_action_threshold_usd < var.budget_limit_usd
+    error_message = "budget_action_threshold_usd must be above 0 and below budget_limit_usd."
+  }
 }
 
 variable "budget_alert_email" {

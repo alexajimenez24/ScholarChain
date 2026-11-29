@@ -4,7 +4,7 @@
 # registry, no upload (deploy.sh pushes; run-bounded-pipeline.sh uploads).
 #
 # Usage:
-#   scripts/package.sh [--jars-only | --images-only]
+#   scripts/package.sh [--jars-only | --images-only | --check-images [IMAGE ...]]
 #
 #   default        one sbt run (timeout 45m): packageJobs (hadoop, entityResolution,
 #                  sparkAnalytics job jars in target/jobs/) and the query-service,
@@ -17,6 +17,16 @@
 #                  pipeline runs: storage PipelineCli with the rag renderer provider).
 #   --images-only  the three assemblies, then the three images as above (what deploy.sh
 #                  needs); fails without Docker.
+#   --check-images only the image check below on existing local images (default: the three
+#                  scholarchain-<image>:local), no build, no tag, no record; exit 0 when
+#                  every image passes, 1 when any fails.
+#
+# Image check (Phase 15 C-jar, scripts/lib/image_check.sh): before any image is tagged
+# :<HEAD>, each freshly built :local image is run as uid 10001 (enter /opt/scholarchain,
+# read app.jar, neither writable) and once with its own entrypoint (the JVM must reach the
+# service bootstrap). Any failure stops the package step with exit 1 and no image gets
+# the commit tag, so deploy.sh (which runs --images-only) never pushes an image whose
+# container cannot start. The check is by image ID: the ID checked is the ID tagged.
 #
 # Every run checks that the query-service assembly holds exactly one provider entry in
 # META-INF/services/scholarchain.storage.RendererProvider, naming
@@ -30,20 +40,46 @@
 
 # shellcheck source=lib/common.sh
 source "$(dirname "$0")/lib/common.sh"
+# shellcheck source=lib/image_check.sh
+source "$(dirname "$0")/lib/image_check.sh"
 
 usage() { sed -n '2,8p' "$0"; exit 2; }
 
 MODE=all
+CHECK_IMAGES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --jars-only) MODE=jars; shift ;;
     --images-only) MODE=images; shift ;;
+    --check-images)
+      MODE=check
+      shift
+      while [[ $# -gt 0 && "$1" != -* ]]; do CHECK_IMAGES+=("$1"); shift; done
+      ;;
     -h | --help) usage ;;
     *) printf '==> [package] FAILED: unknown argument: %s\n' "$1" >&2; usage ;;
   esac
 done
 
 IMAGES=(query-service graph-service embedding-worker)
+
+# --check-images: the image check alone, on images that already exist locally.
+if [[ "$MODE" == check ]]; then
+  sc_step image-check "the package-time image check on existing local images (no build, no tag)"
+  sc_need_tools docker timeout
+  if [[ "${#CHECK_IMAGES[@]}" -eq 0 ]]; then
+    for img in "${IMAGES[@]}"; do CHECK_IMAGES+=("scholarchain-$img:local"); done
+  fi
+  failed=0
+  for ref in "${CHECK_IMAGES[@]}"; do
+    sc_image_check "$ref" || failed=$((failed + 1))
+  done
+  if [[ "$failed" -gt 0 ]]; then
+    sc_die "$failed of ${#CHECK_IMAGES[@]} images failed the image check"
+  fi
+  sc_ok "${#CHECK_IMAGES[@]} of ${#CHECK_IMAGES[@]} images passed the image check"
+  exit 0
+fi
 declare -A PROJECT=([query-service]=queryService [graph-service]=graphService [embedding-worker]=embeddingWorker)
 PROVIDER_FILE="META-INF/services/scholarchain.storage.RendererProvider"
 PROVIDER_CLASS="scholarchain.rag.SemanticRendererProvider"
@@ -161,13 +197,30 @@ elif [[ "$docker_up" != true ]]; then
   printf 'images=NOT-RUN (no Docker daemon)\n' >>"$REC"
   rc=3
 else
-  sc_step images "tag the three local images :$TAG and record their image IDs"
+  # Check every image first (all three are reported), and tag none unless all pass.
+  sc_step image-check "run each built image as uid 10001 and start its JVM once; any failure stops packaging before tagging"
+  declare -A IMAGE_ID=()
+  bad=()
   for img in "${IMAGES[@]}"; do
-    timeout 60s docker tag "scholarchain-$img:local" "scholarchain-$img:$TAG"
+    id="$(timeout 60s docker image inspect --format '{{.Id}}' "scholarchain-$img:local")"
+    [[ "$id" =~ ^sha256:[0-9a-f]{64}$ ]] || sc_die "could not read the image ID of scholarchain-$img:local"
+    IMAGE_ID[$img]="$id"
+    if ! sc_image_check "$id" "scholarchain-$img:local ($id)"; then bad+=("$img"); fi
+  done
+  if [[ "${#bad[@]}" -gt 0 ]]; then
+    bad_shown="$(IFS=' ' && printf '%s' "${bad[*]}")"
+    printf 'image-check=FAIL %s\n' "$bad_shown" >>"$REC"
+    sc_die "image check failed for: $bad_shown; no image was tagged :$TAG (record ${REC#"$SC_ROOT"/})"
+  fi
+  sc_ok "3 of 3 images passed the image check"
+
+  sc_step images "tag the three checked images :$TAG and record their image IDs"
+  for img in "${IMAGES[@]}"; do
+    timeout 60s docker tag "${IMAGE_ID[$img]}" "scholarchain-$img:$TAG"
     id="$(timeout 60s docker image inspect --format '{{.Id}}' "scholarchain-$img:$TAG")"
-    [[ "$id" =~ ^sha256:[0-9a-f]{64}$ ]] || sc_die "could not read the image ID of scholarchain-$img:$TAG"
-    printf 'image %s tag=scholarchain-%s:%s id=%s\n' "$img" "$img" "$TAG" "$id" >>"$REC"
-    printf '==> PACKAGE image %s scholarchain-%s:%s id=%s\n' "$img" "$img" "$TAG" "$id"
+    [[ "$id" == "${IMAGE_ID[$img]}" ]] || sc_die "scholarchain-$img:$TAG is $id, not the checked image ${IMAGE_ID[$img]}"
+    printf 'image %s tag=scholarchain-%s:%s id=%s check=pass\n' "$img" "$img" "$TAG" "$id" >>"$REC"
+    printf '==> PACKAGE image %s scholarchain-%s:%s id=%s check=pass\n' "$img" "$img" "$TAG" "$id"
   done
 fi
 

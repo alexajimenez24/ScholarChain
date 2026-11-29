@@ -77,6 +77,12 @@ variable "vpc_id" {
   type        = string
 }
 
+variable "embedding_queue_name_suffix" {
+  description = "Suffix of the embedding queue <name>-<suffix> (and its <name>-<suffix>-dlq); must equal the data stack's embedding_queue_name_suffix, which names the queue the compute stack creates."
+  type        = string
+  default     = "embedding-jobs"
+}
+
 variable "max_session_seconds" {
   description = "Maximum session length of the deployment role (a Neptune create can take 20 minutes)."
   type        = number
@@ -125,6 +131,12 @@ locals {
   tag_keys = { project = "scholarchain", environment = var.environment }
 
   zone_name = "${var.environment}.scholarchain.internal"
+
+  # Phase 15 sweep: the project ECS cluster, the embedding queue and its DLQ (exact ARNs),
+  # and the EMR cleanup service-linked role (its name and path are fixed by AWS).
+  ecs_cluster_arn = "${local.ecs}:cluster/${var.name}"
+  embedding_queue = "arn:${local.partition}:sqs:${local.region}:${local.account}:${var.name}-${var.embedding_queue_name_suffix}"
+  emr_cleanup_slr = "${local.iam_prefix}:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup"
 
   # Every route to an EC2 instance; only the EMR service role may take one.
   launch_actions = [
@@ -696,6 +708,9 @@ data "aws_iam_policy_document" "runtime" {
       "application-autoscaling:DescribeScalableTargets", "application-autoscaling:DescribeScalingPolicies",
       "application-autoscaling:DescribeScalingActivities",
       "ecr:GetAuthorizationToken", "states:ValidateStateMachineDefinition", "sqs:ListQueues",
+      # Phase 15 sweep: the experiment collectors read metrics at one-minute resolution
+      # (classic metrics: no resource type in list_cloudwatch.html).
+      "cloudwatch:GetMetricData",
     ]
     resources = ["*"]
     condition {
@@ -707,10 +722,12 @@ data "aws_iam_policy_document" "runtime" {
 
   # Repair round 3: read only. Terminate, tag and every other cluster write belong to the
   # step-functions role (deploy-guards NeverLaunchOrChangeCompute denies them here).
+  # Phase 15 sweep: ListInstances and GetManagedScalingPolicy (experiments A and B record
+  # the requested, provisioned and released capacity).
   statement {
     sid       = "ReadProjectClusters"
     effect    = "Allow"
-    actions   = ["elasticmapreduce:DescribeCluster", "elasticmapreduce:ListSteps", "elasticmapreduce:DescribeStep", "elasticmapreduce:ListInstanceGroups"]
+    actions   = ["elasticmapreduce:DescribeCluster", "elasticmapreduce:ListSteps", "elasticmapreduce:DescribeStep", "elasticmapreduce:ListInstanceGroups", "elasticmapreduce:ListInstances", "elasticmapreduce:GetManagedScalingPolicy"]
     resources = ["${local.emr}:cluster/*"]
     condition {
       test     = "StringEquals"
@@ -1005,7 +1022,8 @@ data "aws_iam_policy_document" "edge" {
   }
 }
 
-# IAM (named roles only), state bucket, budget read, identity, and the guard denies.
+# IAM (named roles only), state bucket, budget read, identity, and (Phase 15) the run-time
+# reads and experiment F writes of the scripts. The guard denies are in "guards".
 data "aws_iam_policy_document" "control" {
   statement {
     sid       = "ReadProjectIam"
@@ -1114,6 +1132,62 @@ data "aws_iam_policy_document" "control" {
     effect    = "Allow"
     actions   = ["sts:GetCallerIdentity"]
     resources = ["*"]
+  }
+
+  # ----- Phase 15 sweep (C-iam), the last permissions change: infra/README.md, "Phase 15
+  # permissions sweep", lists every action with its source. -----
+
+  # Refresh of foundation as this role (plan-foundation-2.txt, Phase 14: the only denied
+  # read). The service-linked role sits under aws-service-role/, outside role/<name>-*.
+  statement {
+    sid       = "ReadEmrCleanupServiceLinkedRole"
+    effect    = "Allow"
+    actions   = ["iam:GetRole"]
+    resources = [local.emr_cleanup_slr]
+  }
+
+  # deploy.sh (running task digests), smoke-test.sh (task health) and the experiment
+  # collectors (stopped tasks). ListTasks's only resource type is container-instance,
+  # which Fargate tasks do not have: the ECS guide's own example allows it on "*" with
+  # the ecs:cluster condition, which is what limits it to the project cluster.
+  statement {
+    sid       = "ListProjectClusterTasks"
+    effect    = "Allow"
+    actions   = ["ecs:ListTasks"]
+    resources = ["*"]
+    condition {
+      test     = "ArnEquals"
+      variable = "ecs:cluster"
+      values   = [local.ecs_cluster_arn]
+    }
+  }
+
+  statement {
+    sid       = "DescribeProjectClusterTasks"
+    effect    = "Allow"
+    actions   = ["ecs:DescribeTasks"]
+    resources = ["${local.ecs}:task/${var.name}/*"]
+    condition {
+      test     = "ArnEquals"
+      variable = "ecs:cluster"
+      values   = [local.ecs_cluster_arn]
+    }
+  }
+
+  # Experiment F (experiments/lib/failure_poison.py): one poison message into the
+  # embedding queue, then the DLQ read back; its own message deleted, others released.
+  statement {
+    sid       = "ExperimentFPoisonMessage"
+    effect    = "Allow"
+    actions   = ["sqs:SendMessage"]
+    resources = [local.embedding_queue]
+  }
+
+  statement {
+    sid       = "ExperimentFDeadLetterQueue"
+    effect    = "Allow"
+    actions   = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility"]
+    resources = ["${local.embedding_queue}-dlq"]
   }
 }
 

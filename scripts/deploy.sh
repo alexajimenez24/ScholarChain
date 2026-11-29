@@ -14,7 +14,7 @@
 #   - the plan's metadata (written by plan.sh) names this env and stack, revision ==
 #     HEAD and dirty=false,
 #   - the caller is the deployment role (assumed-role/scholarchain-<env>-deployment, so
-#     the $20 budget deny action applies) for data, compute, app and observability, and
+#     the budget deny action applies; $14 in sc2) for data, compute, app and observability, and
 #     for a foundation plan with admin-changes=0 (interface endpoint, rule and SSM
 #     toggles only); a foundation plan with admin-changes > 0 (bootstrap, any role, trust,
 #     IAM, budget or network-structure change) must NOT run as that role: the human
@@ -40,7 +40,9 @@
 # After the apply it verifies the landed revision:
 #   - every stack: SSM /scholarchain/<env>/<stack>/deploy/revision == HEAD,
 #   - app: the three ECS services are stable, each task definition names an image tagged
-#     HEAD, and every running task reports the image digest that ECR holds for that tag.
+#     HEAD, and every running task reports the image digest that ECR holds for that tag
+#     (Phase 15 C2: a failed or denied ecs list-tasks or describe-tasks FAILS the deploy;
+#     only a service parked at desired 0 skips the digest check, printed as SKIP).
 # The final ==> RELEASE lines (revision, plan SHA-256 and, for app, each image digest as
 # <repository name>@sha256:..., no account ID) are what deploy-engineer copies into
 # releases/.
@@ -240,17 +242,27 @@ if [[ "$STACK" == "app" ]]; then
   for svc in "${SERVICES[@]}"; do
     td="$(sc_aws ecs describe-services --cluster "$cluster" --services "$svc" --query 'services[0].taskDefinition' --output text)"
     image="$(sc_aws ecs describe-task-definition --task-definition "$td" --query 'taskDefinition.containerDefinitions[0].image' --output text)"
-    running="$(sc_aws ecs describe-services --cluster "$cluster" --services "$svc" --query 'services[0].runningCount' --output text)"
+    counts="$(sc_aws ecs describe-services --cluster "$cluster" --services "$svc" --query 'services[0].[runningCount,desiredCount]' --output text)"
+    running="${counts%%$'\t'*}"
+    desired="${counts##*$'\t'}"
+    [[ "$running" =~ ^[0-9]+$ && "$desired" =~ ^[0-9]+$ ]] || sc_die "could not read the task counts of $svc ($counts)"
     [[ "${image##*:}" == "$HEAD_SHA" ]] || sc_die "$svc runs image tag ${image##*:}, expected $HEAD_SHA"
-    mapfile -t tasks < <(sc_aws ecs list-tasks --cluster "$cluster" --service-name "$svc" --desired-status RUNNING \
-      --query 'taskArns[]' --output text | tr '\t' '\n' | grep -v -E '^(None)?$' || true)
-    if [[ "${#tasks[@]}" -gt 0 ]]; then
-      mapfile -t digests < <(sc_aws ecs describe-tasks --cluster "$cluster" --tasks "${tasks[@]}" \
-        --query 'tasks[].containers[0].imageDigest' --output text | tr '\t' '\n' | sort -u)
+    # Phase 15 C2: a denied or failed list-tasks or describe-tasks FAILS the deploy (it used to
+    # skip the digest check). Only a service parked at desired 0 has no task to check.
+    sc_running_tasks "$cluster" "$svc"
+    if [[ "$desired" -eq 0 && "${#SC_TASKS[@]}" -eq 0 ]]; then
+      sc_skip "$svc is parked (desired 0): no running task digest to verify"
+    else
+      [[ "${#SC_TASKS[@]}" -ge 1 ]] || sc_die "$svc wants $desired task(s) but has no RUNNING task: the running digest cannot be verified"
+      # One row per task: a flat 'tasks[].containers[0].imageDigest' prints every digest on
+      # ONE tab-joined line under --output text, so 2+ tasks failed the row count (Phase 15
+      # review MAJOR); the inner list makes aws-cli print one line per task.
+      sc_describe_tasks "$cluster" 'tasks[].[containers[0].imageDigest]'
+      mapfile -t digests < <(printf '%s\n' "${SC_TASK_ROWS[@]}" | sort -u)
       [[ "${#digests[@]}" -eq 1 && "${digests[0]}" == "${DIGEST[$svc]}" ]] ||
         sc_die "$svc running tasks report digest(s) ${digests[*]:-none}, expected ${DIGEST[$svc]}"
     fi
-    sc_ok "$svc runs :$HEAD_SHA (${DIGEST[$svc]}) with $running task(s), task definition $(printf '%s' "$td" | sc_redact)"
+    sc_ok "$svc runs :$HEAD_SHA (${DIGEST[$svc]}) with $running task(s), ${#SC_TASKS[@]} digest(s) checked, task definition $(printf '%s' "$td" | sc_redact)"
   done
 fi
 

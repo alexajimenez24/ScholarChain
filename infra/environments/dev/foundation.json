@@ -5,6 +5,9 @@
   "persistent": false,
   "interface_endpoints": [],
   "vpc_cidr": "10.42.0.0/16",
-  "budget_limit_usd": 25,
+  "budget_limit_usd": 18,
+  "budget_actual_thresholds_usd": [3.5, 7, 10, 14],
+  "budget_forecast_threshold_usd": 14,
+  "budget_action_threshold_usd": 14,
   "create_emr_service_linked_role": true
 }

@@ -7,12 +7,12 @@
   "min_tasks": 1,
   "max_tasks": 3,
   "task_size": {
-    "query-service": { "cpu": 512, "memory": 1024 },
+    "query-service": { "cpu": 512, "memory": 3072 },
     "graph-service": { "cpu": 512, "memory": 1024 },
     "embedding-worker": { "cpu": 512, "memory": 1024 }
   },
   "service_port": 8080,
-  "llm_enabled": false,
+  "llm_enabled": true,
   "synthesis_model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
   "synthesis_destination_regions": ["us-east-1", "us-east-2", "us-west-2"],
   "api_throttle_rate": 10,

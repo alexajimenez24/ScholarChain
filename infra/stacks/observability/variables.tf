@@ -58,12 +58,6 @@ variable "alarm_action_arns" {
   default     = []
 }
 
-variable "neptune_max_ncu" {
-  description = "Must equal the data stack's Neptune max NCU (addendum: 2.5); the capacity alarm fires when Neptune sits at it."
-  type        = number
-  default     = 2.5
-}
-
 variable "api_latency_p90_ms" {
   type    = number
   default = 5000

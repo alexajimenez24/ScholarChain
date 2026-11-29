@@ -33,7 +33,9 @@
 # the human's administrator credentials may terminate a leftover cluster, because the
 # deployment role holds no EMR write: repair round 3); the tree is clean (shared test in
 # scripts/lib/common.sh: evidence exempt); phase-NN/human-gate.md approves HEAD and this
-# environment with COST-ESTIMATE-USD <= BUDGET-REMAINING-USD; the deployed compute stack
+# environment with COST-ESTIMATE-USD <= BUDGET-REMAINING-USD; no execution of the pipeline
+# state machine is RUNNING (Phase 15 C-dup; a failed or denied list call also refuses,
+# before the exit guard is armed, so a refusal never touches the other run); the deployed compute stack
 # is at HEAD (its state machine matches the jars about to be uploaded); the pipeline's
 # interface endpoints (EMR service and SQS) are on; and, for a Neptune load, Neptune is
 # enabled and the state machine was built against the current Neptune endpoint. The
@@ -269,6 +271,7 @@ if [[ "$DRY_RUN" == true ]]; then
   HEAD_SHA="$(sc_head)"
   sc_dry_check "human gate phase-$PHASE approves HEAD $HEAD_SHA and env $ENV within budget" sc_gate_for "$PHASE" "$ENV"
   sc_dry_aws "caller is assumed-role/scholarchain-$ENV-deployment"
+  sc_dry_aws "no execution of the pipeline is RUNNING (stepfunctions list-executions --status-filter RUNNING; a failed or denied list refuses)"
   sc_dry_aws "compute deploy/revision == HEAD; emr/endpoint-enabled and sqs/endpoint-enabled are true"
   if [[ "$NEPTUNE_LOAD" == true ]]; then
     sc_dry_aws "Neptune is enabled and the state machine was built against its current endpoint"
@@ -304,6 +307,15 @@ sc_require_gate_matches "$ENV"
 sc_step identity "caller identity (the deployment role, so the budget deny action applies)"
 sc_identity
 sc_require_deployment_role "$ENV"
+
+# Phase 15 C-dup: never two executions at once. Checked before the exit guard is armed:
+# this start has created nothing yet, and an armed guard would report the RUNNING
+# execution's own cluster as CLUSTER-STILL-ACTIVE and scale the services it may be using
+# to zero. A failed or denied list call refuses (fail closed).
+sc_step single-execution "no execution of the pipeline may be RUNNING"
+SM_ARN="$(sc_ssm "/scholarchain/$ENV/compute/pipeline/state-machine-arn")" ||
+  sc_die "could not read the pipeline state machine ARN from SSM (error above)"
+sc_require_no_running_execution "$SM_ARN"
 
 # The gates passed: from here every exit runs the cluster check (report only) and the ECS
 # scale to zero. Until the run label exists no cluster of this run can exist, so the

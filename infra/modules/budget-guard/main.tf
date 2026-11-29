@@ -1,4 +1,8 @@
-# Project cost guard, exactly as the Phase 12 addendum says:
+# Project cost guard, as the Phase 12 addendum says. The dollar figures below are the
+# module defaults (one account); the foundation stack passes every value from
+# infra/environments/<env>/foundation.json (Phase 15, account sc2: limit $18, alerts at
+# $3.5, $7, $10 and $14 actual and $14 forecast, action at $14). Every threshold is an
+# ABSOLUTE_VALUE in USD, never a percentage:
 # - one AWS Budget of $25 (COST, account-wide, no filter, so every charge counts;
 #   credits and refunds are NOT netted, see cost_types);
 # - email alerts on ACTUAL spend at $5, $10, $15 and $20 and on FORECASTED spend at $20;

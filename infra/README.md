@@ -20,6 +20,76 @@ those parameters with `data "aws_ssm_parameter"`.
 - The bucket name comes from `infra/backend/<env>.s3.tfbackend` (no secrets). The human
   creates the bucket once, outside Terraform, and replaces the placeholder.
 
+## Account history
+
+No account ID is written here or anywhere in the repository; accounts are named.
+- Phases 12 to 14: account "temp", state bucket `scholarchain-tfstate-30a68cd5`. Bedrock
+  returned NOT_AUTHORIZED there. It stays up, untouched, as the fallback until the sc2 app
+  returns its first evidence-backed answer; then the human tears it down (below).
+- Phase 15 on: account "sc2" (same organization, environment `dev`, us-east-2), state
+  bucket `scholarchain-tfstate-ae6f1d69` (created by the human outside Terraform with
+  versioning, AES256, the public-access block and tags). `infra/backend/dev.s3.tfbackend`
+  names it from the Phase 15 Part 1 commit on.
+- Budget: the $25 cap covers both accounts. temp spent about $7, so sc2's budget is $18
+  with the deny action at $14 actual (section "Budget").
+- Commit 665a705 is the last one whose backend names the temp bucket; it is identical to
+  the Phase 14 close commit 2cb4ba7 under `infra/` and `scripts/` (2cb4ba7 to 665a705 adds
+  only `docs/agent-runs/phase-14/commit.txt`).
+
+### Temp teardown (human only, after the first evidence-backed sc2 answer)
+
+Run from a separate worktree at 665a705, so the backend, stacks and environment files are
+exactly what temp was applied with, and the main tree (sc2) is never re-initialized
+against temp. A fresh worktree has no `.terraform/` directories; cleanup.sh runs
+`terraform init -reconfigure` per stack itself (providers from the registry, or from
+`TF_PLUGIN_CACHE_DIR`; the lock files are tracked). It needs no tfvars file, no approval
+file and no built artifact: the environment JSON files are tracked, and destroy plans
+read no jar, image or `target/` path.
+
+```bash
+git worktree add --detach ../scholarchain-temp-teardown 665a705
+cd ../scholarchain-temp-teardown && source toolchain/env.sh
+export AWS_PROFILE=default SCHOLARCHAIN_PLAN_DIR="$HOME/.scholarchain/plans-temp"
+export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
+export TF_VAR_owner=... TF_VAR_budget_alert_email=... TF_VAR_state_bucket_name=scholarchain-tfstate-30a68cd5
+bash scripts/cleanup.sh --env dev --dry-run   # no AWS call, no terraform command
+bash scripts/cleanup.sh --env dev             # list mode: reads state and tags, deletes nothing
+SCHOLARCHAIN_CLEANUP_CONFIRM=destroy-dev bash scripts/cleanup.sh --env dev --execute
+```
+
+- Dry run: `--dry-run` makes no AWS call and runs no terraform command; it names the
+  targets by policy and checks the `--execute` preconditions (exit 0 pass, 3 would
+  refuse). List mode (no flag) is the real preview: it runs init and `state list` for
+  every stack, lists active EMR clusters named `scholarchain-dev-*` and every resource
+  tagged `project=scholarchain`, `environment=dev`, marks each as DESTROY or KEEP, and
+  deletes nothing. `--execute` has no further prompt: each destroy plan is printed in
+  full and then applied at once.
+- `--execute` refuses unless `SCHOLARCHAIN_CLEANUP_CONFIRM=destroy-dev`, stdin and stdout
+  are a terminal, no agent marker (`CLAUDECODE`, `SCHOLARCHAIN_ROLE`, `CODEX_*`) is set,
+  the three `TF_VAR_*` inputs are set, and the caller is not the deployment role. Run it
+  in a plain terminal, not inside a Claude Code shell. `SCHOLARCHAIN_PLAN_DIR` keeps
+  temp's destroy plans apart from sc2's plans (both environments are named `dev`).
+- Deletes, in order: (0) active `scholarchain-dev-*` EMR clusters (terminate, checked);
+  (1) observability (never applied in temp: empty state, skipped); (2) app: ECS services
+  and cluster, NAT gateway, its address and route, Cloud Map and its hosted zone, VPC
+  Link, API Gateway, Cognito, log groups, inline policies; (3) compute: EMR and SQS
+  endpoints, state machine, queues, ECR repositories with their images, security
+  configuration, log group; (4) data, targeted: everything except `module.data_lake`
+  (Neptune with no final snapshot, DynamoDB tables, S3 Vectors bucket and indexes, inline
+  policies, SSM parameters); (5) foundation: interface endpoints, VPC, security groups,
+  the deployment role and boundaries, every workload role and instance profile, the
+  budget, its deny policy and action role, and `AWSServiceRoleForEMRCleanup` (temp had
+  `create_emr_service_linked_role = true`, so Terraform owns it).
+- Leaves: the state bucket (state files, versions), the data-lake buckets with their
+  contents (`force_destroy = false`; they bill for storage, and with the budget gone no
+  alert covers them), registered ECS task definition revisions, any service-linked role AWS
+  created on demand (ECS, Application Auto Scaling for ECS, RDS, API Gateway), Bedrock
+  model agreements, the vCPU quota increase, and anything neither in a state nor tagged.
+  The run fails if any tagged resource other than a `scholarchain-dev-*` bucket or a task
+  definition revision remains (the tagging index lags: rerun list mode before acting).
+- Afterwards: `git worktree remove ../scholarchain-temp-teardown`. Emptying and deleting
+  the data-lake and state buckets is a separate human decision (evidence first).
+
 ## Inputs
 
 - Non-secret values: `infra/environments/<env>/<stack>.json`, passed with
@@ -116,7 +186,8 @@ query-service for RAG context); workers are `embedding-worker`. The justificatio
 
 ## Deployment identity (repair M3)
 
-The $20 budget action attaches its deny policy to the role `scholarchain-<env>-deployment`
+The budget action (at `budget_action_threshold_usd`: $20 in temp, $14 in sc2) attaches its
+deny policy to the role `scholarchain-<env>-deployment`
 only, so the paths that create billable resources must run as that role:
 - `scripts/deploy.sh` for `data`, `compute`, `app` and `observability` refuses any other
   caller (`sc_require_deployment_role`, checked against `sts get-caller-identity`).
@@ -217,7 +288,8 @@ lists no resource type for the action (pages read 2026-11-26), or because it is 
 |---|---|---|
 | deploy-network DescribeNoResourceType | `ec2:Describe*` (Region condition) | https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (DescribeVpcs: no resource type) |
 | deploy-data ListNoResourceType | `s3vectors:ListVectorBuckets`, `dynamodb:ListTables`, `ssm:DescribeParameters`, `rds:DescribeDBEngineVersions`, `rds:DescribeOrderableDBInstanceOptions` | list_s3vectors.html, list_dynamodb.html, list_ssm.html, list_rds.html |
-| deploy-runtime NoResourceType | `elasticmapreduce:{Create,Delete,Describe}SecurityConfiguration`, `ListClusters`, `GetBlockPublicAccessConfiguration`; `ecs:{Describe,Deregister}TaskDefinition`, `ListTaskDefinitions`; `application-autoscaling:Describe{ScalableTargets,ScalingPolicies,ScalingActivities}`; `ecr:GetAuthorizationToken`; `states:ValidateStateMachineDefinition`; `sqs:ListQueues` | list_emr.html, list_ecs.html, list_application-autoscaling.html, list_ecr.html, list_stepfunctions.html, list_sqs.html |
+| deploy-runtime NoResourceType | `elasticmapreduce:{Create,Delete,Describe}SecurityConfiguration`, `ListClusters`, `GetBlockPublicAccessConfiguration`; `ecs:{Describe,Deregister}TaskDefinition`, `ListTaskDefinitions`; `application-autoscaling:Describe{ScalableTargets,ScalingPolicies,ScalingActivities}`; `ecr:GetAuthorizationToken`; `states:ValidateStateMachineDefinition`; `sqs:ListQueues`; Phase 15: `cloudwatch:GetMetricData` | list_emr.html, list_ecs.html, list_application-autoscaling.html, list_ecr.html, list_stepfunctions.html, list_sqs.html, list_cloudwatch.html |
+| deploy-control ListProjectClusterTasks (Phase 15) | `ecs:ListTasks` with `ArnEquals` `ecs:cluster` = the project cluster (its only resource type is container-instance, which Fargate tasks lack) | list_ecs.html; the ECS guide's own example uses `*` with that condition: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security_iam_id-based-policy-examples.html |
 | deploy-edge CreateTaggedPoolAndNamespace | `cognito-idp:CreateUserPool`, `servicediscovery:CreatePrivateDnsNamespace`, `servicediscovery:TagResource` (request must carry the project and environment tags) | list_cognito-idp.html, list_servicediscovery.html |
 | deploy-edge CreatePrivateZoneInProjectVpc | `route53:CreateHostedZone` with `ForAllValues:StringEquals` `route53:VPCs` = the project VPC and, since repair round 5, no `Null` check: a request that names VPCs may name only the project VPC, but a request with NO `route53:VPCs` key is allowed (Cloud Map's own create request did not meet the `Null` check, deploy-app-4.txt), so the deployment role can create PUBLIC hosted zones of any name. Route 53 charges per hosted zone; a zone deleted within 12 hours of creation is not charged. Record changes stay limited to the namespace names (NamespaceRecordsOnly). No permissions boundary (the deployment role has none), guard statement or budget deny action covers `CreateHostedZone`. VPC association (AssociateOnlyProjectVpc) keeps both conditions | list_route53.html; key format: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/specifying-conditions-route53.html |
 | deploy-edge NoResourceType, pipeline boundary and step-functions ExecutionLogDelivery | `logs:{Create,Get,Update,Delete}LogDelivery`, `ListLogDeliveries`, `PutResourcePolicy`, `DescribeResourcePolicies`, `DescribeLogGroups`; edge also `route53:ListHostedZonesByName`, `servicediscovery:List{Namespaces,Services,Operations,TagsForResource}`, `UntagResource` | list_logs.html (the `*LogDelivery` actions are not listed there; https://docs.aws.amazon.com/step-functions/latest/dg/cw-logs.html documents them on `*`), list_route53.html, list_servicediscovery.html |
@@ -381,15 +453,122 @@ zone calls satisfy the `route53:VPCs` and record-name conditions, and whether
 `DisassociateAddress` on the NAT's AWS-managed interface is needed when the NAT toggles
 off).
 
+## Phase 15 permissions sweep (C-iam, meant to be the last permissions change)
+
+Scope: every create, update, delete and read that the observability stack (Terraform),
+the experiment runners and collectors (`experiments/lib/`, checked against
+`experiments/aws-api-calls.md`: every call in the code is in that list), and
+`run-experiment.sh`, `run-bounded-pipeline.sh`, `smoke-test.sh` and `deploy.sh` make as
+the deployment role, each checked against the Service Authorization Reference (SAR) "API
+operations" table, which lists every IAM action an operation needs (the dependent
+actions), all pages read 2026-11-29. Added in one change, all in
+`modules/deployment-iam` (foundation, admin-applied):
+
+| Action | Scope (policy, statement) | Why | Source |
+|---|---|---|---|
+| `iam:GetRole` | `role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup` only (deploy-control ReadEmrCleanupServiceLinkedRole) | foundation refresh as the deployment role: the only denied read of plan-foundation-2.txt (Phase 14); the role path is outside `role/<name>-*` | https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (GetRole: role*, no dependent action) |
+| `ecs:ListTasks` | `*` with `ArnEquals ecs:cluster` = `cluster/scholarchain-<env>` (deploy-control ListProjectClusterTasks). `*` because the only resource type is container-instance, which Fargate tasks do not have; the condition is the scope | deploy.sh running-task digests, smoke-test.sh health, collectors' stopped tasks (C D F) | https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (ListTasks: container-instance*, ecs:cluster; no dependent action); example with `*` and the condition: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security_iam_id-based-policy-examples.html |
+| `ecs:DescribeTasks` | `task/scholarchain-<env>/*` with the same `ecs:cluster` condition (deploy-control DescribeProjectClusterTasks) | same three callers | list_ecs.html (DescribeTasks: task*, ecs:cluster; no dependent action) |
+| `elasticmapreduce:ListInstances` | `cluster/*` tagged `project=scholarchain` (deploy-runtime ReadProjectClusters) | experiments A and B: provisioned and released capacity | https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html (cluster*; no dependent action) |
+| `elasticmapreduce:GetManagedScalingPolicy` | same statement | experiments A and B: the requested bounds | list_emr.html (cluster*; no dependent action) |
+| `cloudwatch:GetMetricData` | `*` in us-east-2 (deploy-runtime NoResourceType). `*` because classic metrics have no resource type (the optional dataset type is not used) | every collector (A to G), one-minute metrics for the run window | https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html (no dependent action) |
+| `sqs:SendMessage` | the embedding queue `<name>-embedding-jobs` only (deploy-control ExperimentFPoisonMessage) | experiment F: one poison message | https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html (queue*; no dependent action; SSE-SQS, so no KMS action) |
+| `sqs:ReceiveMessage`, `sqs:DeleteMessage`, `sqs:ChangeMessageVisibility` | the DLQ `<name>-embedding-jobs-dlq` only (deploy-control ExperimentFDeadLetterQueue) | experiment F: read the DLQ, delete its own message, release the others | list_sqs.html (queue*; no dependent action) |
+
+The queue name comes from `embedding_queue_name_suffix` (module default `embedding-jobs`,
+equal to the data stack default that names the queue); the foundation test pins the exact
+ARNs, so a renamed queue fails the test instead of granting the wrong queue.
+
+Checked and already granted (no change), with the SAR dependent actions:
+- observability (Terraform): `cloudwatch:PutMetricAlarm` needs `cloudwatch:ListTagsForResource`
+  and `cloudwatch:TagResource` (SAR API operations table), all on `alarm:<name>-*`
+  (deploy-runtime NamedRuntimeResources); `DescribeAlarms`, `DeleteAlarms`; `PutDashboard`
+  needs `cloudwatch:TagResource` on `dashboard/<name>-*` (same statement), `GetDashboard`,
+  `DeleteDashboards`; SSM reads and the published parameters (deploy-data
+  SsmProjectParameters, ListNoResourceType); the state bucket and lock file
+  (deploy-control). list_cloudwatch.html, list_ssm.html.
+- `cloudwatch:DescribeAlarms --alarm-name-prefix` (F): metric alarms are returned with an
+  `alarm:<name>-*` scope; only composite alarms need `*`, and the stack has none
+  (https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_DescribeAlarms.html).
+- `application-autoscaling:RegisterScalableTarget` (runners, exit guard): dependent
+  `application-autoscaling:TagResource` (granted) and `iam:PassRole` only when a RoleARN is
+  passed (never); the ECS target also needs `ecs:DescribeServices`, `ecs:UpdateService`
+  and the alarm actions (granted; Application Auto Scaling User Guide, "ECS services",
+  https://docs.aws.amazon.com/autoscaling/application/userguide/security_iam_id-based-policy-examples.html).
+  `DescribeScalingActivities` has no resource type (granted on `*`).
+  list_application-autoscaling.html.
+- `ecs:UpdateService` (desired count): dependent `iam:PassRole` only when roles change
+  (never in these calls); `ecs:DescribeServices`, `ecs:DescribeTaskDefinition`. list_ecs.html.
+- `states:ListExecutions` (C-dup, statemachine*), `DescribeExecution`,
+  `GetExecutionHistory` (execution*), `StartExecution`, `StopExecution`: deploy-runtime
+  NamedRuntimeResources. list_stepfunctions.html.
+- `elasticmapreduce:ListClusters` (no resource type), `DescribeCluster`,
+  `ListInstanceGroups`, `ListSteps`; `s3:ListBucket`, `GetObject`, `PutObject` on
+  `scholarchain-<env>-*` (`aws s3 cp --recursive`, `put-object --if-none-match`,
+  `head-object`); `sqs:GetQueueAttributes`; `ssm:GetParameter`; `sts:GetCallerIdentity`;
+  the ECR push and read set (deploy.sh app).
+- Foundation refresh as this role: plan-foundation-2.txt (Phase 14, temp) refreshed every
+  other foundation resource as the deployment role; the service-linked role was the only
+  error. The SAR also lists `aws-portal:ViewBilling` for DescribeBudget and
+  DescribeBudgetAction (https://docs.aws.amazon.com/service-authorization/latest/reference/list_budgets.html);
+  it is not granted: that refresh read both budget resources without it.
+
+Not granted on purpose (the human's sc2-admin runs these): `elasticmapreduce:TerminateJobFlows`
+(abort step 2, `--finish` of a leftover), `rds:StopDBCluster` (`aws neptune
+stop-db-cluster`, abort step 3), `cognito-idp:DescribeUserPoolClient` (returns the client
+secret: API token), and every write the guards deny.
+
+Identity per command (sc2): foundation plan and apply: sc2-admin (this change is an
+ADMIN-CHANGE). data, compute, app and observability deploy.sh: sc2-deploy.
+run-bounded-pipeline.sh start: sc2-deploy; `--status`: either; `--finish` of a leftover
+cluster: sc2-admin. run-experiment.sh A to G: sc2-deploy. smoke-test.sh: sc2-deploy after
+this foundation apply (or sc2-admin), with a token the human gets as sc2-admin. API token,
+EMR terminate, Neptune stop, cleanup.sh: sc2-admin. `states stop-execution` (abort step 1):
+either.
+
+Limits after the change (measured offline: compact JSON of each rendered document,
+whitespace not counted, 12-digit account): deploy-runtime 5,292, deploy-edge 4,622,
+deploy-control 4,152, deploy-guards 3,753, deploy-data 3,562, deploy-network 2,303, each
+under the 6,144-character managed policy limit; 6 managed policies plus the budget deny
+when attached, against a default quota of 20 per role; the role has no inline policy
+(IAM User Guide, "IAM and AWS STS quotas",
+https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html, read
+2026-11-29). The figures in "Recorded exceptions" above predate this change.
+
+Budget deny coverage: every added action is a read, except experiment F's four SQS
+actions on two named queues (one message). None creates a billable resource, so the
+deny policy (`modules/budget-guard`) is unchanged; `GetMetricData` is billed per metric
+requested and stays allowed after the deny so evidence can still be collected. Not
+covered, as before: `ecs:UpdateService` and `RegisterScalableTarget` can raise task
+counts after the deny (Recorded exception 2: denying them would also block the scale to
+zero), and Bedrock calls of the runtime roles (now also Haiku synthesis, with
+`llm_enabled` true) are not under the deny, which attaches to the deployment role only.
+
 ## Budget (repair round 2, human decision 2)
 
 `modules/budget-guard`: `cost_types` with `include_credit = false` and
 `include_refund = false`, so actual spend is measured before credits and refunds; every
 other flag is set to its aws 6.74.0 default (tax, support, subscriptions, upfront,
 recurring, other subscriptions and discounts included; unblended, not amortized)
-(Terraform Registry, `aws_budgets_budget`, provider 6.74.0, read 2026-11-26). The $20
+(Terraform Registry, `aws_budgets_budget`, provider 6.74.0, read 2026-11-26). The
 action (`aws_budgets_budget_action.deny_at_threshold`) names this budget, so it fires on
 the same uncredited actual spend.
+
+Values per account (Phase 15): `infra/environments/dev/foundation.json` sets
+`budget_limit_usd`, `budget_actual_thresholds_usd`, `budget_forecast_threshold_usd` and
+`budget_action_threshold_usd` (foundation variables, passed to the module; the module
+defaults are the one-account $25 values). Every threshold is `ABSOLUTE_VALUE` USD, for
+the notifications and for `action_threshold_type` (aws 6.74.0 accepts `PERCENTAGE` or
+`ABSOLUTE_VALUE`; Terraform Registry, `aws_budgets_budget_action`, read 2026-11-29), so
+`14` means $14, not 14% of $18 ($2.52).
+- sc2: limit $18 (the $25 cap less temp's about $7); deny action at $14 actual; actual
+  alerts at $3.5, $7, $10 and $14 (the temp pattern 5/10/15/20 scaled by 14/20, with
+  10.5 lowered to 10, the Phase 15 sc2 spend cap); forecast alert at $14 (equal to the
+  action, as 20 was in temp).
+- Combined maths: about $7 (temp) + $14 (sc2 deny) = about $21, which leaves about $4 of
+  the $25 for billing lag (hours) and for what keeps billing after the deny (it blocks
+  new billable creates and starts only; a running NAT, Neptune, endpoints or tasks go on).
+- The budget is ANNUALLY and account-wide: any 2026 spend sc2 had before Phase 15 counts.
 
 ## Synthesis model (repair round 2, human decision 4)
 
@@ -408,10 +587,26 @@ read 2026-11-26). It reaches the tasks as `SYNTHESIS_MODEL_ID` (core config
   and on the foundation model in the three destination Regions only with
   `bedrock:InferenceProfileArn` = that profile (Bedrock User Guide, "Geographic
   cross-Region inference", IAM policy requirements, read 2026-11-26).
-- `llm_enabled` stays false: "set the synthesis model" chooses the model; turning the
-  model path on is a separate decision, and the services have no model synthesizer wired
-  yet (`modules/services/MODULE.md`), so `LLM_ENABLED=true` would be refused at startup.
-  The grant is created only when `llm_enabled` is true.
+- Phase 15 (account sc2, human addendum): `llm_enabled` is true in
+  `infra/environments/dev/app.json`. query-service builds rag's `BedrockLlm` with
+  `SYNTHESIS_MODEL_ID` when `LLM_ENABLED=true` (`QueryServiceMain.synthesizer`, read, not
+  changed). The grant is created only when `llm_enabled` is true; the app test
+  `dev_environment_file_llm_and_query_memory` pins its three foundation-model ARNs and the
+  profile condition against the committed file. The query-service runtime role's
+  workload boundary already allows both shapes (BedrockInRegion, BedrockProfile). Model
+  card re-read 2026-11-29: US profile destinations from us-east-2 are still us-east-1,
+  us-east-2 and us-west-2. Until Phase 14 it was false, because the account temp returned
+  NOT_AUTHORIZED for every Bedrock call.
+- Embedding path (traced, no change needed): data stack `embedding_model_id`
+  `amazon.titan-embed-text-v2:0` and `embedding_dimension` 256 (`environments/dev/data.json`)
+  create the S3 Vectors indexes at 256 (`modules/s3-vectors`) and publish SSM
+  `data/models/embedding-model-id` and `data/vectors/dimension`; the pipeline's
+  enqueue-embeddings step gets `EMBEDDING_DIMENSION` from the same parameter (it needs no
+  model ID); the app stack passes `EMBEDDING_MODEL_ID` and `EMBEDDING_DIMENSION` from the
+  same parameters to all three services, so the worker (chunks) and query-service
+  (questions) embed with one model and one dimension; both runtime roles hold
+  `bedrock:InvokeModel` on `foundation-model/amazon.titan-embed-text-v2:0` in us-east-2
+  (`modules/workload-roles` EmbedQuestions, EmbedChunks).
 - The rag adapter accepts the ID: `BedrockLlm` and `BedrockAdjudicator` accept any ID
   matching `(^|[./:])anthropic\.` and percent-encode it into
   `/model/{modelId}/invoke` on `bedrock-runtime.<region>` (read, not changed).

@@ -104,13 +104,16 @@ resource "aws_iam_service_linked_role" "emr_cleanup" {
 module "budget_guard" {
   source = "../../modules/budget-guard"
 
-  name                 = local.name
-  budget_name          = local.budget_name
-  limit_usd            = var.budget_limit_usd
-  alert_email          = var.budget_alert_email
-  deployment_role_name = module.deployment_iam.deployment_role_name
-  deny_policy_name     = local.budget_deny_policy_name
-  action_role_name     = local.budget_action_role_name
+  name                   = local.name
+  budget_name            = local.budget_name
+  limit_usd              = var.budget_limit_usd
+  actual_thresholds_usd  = var.budget_actual_thresholds_usd
+  forecast_threshold_usd = var.budget_forecast_threshold_usd
+  action_threshold_usd   = var.budget_action_threshold_usd
+  alert_email            = var.budget_alert_email
+  deployment_role_name   = module.deployment_iam.deployment_role_name
+  deny_policy_name       = local.budget_deny_policy_name
+  action_role_name       = local.budget_action_role_name
 }
 
 module "published" {

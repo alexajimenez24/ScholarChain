@@ -40,6 +40,7 @@ data "aws_ssm_parameter" "in" {
   for_each = toset(concat(
     [
       "${local.data}/neptune/enabled",
+      "${local.data}/neptune/max-ncu",
       "${local.data}/models/embedding-model-id",
       "${local.compute}/sqs/embedding-queue-name",
       "${local.compute}/sqs/embedding-dlq-name",
@@ -60,6 +61,9 @@ locals {
   }
 
   neptune_enabled = local.p["neptune/enabled"] == "true"
+  # The data stack's Neptune maximum (Phase 15: 8), read from its published parameter so
+  # the capacity alarm can never drift from the cluster's real limit.
+  neptune_max_ncu = tonumber(local.p["neptune/max-ncu"])
   # The data stack names the cluster <name>-graph (modules/neptune-serverless).
   neptune_cluster = "${local.name}-graph"
   api_id          = local.p["api/id"]
@@ -97,7 +101,7 @@ locals {
       neptune-at-max-capacity = {
         description = "Neptune Serverless sat at its maximum NCU for 30 minutes (cost and saturation)."
         namespace   = "AWS/Neptune", metric = "ServerlessDatabaseCapacity", stat = "Minimum", period = 300, periods = 6
-        dimensions  = { DBClusterIdentifier = local.neptune_cluster }, op = "GreaterThanOrEqualToThreshold", threshold = var.neptune_max_ncu
+        dimensions  = { DBClusterIdentifier = local.neptune_cluster }, op = "GreaterThanOrEqualToThreshold", threshold = local.neptune_max_ncu
       }
     } : {},
   )

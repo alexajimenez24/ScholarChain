@@ -116,16 +116,43 @@ variable "emr_idle_timeout_seconds" {
   }
 }
 
+# Time bounds (Phase 15 C-neptune, human decision 2026-11-29: 4 h hard outer bound; sizing
+# and the tail after a timeout in pipeline.tf, "Time bounds"). Every per-state timeout is
+# caught and terminates the cluster. The execution timeout is NOT catchable and is the
+# outer bound: the sum of the state timeouts exceeds it, so a run whose stages are slow
+# in total ends on it, not on a caught timeout. What holds: after the slowest cluster
+# start (2700), any ONE stage (a step or the neptune-load state) fits inside it.
 variable "pipeline_timeout_seconds" {
-  description = "Hard limit of one pipeline execution; the cluster is terminated on timeout by the idle policy."
+  description = "Hard outer limit of one pipeline execution (not catchable: no TerminateCluster runs; Step Functions makes a best-effort CancelSteps, else the step helper's own bound ends the step, and the idle policy terminates the cluster)."
   type        = number
   default     = 14400
+
+  validation {
+    condition     = var.pipeline_timeout_seconds >= 2700 + max(var.step_timeout_seconds, var.neptune_wait_seconds + 1800) && var.pipeline_timeout_seconds <= 14400
+    error_message = "pipeline_timeout_seconds must be at least 2700 + max(step_timeout_seconds, neptune_wait_seconds + 1800), and at most 14400 (4 h, cost bound)."
+  }
 }
 
 variable "step_timeout_seconds" {
-  description = "Hard limit of one EMR step inside the pipeline."
+  description = "Hard limit of every EMR step except neptune-load; above the helper's spark-submit bound (6900) and its load-dynamo/enqueue CLI bound (5400) plus the jar download (600)."
   type        = number
-  default     = 5400
+  default     = 7200
+
+  validation {
+    condition     = var.step_timeout_seconds >= 7200 && var.step_timeout_seconds <= 9000
+    error_message = "step_timeout_seconds must be 7200 to 9000 (above the step helper's own bounds, scripts/emr/scholarchain-step.sh)."
+  }
+}
+
+variable "neptune_wait_seconds" {
+  description = "Neptune bulk loader wait inside PipelineCli (--wait-seconds); the neptune-load step timeout is this plus 1800."
+  type        = number
+  default     = 7200
+
+  validation {
+    condition     = var.neptune_wait_seconds >= 600 && var.neptune_wait_seconds <= 7200
+    error_message = "neptune_wait_seconds must be 600 to 7200 (2 h at up to 8 NCU, cost bound)."
+  }
 }
 
 variable "embedding_queue_visibility_seconds" {

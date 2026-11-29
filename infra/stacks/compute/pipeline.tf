@@ -83,8 +83,40 @@ locals {
   }
   loader_words = { for k, v in local.loader_env : k => join(", ", [for w in v : "'${w}'"]) }
 
-  # Neptune bulk loader wait inside the CLI (its own default), below the step timeout.
-  neptune_wait_seconds = min(3600, var.step_timeout_seconds - 600)
+  # Time bounds (Phase 15 C-neptune), one chain from the inside out:
+  #   Neptune loader wait W = var.neptune_wait_seconds (PipelineCli --wait-seconds, no cap
+  #     in the CLI; polls every 30 s).
+  #   Step helper (scripts/emr/scholarchain-step.sh): CLI process bound W + 900 (writing
+  #     the load files), jar download up to 600 before it, credential endpoint lifetime
+  #     CLI bound + 120, idle heartbeat bound CLI bound + 900 (stopped when the CLI exits).
+  #   neptune-load state timeout W + 1800 > W + 900 + 600.
+  #   Other steps: var.step_timeout_seconds (7200) > spark-submit bound 6900 and the
+  #     load-dynamo/enqueue CLI bound 5400 + 600.
+  #   Execution (human decision 2026-11-29): var.pipeline_timeout_seconds = 14,400 (4 h),
+  #     the hard OUTER bound, >= 2700 + max(step, W + 1800) (validation): any one stage
+  #     fits inside it, but the sum of the state timeouts does not, so slow stages in
+  #     total end on the execution timeout.
+  #   The execution timeout is not catchable: TerminateAfterFailure does not run. Step
+  #     Functions makes a best-effort cancel of the running .sync step (the role holds
+  #     elasticmapreduce:CancelSteps); if that fails, the step runs to the helper bound
+  #     (neptune-load: up to 600 + W + 900 after its start; spark 6900; load-dynamo and
+  #     enqueue 600 + 5400; hadoop-ingest and entity-resolution are plain jar steps with
+  #     no helper bound), and the cluster ends 1800 s (idle policy) after the last step.
+  #     A started Neptune bulk load keeps running server-side after the CLI gives up
+  #     (exit 4) or is killed: the CLI never cancels it.
+  # Sizing for the 100k snapshot (about 4x the 25k records; step-21a P15-1 to P15-4):
+  #   25k neptune-load took 2884 s (48m04s, verified) to about 57 min (3420 s,
+  #   human-reported) pinned at 2.5 NCU. Linear 4x: 11,536 to 13,680 s at 2.5 NCU.
+  #   W = 7200 s fits 100k with a speed-up of at least 1.60x (48 min basis) to 1.90x
+  #   (57 min basis) at 8 NCU; linear scaling 2.5 -> 8 NCU (3.2x) gives 3605 to 4275 s.
+  #   The real speed-up at 8 NCU is unmeasured.
+  #   Spark about 5200 s at 100k (linear) fits 6900; hadoop 1650 and ER 1060 fit 7200.
+  #   Realistic path: 300 + 1650 + 1060 + 5200 = 8210 s before the load, so the load
+  #   plus load-dynamo (unmeasured) must fit 14,400 - 8210 = 6190 s: speed-up 1.86x to
+  #   2.21x with load-dynamo at zero. On this path the neptune-load state timeout
+  #   (8210 + 9000) lies past the execution timeout, which then ends a slow load.
+  neptune_wait_seconds         = var.neptune_wait_seconds
+  neptune_step_timeout_seconds = var.neptune_wait_seconds + 1800
 
   loader_step = {
     for k, limit in {
@@ -94,7 +126,7 @@ locals {
       } : k => {
       Type           = "Task"
       Resource       = "arn:aws:states:::elasticmapreduce:addStep.sync"
-      TimeoutSeconds = var.step_timeout_seconds
+      TimeoutSeconds = k == "neptune-load" ? local.neptune_step_timeout_seconds : var.step_timeout_seconds
       Parameters = {
         "ClusterId.$" = "$.cluster.ClusterId"
         Step = {

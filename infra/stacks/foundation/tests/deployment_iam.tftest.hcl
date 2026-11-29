@@ -150,4 +150,88 @@ run "deployment_policies" {
     condition     = length(aws_iam_policy.deployment) == 6 && strcontains(data.aws_iam_policy_document.guards.json, "secretsmanager:GetSecretValue")
     error_message = "The deployment role must keep six managed policies and the secret-value Deny."
   }
+
+  # ----- Phase 15 sweep (C-iam): infra/README.md, "Phase 15 permissions sweep". -----
+
+  # Foundation refresh as this role: GetRole on the EMR cleanup service-linked role only.
+  assert {
+    condition = anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.control.json).Statement :
+      s.Effect == "Allow" && flatten([try(s.Action, [])]) == ["iam:GetRole"] &&
+      flatten([try(s.Resource, [])]) == ["arn:aws:iam::111122223333:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup"]
+    ])
+    error_message = "deploy-control must allow iam:GetRole on exactly the AWSServiceRoleForEMRCleanup service-linked role."
+  }
+
+  # ListTasks on "*" only with the ecs:cluster condition naming the project cluster;
+  # DescribeTasks on the project cluster's tasks with the same condition.
+  assert {
+    condition = anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.control.json).Statement :
+      s.Effect == "Allow" && flatten([try(s.Action, [])]) == ["ecs:ListTasks"] && flatten([try(s.Resource, [])]) == ["*"] &&
+      try(s.Condition.ArnEquals["ecs:cluster"], null) == "arn:aws:ecs:us-east-2:111122223333:cluster/scholarchain-dev"
+      ]) && anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.control.json).Statement :
+      s.Effect == "Allow" && flatten([try(s.Action, [])]) == ["ecs:DescribeTasks"] &&
+      flatten([try(s.Resource, [])]) == ["arn:aws:ecs:us-east-2:111122223333:task/scholarchain-dev/*"] &&
+      try(s.Condition.ArnEquals["ecs:cluster"], null) == "arn:aws:ecs:us-east-2:111122223333:cluster/scholarchain-dev"
+    ])
+    error_message = "deploy-control must allow ecs:ListTasks (\"*\" with ecs:cluster) and ecs:DescribeTasks (task/scholarchain-dev/*) for the project cluster only."
+  }
+
+  # No other statement of any deployment policy grants the two task reads.
+  assert {
+    condition = length([
+      for s in flatten([for k, p in aws_iam_policy.deployment : jsondecode(p.policy).Statement]) :
+      s if s.Effect == "Allow" && length(setintersection(toset(flatten([try(s.Action, [])])), toset(["ecs:ListTasks", "ecs:DescribeTasks", "ecs:*", "ecs:List*", "ecs:Describe*"]))) > 0
+    ]) == 2
+    error_message = "Exactly two Allow statements may grant ecs:ListTasks or ecs:DescribeTasks."
+  }
+
+  # Experiment F: SendMessage on the embedding queue only; the three DLQ actions on the DLQ
+  # only; no other deployment statement grants any of the four.
+  assert {
+    condition = anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.control.json).Statement :
+      s.Effect == "Allow" && flatten([try(s.Action, [])]) == ["sqs:SendMessage"] &&
+      flatten([try(s.Resource, [])]) == ["arn:aws:sqs:us-east-2:111122223333:scholarchain-dev-embedding-jobs"]
+      ]) && anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.control.json).Statement :
+      s.Effect == "Allow" && toset(flatten([try(s.Action, [])])) == toset(["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility"]) &&
+      flatten([try(s.Resource, [])]) == ["arn:aws:sqs:us-east-2:111122223333:scholarchain-dev-embedding-jobs-dlq"]
+      ]) && length([
+      for s in flatten([for k, p in aws_iam_policy.deployment : jsondecode(p.policy).Statement]) :
+      s if s.Effect == "Allow" && length(setintersection(toset(flatten([try(s.Action, [])])), toset(["sqs:SendMessage", "sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:ChangeMessageVisibility", "sqs:*"]))) > 0
+    ]) == 2
+    error_message = "The SQS message actions must be granted only for experiment F: SendMessage on the queue, Receive, Delete and ChangeMessageVisibility on the DLQ."
+  }
+
+  # Collectors: GetMetricData (no resource type) in the Region; the two EMR reads on
+  # project-tagged clusters, next to the existing reads.
+  assert {
+    condition = anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.runtime.json).Statement :
+      s.Effect == "Allow" && contains(flatten([try(s.Action, [])]), "cloudwatch:GetMetricData") && flatten([try(s.Resource, [])]) == ["*"] &&
+      try(s.Condition.StringEquals["aws:RequestedRegion"], null) == "us-east-2"
+      ]) && anytrue([
+      for s in jsondecode(data.aws_iam_policy_document.runtime.json).Statement :
+      s.Effect == "Allow" && try(s.Sid, "") == "ReadProjectClusters" &&
+      length(setsubtract(toset(["elasticmapreduce:ListInstances", "elasticmapreduce:GetManagedScalingPolicy", "elasticmapreduce:DescribeCluster"]), toset(flatten([try(s.Action, [])])))) == 0 &&
+      try(s.Condition.StringEquals["aws:ResourceTag/project"], null) == "scholarchain"
+    ])
+    error_message = "deploy-runtime must allow cloudwatch:GetMetricData in the Region and the EMR ListInstances and GetManagedScalingPolicy reads on project clusters."
+  }
+
+  # The sweep adds no write that launches, runs or ends compute: the guards still deny
+  # them, and no Allow names them.
+  assert {
+    condition = alltrue([
+      for a in ["ecs:RunTask", "ecs:StartTask", "elasticmapreduce:RunJobFlow", "elasticmapreduce:TerminateJobFlows"] :
+      length([
+        for s in flatten([for k, p in aws_iam_policy.deployment : jsondecode(p.policy).Statement]) :
+        s if s.Effect == "Allow" && contains(flatten([try(s.Action, [])]), a)
+      ]) == 0
+    ]) && strcontains(data.aws_iam_policy_document.guards.json, "elasticmapreduce:Terminate*") && strcontains(data.aws_iam_policy_document.guards.json, "ecs:RunTask")
+    error_message = "No deployment Allow may grant RunTask, StartTask, RunJobFlow or TerminateJobFlows, and the guards must still deny them."
+  }
 }

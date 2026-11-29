@@ -19,6 +19,8 @@
 #       checked against its own pattern. The CLI's own exit code is the step's exit code
 #       (0 ok, 1 failed, 2 arguments or configuration, 3 rejected records, 4 load not
 #       finished in time). The CLI runs on Java 17 (java17_bin below), never the PATH java.
+#       While it runs, an idle heartbeat touches /emr/metricscollector/isbusy (below), so
+#       EMR auto-termination never ends the cluster between a long CLI step and the next.
 #   java17
 #       print the Java 17 binary pipeline-cli uses, or fail (diagnostic, offline test).
 #
@@ -191,6 +193,69 @@ java17_bin() {
   return 1
 }
 
+# EMR idle heartbeat (Phase 15 C-post-load). The cluster carries an auto-termination
+# policy (infra/stacks/compute/pipeline.tf, IdleTimeout). EMR 6.4.0 and later count a
+# cluster as idle when it has no active YARN application, HDFS use under 10%, no notebook
+# or Studio connection, no on-cluster UI in use and no pending step; for shell scripts and
+# non-YARN applications the EMR Management Guide ("Using an auto-termination policy",
+# read 2026-11-29) says to touch /emr/metricscollector/isbusy periodically. PipelineCli is
+# a local JVM on the primary node, not a YARN application. In run-20261128t195548z the
+# 48-minute neptune-load step outlasted the 1800 s timeout; the running step deferred the
+# termination, and EMR terminated the cluster ("after 1800 idle seconds") within a minute
+# of the step's end, before the state machine could add load-dynamo. So every
+# pipeline-cli step touches isbusy every SC_ISBUSY_INTERVAL seconds from its start until
+# the CLI exits (also on failure, through the EXIT trap), bounded by the step's own
+# process bound, so the idle clock at the step's end is under one interval, whatever the
+# load's length. After the last step the heartbeat is gone, so the policy still ends a
+# cluster the state machine failed to terminate. A touch that fails is retried with
+# `sudo -n` (the EMR hadoop user has passwordless sudo) only for the real path; if both
+# fail the step prints a WARNING and runs anyway (a short step does not need it).
+# SC_ISBUSY_PATH and SC_ISBUSY_INTERVAL exist only for the offline test.
+ISBUSY_DEFAULT="/emr/metricscollector/isbusy"
+ISBUSY_PATH="${SC_ISBUSY_PATH:-$ISBUSY_DEFAULT}"
+ISBUSY_INTERVAL="${SC_ISBUSY_INTERVAL:-60}"
+HEARTBEAT_PID=""
+
+touch_isbusy() {
+  touch -- "$ISBUSY_PATH" 2>/dev/null && return 0
+  [[ "$ISBUSY_PATH" == "$ISBUSY_DEFAULT" ]] && command -v sudo >/dev/null 2>&1 &&
+    timeout 10s sudo -n touch -- "$ISBUSY_PATH" 2>/dev/null
+}
+
+# Starts the heartbeat for at most $1 seconds; it also stops when this helper is gone.
+start_heartbeat() {
+  local bound="$1" parent="$$"
+  [[ "$ISBUSY_INTERVAL" =~ ^[1-9][0-9]{0,3}$ ]] || die "SC_ISBUSY_INTERVAL must be 1 to 9999 seconds"
+  if touch_isbusy; then
+    say "idle heartbeat: touching $ISBUSY_PATH every ${ISBUSY_INTERVAL}s until the CLI exits (bounded by ${bound}s)"
+  else
+    say "WARNING: idle heartbeat cannot touch $ISBUSY_PATH; if this step outlasts the idle timeout, EMR may terminate the cluster right after it"
+  fi
+  (
+    trap - ERR EXIT
+    set +e
+    sleeper=""
+    trap 'if [[ -n "$sleeper" ]]; then kill "$sleeper" 2>/dev/null; fi; exit 0' TERM INT HUP
+    end=$((SECONDS + bound))
+    while [[ "$SECONDS" -lt "$end" ]] && kill -0 "$parent" 2>/dev/null; do
+      sleep "$ISBUSY_INTERVAL" &
+      sleeper=$!
+      wait "$sleeper"
+      sleeper=""
+      touch_isbusy
+    done
+  ) </dev/null >/dev/null 2>&1 &
+  HEARTBEAT_PID=$!
+}
+
+stop_heartbeat() {
+  if [[ -n "$HEARTBEAT_PID" ]]; then
+    kill "$HEARTBEAT_PID" 2>/dev/null || true
+    wait "$HEARTBEAT_PID" 2>/dev/null || true
+  fi
+  HEARTBEAT_PID=""
+}
+
 CRED_PID="" CRED_IN="" CRED_PORT="" CRED_TOKEN=""
 # Starts the endpoint for a CLI run bounded by $1 seconds (lifetime: $1 + 120).
 start_credential_endpoint() {
@@ -237,7 +302,9 @@ case "$cmd" in
     er_manifest="$(one_manifest "$3")"
     say "hadoop manifest: $hadoop_manifest"
     say "er manifest: $er_manifest"
-    redacted timeout 5400s spark-submit --deploy-mode cluster --class scholarchain.spark.SparkPipeline \
+    # Bound below the state's step timeout (compute step_timeout_seconds, 7200 or more):
+    # Spark at 100k is about 5200 s by a linear estimate (Phase 14 step-21a P15-3).
+    redacted timeout 6900s spark-submit --deploy-mode cluster --class scholarchain.spark.SparkPipeline \
       "$jar" --hadoop-manifest "$hadoop_manifest" --er-manifest "$er_manifest" \
       --output "$4" --checkpoint-dir "$5"
     say "spark pipeline finished"
@@ -251,8 +318,12 @@ case "$cmd" in
     uri_ok "$spark_out" || die "invalid spark output URI: $spark_out"
     flags=()
     # Bound of the CLI process: the Neptune wait plus 15 minutes for writing the load
-    # files; one hour for the DynamoDB load and the enqueue (bounded sample).
-    max_seconds=3600
+    # files (state timeout: wait + 1800); 90 minutes for the DynamoDB load and the enqueue
+    # (4x the 25k metrics at 100k; the state's step timeout is 7200 or more). Phase 15
+    # C-neptune: the chain of bounds is written once in infra/stacks/compute/pipeline.tf.
+    # These bounds also end the step when the 4 h execution timeout (not catchable) fires
+    # and Step Functions' best-effort step cancel fails: the neptune-load wait is 7200.
+    max_seconds=5400
     case "$command" in
       neptune-load)
         [[ "$limit" =~ ^[0-9]{1,5}$ ]] || die "neptune-load limit must be the wait in seconds"
@@ -283,7 +354,9 @@ case "$cmd" in
     java_bin="$(java17_bin)" || die "PipelineCli needs Java 17"
     say "java: $java_bin"
     work="$(mktemp -d)"
-    trap 'stop_credential_endpoint; rm -rf -- "$work"' EXIT
+    trap 'stop_heartbeat; stop_credential_endpoint; rm -rf -- "$work"' EXIT
+    # The heartbeat covers the jar download (600 s), the endpoint start and the CLI.
+    start_heartbeat "$((max_seconds + 900))"
     redacted timeout 600s aws s3 cp --only-show-errors --region us-east-2 "$jar_uri" "$work/loaders.jar"
     say "loaders jar sha256 $(sha256sum "$work/loaders.jar" | awk '{print $1}')"
     start_credential_endpoint "$max_seconds"
@@ -296,6 +369,7 @@ case "$cmd" in
       AWS_CONTAINER_AUTHORIZATION_TOKEN="$CRED_TOKEN" \
       redacted timeout "${max_seconds}s" "$java_bin" -Xmx4g -cp "$work/loaders.jar" scholarchain.storage.PipelineCli \
       "$command" --spark-output "$spark_out" "${flags[@]}" || rc=$?
+    stop_heartbeat
     stop_credential_endpoint
     [[ "$rc" -eq 0 ]] || die "PipelineCli $command exited $rc (0 ok, 1 failed, 2 arguments or configuration, 3 rejected records, 4 load not finished in time, 124 timeout)"
     say "PipelineCli $command finished"

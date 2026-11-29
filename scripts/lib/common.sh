@@ -166,6 +166,69 @@ sc_ssm() {
   sc_aws ssm get-parameter --name "$1" --query Parameter.Value --output text
 }
 
+# ----- ECS tasks and pipeline executions (Phase 15: C2 and C-dup) -------------------------
+# Called directly (never in a pipe, a command substitution or a process substitution), so a
+# failed or denied call stops the script. Phase 14 step 23 (C2): deploy.sh and smoke-test.sh
+# read `ecs list-tasks` through `mapfile < <(... || true)`, so a denied ecs:ListTasks read
+# as "no running task": deploy.sh skipped the digest check and smoke-test.sh stopped with a
+# misleading "has no running task". Now a failed, denied or unreadable call FAILS.
+
+# sc_running_tasks CLUSTER SERVICE: sets the array SC_TASKS to the ARN of every RUNNING task
+# of SERVICE (empty when it has none).
+SC_TASKS=()
+sc_running_tasks() {
+  local out line
+  SC_TASKS=()
+  out="$(sc_aws ecs list-tasks --cluster "$1" --service-name "$2" --desired-status RUNNING \
+    --query 'taskArns[]' --output text)" ||
+    sc_die "could not list the running tasks of $2 (ecs list-tasks failed or was denied: error above); nothing about its tasks is verified"
+  while IFS= read -r line; do
+    if [[ "$line" =~ ^arn:aws[a-z-]*:ecs:[a-z0-9-]+:[0-9]{12}:task/[A-Za-z0-9_-]+/[0-9a-f]+$ ]]; then
+      SC_TASKS+=("$line")
+    elif [[ -n "$line" && "$line" != "None" ]]; then
+      sc_die "unexpected ecs list-tasks output for $2: $(printf '%s' "$line" | sc_redact_err)"
+    fi
+  done < <(printf '%s\n' "$out" | tr '\t' '\n')
+}
+
+# sc_describe_tasks CLUSTER QUERY: sets SC_TASK_ROWS to one text row per task of SC_TASKS,
+# where QUERY selects one row per task (for example 'tasks[].[lastStatus,healthStatus]').
+# Fails when the call fails or is denied, or when it describes fewer tasks than SC_TASKS
+# (a task that stopped in between, or a partial answer, is never read as a pass).
+SC_TASK_ROWS=()
+sc_describe_tasks() {
+  local out
+  SC_TASK_ROWS=()
+  [[ "${#SC_TASKS[@]}" -gt 0 ]] || sc_die "sc_describe_tasks: no task to describe"
+  out="$(sc_aws ecs describe-tasks --cluster "$1" --tasks "${SC_TASKS[@]}" --query "$2" --output text)" ||
+    sc_die "could not describe ${#SC_TASKS[@]} task(s) (ecs describe-tasks failed or was denied: error above)"
+  mapfile -t SC_TASK_ROWS < <(printf '%s\n' "$out" | grep -v -E '^[[:space:]]*$' || true)
+  [[ "${#SC_TASK_ROWS[@]}" -eq "${#SC_TASKS[@]}" ]] ||
+    sc_die "ecs describe-tasks described ${#SC_TASK_ROWS[@]} of ${#SC_TASKS[@]} task(s): a task stopped in between, or the answer is partial"
+}
+
+# sc_require_no_running_execution STATE_MACHINE_ARN (C-dup): refuses while any execution of
+# the pipeline state machine is RUNNING, and fails closed: a failed, denied or unreadable
+# list call refuses too, because two executions must never run at once.
+sc_require_no_running_execution() {
+  local out line
+  local -a names=()
+  out="$(sc_aws stepfunctions list-executions --state-machine-arn "$1" --status-filter RUNNING \
+    --query 'executions[].name' --output text)" ||
+    sc_die "could not list the RUNNING executions of the pipeline (error above); refusing, because two executions must never run at once"
+  while IFS= read -r line; do
+    if [[ "$line" =~ ^[A-Za-z0-9_-]{1,80}$ && "$line" != "None" ]]; then
+      names+=("$line")
+    elif [[ -n "$line" && "$line" != "None" ]]; then
+      sc_die "unexpected list-executions output: $(printf '%s' "$line" | sc_redact_err); refusing"
+    fi
+  done < <(printf '%s\n' "$out" | tr '\t' '\n')
+  if [[ "${#names[@]}" -gt 0 ]]; then
+    sc_die "an execution of the pipeline is already RUNNING ($(IFS=' ' && printf '%s' "${names[*]}")): never two at once; wait for it (--status <run>) or the human stops it, then --finish it"
+  fi
+  sc_ok "no execution of the pipeline is RUNNING"
+}
+
 # ----- Git -------------------------------------------------------------------------------
 sc_head() { git -C "$SC_ROOT" rev-parse HEAD; }
 
