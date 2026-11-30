@@ -394,7 +394,8 @@ it, because a description that the cheapest model routes correctly is clear.
 Per-task model choice (phase 1 amendment 2, to save usage on small work):
 - a high-tier role never runs below high; its tier is the floor;
 - a standard-tier role may run on `low` for a small, mechanical task (for example a
-  one-line version bump), except code-reviewer, whose floor is standard;
+  one-line version bump); code-reviewer is high-tier, so the rule above holds it
+  at high (for Phases 12 to 16 only it was standard-tier with standard as its floor);
 - any role may be raised to high;
 - the work order states the model and why, and the report header and `run-log.md`
   name the model actually used, so a step-down is always visible.
@@ -561,13 +562,14 @@ Mechanics, read from the harness tool descriptions and not yet probed by a live 
   instruction-only.
 
 ### code-reviewer
-- Tier: standard for Phases 12 to 16 (human decision, Phase 11 repair round 3, to save
-  usage), with standard as its floor: it never runs on `low`.
-  Phase 17's final review uses the high tier: before Phase 17, factory-engineer returns
-  `.agents/roles/code-reviewer.md` to `tier: high` and re-renders (ratified like every
-  constitutional change); until that is in force, the Phase 17 work order raises
-  code-reviewer to high (model `opus`; the effort stays the agent file's).
-  It was high, because it is the adversarial last check before a human gate.
+- Tier: high, because it is the adversarial last check before a human gate; as a
+  high-tier role it never runs below high.
+  History: for Phases 12 to 16 it ran on the standard tier, with standard as its floor
+  and never `low` (human decision, Phase 11 repair round 3, to save usage).
+  Phase 17 step 0 returned `.agents/roles/code-reviewer.md` to `tier: high` and
+  re-rendered it (ratified like every constitutional change); until that is in force in
+  a session, a Phase 17 work order raises code-reviewer to high (model `opus`; the
+  effort stays the agent file's).
 - May: read everything; run sbt and git as evidence; judge test fairness; write repair
   briefs in its report.
 - Must never: create, edit or delete any file.

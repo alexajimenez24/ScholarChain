@@ -112,8 +112,8 @@ The build is an sbt multi-project build; uPickle is the only JSON library.
 - Per-task model: a role's tier is its default, and for a high-tier role its floor.
   For a small, mechanical task the orchestrator may run a standard-tier role on `low`
   (`haiku`, `gpt-6-luna`), or raise any role to high, and says so in the work order.
-  code-reviewer is standard for Phases 12 to 16 and never runs on `low`; Phase 17's
-  final review runs it on high (`docs/agents.md` 4, code-reviewer).
+  code-reviewer is high from Phase 17 on, so high is its floor; it ran on standard
+  (never `low`) for Phases 12 to 16 only (`docs/agents.md` 4, code-reviewer).
   This authorizes the Agent-tool and `spawn_agent` model overrides (`docs/agents.md` 4).
 - The orchestrator never does a role's work inline; it delegates with a work order and
   reads the report.
