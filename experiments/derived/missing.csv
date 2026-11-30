@@ -1,0 +1,1834 @@
+experiment,runId,what,why
+a-emr-baseline,-,run,no raw run exists
+b-emr-burst,exp-20261129t161731z,cloudwatch.json,file absent
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,aws cloudwatch get-metric-data failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,aws emr list-instances failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+b-emr-burst,exp-20261129t161731z,errors.jsonl:aws,aws stepfunctions get-execution-history failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+b-emr-burst,exp-20261129t161731z,execution-history.json,file absent
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.ThrottledRequests.Sum,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-researcher-metric.ConsumedReadCapacityUnits,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-researcher-metric.ConsumedWriteCapacityUnits,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-researcher-metric.ReadThrottleEvents,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-researcher-metric.WriteThrottleEvents,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-run-ledger.ConsumedReadCapacityUnits,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-run-ledger.ConsumedWriteCapacityUnits,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-run-ledger.ReadThrottleEvents,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:ddb.scholarchain-dev-run-ledger.WriteThrottleEvents,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.AppsFailed,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.AppsPending,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.AppsRunning,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.ContainerPending,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.ContainerPendingRatio,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.CoreNodesRequested,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.CoreNodesRunning,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.IsIdle,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.TaskNodesRequested,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.TaskNodesRunning,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.TotalNodesRequested,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.TotalNodesRunning,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:emr.YARNMemoryAvailablePercentage,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:neptune.CPUUtilization.Average,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:neptune.OpenCypherRequestsPerSec.Average,no datapoints (metric name not verified offline)
+b-emr-burst,exp-20261130t041558z,cloudwatch:neptune.ServerlessDatabaseCapacity.Average,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:neptune.ServerlessDatabaseCapacity.Maximum,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:states.ExecutionsAborted,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:states.ExecutionsFailed,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:states.ExecutionsSucceeded,no datapoints
+b-emr-burst,exp-20261130t041558z,cloudwatch:states.ExecutionsTimedOut,no datapoints
+b-emr-burst,exp-20261130t041558z,errors.jsonl:aws,aws emr describe-cluster failed rc=254: aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListBootstrapActions operation: User: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session> is not authorized to perform: elasticmapreduce:ListBootstrapActions on resource: arn:aws:elasticmapreduce:us-east-2:<account-id>:cluster/j-00958253RGZVH6EVRQG6 because no identity-based policy allows the elasticmapreduce:ListBootstrapActions action
+b-emr-burst,exp-20261130t041558z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+b-emr-burst,exp-20261130t041558z,errors.jsonl:aws,"aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help"
+c-embedding-backlog,-,run,no raw run exists
+d-query-load,-,run,no raw run exists
+f-poison-message,-,run,no raw run exists
+g-benchmark-capture,-,run,no raw run exists

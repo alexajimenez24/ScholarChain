@@ -1,0 +1,2 @@
+2026-11-29 16:48:30,406 INFO org.apache.hadoop.fs.s3a.EMRFSToS3AConfigMapping (main): Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir
+2026-11-29 16:48:33,452 INFO org.apache.hadoop.fs.s3a.EMRFSToS3AConfigMapping (main): Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir

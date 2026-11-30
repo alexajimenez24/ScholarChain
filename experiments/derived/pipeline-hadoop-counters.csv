@@ -1,0 +1,18 @@
+experiment,runId,log,counter,jobs,sum
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Killed map tasks,2,2
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Launched map tasks,2,26
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Launched reduce tasks,2,8
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Map input records,2,18575322
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Map output records,2,24096083
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Reduce input records,2,24096083
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Reduce output records,2,9210538
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt,Reduce shuffle bytes,2,3450696982
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Killed map tasks,3,3
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Killed reduce tasks,5,5
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Launched map tasks,8,81
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Launched reduce tasks,6,28
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Map input records,8,2846842
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Map output records,8,5615465
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Reduce input records,6,5615465
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Reduce output records,6,5686128
+b-emr-burst,exp-20261130t041558z,emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt,Reduce shuffle bytes,6,404125794

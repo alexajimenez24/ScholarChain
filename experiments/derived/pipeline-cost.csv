@@ -1,0 +1,3 @@
+experiment,runId,pipelineRun,emrCostEstimateUsd,neptuneCostEstimateUsd,peakActiveInstances,peakNcu
+b-emr-burst,exp-20261129t161731z,,0.0,0.0,4,1.0
+b-emr-burst,exp-20261130t041558z,run-20261129t161529z-383004d,2.674,2.1764,0,1.0

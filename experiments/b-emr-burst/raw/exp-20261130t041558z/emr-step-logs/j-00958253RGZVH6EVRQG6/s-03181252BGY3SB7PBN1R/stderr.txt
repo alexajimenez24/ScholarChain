@@ -1,0 +1,223 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/11/29 16:48:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/29 16:48:37 WARN DependencyUtils: Skip remote jar s3a://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/spark.jar.
+26/11/29 16:48:37 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-10-42-16-237.us-east-2.compute.internal/10.42.16.237:8032
+26/11/29 16:48:38 INFO Configuration: resource-types.xml not found
+26/11/29 16:48:38 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/11/29 16:48:38 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (11712 MB per container)
+26/11/29 16:48:38 INFO Client: Will allocate AM container, with 2432 MB memory including 384 MB overhead
+26/11/29 16:48:38 INFO Client: Setting up container launch context for our AM
+26/11/29 16:48:38 INFO Client: Setting up the launch environment for our AM container
+26/11/29 16:48:38 INFO Client: PLATFORM_TYPE env variable found. Setting it in SparkConf spark.emr.platformType
+26/11/29 16:48:38 INFO Client: JOB_IDENTIFIER env variable found. Setting it in SparkConf spark.emr.jobId
+26/11/29 16:48:38 INFO Client: Preparing resources for our AM container
+26/11/29 16:48:38 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive} is set, falling back to uploading libraries under SPARK_HOME.
+26/11/29 16:48:40 INFO Client: Uploading resource file:/mnt/tmp/spark-2eadcfc0-d14f-4c4d-8b12-7b8fa8630f2c/__spark_libs__1422508195811875820.zip -> hdfs://ip-10-42-16-237.us-east-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1795969132069_0011/__spark_libs__1422508195811875820.zip
+26/11/29 16:48:41 WARN OpensslCipher: Failed to load OpenSSL Cipher.
+java.lang.UnsatisfiedLinkError: 'boolean org.apache.hadoop.util.NativeCodeLoader.buildSupportsOpenssl()'
+	at org.apache.hadoop.util.NativeCodeLoader.buildSupportsOpenssl(Native Method) ~[hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.crypto.OpensslCipher.<clinit>(OpensslCipher.java:86) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.crypto.OpensslAesCtrCryptoCodec.<init>(OpensslAesCtrCryptoCodec.java:36) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method) ~[?:?]
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77) [?:?]
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45) [?:?]
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500) [?:?]
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481) [?:?]
+	at org.apache.hadoop.util.ReflectionUtils.newInstance(ReflectionUtils.java:156) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.util.ReflectionUtils.newInstance(ReflectionUtils.java:127) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.crypto.CryptoCodec.getInstance(CryptoCodec.java:69) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.DataTransferSaslUtil.createStreamPair(DataTransferSaslUtil.java:391) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.SaslDataTransferClient.doSaslHandshake(SaslDataTransferClient.java:602) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.SaslDataTransferClient.getEncryptedStreams(SaslDataTransferClient.java:333) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.SaslDataTransferClient.send(SaslDataTransferClient.java:267) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.SaslDataTransferClient.checkTrustAndSend(SaslDataTransferClient.java:236) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.SaslDataTransferClient.socketSend(SaslDataTransferClient.java:203) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.protocol.datatransfer.sasl.SaslDataTransferClient.socketSend(SaslDataTransferClient.java:193) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.DataStreamer.createBlockOutputStream(DataStreamer.java:1900) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.DataStreamer.setupPipelineForCreate(DataStreamer.java:1842) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+	at org.apache.hadoop.hdfs.DataStreamer.run(DataStreamer.java:752) [hadoop-client-api-3.4.2-amzn-1.jar:?]
+26/11/29 16:48:42 INFO EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+26/11/29 16:48:43 INFO Client: Uploading resource s3a://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/spark.jar -> hdfs://ip-10-42-16-237.us-east-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1795969132069_0011/spark.jar
+26/11/29 16:48:44 INFO Client: Uploading resource file:/etc/hudi/conf.dist/hudi-defaults.conf -> hdfs://ip-10-42-16-237.us-east-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1795969132069_0011/hudi-defaults.conf
+26/11/29 16:48:44 INFO Client: Uploading resource file:/mnt/tmp/spark-2eadcfc0-d14f-4c4d-8b12-7b8fa8630f2c/__spark_conf__16898214837154623839.zip -> hdfs://ip-10-42-16-237.us-east-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1795969132069_0011/__spark_conf__.zip
+26/11/29 16:48:44 INFO SecurityManager: Changing view acls to: hadoop
+26/11/29 16:48:44 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/29 16:48:44 INFO SecurityManager: Changing view acls groups to: hadoop
+26/11/29 16:48:44 INFO SecurityManager: Changing modify acls groups to: hadoop
+26/11/29 16:48:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/29 16:48:44 INFO Client: Submitting application application_1795969132069_0011 to ResourceManager
+26/11/29 16:48:44 INFO YarnClientImpl: Submitted application application_1795969132069_0011
+26/11/29 16:48:45 INFO Client: Application report for application_1795969132069_0011 (state: ACCEPTED)
+26/11/29 16:48:45 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1795970924859
+	 final status: UNDEFINED
+	 tracking URL: http://ip-10-42-16-237.us-east-2.compute.internal:20888/proxy/application_1795969132069_0011/
+	 user: hadoop
+26/11/29 16:48:53 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:48:53 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: ip-10-42-17-44.us-east-2.compute.internal
+	 ApplicationMaster RPC port: 41329
+	 queue: root.default
+	 start time: 1795970924859
+	 final status: UNDEFINED
+	 tracking URL: http://ip-10-42-16-237.us-east-2.compute.internal:20888/proxy/application_1795969132069_0011/
+	 user: hadoop
+26/11/29 16:49:23 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:49:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:50:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:50:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:51:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:51:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:52:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:52:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:53:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:53:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:54:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:54:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:55:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:55:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:56:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:56:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:57:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:57:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:58:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:58:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:59:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 16:59:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:00:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:00:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:01:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:01:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:02:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:02:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:03:24 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:03:54 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:04:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:04:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:05:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:05:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:06:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:06:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:07:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:07:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:08:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:08:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:09:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:09:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:10:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:10:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:11:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:11:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:12:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:12:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:13:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:13:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:14:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:14:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:15:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:15:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:16:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:16:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:17:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:17:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:18:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:18:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:19:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:19:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:20:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:20:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:21:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:21:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:22:25 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:22:55 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:23:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:23:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:24:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:24:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:25:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:25:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:26:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:26:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:27:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:27:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:28:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:28:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:29:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:29:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:30:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:30:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:31:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:31:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:32:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:32:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:33:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:33:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:34:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:34:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:35:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:35:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:36:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:36:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:37:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:37:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:38:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:38:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:39:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:39:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:40:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:40:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:41:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:41:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:42:26 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:42:56 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:43:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:43:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:44:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:44:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:45:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:45:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:46:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:46:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:47:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:47:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:48:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:48:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:49:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:49:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:50:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:50:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:51:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:51:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:52:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:52:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:53:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:53:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:54:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:54:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:55:27 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:55:57 INFO Client: Application report for application_1795969132069_0011 (state: RUNNING)
+26/11/29 17:56:15 INFO Client: Application report for application_1795969132069_0011 (state: FINISHED)
+26/11/29 17:56:15 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: ip-10-42-17-44.us-east-2.compute.internal
+	 ApplicationMaster RPC port: 41329
+	 queue: root.default
+	 start time: 1795970924859
+	 final status: SUCCEEDED
+	 tracking URL: http://ip-10-42-16-237.us-east-2.compute.internal:20888/proxy/application_1795969132069_0011/
+	 user: hadoop
+26/11/29 17:56:15 INFO ShutdownHookManager: Shutdown hook called
+26/11/29 17:56:15 INFO ShutdownHookManager: Deleting directory /mnt/tmp/spark-0b0fb126-23bc-480e-b3b5-437590e8298a
+26/11/29 17:56:15 INFO ShutdownHookManager: Deleting directory /mnt/tmp/spark-2eadcfc0-d14f-4c4d-8b12-7b8fa8630f2c
+Command exiting with ret '0'

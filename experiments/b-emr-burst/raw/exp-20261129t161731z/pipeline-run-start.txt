@@ -1,0 +1,22 @@
+run=run-20261129t161529z-383004d
+env=dev
+phase=15
+commit=383004d7aad4b7986af1f94cdd9b61e23453ade0
+started=2026-11-29T16:15:30Z
+region=us-east-2
+execution=arn:aws:states:us-east-2:<account-id>:execution:scholarchain-dev-pipeline:run-20261129t161529z-383004d
+snapshot-label=2026-11-24
+snapshot-date=2026-11-24
+input dblp s3://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml sha256=6f62a0ef27505759372e15b885fcad65402454d0918160e856420cd29a60a15d
+input openalex s3://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl sha256=30e8d31b2ff6e4e674c684952d3620d2c34494df4f7789d3817b1f32f173f1c0
+input crossref s3://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl sha256=8f39c0d9807458f2be758469bb82774332d285acdafacf01b6b8eaf64163fc13
+input dblp-dtd s3://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp.dtd sha256=2d864498f9eef9298662df11e3874171ff24cd4a21ab5974f1369c90acdb1ef6
+jar hadoop sha256=ebc0cc82810372e6cf74d13780c90a712b905447b1ec6334d6afb3ba471bd017
+jar entity-resolution sha256=7533f8f2441347f1e8c6a94595bbf3f30c11aaa3eb5a4c8bb3115737d1e9176a
+jar spark sha256=81d823027d58837669882335cfbf4cb5cf9ee4024ad4a53490084bf4f74d3045
+jar query-service sha256=f79a55952a2f0c1d8e2c2da01839c6967b4a11257fae6e58325527d48fdc48c8
+config neptune-load=true embed-units=8000 max-input-mb=1024 cost-estimate-usd=10
+output hadoop=s3://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop
+output er=s3://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er
+output spark=s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark
+output neptune-load=s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/neptune-load/

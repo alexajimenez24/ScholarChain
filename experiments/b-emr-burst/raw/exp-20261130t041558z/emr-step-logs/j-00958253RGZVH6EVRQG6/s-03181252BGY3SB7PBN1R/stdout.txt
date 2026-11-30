@@ -1,0 +1,3 @@
+==> [emr-step] hadoop manifest: s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/run-manifests/run-8f46260ecd2efb18.json
+==> [emr-step] er manifest: s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er/run-manifests/run-5c802b508ee56a63.json
+==> [emr-step] spark pipeline finished

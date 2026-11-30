@@ -1,0 +1,16 @@
+experiment=b-emr-burst
+run=exp-20261130t041558z
+manifest=experiments/b-emr-burst/manifest.json
+manifest-sha256=bfb4f97929827b8fd88fcbc7de6284a8922451676becf408c26fdc2a4d0e6090
+entrypoint=experiments/b-emr-burst/run.sh
+entrypoint-sha256=a22b1f79af64ddf17dfd797a9cefeb5610e39e6522e6c4ce41872addc5bf6ab5
+commit=383004d7aad4b7986af1f94cdd9b61e23453ade0
+env=dev
+phase=15
+region=us-east-2
+limits maxMinutes=240 maxEcsTasks=0 maxEmrInstances=4 costEstimateUsd=4.75 gate-cost-usd=6.00
+started=2026-11-30T04:16:00Z
+ended=2026-11-30T04:21:33Z
+exit=1
+metrics=AWS/ElasticMapReduce:TotalNodesRequested;AWS/ElasticMapReduce:TotalNodesRunning;AWS/ElasticMapReduce:ContainerPending;AWS/Neptune:ServerlessDatabaseCapacity;emr:list-instance-groups;emr:list-instances;s3:run-manifests;s3:emr-step-logs
+output=target/experiments/b-emr-burst/exp-20261130t041558z

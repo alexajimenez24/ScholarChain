@@ -1,0 +1,54 @@
+2026-11-29T16:48:28.709791961Z INFO Ensure step 3 jar file command-runner.jar
+2026-11-29T16:48:28.710861182Z INFO Running step with ProcessBuilder
+2026-11-29T16:48:28.711022647Z INFO StepRunner: Created Runner for step 3
+INFO startExec 'hadoop jar /var/lib/aws/emr/step-runner/hadoop-jars/command-runner.jar bash /home/hadoop/scholarchain-step.sh spark s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/spark.jar s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er s3a://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/checkpoints'
+INFO Environment:
+  PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/opt/aws/puppet/bin/:/opt/puppetlabs/bin
+  INVOCATION_ID=4f770180811a4e04b3f04ae2aa33321e
+  SECURITY_PROPERTIES=/emr/instance-controller/lib/security.properties
+  HISTCONTROL=ignoredups
+  MANPATH=:/opt/puppetlabs/puppet/share/man
+  PIDFILE=/emr/instance-controller/run/instance-controller.pid
+  HISTSIZE=1000
+  HADOOP_ROOT_LOGGER=INFO,DRFA
+  AWS_DEFAULT_REGION=us-east-2
+  JAVA_HOME=/etc/alternatives/jre
+  BASH_FUNC_which%%=() {  ( alias; eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot "$@"}
+  LANG=en_US.UTF-8
+  JOURNAL_STREAM=8:41638
+  MAIL=/var/spool/mail/hadoop
+  PLATFORM_TYPE=EMR_ON_EC2
+  which_declare=declare -f
+  LOGNAME=hadoop
+  PWD=/
+  HADOOP_CLIENT_OPTS=-Djava.io.tmpdir=/mnt/var/lib/hadoop/steps/s-03181252BGY3SB7PBN1R/tmp
+  _=/usr/lib/jvm/jre-17/bin/java
+  S_COLORS=auto
+  LESSOPEN=||/usr/bin/lesspipe.sh %s
+  SHELL=/bin/bash
+  JOB_IDENTIFIER=j-00958253RGZVH6EVRQG6/s-03181252BGY3SB7PBN1R
+  USER=hadoop
+  GEM_HOME=/home/hadoop/.local/share/gem/ruby
+  HADOOP_LOGFILE=syslog
+  SYSTEMD_COLORS=false
+  HOSTNAME=ip-10-42-16-237.us-east-2.compute.internal
+  HADOOP_LOG_DIR=/mnt/var/log/hadoop/steps/s-03181252BGY3SB7PBN1R
+  SYSTEMD_EXEC_PID=5003
+  EMR_STEP_ID=s-03181252BGY3SB7PBN1R
+  SHLVL=0
+  HOME=/home/hadoop
+  HADOOP_IDENT_STRING=hadoop
+INFO redirectOutput to /mnt/var/log/hadoop/steps/s-03181252BGY3SB7PBN1R/stdout
+INFO redirectError to /mnt/var/log/hadoop/steps/s-03181252BGY3SB7PBN1R/stderr
+INFO Working dir /mnt/var/lib/hadoop/steps/s-03181252BGY3SB7PBN1R
+INFO ProcessRunner started child process 28140
+2026-11-29T16:48:28.713221781Z INFO HadoopJarStepRunner.Runner: startRun() called for s-03181252BGY3SB7PBN1R Child Pid: 28140
+INFO Synchronously wait child process to complete : hadoop jar /var/lib/aws/emr/step-runner/hadoop-...
+INFO Process 28140 still running
+INFO Process 28140 still running
+INFO Process 28140 still running
+INFO Process 28140 still running
+INFO waitProcessCompletion ended with exit code 0 : hadoop jar /var/lib/aws/emr/step-runner/hadoop-...
+INFO total process run time: 4068 seconds
+2026-11-29T17:56:17.130455456Z INFO Step created jobs: 
+2026-11-29T17:56:17.130570416Z INFO Step succeeded with exitCode 0 and took 4068 seconds

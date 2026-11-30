@@ -1,0 +1,6 @@
+experiment,runId,pipelineRun,state,seconds
+b-emr-burst,exp-20261130t041558z,run-20261129t161529z-383004d,CreateCluster,295.03
+b-emr-burst,exp-20261130t041558z,run-20261129t161529z-383004d,HadoopIngest,824.001
+b-emr-burst,exp-20261130t041558z,run-20261129t161529z-383004d,EntityResolution,859.026
+b-emr-burst,exp-20261130t041558z,run-20261129t161529z-383004d,SparkAnalytics,4155.804
+b-emr-burst,exp-20261130t041558z,run-20261129t161529z-383004d,ChooseNeptuneLoad,0.0

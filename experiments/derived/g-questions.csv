@@ -1,0 +1,1 @@
+runId,questionId,category,mode,status,latencyMs,abstained,abstentionReason,claims,evidenceItems,citedEvidenceIds,semanticStageMs,synthesisStageMs,workflowMs,inputTokens,outputTokens,modelVersion,modeCheckViolation

@@ -1,0 +1,14 @@
+{
+ "executionArn": "arn:aws:states:us-east-2:<account-id>:execution:scholarchain-dev-pipeline:run-20261129t161529z-383004d",
+ "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\"}",
+ "inputDetails": {
+  "included": true
+ },
+ "name": "run-20261129t161529z-383004d",
+ "redriveCount": 0,
+ "redriveStatus": "REDRIVABLE",
+ "startDate": "2026-11-29T10:15:30.161000-06:00",
+ "stateMachineArn": "arn:aws:states:us-east-2:<account-id>:stateMachine:scholarchain-dev-pipeline",
+ "status": "TIMED_OUT",
+ "stopDate": "2026-11-29T14:15:30.161000-06:00"
+}

@@ -1,0 +1,89 @@
+{
+ "commitSha": "383004d7aad4b7986af1f94cdd9b61e23453ade0",
+ "configuration": {
+  "commitSha": "${COMMIT_SHA}",
+  "concurrency": "one pipeline execution",
+  "costBasis": "infra-engineer figures, Phase 12 prices, not rechecked: expected 3.03 to 3.34 USD with linear speed-up (plus 0.16 USD per 1000 s of load-dynamo); about 5.33 USD at the automatic bounds; true tail worst case about 9.64 USD. To fit the 4 h execution cap the load needs a speed-up of at least 1.86x to 2.21x (unmeasured)",
+  "costBoundUsd": 4.75,
+  "durations": {
+   "expectedMinutes": "about 180 (linear extrapolation, unmeasured)",
+   "maxElapsedMinutes": 240
+  },
+  "environment": "dev",
+  "experimentId": "b-emr-burst",
+  "pipeline": {
+   "command": "scripts/run-bounded-pipeline.sh --env dev --phase 15 --snapshot-dir datasets/samples/local/2026-11-24 --neptune-load true --embed-units 8000",
+   "embedUnits": "8000",
+   "neptuneLoad": "true",
+   "snapshotLabel": "2026-11-24"
+  },
+  "prices": {
+   "emrNodeHourUsd": 0.1925,
+   "llmInputPerMTokUsd": 1.1,
+   "llmOutputPerMTokUsd": 5.5,
+   "neptuneNcuHourUsd": 0.1608,
+   "source": "EMR m6g.xlarge node-hour (EC2 plus EMR fee) and Neptune NCU-hour: Phase 12 prices read 2026-11-26, derived from the T4 hand-off figures. LLM per-million-token prices for Claude Haiku 4.5 through the US profile: NOT verified offline; check https://aws.amazon.com/bedrock/pricing/ before approval."
+  },
+  "region": "us-east-2",
+  "resourceLimits": {
+   "core": 2,
+   "executionTimeoutSeconds": 14400,
+   "instanceType": "m6g.xlarge",
+   "managedScaling": "units=instances, min 2 max 3 (core and task), core capped at 2; set in Terraform, never raised",
+   "maxInstances": 4,
+   "neptuneLoaderWaitSeconds": 7200,
+   "neptuneMaxNcu": 8,
+   "neptuneMinNcu": 1,
+   "primary": 1,
+   "vcpuQuotaAssumed": 16
+  },
+  "runner": "pipeline",
+  "sampleSeconds": 60,
+  "schema": "scholarchain-experiment-config-v1",
+  "settleSeconds": 300,
+  "snapshot": {
+   "crossrefWorks": 4516,
+   "dblpRecords": 100000,
+   "dblpSha256": "6f62a0ef27505759372e15b885fcad65402454d0918160e856420cd29a60a15d",
+   "dir": "datasets/samples/local/2026-11-24",
+   "label": "2026-11-24",
+   "openalexWorks": 49749
+  },
+  "stop": {
+   "abortCostUsd": 4.5,
+   "loadMustStartByMinutes": 170,
+   "maxElapsedMinutes": 240,
+   "maxInstances": 4,
+   "pinnedLoadMinutes": 100,
+   "pinnedNcu": 7.5,
+   "warnCostUsd": 3.8
+  },
+  "stopConditions": [
+   "ABORT: Neptune load running 100 min and the last 10 one-minute NCU maxima all at 7.5 or more (at 8 NCU the expected load is pinned 60 to 71 min)",
+   "checkpoint WARN at estimated EMR plus Neptune cost 3.80 USD",
+   "ABORT at 4.50 USD",
+   "ABORT: Neptune load not started 170 min after the execution start",
+   "ABORT: execution older than 240 min",
+   "ABORT: more than 4 EMR instances active",
+   "automatic: Neptune loader wait 7200 s, execution timeout 14400 s. At these bounds the cost is about 5.33 USD; the true tail worst case is about 9.64 USD, because the cluster can outlive the 14400 s cap and a started Neptune bulk load keeps running. The 4.75 USD bound is therefore NOT enforced automatically; only a human abort could hold it, and the human is away 11:30 to 20:00"
+  ],
+  "watchMinutes": 220
+ },
+ "environment": "dev",
+ "experimentId": "b-emr-burst",
+ "limits": {
+  "maxEcsTasks": 0,
+  "maxEmrInstances": 4
+ },
+ "region": "us-east-2",
+ "runId": "exp-20261130t041558z",
+ "snapshot": {
+  "crossrefWorks": 4516,
+  "dblpRecords": 100000,
+  "dblpSha256": "6f62a0ef27505759372e15b885fcad65402454d0918160e856420cd29a60a15d",
+  "dir": "datasets/samples/local/2026-11-24",
+  "label": "2026-11-24",
+  "openalexWorks": 49749
+ },
+ "startTime": "2026-11-30T04:16:01.052Z"
+}

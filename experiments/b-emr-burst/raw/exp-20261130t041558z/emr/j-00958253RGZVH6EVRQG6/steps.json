@@ -1,0 +1,127 @@
+{
+ "Steps": [
+  {
+   "ActionOnFailure": "CONTINUE",
+   "Config": {
+    "Args": [
+     "bash",
+     "/home/hadoop/scholarchain-step.sh",
+     "pipeline-cli",
+     "s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/loaders.jar",
+     "neptune-load",
+     "s3a://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark",
+     "7200",
+     "AWS_REGION=us-east-2",
+     "CURATED_BUCKET=scholarchain-dev-curated-be27bcf8bc8c262b067db29900",
+     "DDB_RUN_LEDGER=scholarchain-dev-run-ledger",
+     "GRAPH_BUCKET=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf",
+     "NEPTUNE_ENDPOINT=scholarchain-dev-graph.cluster-cn6ui0wugzrv.us-east-2.neptune.amazonaws.com",
+     "NEPTUNE_PORT=8182",
+     "NEPTUNE_LOADER_ROLE_ARN=arn:aws:iam::<account-id>:role/scholarchain-dev-neptune-loader"
+    ],
+    "Jar": "command-runner.jar",
+    "Properties": {}
+   },
+   "Id": "s-03675111VMFYRITRC4QA",
+   "Name": "neptune-load",
+   "Status": {
+    "FailureDetails": {},
+    "State": "CANCELLED",
+    "StateChangeReason": {
+     "Message": "Cancelled by user"
+    },
+    "Timeline": {
+     "CreationDateTime": "2026-11-29T11:57:44.192000-06:00",
+     "EndDateTime": "2026-11-29T14:15:39.497000-06:00",
+     "StartDateTime": "2026-11-29T11:57:44.766000-06:00"
+    }
+   }
+  },
+  {
+   "ActionOnFailure": "CONTINUE",
+   "Config": {
+    "Args": [
+     "bash",
+     "/home/hadoop/scholarchain-step.sh",
+     "spark",
+     "s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/spark.jar",
+     "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop",
+     "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er",
+     "s3a://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark",
+     "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/checkpoints"
+    ],
+    "Jar": "command-runner.jar",
+    "Properties": {}
+   },
+   "Id": "s-03181252BGY3SB7PBN1R",
+   "Name": "spark-analytics",
+   "Status": {
+    "FailureDetails": {},
+    "State": "COMPLETED",
+    "Timeline": {
+     "CreationDateTime": "2026-11-29T10:48:28.404000-06:00",
+     "EndDateTime": "2026-11-29T11:56:17.130000-06:00",
+     "StartDateTime": "2026-11-29T10:48:28.713000-06:00"
+    }
+   }
+  },
+  {
+   "ActionOnFailure": "CONTINUE",
+   "Config": {
+    "Args": [
+     "--run-root",
+     "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop",
+     "--output",
+     "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er",
+     "--adjudicator",
+     "off"
+    ],
+    "Jar": "s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/entity-resolution.jar",
+    "MainClass": "scholarchain.er.MatchJob",
+    "Properties": {}
+   },
+   "Id": "s-02856051L39VXZFIUJLV",
+   "Name": "entity-resolution",
+   "Status": {
+    "FailureDetails": {},
+    "State": "COMPLETED",
+    "Timeline": {
+     "CreationDateTime": "2026-11-29T10:34:09.348000-06:00",
+     "EndDateTime": "2026-11-29T10:47:58.160000-06:00",
+     "StartDateTime": "2026-11-29T10:34:10.038000-06:00"
+    }
+   }
+  },
+  {
+   "ActionOnFailure": "CONTINUE",
+   "Config": {
+    "Args": [
+     "--dblp",
+     "s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml",
+     "--openalex",
+     "s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl",
+     "--crossref",
+     "s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl",
+     "--snapshot",
+     "2026-11-24",
+     "--output",
+     "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop"
+    ],
+    "Jar": "s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/hadoop.jar",
+    "MainClass": "scholarchain.hadoop.Pipeline",
+    "Properties": {}
+   },
+   "Id": "s-089195229PN1LFA1UASL",
+   "Name": "hadoop-ingest",
+   "Status": {
+    "FailureDetails": {},
+    "State": "COMPLETED",
+    "Timeline": {
+     "CreationDateTime": "2026-11-29T10:20:25.358000-06:00",
+     "EndDateTime": "2026-11-29T10:30:52.367000-06:00",
+     "StartDateTime": "2026-11-29T10:20:26.185000-06:00"
+    }
+   }
+  }
+ ]
+}

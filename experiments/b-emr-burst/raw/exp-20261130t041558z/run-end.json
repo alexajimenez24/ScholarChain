@@ -1,0 +1,14 @@
+{
+ "commitSha": "383004d7aad4b7986af1f94cdd9b61e23453ade0",
+ "endTime": "2026-11-30T04:21:32.935Z",
+ "error": "pipeline execution run-20261129t161529z-383004d ended TIMED_OUT (collected; this is a failed run and stays in the results)",
+ "region": "us-east-2",
+ "runId": "exp-20261130t041558z",
+ "status": "failed",
+ "summary": {
+  "executionStatus": "TIMED_OUT",
+  "pipelineRun": "run-20261129t161529z-383004d",
+  "startDate": "2026-11-29T16:15:30.161Z",
+  "stopDate": "2026-11-29T20:15:30.161Z"
+ }
+}

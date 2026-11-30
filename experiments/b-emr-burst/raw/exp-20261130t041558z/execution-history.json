@@ -1,0 +1,410 @@
+{
+ "events": [
+  {
+   "executionStartedEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\"}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "roleArn": "arn:aws:iam::<account-id>:role/scholarchain-dev-step-functions"
+   },
+   "id": 1,
+   "previousEventId": 0,
+   "timestamp": "2026-11-29T10:15:30.161000-06:00",
+   "type": "ExecutionStarted"
+  },
+  {
+   "id": 2,
+   "previousEventId": 0,
+   "stateEnteredEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\"}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "name": "CreateCluster"
+   },
+   "timestamp": "2026-11-29T10:15:30.180000-06:00",
+   "type": "TaskStateEntered"
+  },
+  {
+   "id": 3,
+   "previousEventId": 2,
+   "taskScheduledEventDetails": {
+    "parameters": "{\"Applications\":[{\"Name\":\"Spark\"}],\"AutoTerminationPolicy\":{\"IdleTimeout\":1800},\"BootstrapActions\":[{\"Name\":\"install-step-helper\",\"ScriptBootstrapAction\":{\"Args\":[\"install\"],\"Path\":\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/emr/scholarchain-step.sh\"}}],\"Instances\":{\"Ec2SubnetId\":\"subnet-0897db79033540ad5\",\"EmrManagedMasterSecurityGroup\":\"sg-00c82dbee83b06968\",\"EmrManagedSlaveSecurityGroup\":\"sg-00014168541206925\",\"InstanceGroups\":[{\"EbsConfiguration\":{\"EbsBlockDeviceConfigs\":[{\"VolumeSpecification\":{\"SizeInGB\":32,\"VolumeType\":\"gp3\"},\"VolumesPerInstance\":1}]},\"InstanceCount\":1,\"InstanceRole\":\"MASTER\",\"InstanceType\":\"m6g.xlarge\",\"Market\":\"ON_DEMAND\",\"Name\":\"primary\"},{\"EbsConfiguration\":{\"EbsBlockDeviceConfigs\":[{\"VolumeSpecification\":{\"SizeInGB\":32,\"VolumeType\":\"gp3\"},\"VolumesPerInstance\":1}]},\"InstanceCount\":2,\"InstanceRole\":\"CORE\",\"InstanceType\":\"m6g.xlarge\",\"Market\":\"ON_DEMAND\",\"Name\":\"core\"}],\"KeepJobFlowAliveWhenNoSteps\":true,\"ServiceAccessSecurityGroup\":\"sg-021879b155f267c0b\",\"TerminationProtected\":false},\"JobFlowRole\":\"scholarchain-dev-emr-instance\",\"LogUri\":\"s3://scholarchain-dev-logs-185d65b756f676dfded279b9c5/emr/\",\"ManagedScalingPolicy\":{\"ComputeLimits\":{\"MaximumCapacityUnits\":3,\"MaximumCoreCapacityUnits\":2,\"MaximumOnDemandCapacityUnits\":3,\"MinimumCapacityUnits\":2,\"UnitType\":\"Instances\"}},\"ReleaseLabel\":\"emr-spark-8.0.0\",\"SecurityConfiguration\":\"scholarchain-dev-emr\",\"ServiceRole\":\"arn:aws:iam::<account-id>:role/scholarchain-dev-emr-service\",\"StepConcurrencyLevel\":1,\"Tags\":[{\"Key\":\"course\",\"Value\":\"cs441\"},{\"Key\":\"environment\",\"Value\":\"dev\"},{\"Key\":\"expiration\",\"Value\":\"2026-12-31\"},{\"Key\":\"for-use-with-amazon-emr-managed-policies\",\"Value\":\"true\"},{\"Key\":\"managed-by\",\"Value\":\"terraform\"},{\"Key\":\"owner\",\"Value\":\"alexa-jimenez\"},{\"Key\":\"project\",\"Value\":\"scholarchain\"},{\"Key\":\"stack\",\"Value\":\"compute\"}],\"VisibleToAllUsers\":true,\"Name\":\"scholarchain-dev-run-20261129t161529z-383004d\"}",
+    "region": "us-east-2",
+    "resource": "createCluster.sync",
+    "resourceType": "elasticmapreduce",
+    "timeoutInSeconds": 2700
+   },
+   "timestamp": "2026-11-29T10:15:30.180000-06:00",
+   "type": "TaskScheduled"
+  },
+  {
+   "id": 4,
+   "previousEventId": 3,
+   "taskStartedEventDetails": {
+    "resource": "createCluster.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:15:30.229000-06:00",
+   "type": "TaskStarted"
+  },
+  {
+   "id": 5,
+   "previousEventId": 4,
+   "taskSubmittedEventDetails": {
+    "output": "{\"ClusterArn\":\"arn:aws:elasticmapreduce:us-east-2:<account-id>:cluster/j-00958253RGZVH6EVRQG6\",\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"64241bf9-8b65-41ad-8954-a883b5dab55b\"],\"Content-Length\":[\"132\"],\"Date\":[\"Sun, 29 Nov 2026 16:15:30 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"132\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:15:30 GMT\",\"x-amzn-RequestId\":\"64241bf9-8b65-41ad-8954-a883b5dab55b\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"64241bf9-8b65-41ad-8954-a883b5dab55b\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "createCluster.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:15:30.640000-06:00",
+   "type": "TaskSubmitted"
+  },
+  {
+   "id": 6,
+   "previousEventId": 5,
+   "taskSucceededEventDetails": {
+    "output": "{\"Cluster\":{\"Applications\":[{\"AdditionalInfo\":{},\"Args\":[],\"Name\":\"Spark\",\"Version\":\"4.0.2\"}],\"AutoTerminate\":false,\"ClusterArn\":\"arn:aws:elasticmapreduce:us-east-2:<account-id>:cluster/j-00958253RGZVH6EVRQG6\",\"Configurations\":[],\"Ec2InstanceAttributes\":{\"AdditionalMasterSecurityGroups\":[],\"AdditionalSlaveSecurityGroups\":[],\"Ec2AvailabilityZone\":\"us-east-2a\",\"Ec2SubnetId\":\"subnet-0897db79033540ad5\",\"EmrManagedMasterSecurityGroup\":\"sg-00c82dbee83b06968\",\"EmrManagedSlaveSecurityGroup\":\"sg-00014168541206925\",\"IamInstanceProfile\":\"scholarchain-dev-emr-instance\",\"RequestedEc2AvailabilityZones\":[],\"RequestedEc2SubnetIds\":[\"subnet-0897db79033540ad5\"],\"ServiceAccessSecurityGroup\":\"sg-021879b155f267c0b\"},\"Id\":\"j-00958253RGZVH6EVRQG6\",\"InstanceCollectionType\":\"INSTANCE_GROUP\",\"KerberosAttributes\":{},\"LogUri\":\"s3n://scholarchain-dev-logs-185d65b756f676dfded279b9c5/emr/\",\"MasterPublicDnsName\":\"ip-10-42-16-237.us-east-2.compute.internal\",\"Name\":\"scholarchain-dev-run-20261129t161529z-383004d\",\"NormalizedInstanceHours\":0,\"OSReleaseLabel\":\"2023.12.20261117.0\",\"PlacementGroups\":[],\"ReleaseLabel\":\"emr-spark-8.0.0\",\"ScaleDownBehavior\":\"TERMINATE_AT_TASK_COMPLETION\",\"SecurityConfiguration\":\"scholarchain-dev-emr\",\"ServiceRole\":\"arn:aws:iam::<account-id>:role/scholarchain-dev-emr-service\",\"Status\":{\"ErrorDetails\":[],\"State\":\"WAITING\",\"StateChangeReason\":{\"Message\":\"Cluster ready to run steps.\"},\"Timeline\":{\"CreationDateTime\":1795968930312,\"ReadyDateTime\":1795969186087}},\"StepConcurrencyLevel\":1,\"Tags\":[{\"Key\":\"owner\",\"Value\":\"alexa-jimenez\"},{\"Key\":\"environment\",\"Value\":\"dev\"},{\"Key\":\"stack\",\"Value\":\"compute\"},{\"Key\":\"managed-by\",\"Value\":\"terraform\"},{\"Key\":\"course\",\"Value\":\"cs441\"},{\"Key\":\"project\",\"Value\":\"scholarchain\"},{\"Key\":\"expiration\",\"Value\":\"2026-12-31\"},{\"Key\":\"for-use-with-amazon-emr-managed-policies\",\"Value\":\"true\"}],\"TerminationProtected\":false,\"UnhealthyNodeReplacement\":true,\"VisibleToAllUsers\":true},\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"7118348e-6a65-47ae-815c-94b59a9ee847\"],\"Content-Length\":[\"1869\"],\"Date\":[\"Sun, 29 Nov 2026 16:20:25 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"1869\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:20:25 GMT\",\"x-amzn-RequestId\":\"7118348e-6a65-47ae-815c-94b59a9ee847\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"7118348e-6a65-47ae-815c-94b59a9ee847\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "createCluster.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:20:25.198000-06:00",
+   "type": "TaskSucceeded"
+  },
+  {
+   "id": 7,
+   "previousEventId": 6,
+   "stateExitedEventDetails": {
+    "name": "CreateCluster",
+    "output": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "outputDetails": {
+     "truncated": false
+    }
+   },
+   "timestamp": "2026-11-29T10:20:25.210000-06:00",
+   "type": "TaskStateExited"
+  },
+  {
+   "id": 8,
+   "previousEventId": 7,
+   "stateEnteredEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "name": "HadoopIngest"
+   },
+   "timestamp": "2026-11-29T10:20:25.210000-06:00",
+   "type": "TaskStateEntered"
+  },
+  {
+   "id": 9,
+   "previousEventId": 8,
+   "taskScheduledEventDetails": {
+    "parameters": "{\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"HadoopJarStep\":{\"MainClass\":\"scholarchain.hadoop.Pipeline\",\"Args\":[\"--dblp\",\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"--openalex\",\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"--crossref\",\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"--snapshot\",\"2026-11-24\",\"--output\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop\"],\"Jar\":\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/hadoop.jar\"},\"Name\":\"hadoop-ingest\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}",
+    "region": "us-east-2",
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce",
+    "timeoutInSeconds": 7200
+   },
+   "timestamp": "2026-11-29T10:20:25.210000-06:00",
+   "type": "TaskScheduled"
+  },
+  {
+   "id": 10,
+   "previousEventId": 9,
+   "taskStartedEventDetails": {
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:20:25.257000-06:00",
+   "type": "TaskStarted"
+  },
+  {
+   "id": 11,
+   "previousEventId": 10,
+   "taskSubmittedEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"ad7f201a-03b3-4dc9-bfb8-e97780afd95c\"],\"Content-Length\":[\"38\"],\"Date\":[\"Sun, 29 Nov 2026 16:20:25 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"38\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:20:25 GMT\",\"x-amzn-RequestId\":\"ad7f201a-03b3-4dc9-bfb8-e97780afd95c\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"ad7f201a-03b3-4dc9-bfb8-e97780afd95c\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\",\"StepId\":\"s-089195229PN1LFA1UASL\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:20:25.382000-06:00",
+   "type": "TaskSubmitted"
+  },
+  {
+   "id": 12,
+   "previousEventId": 11,
+   "taskSucceededEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"2d9f1b43-829a-4b30-a1ab-cda11199dfd8\"],\"Content-Length\":[\"968\"],\"Date\":[\"Sun, 29 Nov 2026 16:34:09 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"968\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:34:09 GMT\",\"x-amzn-RequestId\":\"2d9f1b43-829a-4b30-a1ab-cda11199dfd8\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"2d9f1b43-829a-4b30-a1ab-cda11199dfd8\"},\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"Config\":{\"Args\":[\"--dblp\",\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"--openalex\",\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"--crossref\",\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"--snapshot\",\"2026-11-24\",\"--output\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop\"],\"Jar\":\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/hadoop.jar\",\"MainClass\":\"scholarchain.hadoop.Pipeline\",\"Properties\":{}},\"Id\":\"s-089195229PN1LFA1UASL\",\"Name\":\"hadoop-ingest\",\"Status\":{\"State\":\"COMPLETED\",\"StateChangeReason\":{},\"Timeline\":{\"CreationDateTime\":1795969225358,\"EndDateTime\":1795969852367,\"StartDateTime\":1795969226185}}},\"StepId\":\"s-089195229PN1LFA1UASL\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:34:09.197000-06:00",
+   "type": "TaskSucceeded"
+  },
+  {
+   "id": 13,
+   "previousEventId": 12,
+   "stateExitedEventDetails": {
+    "name": "HadoopIngest",
+    "output": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "outputDetails": {
+     "truncated": false
+    }
+   },
+   "timestamp": "2026-11-29T10:34:09.211000-06:00",
+   "type": "TaskStateExited"
+  },
+  {
+   "id": 14,
+   "previousEventId": 13,
+   "stateEnteredEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "name": "EntityResolution"
+   },
+   "timestamp": "2026-11-29T10:34:09.211000-06:00",
+   "type": "TaskStateEntered"
+  },
+  {
+   "id": 15,
+   "previousEventId": 14,
+   "taskScheduledEventDetails": {
+    "parameters": "{\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"HadoopJarStep\":{\"MainClass\":\"scholarchain.er.MatchJob\",\"Args\":[\"--run-root\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop\",\"--output\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er\",\"--adjudicator\",\"off\"],\"Jar\":\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/entity-resolution.jar\"},\"Name\":\"entity-resolution\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}",
+    "region": "us-east-2",
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce",
+    "timeoutInSeconds": 7200
+   },
+   "timestamp": "2026-11-29T10:34:09.211000-06:00",
+   "type": "TaskScheduled"
+  },
+  {
+   "id": 16,
+   "previousEventId": 15,
+   "taskStartedEventDetails": {
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:34:09.257000-06:00",
+   "type": "TaskStarted"
+  },
+  {
+   "id": 17,
+   "previousEventId": 16,
+   "taskSubmittedEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"bef031ad-d153-4deb-8a63-04f8355e7a61\"],\"Content-Length\":[\"38\"],\"Date\":[\"Sun, 29 Nov 2026 16:34:09 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"38\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:34:09 GMT\",\"x-amzn-RequestId\":\"bef031ad-d153-4deb-8a63-04f8355e7a61\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"bef031ad-d153-4deb-8a63-04f8355e7a61\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\",\"StepId\":\"s-02856051L39VXZFIUJLV\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:34:09.366000-06:00",
+   "type": "TaskSubmitted"
+  },
+  {
+   "id": 18,
+   "previousEventId": 17,
+   "taskSucceededEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"79a12ece-0eb0-446e-a29f-df9ae9290d35\"],\"Content-Length\":[\"725\"],\"Date\":[\"Sun, 29 Nov 2026 16:48:28 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"725\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:48:28 GMT\",\"x-amzn-RequestId\":\"79a12ece-0eb0-446e-a29f-df9ae9290d35\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"79a12ece-0eb0-446e-a29f-df9ae9290d35\"},\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"Config\":{\"Args\":[\"--run-root\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop\",\"--output\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er\",\"--adjudicator\",\"off\"],\"Jar\":\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/entity-resolution.jar\",\"MainClass\":\"scholarchain.er.MatchJob\",\"Properties\":{}},\"Id\":\"s-02856051L39VXZFIUJLV\",\"Name\":\"entity-resolution\",\"Status\":{\"State\":\"COMPLETED\",\"StateChangeReason\":{},\"Timeline\":{\"CreationDateTime\":1795970049348,\"EndDateTime\":1795970878160,\"StartDateTime\":1795970050038}}},\"StepId\":\"s-02856051L39VXZFIUJLV\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:48:28.226000-06:00",
+   "type": "TaskSucceeded"
+  },
+  {
+   "id": 19,
+   "previousEventId": 18,
+   "stateExitedEventDetails": {
+    "name": "EntityResolution",
+    "output": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "outputDetails": {
+     "truncated": false
+    }
+   },
+   "timestamp": "2026-11-29T10:48:28.237000-06:00",
+   "type": "TaskStateExited"
+  },
+  {
+   "id": 20,
+   "previousEventId": 19,
+   "stateEnteredEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "name": "SparkAnalytics"
+   },
+   "timestamp": "2026-11-29T10:48:28.237000-06:00",
+   "type": "TaskStateEntered"
+  },
+  {
+   "id": 21,
+   "previousEventId": 20,
+   "taskScheduledEventDetails": {
+    "parameters": "{\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"HadoopJarStep\":{\"Jar\":\"command-runner.jar\",\"Args\":[\"bash\",\"/home/hadoop/scholarchain-step.sh\",\"spark\",\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/spark.jar\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er\",\"s3a://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/checkpoints\"]},\"Name\":\"spark-analytics\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}",
+    "region": "us-east-2",
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce",
+    "timeoutInSeconds": 7200
+   },
+   "timestamp": "2026-11-29T10:48:28.237000-06:00",
+   "type": "TaskScheduled"
+  },
+  {
+   "id": 22,
+   "previousEventId": 21,
+   "taskStartedEventDetails": {
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:48:28.284000-06:00",
+   "type": "TaskStarted"
+  },
+  {
+   "id": 23,
+   "previousEventId": 22,
+   "taskSubmittedEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"4ef5aca3-bbe5-452f-a25f-293bd36fff11\"],\"Content-Length\":[\"38\"],\"Date\":[\"Sun, 29 Nov 2026 16:48:28 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"38\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 16:48:28 GMT\",\"x-amzn-RequestId\":\"4ef5aca3-bbe5-452f-a25f-293bd36fff11\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"4ef5aca3-bbe5-452f-a25f-293bd36fff11\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\",\"StepId\":\"s-03181252BGY3SB7PBN1R\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T10:48:28.423000-06:00",
+   "type": "TaskSubmitted"
+  },
+  {
+   "id": 24,
+   "previousEventId": 23,
+   "taskSucceededEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"8de7fe0d-206c-4cad-98a5-0d29f5b52e96\"],\"Content-Length\":[\"1013\"],\"Date\":[\"Sun, 29 Nov 2026 17:57:44 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"1013\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 17:57:44 GMT\",\"x-amzn-RequestId\":\"8de7fe0d-206c-4cad-98a5-0d29f5b52e96\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"8de7fe0d-206c-4cad-98a5-0d29f5b52e96\"},\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"Config\":{\"Args\":[\"bash\",\"/home/hadoop/scholarchain-step.sh\",\"spark\",\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/spark.jar\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er\",\"s3a://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark\",\"s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/checkpoints\"],\"Jar\":\"command-runner.jar\",\"Properties\":{}},\"Id\":\"s-03181252BGY3SB7PBN1R\",\"Name\":\"spark-analytics\",\"Status\":{\"State\":\"COMPLETED\",\"StateChangeReason\":{},\"Timeline\":{\"CreationDateTime\":1795970908404,\"EndDateTime\":1795974977130,\"StartDateTime\":1795970908713}}},\"StepId\":\"s-03181252BGY3SB7PBN1R\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T11:57:44.025000-06:00",
+   "type": "TaskSucceeded"
+  },
+  {
+   "id": 25,
+   "previousEventId": 24,
+   "stateExitedEventDetails": {
+    "name": "SparkAnalytics",
+    "output": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "outputDetails": {
+     "truncated": false
+    }
+   },
+   "timestamp": "2026-11-29T11:57:44.041000-06:00",
+   "type": "TaskStateExited"
+  },
+  {
+   "id": 26,
+   "previousEventId": 25,
+   "stateEnteredEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "name": "ChooseNeptuneLoad"
+   },
+   "timestamp": "2026-11-29T11:57:44.041000-06:00",
+   "type": "ChoiceStateEntered"
+  },
+  {
+   "id": 27,
+   "previousEventId": 26,
+   "stateExitedEventDetails": {
+    "name": "ChooseNeptuneLoad",
+    "output": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "outputDetails": {
+     "truncated": false
+    }
+   },
+   "timestamp": "2026-11-29T11:57:44.041000-06:00",
+   "type": "ChoiceStateExited"
+  },
+  {
+   "id": 28,
+   "previousEventId": 27,
+   "stateEnteredEventDetails": {
+    "input": "{\"runLabel\":\"run-20261129t161529z-383004d\",\"revision\":\"383004d7aad4b7986af1f94cdd9b61e23453ade0\",\"snapshot\":\"2026-11-24\",\"dblpUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/dblp/snapshot_date=2026-11-24/dblp-sample.xml\",\"openalexUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/openalex/snapshot_date=2026-11-24/openalex-works.jsonl\",\"crossrefUri\":\"s3a://scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d/crossref/snapshot_date=2026-11-24/crossref-works.jsonl\",\"neptuneLoad\":true,\"embedUnits\":\"8000\",\"cluster\":{\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}}",
+    "inputDetails": {
+     "truncated": false
+    },
+    "name": "NeptuneBulkLoad"
+   },
+   "timestamp": "2026-11-29T11:57:44.041000-06:00",
+   "type": "TaskStateEntered"
+  },
+  {
+   "id": 29,
+   "previousEventId": 28,
+   "taskScheduledEventDetails": {
+    "parameters": "{\"Step\":{\"ActionOnFailure\":\"CONTINUE\",\"HadoopJarStep\":{\"Jar\":\"command-runner.jar\",\"Args\":[\"bash\",\"/home/hadoop/scholarchain-step.sh\",\"pipeline-cli\",\"s3://scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8/pipeline/383004d7aad4b7986af1f94cdd9b61e23453ade0/jobs/loaders.jar\",\"neptune-load\",\"s3a://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark\",\"7200\",\"AWS_REGION=us-east-2\",\"CURATED_BUCKET=scholarchain-dev-curated-be27bcf8bc8c262b067db29900\",\"DDB_RUN_LEDGER=scholarchain-dev-run-ledger\",\"GRAPH_BUCKET=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf\",\"NEPTUNE_ENDPOINT=scholarchain-dev-graph.cluster-cn6ui0wugzrv.us-east-2.neptune.amazonaws.com\",\"NEPTUNE_PORT=8182\",\"NEPTUNE_LOADER_ROLE_ARN=arn:aws:iam::<account-id>:role/scholarchain-dev-neptune-loader\"]},\"Name\":\"neptune-load\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\"}",
+    "region": "us-east-2",
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce",
+    "timeoutInSeconds": 9000
+   },
+   "timestamp": "2026-11-29T11:57:44.041000-06:00",
+   "type": "TaskScheduled"
+  },
+  {
+   "id": 30,
+   "previousEventId": 29,
+   "taskStartedEventDetails": {
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T11:57:44.100000-06:00",
+   "type": "TaskStarted"
+  },
+  {
+   "id": 31,
+   "previousEventId": 30,
+   "taskSubmittedEventDetails": {
+    "output": "{\"SdkHttpMetadata\":{\"AllHttpHeaders\":{\"x-amzn-RequestId\":[\"2fac27d0-cdf9-43c7-8506-94930bf8fa05\"],\"Content-Length\":[\"38\"],\"Date\":[\"Sun, 29 Nov 2026 17:57:44 GMT\"],\"Content-Type\":[\"application/x-amz-json-1.1\"]},\"HttpHeaders\":{\"Content-Length\":\"38\",\"Content-Type\":\"application/x-amz-json-1.1\",\"Date\":\"Sun, 29 Nov 2026 17:57:44 GMT\",\"x-amzn-RequestId\":\"2fac27d0-cdf9-43c7-8506-94930bf8fa05\"},\"HttpStatusCode\":200},\"SdkResponseMetadata\":{\"RequestId\":\"2fac27d0-cdf9-43c7-8506-94930bf8fa05\"},\"ClusterId\":\"j-00958253RGZVH6EVRQG6\",\"StepId\":\"s-03675111VMFYRITRC4QA\"}",
+    "outputDetails": {
+     "truncated": false
+    },
+    "resource": "addStep.sync",
+    "resourceType": "elasticmapreduce"
+   },
+   "timestamp": "2026-11-29T11:57:44.215000-06:00",
+   "type": "TaskSubmitted"
+  },
+  {
+   "executionTimedOutEventDetails": {
+    "error": "States.Timeout"
+   },
+   "id": 32,
+   "previousEventId": 0,
+   "timestamp": "2026-11-29T14:15:30.161000-06:00",
+   "type": "ExecutionTimedOut"
+  }
+ ]
+}

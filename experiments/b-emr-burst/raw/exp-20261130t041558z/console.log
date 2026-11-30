@@ -1,0 +1,38 @@
+2026-11-30T04:16:03.714Z watching pipeline run run-20261129t161529z-383004d
+2026-11-30T04:16:03.715Z ABORT PROCEDURE (the human, in this order; experiments/README.md 'Abort'):
+  1) stop: aws stepfunctions stop-execution --region us-east-2 --execution-arn <execution= line of run-start.txt with the account ID restored>
+  2) terminate and park: AWS_PROFILE=sc2-admin scripts/run-bounded-pipeline.sh --env dev --finish run-20261129t161529z-383004d
+  3) the Neptune loader job outlives the cluster: AWS_PROFILE=sc2-admin aws neptune stop-db-cluster --region us-east-2 --db-cluster-identifier scholarchain-dev-graph
+2026-11-30T04:16:09.574Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-30T04:16:12.908Z status=TIMED_OUT state=NeptuneBulkLoad minutes=240 instances=0 groups=- ncu=1.0 cost-emr=2.67 cost-neptune=2.18
+2026-11-30T04:16:12.908Z execution ended TIMED_OUT; waiting 300s for metrics and EMR logs
+2026-11-30T04:21:11.487Z GAP aws emr describe-cluster failed rc=254: aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListBootstrapActions operation: User: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session> is not authorized to perform: elasticmapreduce:ListBootstrapActions on resource: arn:aws:elasticmapreduce:us-east-2:<account-id>:cluster/j-00958253RGZVH6EVRQG6 because no identity-based policy allows the elasticmapreduce:ListBootstrapActions action
+2026-11-30T04:21:12.189Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-30T04:21:32.934Z ==> next: scripts/run-bounded-pipeline.sh --env dev --finish run-20261129t161529z-383004d
+2026-11-30T04:21:32.935Z run exp-20261130t041558z failed: pipeline execution run-20261129t161529z-383004d ended TIMED_OUT (collected; this is a failed run and stays in the results)

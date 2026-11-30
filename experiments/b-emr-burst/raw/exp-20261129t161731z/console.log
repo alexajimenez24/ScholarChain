@@ -1,0 +1,1899 @@
+2026-11-29T16:17:37.812Z watching pipeline run run-20261129t161529z-383004d
+2026-11-29T16:17:37.812Z ABORT PROCEDURE (the human, in this order; experiments/README.md 'Abort'):
+  1) stop: aws stepfunctions stop-execution --region us-east-2 --execution-arn <execution= line of run-start.txt with the account ID restored>
+  2) terminate and park: AWS_PROFILE=sc2-admin scripts/run-bounded-pipeline.sh --env dev --finish run-20261129t161529z-383004d
+  3) the Neptune loader job outlives the cluster: AWS_PROFILE=sc2-admin aws neptune stop-db-cluster --region us-east-2 --db-cluster-identifier scholarchain-dev-graph
+2026-11-29T16:17:43.506Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:17:46.730Z status=RUNNING state=CreateCluster minutes=2 instances=3 groups=- ncu=1.0 cost-emr=0.02 cost-neptune=0.25
+2026-11-29T16:18:51.562Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:18:54.115Z status=RUNNING state=CreateCluster minutes=3 instances=3 groups=- ncu=1.0 cost-emr=0.03 cost-neptune=0.25
+2026-11-29T16:19:58.696Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:20:01.129Z status=RUNNING state=CreateCluster minutes=4 instances=3 groups=- ncu=1.0 cost-emr=0.04 cost-neptune=0.25
+2026-11-29T16:21:05.972Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:21:08.546Z status=RUNNING state=HadoopIngest minutes=6 instances=3 groups=- ncu=1.0 cost-emr=0.05 cost-neptune=0.26
+2026-11-29T16:22:13.599Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:22:15.790Z status=RUNNING state=HadoopIngest minutes=7 instances=3 groups=- ncu=1.0 cost-emr=0.06 cost-neptune=0.26
+2026-11-29T16:23:20.167Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:23:22.280Z status=RUNNING state=HadoopIngest minutes=8 instances=3 groups=- ncu=1.0 cost-emr=0.07 cost-neptune=0.27
+2026-11-29T16:24:26.728Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:24:28.848Z status=RUNNING state=HadoopIngest minutes=9 instances=3 groups=- ncu=1.0 cost-emr=0.08 cost-neptune=0.27
+2026-11-29T16:25:34.709Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:25:37.199Z status=RUNNING state=HadoopIngest minutes=10 instances=3 groups=- ncu=1.0 cost-emr=0.10 cost-neptune=0.27
+2026-11-29T16:26:42.495Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:26:45.083Z status=RUNNING state=HadoopIngest minutes=11 instances=3 groups=- ncu=1.0 cost-emr=0.11 cost-neptune=0.27
+2026-11-29T16:27:49.379Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:27:51.566Z status=RUNNING state=HadoopIngest minutes=12 instances=4 groups=- ncu=1.0 cost-emr=0.12 cost-neptune=0.28
+2026-11-29T16:28:55.293Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:28:57.278Z status=RUNNING state=HadoopIngest minutes=13 instances=4 groups=- ncu=1.0 cost-emr=0.13 cost-neptune=0.28
+2026-11-29T16:30:02.461Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:30:05.722Z status=RUNNING state=HadoopIngest minutes=14 instances=4 groups=- ncu=1.0 cost-emr=0.15 cost-neptune=0.28
+2026-11-29T16:31:12.556Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:31:15.546Z status=RUNNING state=HadoopIngest minutes=16 instances=4 groups=- ncu=1.0 cost-emr=0.16 cost-neptune=0.29
+2026-11-29T16:32:21.876Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:32:26.272Z status=RUNNING state=HadoopIngest minutes=17 instances=4 groups=- ncu=1.0 cost-emr=0.18 cost-neptune=0.29
+2026-11-29T16:33:33.147Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:33:35.780Z status=RUNNING state=HadoopIngest minutes=18 instances=4 groups=- ncu=1.0 cost-emr=0.19 cost-neptune=0.29
+2026-11-29T16:34:41.444Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:34:44.559Z status=RUNNING state=EntityResolution minutes=19 instances=4 groups=- ncu=1.0 cost-emr=0.21 cost-neptune=0.29
+2026-11-29T16:35:49.163Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:35:51.469Z status=RUNNING state=EntityResolution minutes=20 instances=4 groups=- ncu=1.0 cost-emr=0.22 cost-neptune=0.30
+2026-11-29T16:36:56.039Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:36:58.320Z status=RUNNING state=EntityResolution minutes=21 instances=4 groups=- ncu=1.0 cost-emr=0.24 cost-neptune=0.30
+2026-11-29T16:38:03.287Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:38:06.929Z status=RUNNING state=EntityResolution minutes=22 instances=4 groups=- ncu=1.0 cost-emr=0.25 cost-neptune=0.30
+2026-11-29T16:39:12.241Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:39:15.385Z status=RUNNING state=EntityResolution minutes=24 instances=4 groups=- ncu=1.0 cost-emr=0.27 cost-neptune=0.31
+2026-11-29T16:40:20.127Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:40:22.355Z status=RUNNING state=EntityResolution minutes=25 instances=4 groups=- ncu=1.0 cost-emr=0.28 cost-neptune=0.31
+2026-11-29T16:41:27.063Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:41:30.007Z status=RUNNING state=EntityResolution minutes=26 instances=4 groups=- ncu=1.0 cost-emr=0.29 cost-neptune=0.31
+2026-11-29T16:42:35.292Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:42:39.557Z status=RUNNING state=EntityResolution minutes=27 instances=4 groups=- ncu=1.0 cost-emr=0.31 cost-neptune=0.32
+2026-11-29T16:43:48.750Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:43:52.089Z status=RUNNING state=EntityResolution minutes=28 instances=4 groups=- ncu=1.0 cost-emr=0.32 cost-neptune=0.32
+2026-11-29T16:45:00.309Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:45:03.824Z status=RUNNING state=EntityResolution minutes=29 instances=4 groups=- ncu=1.0 cost-emr=0.34 cost-neptune=0.32
+2026-11-29T16:46:10.212Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:46:14.217Z status=RUNNING state=EntityResolution minutes=31 instances=4 groups=- ncu=1.0 cost-emr=0.35 cost-neptune=0.33
+2026-11-29T16:47:21.270Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:47:24.656Z status=RUNNING state=EntityResolution minutes=32 instances=4 groups=- ncu=1.0 cost-emr=0.37 cost-neptune=0.33
+2026-11-29T16:48:31.395Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:48:35.174Z status=RUNNING state=SparkAnalytics minutes=33 instances=4 groups=- ncu=1.0 cost-emr=0.38 cost-neptune=0.33
+2026-11-29T16:49:45.127Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:49:52.784Z status=RUNNING state=SparkAnalytics minutes=34 instances=4 groups=- ncu=1.0 cost-emr=0.40 cost-neptune=0.34
+2026-11-29T16:51:02.354Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:51:06.716Z status=RUNNING state=SparkAnalytics minutes=35 instances=4 groups=- ncu=1.0 cost-emr=0.42 cost-neptune=0.34
+2026-11-29T16:52:15.170Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:52:17.611Z status=RUNNING state=SparkAnalytics minutes=37 instances=4 groups=- ncu=1.0 cost-emr=0.43 cost-neptune=0.34
+2026-11-29T16:53:25.101Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:53:28.221Z status=RUNNING state=SparkAnalytics minutes=38 instances=4 groups=- ncu=1.0 cost-emr=0.45 cost-neptune=0.35
+2026-11-29T16:54:33.894Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:54:36.539Z status=RUNNING state=SparkAnalytics minutes=39 instances=4 groups=- ncu=1.0 cost-emr=0.46 cost-neptune=0.35
+2026-11-29T16:55:41.859Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:55:43.929Z status=RUNNING state=SparkAnalytics minutes=40 instances=4 groups=- ncu=1.0 cost-emr=0.48 cost-neptune=0.35
+2026-11-29T16:56:50.148Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:56:52.991Z status=RUNNING state=SparkAnalytics minutes=41 instances=4 groups=- ncu=1.0 cost-emr=0.49 cost-neptune=0.35
+2026-11-29T16:57:59.331Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:58:02.445Z status=RUNNING state=SparkAnalytics minutes=42 instances=4 groups=- ncu=1.0 cost-emr=0.51 cost-neptune=0.36
+2026-11-29T16:59:09.531Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T16:59:12.248Z status=RUNNING state=SparkAnalytics minutes=44 instances=4 groups=- ncu=1.0 cost-emr=0.52 cost-neptune=0.36
+2026-11-29T17:00:17.695Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:00:20.512Z status=RUNNING state=SparkAnalytics minutes=45 instances=4 groups=- ncu=1.0 cost-emr=0.54 cost-neptune=0.36
+2026-11-29T17:01:29.593Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:01:33.422Z status=RUNNING state=SparkAnalytics minutes=46 instances=4 groups=- ncu=1.0 cost-emr=0.55 cost-neptune=0.37
+2026-11-29T17:02:39.970Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:02:43.224Z status=RUNNING state=SparkAnalytics minutes=47 instances=4 groups=- ncu=1.0 cost-emr=0.57 cost-neptune=0.37
+2026-11-29T17:03:49.807Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:03:52.402Z status=RUNNING state=SparkAnalytics minutes=48 instances=4 groups=- ncu=1.0 cost-emr=0.58 cost-neptune=0.37
+2026-11-29T17:05:04.824Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:05:08.111Z status=RUNNING state=SparkAnalytics minutes=49 instances=4 groups=- ncu=1.0 cost-emr=0.60 cost-neptune=0.38
+2026-11-29T17:06:12.691Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:06:15.346Z status=RUNNING state=SparkAnalytics minutes=51 instances=4 groups=- ncu=1.0 cost-emr=0.61 cost-neptune=0.38
+2026-11-29T17:07:21.268Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:07:24.653Z status=RUNNING state=SparkAnalytics minutes=52 instances=4 groups=- ncu=1.0 cost-emr=0.63 cost-neptune=0.38
+2026-11-29T17:08:30.472Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:08:32.916Z status=RUNNING state=SparkAnalytics minutes=53 instances=4 groups=- ncu=1.0 cost-emr=0.64 cost-neptune=0.39
+2026-11-29T17:09:37.149Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:09:39.413Z status=RUNNING state=SparkAnalytics minutes=54 instances=4 groups=- ncu=1.0 cost-emr=0.66 cost-neptune=0.39
+2026-11-29T17:10:45.675Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:10:48.527Z status=RUNNING state=SparkAnalytics minutes=55 instances=4 groups=- ncu=1.0 cost-emr=0.67 cost-neptune=0.39
+2026-11-29T17:11:52.680Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:11:55.183Z status=RUNNING state=SparkAnalytics minutes=56 instances=4 groups=- ncu=1.0 cost-emr=0.68 cost-neptune=0.39
+2026-11-29T17:12:59.541Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:13:02.839Z status=RUNNING state=SparkAnalytics minutes=57 instances=4 groups=- ncu=1.0 cost-emr=0.70 cost-neptune=0.40
+2026-11-29T17:14:08.623Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:14:10.990Z status=RUNNING state=SparkAnalytics minutes=59 instances=4 groups=- ncu=1.0 cost-emr=0.71 cost-neptune=0.40
+2026-11-29T17:15:15.633Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:15:17.844Z status=RUNNING state=SparkAnalytics minutes=60 instances=4 groups=- ncu=1.0 cost-emr=0.73 cost-neptune=0.40
+2026-11-29T17:16:22.265Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:16:24.275Z status=RUNNING state=SparkAnalytics minutes=61 instances=4 groups=- ncu=1.0 cost-emr=0.74 cost-neptune=0.41
+2026-11-29T17:17:28.551Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:17:30.597Z status=RUNNING state=SparkAnalytics minutes=62 instances=4 groups=- ncu=1.0 cost-emr=0.76 cost-neptune=0.41
+2026-11-29T17:18:38.811Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:18:41.378Z status=RUNNING state=SparkAnalytics minutes=63 instances=4 groups=- ncu=1.0 cost-emr=0.77 cost-neptune=0.41
+2026-11-29T17:19:46.722Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:19:48.802Z status=RUNNING state=SparkAnalytics minutes=64 instances=4 groups=- ncu=1.0 cost-emr=0.79 cost-neptune=0.42
+2026-11-29T17:20:57.483Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:21:01.287Z status=RUNNING state=SparkAnalytics minutes=65 instances=4 groups=- ncu=1.0 cost-emr=0.80 cost-neptune=0.42
+2026-11-29T17:22:06.886Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:22:09.372Z status=RUNNING state=SparkAnalytics minutes=67 instances=4 groups=- ncu=1.0 cost-emr=0.82 cost-neptune=0.42
+2026-11-29T17:23:18.040Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:23:21.151Z status=RUNNING state=SparkAnalytics minutes=68 instances=4 groups=- ncu=1.0 cost-emr=0.83 cost-neptune=0.43
+2026-11-29T17:24:35.119Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:24:39.605Z status=RUNNING state=SparkAnalytics minutes=69 instances=4 groups=- ncu=1.0 cost-emr=0.85 cost-neptune=0.43
+2026-11-29T17:25:47.144Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:25:52.056Z status=RUNNING state=SparkAnalytics minutes=70 instances=4 groups=- ncu=1.0 cost-emr=0.86 cost-neptune=0.43
+2026-11-29T17:27:20.890Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:27:24.855Z status=RUNNING state=SparkAnalytics minutes=71 instances=4 groups=- ncu=1.0 cost-emr=0.88 cost-neptune=0.43
+2026-11-29T17:28:30.525Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:28:33.384Z status=RUNNING state=SparkAnalytics minutes=73 instances=4 groups=- ncu=1.0 cost-emr=0.90 cost-neptune=0.44
+2026-11-29T17:29:39.395Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:29:42.141Z status=RUNNING state=SparkAnalytics minutes=74 instances=4 groups=- ncu=1.0 cost-emr=0.91 cost-neptune=0.44
+2026-11-29T17:30:47.347Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:30:49.805Z status=RUNNING state=SparkAnalytics minutes=75 instances=4 groups=- ncu=1.0 cost-emr=0.93 cost-neptune=0.44
+2026-11-29T17:31:55.115Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:31:57.907Z status=RUNNING state=SparkAnalytics minutes=76 instances=4 groups=- ncu=1.0 cost-emr=0.94 cost-neptune=0.45
+2026-11-29T17:33:03.831Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:33:06.306Z status=RUNNING state=SparkAnalytics minutes=77 instances=4 groups=- ncu=1.0 cost-emr=0.96 cost-neptune=0.45
+2026-11-29T17:34:12.063Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:34:14.108Z status=RUNNING state=SparkAnalytics minutes=79 instances=4 groups=- ncu=1.0 cost-emr=0.97 cost-neptune=0.46
+2026-11-29T17:35:18.637Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:35:20.802Z status=RUNNING state=SparkAnalytics minutes=80 instances=4 groups=- ncu=1.0 cost-emr=0.99 cost-neptune=0.46
+2026-11-29T17:36:25.518Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:36:27.987Z status=RUNNING state=SparkAnalytics minutes=81 instances=4 groups=- ncu=1.0 cost-emr=1.00 cost-neptune=0.46
+2026-11-29T17:37:34.665Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:37:37.608Z status=RUNNING state=SparkAnalytics minutes=82 instances=4 groups=- ncu=1.0 cost-emr=1.01 cost-neptune=0.46
+2026-11-29T17:38:42.863Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:38:46.973Z status=RUNNING state=SparkAnalytics minutes=83 instances=4 groups=- ncu=1.0 cost-emr=1.03 cost-neptune=0.47
+2026-11-29T17:39:51.105Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:39:53.654Z status=RUNNING state=SparkAnalytics minutes=84 instances=4 groups=- ncu=1.0 cost-emr=1.04 cost-neptune=0.47
+2026-11-29T17:40:59.042Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:41:01.726Z status=RUNNING state=SparkAnalytics minutes=85 instances=4 groups=- ncu=1.0 cost-emr=1.06 cost-neptune=0.47
+2026-11-29T17:42:06.862Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:42:09.360Z status=RUNNING state=SparkAnalytics minutes=87 instances=4 groups=- ncu=1.0 cost-emr=1.07 cost-neptune=0.48
+2026-11-29T17:43:14.074Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:43:17.307Z status=RUNNING state=SparkAnalytics minutes=88 instances=4 groups=- ncu=1.0 cost-emr=1.09 cost-neptune=0.48
+2026-11-29T17:44:21.269Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:44:23.736Z status=RUNNING state=SparkAnalytics minutes=89 instances=4 groups=- ncu=1.0 cost-emr=1.10 cost-neptune=0.48
+2026-11-29T17:45:28.323Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:45:30.792Z status=RUNNING state=SparkAnalytics minutes=90 instances=4 groups=- ncu=1.0 cost-emr=1.12 cost-neptune=0.49
+2026-11-29T17:46:37.506Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:46:39.837Z status=RUNNING state=SparkAnalytics minutes=91 instances=4 groups=- ncu=1.0 cost-emr=1.13 cost-neptune=0.49
+2026-11-29T17:47:44.971Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:47:48.637Z status=RUNNING state=SparkAnalytics minutes=92 instances=4 groups=- ncu=1.0 cost-emr=1.14 cost-neptune=0.49
+2026-11-29T17:48:54.921Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:48:57.881Z status=RUNNING state=SparkAnalytics minutes=93 instances=4 groups=- ncu=1.0 cost-emr=1.16 cost-neptune=0.49
+2026-11-29T17:50:05.733Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:50:08.072Z status=RUNNING state=SparkAnalytics minutes=94 instances=4 groups=- ncu=1.0 cost-emr=1.17 cost-neptune=0.50
+2026-11-29T17:51:13.634Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:51:15.895Z status=RUNNING state=SparkAnalytics minutes=96 instances=4 groups=- ncu=1.0 cost-emr=1.19 cost-neptune=0.50
+2026-11-29T17:52:20.999Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:52:23.663Z status=RUNNING state=SparkAnalytics minutes=97 instances=4 groups=- ncu=1.0 cost-emr=1.20 cost-neptune=0.50
+2026-11-29T17:53:29.334Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:53:32.524Z status=RUNNING state=SparkAnalytics minutes=98 instances=4 groups=- ncu=1.0 cost-emr=1.22 cost-neptune=0.51
+2026-11-29T17:54:37.210Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:54:39.458Z status=RUNNING state=SparkAnalytics minutes=99 instances=4 groups=- ncu=1.0 cost-emr=1.23 cost-neptune=0.51
+2026-11-29T17:55:44.974Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:55:47.188Z status=RUNNING state=SparkAnalytics minutes=100 instances=4 groups=- ncu=1.0 cost-emr=1.25 cost-neptune=0.51
+2026-11-29T17:56:52.206Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:56:54.574Z status=RUNNING state=SparkAnalytics minutes=101 instances=4 groups=- ncu=1.0 cost-emr=1.26 cost-neptune=0.51
+2026-11-29T17:58:00.089Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:58:02.883Z status=RUNNING state=NeptuneBulkLoad minutes=102 instances=4 groups=- ncu=1.0 cost-emr=1.28 cost-neptune=0.52
+2026-11-29T17:59:07.481Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T17:59:10.637Z status=RUNNING state=NeptuneBulkLoad minutes=104 instances=3 groups=- ncu=1.0 cost-emr=1.29 cost-neptune=0.52
+2026-11-29T18:00:15.534Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:00:18.557Z status=RUNNING state=NeptuneBulkLoad minutes=105 instances=3 groups=- ncu=1.0 cost-emr=1.30 cost-neptune=0.53
+2026-11-29T18:01:23.853Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:01:27.187Z status=RUNNING state=NeptuneBulkLoad minutes=106 instances=3 groups=- ncu=1.0 cost-emr=1.31 cost-neptune=0.53
+2026-11-29T18:02:31.325Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:02:33.950Z status=RUNNING state=NeptuneBulkLoad minutes=107 instances=3 groups=- ncu=1.0 cost-emr=1.32 cost-neptune=0.53
+2026-11-29T18:03:38.096Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:03:40.349Z status=RUNNING state=NeptuneBulkLoad minutes=108 instances=3 groups=- ncu=1.0 cost-emr=1.33 cost-neptune=0.53
+2026-11-29T18:04:44.197Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:04:46.432Z status=RUNNING state=NeptuneBulkLoad minutes=109 instances=3 groups=- ncu=1.0 cost-emr=1.34 cost-neptune=0.54
+2026-11-29T18:05:50.618Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:05:52.903Z status=RUNNING state=NeptuneBulkLoad minutes=110 instances=3 groups=- ncu=1.0 cost-emr=1.36 cost-neptune=0.54
+2026-11-29T18:06:57.008Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:06:59.581Z status=RUNNING state=NeptuneBulkLoad minutes=111 instances=3 groups=- ncu=1.0 cost-emr=1.37 cost-neptune=0.54
+2026-11-29T18:08:04.168Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:08:07.272Z status=RUNNING state=NeptuneBulkLoad minutes=113 instances=3 groups=- ncu=1.0 cost-emr=1.38 cost-neptune=0.54
+2026-11-29T18:09:12.172Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:09:14.595Z status=RUNNING state=NeptuneBulkLoad minutes=114 instances=3 groups=- ncu=1.0 cost-emr=1.39 cost-neptune=0.55
+2026-11-29T18:10:19.291Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:10:21.519Z status=RUNNING state=NeptuneBulkLoad minutes=115 instances=3 groups=- ncu=1.0 cost-emr=1.40 cost-neptune=0.55
+2026-11-29T18:11:26.505Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:11:28.381Z status=RUNNING state=NeptuneBulkLoad minutes=116 instances=3 groups=- ncu=1.0 cost-emr=1.41 cost-neptune=0.55
+2026-11-29T18:12:31.596Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:12:33.931Z status=RUNNING state=NeptuneBulkLoad minutes=117 instances=3 groups=- ncu=1.0 cost-emr=1.42 cost-neptune=0.56
+2026-11-29T18:13:37.738Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:13:40.026Z status=RUNNING state=NeptuneBulkLoad minutes=118 instances=3 groups=- ncu=1.0 cost-emr=1.43 cost-neptune=0.56
+2026-11-29T18:14:43.315Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:14:45.447Z status=RUNNING state=NeptuneBulkLoad minutes=119 instances=3 groups=- ncu=1.0 cost-emr=1.44 cost-neptune=0.56
+2026-11-29T18:15:49.386Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:15:52.995Z status=RUNNING state=NeptuneBulkLoad minutes=120 instances=3 groups=- ncu=1.0 cost-emr=1.45 cost-neptune=0.57
+2026-11-29T18:16:58.524Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:17:00.660Z status=RUNNING state=NeptuneBulkLoad minutes=121 instances=3 groups=- ncu=1.0 cost-emr=1.46 cost-neptune=0.57
+2026-11-29T18:18:06.985Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:18:09.578Z status=RUNNING state=NeptuneBulkLoad minutes=123 instances=3 groups=- ncu=1.0 cost-emr=1.47 cost-neptune=0.57
+2026-11-29T18:19:15.683Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:19:18.850Z status=RUNNING state=NeptuneBulkLoad minutes=124 instances=3 groups=- ncu=1.0 cost-emr=1.48 cost-neptune=0.58
+2026-11-29T18:20:24.388Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:20:27.709Z status=RUNNING state=NeptuneBulkLoad minutes=125 instances=3 groups=- ncu=1.0 cost-emr=1.50 cost-neptune=0.58
+2026-11-29T18:21:32.175Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:21:35.360Z status=RUNNING state=NeptuneBulkLoad minutes=126 instances=3 groups=- ncu=1.0 cost-emr=1.51 cost-neptune=0.58
+2026-11-29T18:22:40.505Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:22:42.999Z status=RUNNING state=NeptuneBulkLoad minutes=127 instances=3 groups=- ncu=1.0 cost-emr=1.52 cost-neptune=0.58
+2026-11-29T18:23:47.355Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:23:49.761Z status=RUNNING state=NeptuneBulkLoad minutes=128 instances=3 groups=- ncu=1.0 cost-emr=1.53 cost-neptune=0.59
+2026-11-29T18:24:54.072Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:24:56.313Z status=RUNNING state=NeptuneBulkLoad minutes=129 instances=3 groups=- ncu=1.0 cost-emr=1.54 cost-neptune=0.59
+2026-11-29T18:26:00.382Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:26:02.948Z status=RUNNING state=NeptuneBulkLoad minutes=130 instances=3 groups=- ncu=1.0 cost-emr=1.55 cost-neptune=0.59
+2026-11-29T18:27:09.156Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:27:11.609Z status=RUNNING state=NeptuneBulkLoad minutes=132 instances=3 groups=- ncu=1.0 cost-emr=1.56 cost-neptune=0.60
+2026-11-29T18:28:21.365Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:28:26.922Z status=RUNNING state=NeptuneBulkLoad minutes=133 instances=3 groups=- ncu=1.0 cost-emr=1.57 cost-neptune=0.60
+2026-11-29T18:29:32.170Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:29:34.563Z status=RUNNING state=NeptuneBulkLoad minutes=134 instances=3 groups=- ncu=1.0 cost-emr=1.58 cost-neptune=0.60
+2026-11-29T18:30:39.761Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:30:42.224Z status=RUNNING state=NeptuneBulkLoad minutes=135 instances=3 groups=- ncu=1.0 cost-emr=1.59 cost-neptune=0.61
+2026-11-29T18:31:46.822Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:31:49.170Z status=RUNNING state=NeptuneBulkLoad minutes=136 instances=3 groups=- ncu=1.0 cost-emr=1.60 cost-neptune=0.61
+2026-11-29T18:32:54.119Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:32:56.342Z status=RUNNING state=NeptuneBulkLoad minutes=137 instances=3 groups=- ncu=1.0 cost-emr=1.62 cost-neptune=0.61
+2026-11-29T18:34:00.330Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:34:02.572Z status=RUNNING state=NeptuneBulkLoad minutes=138 instances=3 groups=- ncu=1.0 cost-emr=1.63 cost-neptune=0.61
+2026-11-29T18:35:06.013Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:35:08.109Z status=RUNNING state=NeptuneBulkLoad minutes=140 instances=3 groups=- ncu=1.0 cost-emr=1.64 cost-neptune=0.62
+2026-11-29T18:36:13.369Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:36:16.009Z status=RUNNING state=NeptuneBulkLoad minutes=141 instances=3 groups=- ncu=1.0 cost-emr=1.65 cost-neptune=0.62
+2026-11-29T18:37:21.253Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:37:23.776Z status=RUNNING state=NeptuneBulkLoad minutes=142 instances=3 groups=- ncu=1.0 cost-emr=1.66 cost-neptune=0.62
+2026-11-29T18:38:29.747Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:38:32.355Z status=RUNNING state=NeptuneBulkLoad minutes=143 instances=3 groups=- ncu=1.0 cost-emr=1.67 cost-neptune=0.63
+2026-11-29T18:39:36.443Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:39:39.267Z status=RUNNING state=NeptuneBulkLoad minutes=144 instances=3 groups=- ncu=1.0 cost-emr=1.68 cost-neptune=0.63
+2026-11-29T18:40:42.372Z GAP aws emr list-instances failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+2026-11-29T18:40:43.096Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-29T18:40:44.182Z GAP aws stepfunctions get-execution-history failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+2026-11-29T18:40:45.450Z GAP aws cloudwatch get-metric-data failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.
+2026-11-29T18:40:45.454Z status=RUNNING state=- minutes=145 instances=0 groups=- ncu=- cost-emr=0.00 cost-neptune=0.00
+2026-11-29T18:41:46.512Z run exp-20261129t161731z failed: aws stepfunctions describe-execution failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.

@@ -1,0 +1,9 @@
+{
+ "commitSha": "383004d7aad4b7986af1f94cdd9b61e23453ade0",
+ "endTime": "2026-11-29T18:41:46.488Z",
+ "error": "aws stepfunctions describe-execution failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.",
+ "region": "us-east-2",
+ "runId": "exp-20261129t161731z",
+ "status": "failed",
+ "summary": {}
+}

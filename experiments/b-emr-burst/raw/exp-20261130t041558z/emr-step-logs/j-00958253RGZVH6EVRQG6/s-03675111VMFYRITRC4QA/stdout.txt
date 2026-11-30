@@ -1,0 +1,25 @@
+==> [emr-step] java: /usr/lib/jvm/jre-17/bin/java
+==> [emr-step] idle heartbeat: touching /emr/metricscollector/isbusy every 60s until the CLI exits (bounded by 9000s)
+==> [emr-step] loaders jar sha256 f79a55952a2f0c1d8e2c2da01839c6967b4a11257fae6e58325527d48fdc48c8
+==> [emr-step] loopback credential endpoint on 127.0.0.1:36353 (instance profile via IMDSv2, refreshed on demand; current credentials expire 2026-11-29T23:12:19Z)
+==> [emr-step] PipelineCli neptune-load --spark-output s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark --wait-seconds 7200 (bounded by 8100s)
+==> STEP neptune-load
+runId=run-72330a1a8e651ef2 snapshot=2026-11-24
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space
+Exception in VM (AttachListener::init) : 
+java.lang.OutOfMemoryError: Java heap space

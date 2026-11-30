@@ -1,0 +1,8 @@
+requiredComponent,carriedBy,policyAsBuilt,evidenceTables
+EMR,EMR (transient cluster),"managed scaling, core 2 fixed, units 2..3 plus primary (infra/stacks/compute/pipeline.tf)",pipeline-capacity.csv; pipeline-instances.csv; pipeline-stages.csv
+Embedding workers,embeddingWorker,"CPU target tracking 60 percent, 1..3 tasks (infra/modules/ecs-service). NOT the required SQS backlog-per-task policy",c-backlog.csv; scaling-events.csv; backlog-*.svg
+Graph retriever,graphService (also in-process in queryService for RAG graph context),"CPU target tracking 60 percent, 1..3 tasks; API latency alarm",d-levels.csv (kind graph); cloudwatch-summary.csv; scaling-events.csv
+Vector retriever,queryService,"CPU target tracking 60 percent, 1..3 tasks",d-stage-latency.csv (semantic); d-levels.csv (kind query)
+Rank and synthesis services,queryService (same tasks as the vector retriever),"CPU target tracking 60 percent, 1..3 tasks; no queue",d-stage-latency.csv (synthesis); d-levels.csv
+DynamoDB,project tables,capacity mode per infra/modules/dynamodb-tables (read the plan),cloudwatch-summary.csv (ddb.*)
+Step Functions and SQS,pipeline state machine; embedding queue and DLQ,state timeouts and Catch to terminate; redrive after 5 receives,pipeline-stages.csv; f-failure.csv; c-backlog.csv

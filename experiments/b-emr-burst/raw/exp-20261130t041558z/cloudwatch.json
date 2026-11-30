@@ -1,0 +1,304 @@
+{
+ "endTime": "2026-11-29T20:16:00.000Z",
+ "failedToPull": [],
+ "periodSeconds": 60,
+ "pulledAt": "2026-11-30T04:21:21.146Z",
+ "region": "us-east-2",
+ "requested": [
+  "states.ExecutionsSucceeded",
+  "states.ExecutionsFailed",
+  "states.ExecutionsTimedOut",
+  "states.ExecutionsAborted",
+  "emr.TotalNodesRequested",
+  "emr.TotalNodesRunning",
+  "emr.CoreNodesRequested",
+  "emr.CoreNodesRunning",
+  "emr.TaskNodesRequested",
+  "emr.TaskNodesRunning",
+  "emr.ContainerPending",
+  "emr.ContainerPendingRatio",
+  "emr.AppsPending",
+  "emr.AppsRunning",
+  "emr.AppsFailed",
+  "emr.YARNMemoryAvailablePercentage",
+  "emr.IsIdle",
+  "neptune.ServerlessDatabaseCapacity.Average",
+  "neptune.ServerlessDatabaseCapacity.Maximum",
+  "neptune.CPUUtilization.Average",
+  "neptune.OpenCypherRequestsPerSec.Average",
+  "ddb.scholarchain-dev-run-ledger.ConsumedReadCapacityUnits",
+  "ddb.scholarchain-dev-run-ledger.ConsumedWriteCapacityUnits",
+  "ddb.scholarchain-dev-run-ledger.ReadThrottleEvents",
+  "ddb.scholarchain-dev-run-ledger.WriteThrottleEvents",
+  "ddb.scholarchain-dev-researcher-metric.ConsumedReadCapacityUnits",
+  "ddb.scholarchain-dev-researcher-metric.ConsumedWriteCapacityUnits",
+  "ddb.scholarchain-dev-researcher-metric.ReadThrottleEvents",
+  "ddb.scholarchain-dev-researcher-metric.WriteThrottleEvents",
+  "ddb.ThrottledRequests.Sum"
+ ],
+ "runId": "exp-20261130t041558z",
+ "series": [
+  {
+   "key": "states.ExecutionsSucceeded",
+   "label": "states.ExecutionsSucceeded",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "states.ExecutionsFailed",
+   "label": "states.ExecutionsFailed",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "states.ExecutionsTimedOut",
+   "label": "states.ExecutionsTimedOut",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "states.ExecutionsAborted",
+   "label": "states.ExecutionsAborted",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.TotalNodesRequested",
+   "label": "emr.TotalNodesRequested",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.TotalNodesRunning",
+   "label": "emr.TotalNodesRunning",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.CoreNodesRequested",
+   "label": "emr.CoreNodesRequested",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.CoreNodesRunning",
+   "label": "emr.CoreNodesRunning",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.TaskNodesRequested",
+   "label": "emr.TaskNodesRequested",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.TaskNodesRunning",
+   "label": "emr.TaskNodesRunning",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.ContainerPending",
+   "label": "emr.ContainerPending",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.ContainerPendingRatio",
+   "label": "emr.ContainerPendingRatio",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.AppsPending",
+   "label": "emr.AppsPending",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.AppsRunning",
+   "label": "emr.AppsRunning",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.AppsFailed",
+   "label": "emr.AppsFailed",
+   "nameVerified": "terraform",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.YARNMemoryAvailablePercentage",
+   "label": "emr.YARNMemoryAvailablePercentage",
+   "nameVerified": "terraform",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "emr.IsIdle",
+   "label": "emr.IsIdle",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "neptune.ServerlessDatabaseCapacity.Average",
+   "label": "neptune.ServerlessDatabaseCapacity.Average",
+   "nameVerified": "terraform",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "neptune.ServerlessDatabaseCapacity.Maximum",
+   "label": "neptune.ServerlessDatabaseCapacity.Maximum",
+   "nameVerified": "terraform",
+   "stat": "Maximum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "neptune.CPUUtilization.Average",
+   "label": "neptune.CPUUtilization.Average",
+   "nameVerified": "terraform",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "neptune.OpenCypherRequestsPerSec.Average",
+   "label": "neptune.OpenCypherRequestsPerSec.Average",
+   "nameVerified": "no",
+   "stat": "Average",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-run-ledger.ConsumedReadCapacityUnits",
+   "label": "ddb.scholarchain-dev-run-ledger.ConsumedReadCapacityUnits",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-run-ledger.ConsumedWriteCapacityUnits",
+   "label": "ddb.scholarchain-dev-run-ledger.ConsumedWriteCapacityUnits",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-run-ledger.ReadThrottleEvents",
+   "label": "ddb.scholarchain-dev-run-ledger.ReadThrottleEvents",
+   "nameVerified": "no",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-run-ledger.WriteThrottleEvents",
+   "label": "ddb.scholarchain-dev-run-ledger.WriteThrottleEvents",
+   "nameVerified": "no",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-researcher-metric.ConsumedReadCapacityUnits",
+   "label": "ddb.scholarchain-dev-researcher-metric.ConsumedReadCapacityUnits",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-researcher-metric.ConsumedWriteCapacityUnits",
+   "label": "ddb.scholarchain-dev-researcher-metric.ConsumedWriteCapacityUnits",
+   "nameVerified": "terraform",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-researcher-metric.ReadThrottleEvents",
+   "label": "ddb.scholarchain-dev-researcher-metric.ReadThrottleEvents",
+   "nameVerified": "no",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  },
+  {
+   "key": "ddb.scholarchain-dev-researcher-metric.WriteThrottleEvents",
+   "label": "ddb.scholarchain-dev-researcher-metric.WriteThrottleEvents",
+   "nameVerified": "no",
+   "stat": "Sum",
+   "status": "Complete",
+   "timestamps": [],
+   "values": []
+  }
+ ],
+ "startTime": "2026-11-29T16:15:00.000Z"
+}

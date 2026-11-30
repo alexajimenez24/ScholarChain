@@ -1,0 +1,11 @@
+{
+ "ManagedScalingPolicy": {
+  "ComputeLimits": {
+   "MaximumCapacityUnits": 3,
+   "MaximumCoreCapacityUnits": 2,
+   "MaximumOnDemandCapacityUnits": 3,
+   "MinimumCapacityUnits": 2,
+   "UnitType": "Instances"
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+  "runId": "run-8f46260ecd2efb18",
+  "snapshot": "2026-11-24",
+  "reducers": 4,
+  "maxTeam": 300,
+  "maxBlock": 200,
+  "maxTeamObserved": {
+    "workId": "dblp:journals/nar/BatemanMOMAAABB21",
+    "teamSize": 133
+  },
+  "largestPairExpansion": 8778,
+  "largestBlockObserved": {
+    "key": "r:wang_y",
+    "members": 1578
+  },
+  "stages": {
+    "J01": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/works/source=dblp/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 100000,
+        "DBLP_TYPE_ARTICLE": 44244,
+        "DBLP_TYPE_BOOK": 110,
+        "DBLP_TYPE_INCOLLECTION": 720,
+        "DBLP_TYPE_INPROCEEDINGS": 54926,
+        "INPUT_RECORDS": 100000,
+        "UNIQUE_RECORDS": 100000
+      }
+    },
+    "J02-OPENALEX": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/normalized/source=openalex/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ABSTRACTS_WRITTEN": 25078,
+        "ACCEPTED_RECORDS": 49730,
+        "INPUT_RECORDS": 49749,
+        "INSTITUTIONS_WRITTEN": 91960,
+        "REJECTED_RECORDS": 19,
+        "TOPICS_WRITTEN": 148950,
+        "WORKS_WRITTEN": 49730
+      }
+    },
+    "J02-CROSSREF": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/normalized/source=crossref/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 4516,
+        "INPUT_RECORDS": 4516,
+        "WORKS_WRITTEN": 4516
+      }
+    },
+    "J03": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/match-candidates/kind=exact/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 154246,
+        "CONFLICT_RECORDS": 180,
+        "DUPLICATE_RECORDS": 7,
+        "EXACT_CANDIDATES": 262613,
+        "INPUT_RECORDS": 154246,
+        "MISSING_DOI": 10175,
+        "MISSING_KEY": 10175
+      }
+    },
+    "J04": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/match-candidates/kind=blocked/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 154246,
+        "BLOCKED_CANDIDATES": 4342656,
+        "FALLBACK_BLOCKS_COMPARED": 51667,
+        "INPUT_RECORDS": 154246,
+        "MISSING_KEY": 12,
+        "MISSING_TITLE_KEY": 12,
+        "OVERSIZE_BLOCKS": 92,
+        "REJECTED_RECORDS": 92
+      }
+    },
+    "J05": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/teams/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 154229,
+        "AUTHOR_PAPERS_WRITTEN": 545366,
+        "CANDIDATE_PAIRS_BEFORE_CAP": 980859,
+        "INPUT_RECORDS": 154246,
+        "SKIPPED_RECORDS": 17,
+        "TEAMS_WRITTEN": 154229,
+        "TEAM_SIZE_1": 173,
+        "TEAM_SIZE_101_300": 1,
+        "TEAM_SIZE_21_100": 79,
+        "TEAM_SIZE_2_5": 138060,
+        "TEAM_SIZE_6_20": 15916,
+        "WORKS_WITHOUT_AUTHORS": 17
+      }
+    },
+    "J06": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/coauthor-pair-candidates/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 154229,
+        "EMITTED_PAIRS": 980859,
+        "INPUT_RECORDS": 154229,
+        "UNIQUE_RECORDS": 980859
+      }
+    },
+    "J07": {
+      "output": "s3a://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/export/snapshot=2026-11-24/run_id=run-8f46260ecd2efb18",
+      "counters": {
+        "ACCEPTED_RECORDS": 2075610,
+        "CONFLICT_RECORDS": 1114,
+        "DUPLICATE_RECORDS": 369096,
+        "EXPORTED_AUTHORPAPERS": 545366,
+        "EXPORTED_INSTITUTIONS": 10288,
+        "EXPORTED_MENTIONS": 545366,
+        "EXPORTED_PAIRS": 980859,
+        "EXPORTED_TEAMS": 154229,
+        "EXPORTED_TOPICS": 2711,
+        "EXPORTED_VENUES": 7503,
+        "EXPORTED_WORKS": 154246,
+        "INPUT_RECORDS": 2075610
+      }
+    }
+  }
+}
