@@ -1,0 +1,55 @@
+phase,agent,rateable,code_reviewed,repair_task,own_blocked,own_failed,note,file,anchor
+01,factory-engineer,0,1,1,0,0,Deliverables came from a human-prepared package; 3 repair rounds,docs/agent-runs/phase-01/human-gate.md,from a prepared package
+02,build-engineer,0,1,1,0,0,Verification of a prepared package,docs/agent-runs/phase-02/human-gate.md,prepared package
+02,toolchain-engineer,0,1,1,1,0,Prepared package; step 01 BLOCKED-ON the guard,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md,STATUS: BLOCKED-ON
+02,documentation-engineer,0,1,1,0,0,Prepared package; repair R1-1,docs/agent-runs/phase-02/repair-01.md,documentation-engineer
+03,dataset-engineer,1,1,1,0,0,Repair rounds 1 and 2,docs/agent-runs/phase-03/run-log.md,R1-2 | dataset-engineer
+03,domain-engineer,1,1,1,0,0,Repair rounds 1 and 2; R2-1 session hung,docs/agent-runs/phase-03/run-log.md,R1-1 | domain-engineer
+03,documentation-engineer,1,1,1,0,0,Repair rounds 1 and 2,docs/agent-runs/phase-03/run-log.md,R1-3 | documentation-engineer
+04,build-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-04/human-gate.md,build-engineer (Hadoop test runtime
+04,hadoop-engineer,1,1,1,0,0,Repair round 1,docs/agent-runs/phase-04/human-gate.md,hadoop-engineer fixed all ten briefs
+04,test-engineer,1,1,0,0,0,First run cut by WSL out-of-memory and rerun; repair step was a rerun with no test change,docs/agent-runs/phase-04/human-gate.md,WSL ran out of memory during test-engineer
+04,documentation-engineer,1,1,1,0,0,Repair round 1,docs/agent-runs/phase-04/human-gate.md,documentation-engineer corrected
+05,build-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-05/human-gate.md,through the orchestrator: build-engineer (Hadoop
+05,entity-resolution-engineer,1,1,1,0,0,Repair round 1,docs/agent-runs/phase-05/repair-01-entity-resolution-engineer.md,repair round 1
+05,documentation-engineer,1,1,1,0,0,Repair round 1,docs/agent-runs/phase-05/repair-01-documentation-engineer.md,STATUS
+06,build-engineer,1,1,1,0,0,Repair R1-2 (job jar),docs/agent-runs/phase-06/run-log.md,R1-2 | build-engineer
+06,spark-engineer,1,1,1,0,0,Repair R1-1,docs/agent-runs/phase-06/run-log.md,R1-1 | spark-engineer
+06,documentation-engineer,1,1,1,0,0,Repair R1-3,docs/agent-runs/phase-06/run-log.md,R1-3 | documentation-engineer
+07,domain-engineer,1,1,1,0,0,Repair R1-2; wrote two storage-engineer files,docs/agent-runs/phase-07/run-log.md,R1-2 | domain-engineer
+07,storage-engineer,1,1,1,0,0,Repair R1-1,docs/agent-runs/phase-07/run-log.md,R1-1 | storage-engineer
+07,entity-resolution-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-07/run-log.md,04 | entity-resolution-engineer
+07,documentation-engineer,1,1,1,0,0,Repair R1-3,docs/agent-runs/phase-07/run-log.md,R1-3 | documentation-engineer
+08,dataset-engineer,1,1,0,0,0,OpenAlex fetch partial (HTTP 429); S1b step-down rerun not counted as repair,docs/agent-runs/phase-08/run-log.md,S1 | dataset-engineer
+08,hadoop-engineer,1,1,0,0,0,Attempt 1 failed inside the task; finding MINOR-4 co-owned,docs/agent-runs/phase-08/run-log.md,S2 | hadoop-engineer
+08,entity-resolution-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-08/run-log.md,S3 | entity-resolution-engineer
+08,spark-engineer,1,1,1,1,0,Step 00 BLOCKED-ON (scale); repair R1-3,docs/agent-runs/phase-08/run-log.md,00 | spark-engineer
+08,rag-engineer,1,1,1,1,0,Step 01 BLOCKED-ON storage-engineer; repair R1-1,docs/agent-runs/phase-08/run-log.md,01 | rag-engineer
+08,storage-engineer,1,1,1,0,0,Repair R1-2; left a polling shell,docs/agent-runs/phase-08/run-log.md,R1-2 | storage-engineer
+08,documentation-engineer,1,1,1,0,0,Repair R1-4; step 04 cut by usage limit,docs/agent-runs/phase-08/run-log.md,R1-4 | documentation-engineer
+08b,spark-engineer,1,1,1,0,1,100000-work run FAILED; Spark source change reverted after review,docs/agent-runs/phase-08b/step-01-spark-engineer-report.md,STATUS: FAILED
+08b,rag-engineer,1,1,1,0,0,Verifier repair rounds 5 and 6,docs/agent-runs/phase-08b/run-log.md,Task 1 (rag-engineer)
+08b,test-engineer,1,1,1,0,0,Gate suites rewritten in round 6,docs/agent-runs/phase-08b/run-log.md,Task 2 (test-engineer)
+08b,documentation-engineer,1,1,0,0,0,No repair task; finding R6-3 co-owned,docs/agent-runs/phase-08b/run-log.md,Task 4 (documentation-engineer
+09,rag-engineer,1,1,1,1,0,R1 BLOCKED-ON; three repair rounds,docs/agent-runs/phase-09/run-log.md,STATUS BLOCKED-ON. `sbt rag/test` 96/96
+09,test-engineer,1,1,0,1,0,Round 1 BLOCKED-ON missing public API notes; later repair steps added tests and reran,docs/agent-runs/phase-09/run-log.md,STATUS BLOCKED-ON: 33-question set
+09,documentation-engineer,1,1,1,0,0,Doc fixes in repair rounds,docs/agent-runs/phase-09/run-log.md,docs and STATUS.md refreshed
+10,service-engineer,1,1,1,0,0,Repair round 1,docs/agent-runs/phase-10/run-log.md,repair-01 service-engineer
+10,documentation-engineer,1,1,1,0,0,Repair rounds 1 and 2,docs/agent-runs/phase-10/run-log.md,repair-01 documentation-engineer
+11,test-engineer,1,1,0,0,0,Reruns and continued context; findings A-2 A-3 B-20 carried,docs/agent-runs/phase-11/run-log.md,1 | test-engineer
+11,domain-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-11/run-log.md,4.1 | domain-engineer
+11,spark-engineer,1,1,0,0,0,C20 was a follow-up raised by hadoop-engineer not a defect repair,docs/agent-runs/phase-11/run-log.md,4.2 | spark-engineer
+11,storage-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-11/run-log.md,4.3 | storage-engineer
+11,rag-engineer,1,1,1,0,0,Round 2 (R-4),docs/agent-runs/phase-11/run-log.md,7.1 | rag-engineer
+11,service-engineer,1,1,1,0,0,Round 2 (R-4),docs/agent-runs/phase-11/run-log.md,7.2 | service-engineer
+11,hadoop-engineer,1,1,0,0,0,No repair or finding recorded against the Phase 11 work,docs/agent-runs/phase-11/run-log.md,4.6 | hadoop-engineer
+11,factory-engineer,1,1,1,0,0,Rounds 2 3 and 4; one run cut by usage credits,docs/agent-runs/phase-11/run-log.md,7.3 | factory-engineer
+11,documentation-engineer,1,1,0,0,0,Second STATUS pass covered later rounds; no finding recorded,docs/agent-runs/phase-11/run-log.md,10 | documentation-engineer
+12,toolchain-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-12/run-log.md,1 | toolchain-engineer
+12,infra-engineer,1,1,1,0,0,Three repair rounds,docs/agent-runs/phase-12/run-log.md,6 | infra-engineer (repair round 1)
+12,documentation-engineer,1,1,0,0,0,STATUS written once before review; no finding recorded,docs/agent-runs/phase-12/run-log.md,4 | documentation-engineer
+13,service-engineer,1,1,1,0,0,Unblock task 4b (service test timeouts),docs/agent-runs/phase-13/run-log.md,4b | service-engineer (unblock)
+13,storage-engineer,1,1,0,1,0,Step 02 BLOCKED-ON rag-engineer; fresh rerun,docs/agent-runs/phase-13/run-log.md,2 | storage-engineer
+13,infra-engineer,1,1,1,1,0,Step 4 BLOCKED-ON twice; three repair rounds,docs/agent-runs/phase-13/run-log.md,BLOCKED-ON build-engineer (second block
+13,documentation-engineer,1,1,0,0,0,STATUS written again by human order; no finding recorded,docs/agent-runs/phase-13/run-log.md,5 | documentation-engineer
+14,deploy-engineer,1,0,0,1,0,BLOCKED-ON in steps 01 03 11 (human-owned causes); deployment report never reviewed,docs/agent-runs/phase-14/run-log.md,BLOCKED-ON human: TF_VAR inputs

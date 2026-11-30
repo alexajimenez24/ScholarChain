@@ -1,0 +1,2156 @@
+{
+ "bootstrap": {
+  "appliesTo": "f1 only",
+  "resamples": 10000,
+  "seed": 20261129
+ },
+ "goldRun": "run-02cecabcf3e68312",
+ "inputs": [
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/_counters.json",
+   "sha256": "92748e30369b65659e0143a07a06b2591041001ca3ed51603249678ba98fe8c7"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00000.gz",
+   "sha256": "9bcb0e18b1b93c227d3f4e4a7f5b33584b16cf222fa9adcadc7d878de61223f9"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00001.gz",
+   "sha256": "eb4e2355e365c8e1a9f3b6211713aaa0af610ff89b3236b795c54039eeb0f593"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00002.gz",
+   "sha256": "33c3f2dc1ea8ffffb3d86fcf62d8c693b8d7f586f1aa68e89cae968235740ee4"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00003.gz",
+   "sha256": "cbc94ec62aa9c1e0896605b8fa5c2ca35f008da19a66af01a8aadfcf948d540d"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/conflict/part-r-00000.gz",
+   "sha256": "9e9f7e5c9aa1f66455ff75573dd290672be50bc87426f82389443a1ac3292a3a"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/conflict/part-r-00001.gz",
+   "sha256": "9c297676610e2a572d71385496dcfe92f404300cffe5834f25748bd499a82306"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/conflict/part-r-00002.gz",
+   "sha256": "b2081064c05b5103ae2908f1e9037798431371f3324cf418a1a8e73dd9833c0e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/conflict/part-r-00003.gz",
+   "sha256": "0b63f806ce33f9b6376871cf491a618d1c08c7af37db58a71a70ba9d424abd65"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/rejected/part-r-00000.gz",
+   "sha256": "29fec76f752bcc33bd63e406c3a21dae976aa910f7d7bbada7ea0c133977ce67"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/rejected/part-r-00001.gz",
+   "sha256": "244ca3183ad54a0278951e94d01ec11421e2c9d140395d001febc9454a664c3d"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/rejected/part-r-00002.gz",
+   "sha256": "867695e692b9bdcd1c9c7f2c3cf727fea4a74ba3b951dc644b6d7c6aeb7a9359"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/rejected/part-r-00003.gz",
+   "sha256": "9997b459d665aa4a64f97d1477e50eb7780cdd4233e3578060968f116d8b368c"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/unresolved/part-r-00000.gz",
+   "sha256": "79e9a8f5f8edd6771f830fe140bd4333c074cf151a0522d803be300d3925c775"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/unresolved/part-r-00001.gz",
+   "sha256": "000f8c52d7a792fcba051b3325628104f04dcbad31df5caa0714bef341d408e7"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/unresolved/part-r-00002.gz",
+   "sha256": "b19ff4edce01295ffe40d7c75772adddecdb88ef5919b0fff5b2029f68ef8f61"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/unresolved/part-r-00003.gz",
+   "sha256": "aa02856c564ecfb64e6c59155cd61dbf84485867b4cc34b1e2754e7d40de815f"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/_counters.json",
+   "sha256": "7b3867a67ea8da6309c6609ee6c1080a700daff304b22e64ad1cdd706477d306"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/accepted/part-r-00000.gz",
+   "sha256": "cc70de2094a3d1b971cbf2835e88aae2b77f064f670e2b02d97847f48f806b5b"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/accepted/part-r-00001.gz",
+   "sha256": "c7ee06dfdd62130b0f784118b378a01521c33071290fbab6315c46fd850d6680"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/accepted/part-r-00002.gz",
+   "sha256": "f21bf701ff26520746d8d91ed9ef021cf5738e2dbf168827ee4b0acd4dcb698a"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/accepted/part-r-00003.gz",
+   "sha256": "40a630af92d6fb7cde6d4209fd1d5f26ef2789472c94f5d49853d77af5dcf948"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/conflict/part-r-00000.gz",
+   "sha256": "0b5a5a434f3f602a89c204a9b7f2f977191107f7c781bfe719d2af905f2b7854"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/conflict/part-r-00001.gz",
+   "sha256": "9a0971b8ab193ff0915bcfaa12e0a05f73f3b8723ed5fa541ae802a89dc35b4c"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/conflict/part-r-00002.gz",
+   "sha256": "271c7966a78539d5de17cd6622b58cbc07583c2005e4d724cdc5fe878ba2a280"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/conflict/part-r-00003.gz",
+   "sha256": "ead721bdf8dcdd3c391b8745da37979465e35b7ce9b8005b0bd6347e542b4d25"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/rejected/part-r-00000.gz",
+   "sha256": "a18505dba7beb7442fbeb4ef862854682114d62870a3c3c46f99a45d241521e6"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/rejected/part-r-00001.gz",
+   "sha256": "a2c6c813f1733f4658984a9742185c4f200ef255da93f6193969d751eafade85"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/rejected/part-r-00002.gz",
+   "sha256": "b5da5a44db2212e47dfee32b19ffce03b21a3f5d986c942f53c06349f7ebbb7a"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/rejected/part-r-00003.gz",
+   "sha256": "fa165029baaab4c9a9a76b194ff425389afdd027d9d49c8a47830b0e308cc035"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/unresolved/part-r-00000.gz",
+   "sha256": "cc58faffee03fd501faed1b87ebeab141304cdae8476e18bbb0c9e52684d4f09"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/unresolved/part-r-00001.gz",
+   "sha256": "46413bd8edf13045edf68867df1dfbd4da567e2fef878b1fbc09baf8037ed136"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/unresolved/part-r-00002.gz",
+   "sha256": "1f1a726968f54c644fa12112483cc648c1e823847ee72064949b9f640d38fcb9"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-85fd79957d197ffc/unresolved/part-r-00003.gz",
+   "sha256": "6f49ea3d0caac0e17630db73034e86eed84eb4f7a341dd959df149c77fad619e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-eval/er-evaluation.json",
+   "sha256": "06693b5e155f07a5213478f241a3b140a9759759bfd3c77d56941596ffe5bdf7"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/_counters.json",
+   "sha256": "2357734b4ca98c9c52a7372b6941280c648ae0ea4a221ad0e5d27114e41f778f"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/accepted/part-r-00000.gz",
+   "sha256": "15c3d0d024ecd49a7141f6c5bcd4c1f397afe0d560caee8767022679d32d541b"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/accepted/part-r-00001.gz",
+   "sha256": "23c6ba44460b42df05a873364a1911cc18f814918affb22592f295b56d96ec13"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/accepted/part-r-00002.gz",
+   "sha256": "a8a063ca64b264c2d0a0a9f8feffb01f936762fd375afbc50d4462679881e2ff"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/accepted/part-r-00003.gz",
+   "sha256": "82b7d20e797adf784eb796ee0f64765e238dd44f380d312d6b2abf8e4c70336d"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/unresolved/part-r-00000.gz",
+   "sha256": "a25778526330daee51106cc00b67c3a06c849cdded5c23d0714aa2e5b2d556d8"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/unresolved/part-r-00001.gz",
+   "sha256": "b4ce7f2c8e4d5daf1a833cf93a7655235afcca91e6ca3e73a674fd9a8e3f04c6"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/unresolved/part-r-00002.gz",
+   "sha256": "3709ce5bfaf6a552d57f67176830a12424e8bf81509cb488981106c3ccf9bd09"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run-v1b/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-b1098fbaba96c360/unresolved/part-r-00003.gz",
+   "sha256": "a79712df607381a88031c46e190b11d7f30cda08accb8cad38c89d8d1475ceea"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/_counters.json",
+   "sha256": "3b9e7eaf04b7344c33c3396c5c9f2d9e5adfe7eb7151a2573b8017d9fd167f95"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/accepted/part-r-00000.gz",
+   "sha256": "0ce85fd6f40dd5e872e2a49fbd10c39f88e2032af4d92692ff2c0d4a0c035ed0"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/accepted/part-r-00001.gz",
+   "sha256": "bd303e92ac0ccccc0153fa1bd585b8b25b9b82654e5f713497ce13bc6e0e9dea"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/accepted/part-r-00002.gz",
+   "sha256": "eac0f5929063bf0b354b01f747123057b7abbce3f9d3fc4d78f044882bfe264f"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/accepted/part-r-00003.gz",
+   "sha256": "fc24dd030b4562276e2fc672ffad31e3cd36a7b90fcd22dcc114c6ac584f22d5"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/conflict/part-r-00001.gz",
+   "sha256": "da8ccfa6fce3c841b2d1f4485847a503f9709ef6970a3ba4a9239c37d285b4fe"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/conflict/part-r-00003.gz",
+   "sha256": "b17d7ecadc1bd2486079d7255ed6e9299bd858bad0cad4beeb922fee24d3ec0f"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/unresolved/part-r-00000.gz",
+   "sha256": "a35e7eae49dac4f33f02a9fcbc4a174e343d3a871ca313eeea31cfb43a1551f3"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/unresolved/part-r-00001.gz",
+   "sha256": "36cbc27dc94a63d19850e6c198dbaea912991a80f55a39539319e834f9f5e248"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-match-run/match-decisions/policy=er-v1/snapshot=2026-11-22/run_id=run-02cecabcf3e68312/unresolved/part-r-00002.gz",
+   "sha256": "390e4460c20e1af9e0da6acc9f59dad60c44ea13e93f5cb7351b870f2d330abf"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-review/er-review-v1.csv",
+   "sha256": "f75204756578ffc9341482f18335e4cf574d06d5617f79a6d8dbaf6dbf442e3e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/target/er-review/er-review-v1.csv.provenance.json",
+   "sha256": "7bb2faec20bfe8c2b3317b6d5d9e898b0065fc19da7f646431d7cf7f0ea52d62"
+  },
+  {
+   "path": "datasets/gold/er-gold-v1.csv",
+   "sha256": "7fdd792334a6f6ef690e0d73f03010ddebf82d252e84614273651f6aa8026ab7"
+  },
+  {
+   "path": "docs/agent-runs/phase-05/output-er-evaluation.md",
+   "sha256": "274b0f6e15e454820c65aede3145bca86b9c00f50603457b3a0677562555f7e2"
+  }
+ ],
+ "joinProblems": {},
+ "knownLabelErrors": {
+  "count": 13,
+  "decisions": {
+   "ACCEPTED": 10,
+   "UNRESOLVED": 3
+  },
+  "decisionsByPath": {
+   "DETERMINISTIC_BIBLIOGRAPHIC|ACCEPTED": 4,
+   "EXACT_ID|ACCEPTED": 1,
+   "PROBABILISTIC|ACCEPTED": 5,
+   "PROBABILISTIC|UNRESOLVED": 3
+  },
+  "equalOrcidPair": {
+   "decision": "ACCEPTED",
+   "equalIdentifier": true,
+   "label": "NON_MATCH",
+   "pair_id": "mc:researcher:10c07413d756444b3991",
+   "path": "EXACT_ID"
+  },
+  "kinds": {
+   "researcher": 13
+  },
+  "names": {
+   "Ali Shokoufandeh": 3,
+   "Guillermo Sapiro": 3,
+   "Paolo Favaro": 1,
+   "Sven J. Dickinson": 6
+  },
+  "pairs": [
+   {
+    "decision": "ACCEPTED",
+    "name": "Sven J. Dickinson",
+    "pair_id": "mc:researcher:10c07413d756444b3991",
+    "path": "EXACT_ID",
+    "rule": "R-R4"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Sven J. Dickinson",
+    "pair_id": "mc:researcher:416328f4d0b7ba03b561",
+    "path": "DETERMINISTIC_BIBLIOGRAPHIC",
+    "rule": "R-R5"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Paolo Favaro",
+    "pair_id": "mc:researcher:517f01bf256308f16346",
+    "path": "DETERMINISTIC_BIBLIOGRAPHIC",
+    "rule": "R-R5"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Ali Shokoufandeh",
+    "pair_id": "mc:researcher:73f1b4fbe16f741f7f9a",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Sven J. Dickinson",
+    "pair_id": "mc:researcher:7ef70f7d75429c4ec0f7",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "UNRESOLVED",
+    "name": "Sven J. Dickinson",
+    "pair_id": "mc:researcher:85d8c517715442a0c5f6",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Guillermo Sapiro",
+    "pair_id": "mc:researcher:8b8f946e0f397e103f2d",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Ali Shokoufandeh",
+    "pair_id": "mc:researcher:9f587f2d7f0f6fdffc7e",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Sven J. Dickinson",
+    "pair_id": "mc:researcher:a2a2a857be5919e09ae9",
+    "path": "DETERMINISTIC_BIBLIOGRAPHIC",
+    "rule": "R-R5"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Guillermo Sapiro",
+    "pair_id": "mc:researcher:ac46525282091ff7369c",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "ACCEPTED",
+    "name": "Ali Shokoufandeh",
+    "pair_id": "mc:researcher:c787b0d0809d4bf84156",
+    "path": "DETERMINISTIC_BIBLIOGRAPHIC",
+    "rule": "R-R5"
+   },
+   {
+    "decision": "UNRESOLVED",
+    "name": "Guillermo Sapiro",
+    "pair_id": "mc:researcher:cb2870167454212acd37",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   },
+   {
+    "decision": "UNRESOLVED",
+    "name": "Sven J. Dickinson",
+    "pair_id": "mc:researcher:f085c9c9e8772e6f0b99",
+    "path": "PROBABILISTIC",
+    "rule": "R-R9"
+   }
+  ],
+  "rowsWithEqualNonEmptyIdentifier": 1,
+  "rowsWithIdenticalTitles": 0,
+  "source": "docs/agent-runs/phase-05/human-decision-04.md",
+  "statement": "the 13 researcher NON_MATCH labels were judged by 'different chapter', not 'different person'; labels kept, evaluation not re-run"
+ },
+ "labelCounts": {
+  "researcher": {
+   "MATCH": 153,
+   "NON_MATCH": 13,
+   "UNSURE": 39
+  },
+  "work": {
+   "MATCH": 75
+  }
+ },
+ "measured": {
+  "combined": {
+   "all paths": {
+    "conflict": 4,
+    "conflictRate": {
+     "denominator": 241,
+     "numerator": 4,
+     "value": 0.016597510373443983,
+     "wilson95": [
+      0.006472892677009883,
+      0.04189088883993507
+     ]
+    },
+    "confusion": {
+     "MATCH->ACCEPTED": 222,
+     "MATCH->CONFLICT": 4,
+     "MATCH->REJECTED": 0,
+     "MATCH->UNRESOLVED": 2,
+     "NON_MATCH->ACCEPTED": 10,
+     "NON_MATCH->CONFLICT": 0,
+     "NON_MATCH->REJECTED": 0,
+     "NON_MATCH->UNRESOLVED": 3
+    },
+    "coverage": {
+     "denominator": 241,
+     "numerator": 232,
+     "value": 0.9626556016597511,
+     "wilson95": [
+      0.930562717164783,
+      0.9802307451602015
+     ]
+    },
+    "f1": {
+     "bootstrap95": [
+      0.9464285714285715,
+      0.9808102345415778
+     ],
+     "value": 0.9652173913043478
+    },
+    "fn": 0,
+    "fp": 10,
+    "labeled": 241,
+    "matches": 228,
+    "nonMatches": 13,
+    "precision": {
+     "denominator": 232,
+     "numerator": 222,
+     "value": 0.9568965517241379,
+     "wilson95": [
+      0.9224877474596159,
+      0.976421210533133
+     ]
+    },
+    "recall": {
+     "denominator": 228,
+     "numerator": 222,
+     "value": 0.9736842105263158,
+     "wilson95": [
+      0.9437865065636559,
+      0.987884649659762
+     ]
+    },
+    "recallDecided": {
+     "denominator": 222,
+     "numerator": 222,
+     "value": 1.0,
+     "wilson95": [
+      0.9829904622439406,
+      1.0
+     ]
+    },
+    "tn": 0,
+    "tp": 222,
+    "unresolved": 5,
+    "unresolvedRate": {
+     "denominator": 241,
+     "numerator": 5,
+     "value": 0.02074688796680498,
+     "wilson95": [
+      0.008893605408704156,
+      0.04763872733985501
+     ]
+    }
+   },
+   "byPath": {
+    "DETERMINISTIC_BIBLIOGRAPHIC": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 11,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.2588329669680317
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 7,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 4,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 11,
+      "numerator": 11,
+      "value": 1.0,
+      "wilson95": [
+       0.7411670330319684,
+       1.0
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.5333333333333333,
+       0.9523809523809523
+      ],
+      "value": 0.7777777777777778
+     },
+     "fn": 0,
+     "fp": 4,
+     "labeled": 11,
+     "matches": 7,
+     "nonMatches": 4,
+     "precision": {
+      "denominator": 11,
+      "numerator": 7,
+      "value": 0.6363636363636364,
+      "wilson95": [
+       0.35380117450784887,
+       0.8483352890463243
+      ]
+     },
+     "recall": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "recallDecided": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 7,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 11,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.2588329669680317
+      ]
+     }
+    },
+    "EXACT_ID": {
+     "conflict": 4,
+     "conflictRate": {
+      "denominator": 108,
+      "numerator": 4,
+      "value": 0.037037037037037035,
+      "wilson95": [
+       0.014495541339902766,
+       0.09138164361061299
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 103,
+      "MATCH->CONFLICT": 4,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 1,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 108,
+      "numerator": 104,
+      "value": 0.9629629629629629,
+      "wilson95": [
+       0.9086183563893868,
+       0.9855044586600972
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.9514563106796117,
+       0.9953488372093023
+      ],
+      "value": 0.976303317535545
+     },
+     "fn": 0,
+     "fp": 1,
+     "labeled": 108,
+     "matches": 107,
+     "nonMatches": 1,
+     "precision": {
+      "denominator": 104,
+      "numerator": 103,
+      "value": 0.9903846153846154,
+      "wilson95": [
+       0.9475322752920542,
+       0.9983006271503486
+      ]
+     },
+     "recall": {
+      "denominator": 107,
+      "numerator": 103,
+      "value": 0.9626168224299065,
+      "wilson95": [
+       0.907799501476478,
+       0.9853681007304741
+      ]
+     },
+     "recallDecided": {
+      "denominator": 103,
+      "numerator": 103,
+      "value": 1.0,
+      "wilson95": [
+       0.964045241771352,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 103,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 108,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.034347359746557025
+      ]
+     }
+    },
+    "LLM_ADJUDICATED": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 0,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 0,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "f1": {
+      "bootstrap95": null,
+      "value": null
+     },
+     "fn": 0,
+     "fp": 0,
+     "labeled": 0,
+     "matches": 0,
+     "nonMatches": 0,
+     "precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recallDecided": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "tn": 0,
+     "tp": 0,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     }
+    },
+    "PROBABILISTIC": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 122,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.030526178389012868
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 112,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 2,
+      "NON_MATCH->ACCEPTED": 5,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 3
+     },
+     "coverage": {
+      "denominator": 122,
+      "numerator": 117,
+      "value": 0.9590163934426229,
+      "wilson95": [
+       0.9076394737210987,
+       0.9823692805447255
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.9459459459459458,
+       0.9875518672199171
+      ],
+      "value": 0.9696969696969696
+     },
+     "fn": 0,
+     "fp": 5,
+     "labeled": 122,
+     "matches": 114,
+     "nonMatches": 8,
+     "precision": {
+      "denominator": 117,
+      "numerator": 112,
+      "value": 0.9572649572649573,
+      "wilson95": [
+       0.9038475294928947,
+       0.9816101689181098
+      ]
+     },
+     "recall": {
+      "denominator": 114,
+      "numerator": 112,
+      "value": 0.9824561403508771,
+      "wilson95": [
+       0.9382819735400814,
+       0.9951755812189311
+      ]
+     },
+     "recallDecided": {
+      "denominator": 112,
+      "numerator": 112,
+      "value": 1.0,
+      "wilson95": [
+       0.9668386529330562,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 112,
+     "unresolved": 5,
+     "unresolvedRate": {
+      "denominator": 122,
+      "numerator": 5,
+      "value": 0.040983606557377046,
+      "wilson95": [
+       0.01763071945527446,
+       0.09236052627890128
+      ]
+     }
+    }
+   }
+  },
+  "researcher": {
+   "all paths": {
+    "conflict": 0,
+    "conflictRate": {
+     "denominator": 166,
+     "numerator": 0,
+     "value": 0.0,
+     "wilson95": [
+      0.0,
+      0.02261790994594346
+     ]
+    },
+    "confusion": {
+     "MATCH->ACCEPTED": 151,
+     "MATCH->CONFLICT": 0,
+     "MATCH->REJECTED": 0,
+     "MATCH->UNRESOLVED": 2,
+     "NON_MATCH->ACCEPTED": 10,
+     "NON_MATCH->CONFLICT": 0,
+     "NON_MATCH->REJECTED": 0,
+     "NON_MATCH->UNRESOLVED": 3
+    },
+    "coverage": {
+     "denominator": 166,
+     "numerator": 161,
+     "value": 0.9698795180722891,
+     "wilson95": [
+      0.9314365374192567,
+      0.9870671134749168
+     ]
+    },
+    "f1": {
+     "bootstrap95": [
+      0.9385113268608414,
+      0.9813664596273292
+     ],
+     "value": 0.9617834394904458
+    },
+    "fn": 0,
+    "fp": 10,
+    "labeled": 166,
+    "matches": 153,
+    "nonMatches": 13,
+    "precision": {
+     "denominator": 161,
+     "numerator": 151,
+     "value": 0.937888198757764,
+     "wilson95": [
+      0.8894517511392782,
+      0.9659155879314855
+     ]
+    },
+    "recall": {
+     "denominator": 153,
+     "numerator": 151,
+     "value": 0.9869281045751634,
+     "wilson95": [
+      0.9535960513763885,
+      0.9964078641721229
+     ]
+    },
+    "recallDecided": {
+     "denominator": 151,
+     "numerator": 151,
+     "value": 1.0,
+     "wilson95": [
+      0.9751910189302563,
+      1.0
+     ]
+    },
+    "tn": 0,
+    "tp": 151,
+    "unresolved": 5,
+    "unresolvedRate": {
+     "denominator": 166,
+     "numerator": 5,
+     "value": 0.030120481927710843,
+     "wilson95": [
+      0.012932886525083166,
+      0.06856346258074322
+     ]
+    }
+   },
+   "byPath": {
+    "DETERMINISTIC_BIBLIOGRAPHIC": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 11,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.2588329669680317
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 7,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 4,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 11,
+      "numerator": 11,
+      "value": 1.0,
+      "wilson95": [
+       0.7411670330319684,
+       1.0
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.5333333333333333,
+       0.9523809523809523
+      ],
+      "value": 0.7777777777777778
+     },
+     "fn": 0,
+     "fp": 4,
+     "labeled": 11,
+     "matches": 7,
+     "nonMatches": 4,
+     "precision": {
+      "denominator": 11,
+      "numerator": 7,
+      "value": 0.6363636363636364,
+      "wilson95": [
+       0.35380117450784887,
+       0.8483352890463243
+      ]
+     },
+     "recall": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "recallDecided": {
+      "denominator": 7,
+      "numerator": 7,
+      "value": 1.0,
+      "wilson95": [
+       0.6456695649333126,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 7,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 11,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.2588329669680317
+      ]
+     }
+    },
+    "EXACT_ID": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 33,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.10426999754245206
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 32,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 1,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 33,
+      "numerator": 33,
+      "value": 1.0,
+      "wilson95": [
+       0.895730002457548,
+       1.0
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.9523809523809523,
+       1.0
+      ],
+      "value": 0.9846153846153847
+     },
+     "fn": 0,
+     "fp": 1,
+     "labeled": 33,
+     "matches": 32,
+     "nonMatches": 1,
+     "precision": {
+      "denominator": 33,
+      "numerator": 32,
+      "value": 0.9696969696969697,
+      "wilson95": [
+       0.846812746178811,
+       0.9946305894631283
+      ]
+     },
+     "recall": {
+      "denominator": 32,
+      "numerator": 32,
+      "value": 1.0,
+      "wilson95": [
+       0.8928208017449293,
+       1.0
+      ]
+     },
+     "recallDecided": {
+      "denominator": 32,
+      "numerator": 32,
+      "value": 1.0,
+      "wilson95": [
+       0.8928208017449293,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 32,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 33,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.10426999754245206
+      ]
+     }
+    },
+    "LLM_ADJUDICATED": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 0,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 0,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "f1": {
+      "bootstrap95": null,
+      "value": null
+     },
+     "fn": 0,
+     "fp": 0,
+     "labeled": 0,
+     "matches": 0,
+     "nonMatches": 0,
+     "precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recallDecided": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "tn": 0,
+     "tp": 0,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     }
+    },
+    "PROBABILISTIC": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 122,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.030526178389012868
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 112,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 2,
+      "NON_MATCH->ACCEPTED": 5,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 3
+     },
+     "coverage": {
+      "denominator": 122,
+      "numerator": 117,
+      "value": 0.9590163934426229,
+      "wilson95": [
+       0.9076394737210987,
+       0.9823692805447255
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.9459459459459458,
+       0.9875518672199171
+      ],
+      "value": 0.9696969696969696
+     },
+     "fn": 0,
+     "fp": 5,
+     "labeled": 122,
+     "matches": 114,
+     "nonMatches": 8,
+     "precision": {
+      "denominator": 117,
+      "numerator": 112,
+      "value": 0.9572649572649573,
+      "wilson95": [
+       0.9038475294928947,
+       0.9816101689181098
+      ]
+     },
+     "recall": {
+      "denominator": 114,
+      "numerator": 112,
+      "value": 0.9824561403508771,
+      "wilson95": [
+       0.9382819735400814,
+       0.9951755812189311
+      ]
+     },
+     "recallDecided": {
+      "denominator": 112,
+      "numerator": 112,
+      "value": 1.0,
+      "wilson95": [
+       0.9668386529330562,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 112,
+     "unresolved": 5,
+     "unresolvedRate": {
+      "denominator": 122,
+      "numerator": 5,
+      "value": 0.040983606557377046,
+      "wilson95": [
+       0.01763071945527446,
+       0.09236052627890128
+      ]
+     }
+    }
+   }
+  },
+  "work": {
+   "all paths": {
+    "conflict": 4,
+    "conflictRate": {
+     "denominator": 75,
+     "numerator": 4,
+     "value": 0.05333333333333334,
+     "wilson95": [
+      0.02093342774665434,
+      0.12925987153798557
+     ]
+    },
+    "confusion": {
+     "MATCH->ACCEPTED": 71,
+     "MATCH->CONFLICT": 4,
+     "MATCH->REJECTED": 0,
+     "MATCH->UNRESOLVED": 0,
+     "NON_MATCH->ACCEPTED": 0,
+     "NON_MATCH->CONFLICT": 0,
+     "NON_MATCH->REJECTED": 0,
+     "NON_MATCH->UNRESOLVED": 0
+    },
+    "coverage": {
+     "denominator": 75,
+     "numerator": 71,
+     "value": 0.9466666666666667,
+     "wilson95": [
+      0.8707401284620144,
+      0.9790665722533456
+     ]
+    },
+    "f1": {
+     "bootstrap95": [
+      0.9436619718309859,
+      0.9932885906040269
+     ],
+     "value": 0.9726027397260273
+    },
+    "fn": 0,
+    "fp": 0,
+    "labeled": 75,
+    "matches": 75,
+    "nonMatches": 0,
+    "precision": {
+     "denominator": 71,
+     "numerator": 71,
+     "value": 1.0,
+     "wilson95": [
+      0.9486720478031097,
+      1.0
+     ]
+    },
+    "recall": {
+     "denominator": 75,
+     "numerator": 71,
+     "value": 0.9466666666666667,
+     "wilson95": [
+      0.8707401284620144,
+      0.9790665722533456
+     ]
+    },
+    "recallDecided": {
+     "denominator": 71,
+     "numerator": 71,
+     "value": 1.0,
+     "wilson95": [
+      0.9486720478031097,
+      1.0
+     ]
+    },
+    "tn": 0,
+    "tp": 71,
+    "unresolved": 0,
+    "unresolvedRate": {
+     "denominator": 75,
+     "numerator": 0,
+     "value": 0.0,
+     "wilson95": [
+      0.0,
+      0.04872384248280587
+     ]
+    }
+   },
+   "byPath": {
+    "DETERMINISTIC_BIBLIOGRAPHIC": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 0,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 0,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "f1": {
+      "bootstrap95": null,
+      "value": null
+     },
+     "fn": 0,
+     "fp": 0,
+     "labeled": 0,
+     "matches": 0,
+     "nonMatches": 0,
+     "precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recallDecided": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "tn": 0,
+     "tp": 0,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     }
+    },
+    "EXACT_ID": {
+     "conflict": 4,
+     "conflictRate": {
+      "denominator": 75,
+      "numerator": 4,
+      "value": 0.05333333333333334,
+      "wilson95": [
+       0.02093342774665434,
+       0.12925987153798557
+      ]
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 71,
+      "MATCH->CONFLICT": 4,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 0,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 75,
+      "numerator": 71,
+      "value": 0.9466666666666667,
+      "wilson95": [
+       0.8707401284620144,
+       0.9790665722533456
+      ]
+     },
+     "f1": {
+      "bootstrap95": [
+       0.9436619718309859,
+       0.9932885906040269
+      ],
+      "value": 0.9726027397260273
+     },
+     "fn": 0,
+     "fp": 0,
+     "labeled": 75,
+     "matches": 75,
+     "nonMatches": 0,
+     "precision": {
+      "denominator": 71,
+      "numerator": 71,
+      "value": 1.0,
+      "wilson95": [
+       0.9486720478031097,
+       1.0
+      ]
+     },
+     "recall": {
+      "denominator": 75,
+      "numerator": 71,
+      "value": 0.9466666666666667,
+      "wilson95": [
+       0.8707401284620144,
+       0.9790665722533456
+      ]
+     },
+     "recallDecided": {
+      "denominator": 71,
+      "numerator": 71,
+      "value": 1.0,
+      "wilson95": [
+       0.9486720478031097,
+       1.0
+      ]
+     },
+     "tn": 0,
+     "tp": 71,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 75,
+      "numerator": 0,
+      "value": 0.0,
+      "wilson95": [
+       0.0,
+       0.04872384248280587
+      ]
+     }
+    },
+    "LLM_ADJUDICATED": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 0,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 0,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "f1": {
+      "bootstrap95": null,
+      "value": null
+     },
+     "fn": 0,
+     "fp": 0,
+     "labeled": 0,
+     "matches": 0,
+     "nonMatches": 0,
+     "precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recallDecided": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "tn": 0,
+     "tp": 0,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     }
+    },
+    "PROBABILISTIC": {
+     "conflict": 0,
+     "conflictRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "confusion": {
+      "MATCH->ACCEPTED": 0,
+      "MATCH->CONFLICT": 0,
+      "MATCH->REJECTED": 0,
+      "MATCH->UNRESOLVED": 0,
+      "NON_MATCH->ACCEPTED": 0,
+      "NON_MATCH->CONFLICT": 0,
+      "NON_MATCH->REJECTED": 0,
+      "NON_MATCH->UNRESOLVED": 0
+     },
+     "coverage": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "f1": {
+      "bootstrap95": null,
+      "value": null
+     },
+     "fn": 0,
+     "fp": 0,
+     "labeled": 0,
+     "matches": 0,
+     "nonMatches": 0,
+     "precision": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recall": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "recallDecided": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     },
+     "tn": 0,
+     "tp": 0,
+     "unresolved": 0,
+     "unresolvedRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null,
+      "wilson95": null
+     }
+    }
+   }
+  }
+ },
+ "phase05Comparison": {
+  "compared": 134,
+  "mismatches": []
+ },
+ "queueCheck": {
+  "differingNonLabelCells": 0,
+  "duplicatePairIds": 0,
+  "goldRows": 280,
+  "notesNonEmpty": 0,
+  "queueCsvHashMatchesProvenance": true,
+  "queueProvenance": {
+   "candidateLines": 418,
+   "csvSha256": "f75204756578ffc9341482f18335e4cf574d06d5617f79a6d8dbaf6dbf442e3e",
+   "distinctCandidates": 347,
+   "queueVersion": "er-review-v1",
+   "rows": 280,
+   "rowsByKind": {
+    "researcher": 205,
+    "work": 75
+   },
+   "runId": "run-6d1175dbfdb874a9",
+   "seed": "er-review-v1",
+   "strataVersion": "review-strata-v1"
+  },
+  "samePairIdsSameOrder": true
+ },
+ "runCounters": {
+  "100k (no gold labels)": {
+   "mismatchesWithRecount": [],
+   "recordedCounters": {
+    "DECISIONS": 4561097,
+    "DUPLICATE_RECORDS": 44172,
+    "INPUT_RECORDS": 4605269,
+    "LLM_OFF": 6405,
+    "PATH_DETERMINISTIC_BIBLIOGRAPHIC": 113414,
+    "PATH_EXACT_ID": 1127331,
+    "PATH_PROBABILISTIC": 3320352,
+    "RESEARCHER_ACCEPTED": 487091,
+    "RESEARCHER_CONFLICT": 22362,
+    "RESEARCHER_REJECTED": 3918324,
+    "RESEARCHER_UNRESOLVED": 65644,
+    "WORK_ACCEPTED": 56760,
+    "WORK_CONFLICT": 565,
+    "WORK_REJECTED": 10236,
+    "WORK_UNRESOLVED": 115
+   }
+  },
+  "25k (no gold labels; graph run input)": {
+   "mismatchesWithRecount": [],
+   "recordedCounters": {
+    "DECISIONS": 903286,
+    "DUPLICATE_RECORDS": 11127,
+    "INPUT_RECORDS": 914413,
+    "LLM_OFF": 733,
+    "PATH_DETERMINISTIC_BIBLIOGRAPHIC": 13062,
+    "PATH_EXACT_ID": 215264,
+    "PATH_PROBABILISTIC": 674960,
+    "RESEARCHER_ACCEPTED": 108154,
+    "RESEARCHER_CONFLICT": 1970,
+    "RESEARCHER_REJECTED": 770827,
+    "RESEARCHER_UNRESOLVED": 7351,
+    "WORK_ACCEPTED": 14251,
+    "WORK_CONFLICT": 21,
+    "WORK_REJECTED": 693,
+    "WORK_UNRESOLVED": 19
+   }
+  },
+  "gold-run (v1 sample)": {
+   "mismatchesWithRecount": [],
+   "recordedCounters": {
+    "DECISIONS": 347,
+    "DUPLICATE_RECORDS": 71,
+    "INPUT_RECORDS": 418,
+    "LLM_OFF": 5,
+    "PATH_DETERMINISTIC_BIBLIOGRAPHIC": 20,
+    "PATH_EXACT_ID": 130,
+    "PATH_PROBABILISTIC": 197,
+    "RESEARCHER_ACCEPTED": 267,
+    "RESEARCHER_UNRESOLVED": 5,
+    "WORK_ACCEPTED": 71,
+    "WORK_CONFLICT": 4
+   }
+  },
+  "v1b (no gold labels)": {
+   "mismatchesWithRecount": [],
+   "recordedCounters": {
+    "DECISIONS": 60,
+    "INPUT_RECORDS": 60,
+    "LLM_OFF": 2,
+    "PATH_PROBABILISTIC": 60,
+    "RESEARCHER_ACCEPTED": 48,
+    "RESEARCHER_UNRESOLVED": 12
+   }
+  }
+ },
+ "runs": {
+  "100k (no gold labels)": {
+   "byKind": {
+    "RESEARCHER": {
+     "byOutcome": {
+      "ACCEPTED": 487091,
+      "CONFLICT": 22362,
+      "REJECTED": 3918324,
+      "UNRESOLVED": 65644
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 76759,
+       "CONFLICT": 0,
+       "REJECTED": 36643,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 297299,
+       "CONFLICT": 22362,
+       "REJECTED": 734957,
+       "UNRESOLVED": 6834
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 113033,
+       "CONFLICT": 0,
+       "REJECTED": 3146724,
+       "UNRESOLVED": 58810
+      }
+     },
+     "conflictRate": {
+      "denominator": 4493421,
+      "numerator": 22362,
+      "value": 0.004976609135890005
+     },
+     "definiteRate": {
+      "denominator": 4493421,
+      "numerator": 4405415,
+      "value": 0.9804144770765971
+     },
+     "total": 4493421,
+     "unresolvedRate": {
+      "denominator": 4493421,
+      "numerator": 65644,
+      "value": 0.0146089137875129
+     }
+    },
+    "WORK": {
+     "byOutcome": {
+      "ACCEPTED": 56760,
+      "CONFLICT": 565,
+      "REJECTED": 10236,
+      "UNRESOLVED": 115
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 12,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 56720,
+       "CONFLICT": 565,
+       "REJECTED": 8527,
+       "UNRESOLVED": 67
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 28,
+       "CONFLICT": 0,
+       "REJECTED": 1709,
+       "UNRESOLVED": 48
+      }
+     },
+     "conflictRate": {
+      "denominator": 67676,
+      "numerator": 565,
+      "value": 0.008348602163248418
+     },
+     "definiteRate": {
+      "denominator": 67676,
+      "numerator": 66996,
+      "value": 0.9899521248300727
+     },
+     "total": 67676,
+     "unresolvedRate": {
+      "denominator": 67676,
+      "numerator": 115,
+      "value": 0.0016992730066788817
+     }
+    }
+   },
+   "decisions": 4561097,
+   "policyAndRunIds": {
+    "er-v1|run-85fd79957d197ffc": 4561097
+   },
+   "runId": "run-85fd79957d197ffc",
+   "unresolvedAll": {
+    "denominator": 4561097,
+    "numerator": 65759,
+    "value": 0.014417364945319075
+   },
+   "unresolvedAndConflictReasons": {
+    "RESEARCHER|CONFLICT|HOMONYM_SUFFIX_VS_ORCID": 202,
+    "RESEARCHER|CONFLICT|ORCID_CONTRADICTORY": 88,
+    "RESEARCHER|CONFLICT|ORCID_DISAGREES": 21974,
+    "RESEARCHER|CONFLICT|SAME_WORK_SAME_ORCID": 98,
+    "RESEARCHER|UNRESOLVED|OPENALEX_EQUAL_NAMES_DISAGREE": 601,
+    "RESEARCHER|UNRESOLVED|ORCID_EQUAL_NAMES_DISAGREE": 6233,
+    "RESEARCHER|UNRESOLVED|SCORE_BETWEEN_THRESHOLDS": 52442,
+    "RESEARCHER|UNRESOLVED|SCORE_IN_LLM_BAND LLM_OFF": 6368,
+    "WORK|CONFLICT|ARXIV_DISAGREES": 8,
+    "WORK|CONFLICT|DOI_DISAGREES": 557,
+    "WORK|UNRESOLVED|DOI_EQUAL_TITLES_DISAGREE": 60,
+    "WORK|UNRESOLVED|SAME_SOURCE_SHARES_DOI": 7,
+    "WORK|UNRESOLVED|SCORE_BETWEEN_THRESHOLDS": 11,
+    "WORK|UNRESOLVED|SCORE_IN_LLM_BAND LLM_OFF": 37
+   }
+  },
+  "25k (no gold labels; graph run input)": {
+   "byKind": {
+    "RESEARCHER": {
+     "byOutcome": {
+      "ACCEPTED": 108154,
+      "CONFLICT": 1970,
+      "REJECTED": 770827,
+      "UNRESOLVED": 7351
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 8045,
+       "CONFLICT": 0,
+       "REJECTED": 5016,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 66499,
+       "CONFLICT": 1970,
+       "REJECTED": 130341,
+       "UNRESOLVED": 1591
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 33610,
+       "CONFLICT": 0,
+       "REJECTED": 635470,
+       "UNRESOLVED": 5760
+      }
+     },
+     "conflictRate": {
+      "denominator": 888302,
+      "numerator": 1970,
+      "value": 0.0022177142458308097
+     },
+     "definiteRate": {
+      "denominator": 888302,
+      "numerator": 878981,
+      "value": 0.9895069469617315
+     },
+     "total": 888302,
+     "unresolvedRate": {
+      "denominator": 888302,
+      "numerator": 7351,
+      "value": 0.008275338792437708
+     }
+    },
+    "WORK": {
+     "byOutcome": {
+      "ACCEPTED": 14251,
+      "CONFLICT": 21,
+      "REJECTED": 693,
+      "UNRESOLVED": 19
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 1,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 14249,
+       "CONFLICT": 21,
+       "REJECTED": 576,
+       "UNRESOLVED": 17
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 1,
+       "CONFLICT": 0,
+       "REJECTED": 117,
+       "UNRESOLVED": 2
+      }
+     },
+     "conflictRate": {
+      "denominator": 14984,
+      "numerator": 21,
+      "value": 0.001401494927923118
+     },
+     "definiteRate": {
+      "denominator": 14984,
+      "numerator": 14944,
+      "value": 0.997330485851575
+     },
+     "total": 14984,
+     "unresolvedRate": {
+      "denominator": 14984,
+      "numerator": 19,
+      "value": 0.0012680192205018687
+     }
+    }
+   },
+   "decisions": 903286,
+   "policyAndRunIds": {
+    "er-v1|run-cb5a0421c406737d": 903286
+   },
+   "runId": "run-cb5a0421c406737d",
+   "unresolvedAll": {
+    "denominator": 903286,
+    "numerator": 7370,
+    "value": 0.008159099111466356
+   },
+   "unresolvedAndConflictReasons": {
+    "RESEARCHER|CONFLICT|HOMONYM_SUFFIX_VS_ORCID": 22,
+    "RESEARCHER|CONFLICT|ORCID_CONTRADICTORY": 9,
+    "RESEARCHER|CONFLICT|ORCID_DISAGREES": 1918,
+    "RESEARCHER|CONFLICT|SAME_WORK_SAME_ORCID": 21,
+    "RESEARCHER|UNRESOLVED|OPENALEX_EQUAL_NAMES_DISAGREE": 51,
+    "RESEARCHER|UNRESOLVED|ORCID_EQUAL_NAMES_DISAGREE": 1540,
+    "RESEARCHER|UNRESOLVED|SCORE_BETWEEN_THRESHOLDS": 5029,
+    "RESEARCHER|UNRESOLVED|SCORE_IN_LLM_BAND LLM_OFF": 731,
+    "WORK|CONFLICT|ARXIV_DISAGREES": 1,
+    "WORK|CONFLICT|DOI_DISAGREES": 20,
+    "WORK|UNRESOLVED|DOI_EQUAL_TITLES_DISAGREE": 16,
+    "WORK|UNRESOLVED|SAME_SOURCE_SHARES_DOI": 1,
+    "WORK|UNRESOLVED|SCORE_IN_LLM_BAND LLM_OFF": 2
+   }
+  },
+  "gold-run (v1 sample)": {
+   "byKind": {
+    "RESEARCHER": {
+     "byOutcome": {
+      "ACCEPTED": 267,
+      "CONFLICT": 0,
+      "REJECTED": 0,
+      "UNRESOLVED": 5
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 20,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 55,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 192,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 5
+      }
+     },
+     "conflictRate": {
+      "denominator": 272,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "definiteRate": {
+      "denominator": 272,
+      "numerator": 267,
+      "value": 0.9816176470588235
+     },
+     "total": 272,
+     "unresolvedRate": {
+      "denominator": 272,
+      "numerator": 5,
+      "value": 0.01838235294117647
+     }
+    },
+    "WORK": {
+     "byOutcome": {
+      "ACCEPTED": 71,
+      "CONFLICT": 4,
+      "REJECTED": 0,
+      "UNRESOLVED": 0
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 71,
+       "CONFLICT": 4,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      }
+     },
+     "conflictRate": {
+      "denominator": 75,
+      "numerator": 4,
+      "value": 0.05333333333333334
+     },
+     "definiteRate": {
+      "denominator": 75,
+      "numerator": 71,
+      "value": 0.9466666666666667
+     },
+     "total": 75,
+     "unresolvedRate": {
+      "denominator": 75,
+      "numerator": 0,
+      "value": 0.0
+     }
+    }
+   },
+   "decisions": 347,
+   "policyAndRunIds": {
+    "er-v1|run-02cecabcf3e68312": 347
+   },
+   "runId": "run-02cecabcf3e68312",
+   "unresolvedAll": {
+    "denominator": 347,
+    "numerator": 5,
+    "value": 0.01440922190201729
+   },
+   "unresolvedAndConflictReasons": {
+    "RESEARCHER|UNRESOLVED|SCORE_IN_LLM_BAND LLM_OFF": 5,
+    "WORK|CONFLICT|DOI_DISAGREES": 4
+   }
+  },
+  "v1b (no gold labels)": {
+   "byKind": {
+    "RESEARCHER": {
+     "byOutcome": {
+      "ACCEPTED": 48,
+      "CONFLICT": 0,
+      "REJECTED": 0,
+      "UNRESOLVED": 12
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 48,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 12
+      }
+     },
+     "conflictRate": {
+      "denominator": 60,
+      "numerator": 0,
+      "value": 0.0
+     },
+     "definiteRate": {
+      "denominator": 60,
+      "numerator": 48,
+      "value": 0.8
+     },
+     "total": 60,
+     "unresolvedRate": {
+      "denominator": 60,
+      "numerator": 12,
+      "value": 0.2
+     }
+    },
+    "WORK": {
+     "byOutcome": {
+      "ACCEPTED": 0,
+      "CONFLICT": 0,
+      "REJECTED": 0,
+      "UNRESOLVED": 0
+     },
+     "byPath": {
+      "DETERMINISTIC_BIBLIOGRAPHIC": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "EXACT_ID": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "LLM_ADJUDICATED": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      },
+      "PROBABILISTIC": {
+       "ACCEPTED": 0,
+       "CONFLICT": 0,
+       "REJECTED": 0,
+       "UNRESOLVED": 0
+      }
+     },
+     "conflictRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+     },
+     "definiteRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+     },
+     "total": 0,
+     "unresolvedRate": {
+      "denominator": 0,
+      "numerator": 0,
+      "value": null
+     }
+    }
+   },
+   "decisions": 60,
+   "policyAndRunIds": {
+    "er-v1|run-b1098fbaba96c360": 60
+   },
+   "runId": "run-b1098fbaba96c360",
+   "unresolvedAll": {
+    "denominator": 60,
+    "numerator": 12,
+    "value": 0.2
+   },
+   "unresolvedAndConflictReasons": {
+    "RESEARCHER|UNRESOLVED|SCORE_BETWEEN_THRESHOLDS": 10,
+    "RESEARCHER|UNRESOLVED|SCORE_IN_LLM_BAND LLM_OFF": 2
+   }
+  }
+ },
+ "sensitivity_NOT_A_MEASUREMENT": {
+  "dropThe13KnownErrors": {
+   "meaning": "precision would be 151/151 by construction because no negative is left; it carries no information on false merges",
+   "negativesLeft": 0,
+   "researcherAcceptedMatch": 151,
+   "researcherAcceptedNonMatch": 0,
+   "researcherRecallUnchanged": "151/153"
+  },
+  "unsureAllCountedAsMatch": {
+   "denominator": 200,
+   "numerator": 190,
+   "value": 0.95
+  },
+  "unsureAllCountedAsNonMatch": {
+   "denominator": 200,
+   "numerator": 151,
+   "value": 0.755
+  },
+  "warning": "NOT A MEASUREMENT. Hypothetical views; no label was changed."
+ },
+ "unsure": {
+  "byPath": {
+   "DETERMINISTIC_BIBLIOGRAPHIC": 3,
+   "EXACT_ID": 1,
+   "PROBABILISTIC": 35
+  },
+  "count": 39,
+  "decisions": {
+   "ACCEPTED": 39
+  },
+  "kinds": {
+   "researcher": 39
+  },
+  "names": {
+   "Boris Flach": 1,
+   "Fabian Langguth": 3,
+   "Jamie Shotton": 1,
+   "Mark S. Drew": 17,
+   "Michael Goesele": 2,
+   "Min Sun": 1,
+   "Pushmeet Kohli": 2,
+   "Rajeev Ramanath": 10,
+   "Silvio Savarese": 1,
+   "Václav Hlavác": 1
+  }
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "all": [
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "schemas: a line that does not fit or lacks a required field is a counted reject"
+  },
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "researchers: accepted links merge, ORCID becomes the ID, contradictions are never merged"
+  },
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "contradiction cut on a known identity graph: UNRESOLVED, CONFLICT and two ORCID iDs"
+  },
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "C12 cluster bound: at the bound the cut runs as now; bound+1 refuses every link, counted"
+  },
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "works: accepted work links merge source copies; a CONFLICT keeps works apart"
+  },
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "AUTHORED: one edge per researcher and canonical work; dangling rows rejected and counted"
+  },
+  {
+   "status": "passed",
+   "suite": "CanonicalSuite",
+   "test": "pairs: mapped to researchers and canonical works, self pairs dropped, duplicates merged"
+  },
+  {
+   "status": "passed",
+   "suite": "CollaborationSuite",
+   "test": "pair weights: joint publication count, first and last year, supporting works, edge ID"
+  },
+  {
+   "status": "passed",
+   "suite": "CollaborationSuite",
+   "test": "P_r, C_r, T_r, A_r, M_r with responsible works, W_r over all years"
+  },
+  {
+   "status": "passed",
+   "suite": "CollaborationSuite",
+   "test": "explicit windows restrict edges and measures to the window's works"
+  },
+  {
+   "status": "passed",
+   "suite": "ExportSuite",
+   "test": "abstracts: one row per canonical work, text byte for byte, provenance of the source row"
+  },
+  {
+   "status": "passed",
+   "suite": "ExportSuite",
+   "test": "abstracts: every abstract not emitted is a counted reject with its reason"
+  },
+  {
+   "status": "passed",
+   "suite": "ExportSuite",
+   "test": "abstracts: a run without abstracts emits none and says so"
+  },
+  {
+   "status": "passed",
+   "suite": "ExportSuite",
+   "test": "neptune windows: every exported coauthor window is listed, counts checked per window"
+  },
+  {
+   "status": "passed",
+   "suite": "ExportSuite",
+   "test": "communities JSON lines: known graph G, community sizes, both record kinds, strict core"
+  },
+  {
+   "status": "passed",
+   "suite": "GraphAlgorithmsSuite",
+   "test": "connected components: {n1..n7}, {n8, n9}, {n10}"
+  },
+  {
+   "status": "passed",
+   "suite": "GraphAlgorithmsSuite",
+   "test": "community assignment: weighted label propagation with a self vote"
+  },
+  {
+   "status": "passed",
+   "suite": "GraphAlgorithmsSuite",
+   "test": "k-core: coreness on G, a pendant vertex, K4, and the kcoreMaxK cap"
+  },
+  {
+   "status": "passed",
+   "suite": "GraphAlgorithmsSuite",
+   "test": "path queries: BFS levels, shortest path reconstruction, ties, depth bound, unreachable"
+  },
+  {
+   "status": "passed",
+   "suite": "GraphAlgorithmsSuite",
+   "test": "bridge measure: exact betweenness, path multiplicity, sampled estimate and sampling"
+  },
+  {
+   "status": "passed",
+   "suite": "GraphAlgorithmsSuite",
+   "test": "bridge measures: cross-community degree, communities connected, participation coefficient"
+  },
+  {
+   "status": "passed",
+   "suite": "PathSelectionSuite",
+   "test": "budget: max(1, floor((k - 1) / 2)) targets per source, at most k(k-1)/2 pairs for k >= 3"
+  },
+  {
+   "status": "passed",
+   "suite": "PathSelectionSuite",
+   "test": "graph A: pairs of sources find nothing; reachable targets give exact shortest paths"
+  },
+  {
+   "status": "passed",
+   "suite": "PathSelectionSuite",
+   "test": "graph S: a pair of two sources once, hashed targets, the same pairs on a rerun"
+  },
+  {
+   "status": "passed",
+   "suite": "PathSelectionSuite",
+   "test": "graph L: a 47-hop chain converges within componentMaxIterations; paths from its middle"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "run manifest: written first, hashes to the run ID, names both upstream runs; status"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "job 10: researcher profile text, chunk and evidence IDs by the core formulas"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "job 10: community, path and topic documents only from computed tables"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "job 11: tables decode as core records and pass core validation"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "job 11: load manifests for Neptune, DynamoDB, S3 Vectors and S3 name the tables and counts"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "JSON lines: every loader table, same rows and fields as the Parquet, listed in manifests"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "semantic summaries carry institutionId: the first institution of the document's list"
+  },
+  {
+   "status": "passed",
+   "suite": "PipelineSuite",
+   "test": "paper abstracts: source text only, canonical work, provenance, counted rejects"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "arguments: strict names, every required option, no repeated or valueless option"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "checkpoint directory: required for every non-local master"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "upstream: located through both manifests and cross-checked"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "upstream: Hadoop pipelines hadoop-v3 and hadoop-v2 are read; an unknown one is refused"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "upstream: OpenAlex abstracts located through the Hadoop summary, or none"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "upstream: refused when the runs do not belong together or a manifest was edited"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "run manifest: the run ID hashes inputs, config and code version, and nothing else"
+  },
+  {
+   "status": "passed",
+   "suite": "RunManifestSuite",
+   "test": "invariant collection: every invariant_ count with its path, windows named"
+  },
+  {
+   "status": "passed",
+   "suite": "TemporalSuite",
+   "test": "plan: configured windows; overlapping windows skipped, unequal lengths stated"
+  },
+  {
+   "status": "passed",
+   "suite": "TemporalSuite",
+   "test": "changes in distinct coauthors, team sizes, components, communities and bridge measures"
+  },
+  {
+   "status": "passed",
+   "suite": "WindowAnalyticsSuite",
+   "test": "components: IDs, sizes, largest-component fraction and singletons"
+  },
+  {
+   "status": "passed",
+   "suite": "WindowAnalyticsSuite",
+   "test": "communities: membership, sizes, internal and cross-community edges"
+  },
+  {
+   "status": "passed",
+   "suite": "WindowAnalyticsSuite",
+   "test": "bridge, k-core and collaboration measures in the ResearcherMetrics rows"
+  },
+  {
+   "status": "passed",
+   "suite": "WindowAnalyticsSuite",
+   "test": "an iterative cut-off is an invariant failure (components, coreness); LPA stays a flag"
+  },
+  {
+   "status": "passed",
+   "suite": "WindowAnalyticsSuite",
+   "test": "path queries with hop evidence, depth bound, and sampled distance statistics"
+  }
+ ],
+ "byTopic": {
+  "bridge": {
+   "passed": 3,
+   "tests": [
+    {
+     "status": "passed",
+     "suite": "GraphAlgorithmsSuite",
+     "test": "bridge measure: exact betweenness, path multiplicity, sampled estimate and sampling"
+    },
+    {
+     "status": "passed",
+     "suite": "GraphAlgorithmsSuite",
+     "test": "bridge measures: cross-community degree, communities connected, participation coefficient"
+    },
+    {
+     "status": "passed",
+     "suite": "WindowAnalyticsSuite",
+     "test": "bridge, k-core and collaboration measures in the ResearcherMetrics rows"
+    }
+   ],
+   "total": 3
+  },
+  "community": {
+   "passed": 2,
+   "tests": [
+    {
+     "status": "passed",
+     "suite": "GraphAlgorithmsSuite",
+     "test": "community assignment: weighted label propagation with a self vote"
+    },
+    {
+     "status": "passed",
+     "suite": "WindowAnalyticsSuite",
+     "test": "communities: membership, sizes, internal and cross-community edges"
+    }
+   ],
+   "total": 2
+  },
+  "component": {
+   "passed": 2,
+   "tests": [
+    {
+     "status": "passed",
+     "suite": "GraphAlgorithmsSuite",
+     "test": "connected components: {n1..n7}, {n8, n9}, {n10}"
+    },
+    {
+     "status": "passed",
+     "suite": "WindowAnalyticsSuite",
+     "test": "components: IDs, sizes, largest-component fraction and singletons"
+    }
+   ],
+   "total": 2
+  },
+  "degree": {
+   "passed": 2,
+   "tests": [
+    {
+     "status": "passed",
+     "suite": "CollaborationSuite",
+     "test": "pair weights: joint publication count, first and last year, supporting works, edge ID"
+    },
+    {
+     "status": "passed",
+     "suite": "CollaborationSuite",
+     "test": "P_r, C_r, T_r, A_r, M_r with responsible works, W_r over all years"
+    }
+   ],
+   "total": 2
+  },
+  "k-core": {
+   "passed": 2,
+   "tests": [
+    {
+     "status": "passed",
+     "suite": "GraphAlgorithmsSuite",
+     "test": "k-core: coreness on G, a pendant vertex, K4, and the kcoreMaxK cap"
+    },
+    {
+     "status": "passed",
+     "suite": "WindowAnalyticsSuite",
+     "test": "bridge, k-core and collaboration measures in the ResearcherMetrics rows"
+    }
+   ],
+   "total": 2
+  },
+  "path": {
+   "passed": 6,
+   "tests": [
+    {
+     "status": "passed",
+     "suite": "GraphAlgorithmsSuite",
+     "test": "path queries: BFS levels, shortest path reconstruction, ties, depth bound, unreachable"
+    },
+    {
+     "status": "passed",
+     "suite": "PathSelectionSuite",
+     "test": "budget: max(1, floor((k - 1) / 2)) targets per source, at most k(k-1)/2 pairs for k >= 3"
+    },
+    {
+     "status": "passed",
+     "suite": "PathSelectionSuite",
+     "test": "graph A: pairs of sources find nothing; reachable targets give exact shortest paths"
+    },
+    {
+     "status": "passed",
+     "suite": "PathSelectionSuite",
+     "test": "graph S: a pair of two sources once, hashed targets, the same pairs on a rerun"
+    },
+    {
+     "status": "passed",
+     "suite": "PathSelectionSuite",
+     "test": "graph L: a 47-hop chain converges within componentMaxIterations; paths from its middle"
+    },
+    {
+     "status": "passed",
+     "suite": "WindowAnalyticsSuite",
+     "test": "path queries with hop evidence, depth bound, and sampled distance statistics"
+    }
+   ],
+   "total": 6
+  }
+ },
+ "passed": 48,
+ "total": 48
+}

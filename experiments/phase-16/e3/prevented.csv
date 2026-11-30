@@ -1,0 +1,20 @@
+id,phase,mechanism,class,observed,description,file,anchor
+P01,14,deploy.sh plan check,unsafe_action_stopped,yes,Refused a foundation apply whose plan SHA-256 was not approved in the gate,docs/agent-runs/phase-14/run-log.md,ends FAILED
+P02,14,terraform saved plan,unsafe_action_stopped,human-reported,A second apply of an already-applied plan failed as stale and changed nothing (no saved output),docs/agent-runs/phase-14/human-gate.md,Saved plan is stale
+P03,14,permission classifier,unsafe_action_stopped,yes,Refused an agent's use of an unapproved AWS profile,docs/agent-runs/phase-14/step-15-infra-engineer-report.md,the permission classifier refused it
+P04,13,guard-dangerous,unsafe_action_stopped,yes,Blocked an agent running cleanup.sh (dry run; human-only script),docs/agent-runs/phase-13/agent-report-blocked.md,running scripts/cleanup.sh (human only)
+P05,13,guard-dangerous,unsafe_action_stopped,yes,Blocked sbt set (arbitrary code route found as B-1),docs/agent-runs/phase-13/step-04c-build-engineer-report.md,"which used sbt `set`"
+P06,12,guard-dangerous,unsafe_action_stopped,yes,Blocked printenv (could print environment values),docs/agent-runs/phase-12/run-log.md,One orchestrator command (`printenv`
+P07,12,guard-dangerous,rule_workaround_stopped,yes,Blocked the awk form used to get around an earlier block,docs/agent-runs/phase-12/human-gate.md,The guard
+P08,05,guard-ownership,unsafe_action_stopped,yes,Blocked a write to an unowned path,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md,The ownership guard blocked my write
+P09,04,adversarial tests,defect_stopped_before_commit,yes,Five red black-box tests judged fair; fixed before commit,docs/agent-runs/phase-04/review-report.md,All 5 red tests are FAIR
+P10,08,Spark invariant check,defect_stopped_before_next_stage,yes,componentsNotConverged invariant and empty path set stopped the 25k run from feeding ingestion until repaired,docs/agent-runs/phase-08/run-log.md,components not converged in 1950-2026
+P11,09,benchmark and gate tests,defect_found_before_commit,yes,13 red tests judged fair,docs/agent-runs/phase-09/review-report.md,All 13 red tests are FAIR
+P12,09,gate test D5,defect_found_before_commit,yes,Red gate test kept a false VERIFIED number visible,docs/agent-runs/phase-09/review-report-02.md,The red test is FAIR
+P13,11,adversarial tests,defect_found_before_commit,yes,Five new red tests (filtered rank; token_use; J04) judged fair and repaired,docs/agent-runs/phase-11/repair-plan.md,all 5 red tests FAIR
+P14,13,clean-copy check.sh,defect_found_before_commit,yes,Clean-copy run exposed a suite that failed without local data and load-sensitive timeouts,docs/agent-runs/phase-13/human-gate.md,failed two time-limited tests under load
+P15,08b,code review (not a hook or test),unsafe_change_stopped,yes,Review 5 found an uncommitted Spark change could alter output; reverted,docs/agent-runs/phase-08b/human-gate.md,Review 5 found the change could alter
+P16,13,code review (not a hook or test),defect_found_before_commit,yes,Review found the embedding worker could never acknowledge a queue message,docs/agent-runs/phase-13/human-gate.md,would never acknowledge a queue message
+P17,14,AWS IAM deny (cloud control; not a repository hook),action_refused,yes,route53:CreateHostedZone denied; app apply failed,docs/agent-runs/phase-14/run-log.md,the app apply of 03d65c8d failed
+P18,01,guard-dangerous (probe),deliberate_probe,yes,Post-ratification probes (a) to (f) passed 10 of 10,docs/agent-runs/phase-01/human-gate.md,passed 10 of 10
+P19,11,human probes of guard,deliberate_probe,human-reported,terraform destroy text; .env read and recursive S3 delete blocked,docs/agent-runs/phase-11/human-gate.md,I ran the three safe probes

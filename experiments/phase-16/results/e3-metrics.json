@@ -1,0 +1,776 @@
+{
+ "applies": [
+  {
+   "apply": "not completed",
+   "failed_step": "apply",
+   "file": "deploy-app-4.txt",
+   "release_sha": null,
+   "release_sha_approved": null
+  },
+  {
+   "apply": "45/0/3",
+   "failed_step": "verify",
+   "file": "deploy-app-5.txt",
+   "release_sha": null,
+   "release_sha_approved": null
+  },
+  {
+   "apply": "not completed",
+   "failed_step": "apply",
+   "file": "deploy-app.txt",
+   "release_sha": null,
+   "release_sha_approved": null
+  },
+  {
+   "apply": "0/1/0",
+   "failed_step": null,
+   "file": "deploy-compute-2.txt",
+   "release_sha": "a3b8d4b18915c771f778d4675d5b8edd5431d083dbc8e28f4bd3993b7ba2bb93",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "0/1/0",
+   "failed_step": null,
+   "file": "deploy-compute-3.txt",
+   "release_sha": "3db1780cb01142ae45fb11f6872af862a68bf2b41f7048e09e48e0574e0d36e6",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "0/1/0",
+   "failed_step": null,
+   "file": "deploy-compute-4.txt",
+   "release_sha": "5091c62cb0971adefe674c4047c79df429b8b60909feb413b8ef05f60f73a3d1",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "43/0/0",
+   "failed_step": null,
+   "file": "deploy-compute.txt",
+   "release_sha": "20900f402db746a467dc6c5e3ceff25dc4208eb57edf5b9beb7318df42af9efc",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "108/0/0",
+   "failed_step": null,
+   "file": "deploy-data.txt",
+   "release_sha": "518f738c01b523ceb92f7b40aa69f5d13eddfe9764215bdb8ab81f9846bd276c",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "0/3/0",
+   "failed_step": null,
+   "file": "deploy-foundation-2.txt",
+   "release_sha": "bdf909445075edb39a680570662656011094955e5f4348209bf44f62d34d86c5",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "not completed",
+   "failed_step": "plan-check",
+   "file": "deploy-foundation-3.txt",
+   "release_sha": null,
+   "release_sha_approved": null
+  },
+  {
+   "apply": "1/1/0",
+   "failed_step": null,
+   "file": "deploy-foundation-4.txt",
+   "release_sha": "41532a59a3bec24792566399a8b6746adf2e8a41fb188e243ff028de13bed9b5",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "0/2/0",
+   "failed_step": null,
+   "file": "deploy-foundation-5.txt",
+   "release_sha": "4724efaca45ab4431f87ef740830775f50ac5f82dd873046846b57a8612c5546",
+   "release_sha_approved": true
+  },
+  {
+   "apply": "120/0/0",
+   "failed_step": null,
+   "file": "deploy-foundation.txt",
+   "release_sha": "75ca42dbf92b68c6ddfd00ef5b5989c75b02484a4cb8204bfb3bf1ab313d51a6",
+   "release_sha_approved": true
+  }
+ ],
+ "approved_plan_lines": 12,
+ "blocked_on_events": 12,
+ "carried_items_parsed": 46,
+ "clean_checkout": [
+  {
+   "failed": 5,
+   "file": "docs/agent-runs/phase-13/output-check-clean-run1.txt",
+   "gates_fail": [
+    "sbt"
+   ],
+   "gates_pass": [
+    "constitution",
+    "hooks",
+    "json",
+    "schema",
+    "shell",
+    "terraform"
+   ],
+   "ignored": 1,
+   "passed": 978,
+   "projects": 11,
+   "skipped": 156
+  },
+  {
+   "failed": 2,
+   "file": "docs/agent-runs/phase-13/output-check-clean-run2.txt",
+   "gates_fail": [
+    "sbt"
+   ],
+   "gates_pass": [
+    "constitution",
+    "hooks",
+    "json",
+    "schema",
+    "shell",
+    "terraform"
+   ],
+   "ignored": 1,
+   "passed": 980,
+   "projects": 11,
+   "skipped": 157
+  },
+  {
+   "failed": 0,
+   "file": "docs/agent-runs/phase-13/output-check-clean-rerun-services.txt",
+   "gates_fail": [],
+   "gates_pass": [],
+   "ignored": 0,
+   "passed": 57,
+   "projects": 2,
+   "skipped": 0
+  },
+  {
+   "failed": 0,
+   "file": "docs/agent-runs/phase-13/output-check-clean-rerun-failed.txt",
+   "gates_fail": [],
+   "gates_pass": [],
+   "ignored": 0,
+   "passed": 184,
+   "projects": 2,
+   "skipped": 0
+  },
+  {
+   "failed": 0,
+   "file": "docs/agent-runs/phase-13/output-check-clean.txt",
+   "gates_fail": [],
+   "gates_pass": [
+    "constitution",
+    "hooks",
+    "json",
+    "sbt",
+    "schema",
+    "shell",
+    "terraform"
+   ],
+   "ignored": 1,
+   "passed": 982,
+   "projects": 11,
+   "skipped": 157
+  },
+  {
+   "failed": 0,
+   "file": "docs/agent-runs/phase-13/output-sbt-check-final.txt",
+   "gates_fail": [],
+   "gates_pass": [],
+   "ignored": 1,
+   "passed": 1139,
+   "projects": 11,
+   "skipped": 0
+  }
+ ],
+ "file_counts": {
+  "01": {
+   "records": 18,
+   "repair_files": 3,
+   "review_files": 2
+  },
+  "02": {
+   "records": 28,
+   "repair_files": 11,
+   "review_files": 2
+  },
+  "03": {
+   "records": 26,
+   "repair_files": 9,
+   "review_files": 3
+  },
+  "04": {
+   "records": 20,
+   "repair_files": 3,
+   "review_files": 2
+  },
+  "05": {
+   "records": 29,
+   "repair_files": 3,
+   "review_files": 2
+  },
+  "06": {
+   "records": 25,
+   "repair_files": 5,
+   "review_files": 2
+  },
+  "07": {
+   "records": 27,
+   "repair_files": 6,
+   "review_files": 2
+  },
+  "08": {
+   "records": 49,
+   "repair_files": 8,
+   "review_files": 1
+  },
+  "08b": {
+   "records": 10,
+   "repair_files": 0,
+   "review_files": 0
+  },
+  "09": {
+   "records": 32,
+   "repair_files": 14,
+   "review_files": 7
+  },
+  "10": {
+   "records": 12,
+   "repair_files": 3,
+   "review_files": 2
+  },
+  "11": {
+   "records": 37,
+   "repair_files": 14,
+   "review_files": 6
+  },
+  "12": {
+   "records": 17,
+   "repair_files": 3,
+   "review_files": 4
+  },
+  "13": {
+   "records": 41,
+   "repair_files": 3,
+   "review_files": 4
+  },
+  "14": {
+   "records": 76,
+   "repair_files": 0,
+   "review_files": 4
+  }
+ },
+ "findings_rows": 278,
+ "findings_unique": 262,
+ "findings_unique_by_severity": {
+  "CRITICAL": 12,
+  "MAJOR": 52,
+  "MINOR": 158,
+  "NIT": 40
+ },
+ "first_pass": {
+  "01:factory-engineer": {
+   "crit_major": 9,
+   "findings": 16,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "0",
+   "strict": 0
+  },
+  "02:build-engineer": {
+   "crit_major": 0,
+   "findings": 8,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "0",
+   "strict": 0
+  },
+  "02:documentation-engineer": {
+   "crit_major": 2,
+   "findings": 5,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "0",
+   "strict": 0
+  },
+  "02:toolchain-engineer": {
+   "crit_major": 0,
+   "findings": 4,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "0",
+   "strict": 0
+  },
+  "03:dataset-engineer": {
+   "crit_major": 0,
+   "findings": 5,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "03:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 4,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "03:domain-engineer": {
+   "crit_major": 2,
+   "findings": 10,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "04:build-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "04:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 2,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "04:hadoop-engineer": {
+   "crit_major": 5,
+   "findings": 16,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "04:test-engineer": {
+   "crit_major": 0,
+   "findings": 1,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "05:build-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "05:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 8,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "05:entity-resolution-engineer": {
+   "crit_major": 0,
+   "findings": 7,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "06:build-engineer": {
+   "crit_major": 0,
+   "findings": 1,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "06:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 5,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "06:spark-engineer": {
+   "crit_major": 1,
+   "findings": 8,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "07:documentation-engineer": {
+   "crit_major": 1,
+   "findings": 8,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "07:domain-engineer": {
+   "crit_major": 1,
+   "findings": 5,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "07:entity-resolution-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "07:storage-engineer": {
+   "crit_major": 1,
+   "findings": 9,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08:dataset-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "08:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 4,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08:entity-resolution-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "08:hadoop-engineer": {
+   "crit_major": 0,
+   "findings": 1,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08:rag-engineer": {
+   "crit_major": 0,
+   "findings": 2,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08:spark-engineer": {
+   "crit_major": 0,
+   "findings": 2,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08:storage-engineer": {
+   "crit_major": 0,
+   "findings": 2,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08b:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 1,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08b:rag-engineer": {
+   "crit_major": 4,
+   "findings": 7,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08b:spark-engineer": {
+   "crit_major": 1,
+   "findings": 1,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "08b:test-engineer": {
+   "crit_major": 0,
+   "findings": 3,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "09:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 3,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "09:rag-engineer": {
+   "crit_major": 11,
+   "findings": 16,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "09:test-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "10:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 5,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "10:service-engineer": {
+   "crit_major": 2,
+   "findings": 12,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "11:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "11:domain-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "11:factory-engineer": {
+   "crit_major": 9,
+   "findings": 17,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "11:hadoop-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "11:rag-engineer": {
+   "crit_major": 0,
+   "findings": 1,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "11:service-engineer": {
+   "crit_major": 0,
+   "findings": 1,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "11:spark-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "11:storage-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "11:test-engineer": {
+   "crit_major": 0,
+   "findings": 3,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "12:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "12:infra-engineer": {
+   "crit_major": 8,
+   "findings": 26,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "12:toolchain-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "13:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "13:infra-engineer": {
+   "crit_major": 3,
+   "findings": 10,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "13:service-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "13:storage-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "14:deploy-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  }
+ },
+ "first_pass_totals": {
+  "no_rework": [
+   17,
+   50
+  ],
+  "no_serious": [
+   37,
+   50
+  ],
+  "strict": [
+   13,
+   50
+  ]
+ },
+ "guard_blocks_by_category": {
+  "agent_judged_correct": 1,
+  "classifier_block": 2,
+  "deliberate_probe": 1,
+  "false_positive": 38,
+  "ownership_block": 1,
+  "rule_block": 5,
+  "unclassified": 3,
+  "workaround_blocked": 2
+ },
+ "guard_blocks_recorded": 53,
+ "interventions_rows": 73,
+ "pending": [
+  "PENDING PART 2 (Monday): Phase 15 counts",
+  "PENDING PART 2 (Monday): plot-regeneration rerun"
+ ],
+ "pipeline_runs": [
+  {
+   "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261127t213754z-8e62b2a/describe-execution.json",
+   "run": "run-20261127t213754z-8e62b2a",
+   "status": "FAILED"
+  },
+  {
+   "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261127t214149z-8e62b2a/describe-execution.json",
+   "run": "run-20261127t214149z-8e62b2a",
+   "status": "FAILED"
+  },
+  {
+   "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t052312z-6493ab9/describe-execution.json",
+   "run": "run-20261128t052312z-6493ab9",
+   "status": "FAILED"
+  },
+  {
+   "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t173716z-48e171a/describe-execution.json",
+   "run": "run-20261128t173716z-48e171a",
+   "status": "FAILED"
+  },
+  {
+   "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t195548z-bc4d671/describe-execution.json",
+   "run": "run-20261128t195548z-bc4d671",
+   "status": "FAILED"
+  }
+ ],
+ "prevented_rows": 19,
+ "problem_register_rows": 112,
+ "reconciliation_mismatches": [
+  "04-R1"
+ ],
+ "repair_rounds_beyond_limit": 15,
+ "repair_rounds_total": 34,
+ "report_status_values": {
+  "BLOCKED-ON": 12,
+  "COMPLETE": 260,
+  "FAILED": 1,
+  "PARTIAL": 1
+ },
+ "risk_blocks": 278
+}

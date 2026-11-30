@@ -1,0 +1,620 @@
+ledger,key,phase,category,who,count,citation
+findings,01-R1:CRITICAL-1,01,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:27
+findings,01-R1:MAJOR-1,01,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:49
+findings,01-R1:MAJOR-2,01,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:74
+findings,01-R1:MAJOR-3,01,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:86
+findings,01-R1:MAJOR-4,01,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:114
+findings,01-R1:MAJOR-5,01,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:135
+findings,01-R1:MAJOR-6,01,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:146
+findings,01-R1:MINOR-1,01,MINOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:159
+findings,01-R1:MINOR-2,01,MINOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:167
+findings,01-R1:MINOR-3,01,MINOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:19
+findings,01-R1:MINOR-4,01,MINOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:184
+findings,01-R1:MINOR-5,01,MINOR/new,factory-engineer,1,docs/agent-runs/phase-01/review-report.md:189
+findings,01-R1:MINOR-6,01,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-01/review-report.md:19
+findings,01-R1:MINOR-7,01,MINOR/new,human,1,docs/agent-runs/phase-01/review-report.md:19
+findings,01-R2:R3-CRITICAL-1,01,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-01/review-report-02.md:32
+findings,01-R2:R3-MAJOR-1,01,MAJOR/residual,factory-engineer,1,docs/agent-runs/phase-01/review-report-02.md:72
+findings,01-R2:R3-MINOR-1,01,MINOR/residual,factory-engineer,1,docs/agent-runs/phase-01/review-report-02.md:92
+findings,01-R2:R3-MINOR-2,01,MINOR/residual,factory-engineer,1,docs/agent-runs/phase-01/review-report-02.md:115
+findings,02-R1:MAJOR-1,02,MAJOR/new,documentation-engineer,1,docs/agent-runs/phase-02/review-report.md:6
+findings,02-R1:MAJOR-2,02,MAJOR/new,documentation-engineer,1,docs/agent-runs/phase-02/review-report.md:6
+findings,02-R1:MAJOR-3,02,MAJOR/new,human,1,docs/agent-runs/phase-02/review-report.md:6
+findings,02-R1:MINOR-1,02,MINOR/new,build-engineer,1,docs/agent-runs/phase-02/review-report.md:93
+findings,02-R1:MINOR-2,02,MINOR/new,build-engineer,1,docs/agent-runs/phase-02/review-report.md:106
+findings,02-R1:MINOR-3,02,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-02/review-report.md:117
+findings,02-R1:MINOR-4,02,MINOR/rereport,factory-engineer,1,docs/agent-runs/phase-02/review-report.md:71
+findings,02-R1:MINOR-5,02,MINOR/new,test-engineer,1,docs/agent-runs/phase-02/review-report.md:81
+findings,02-R1:MINOR-6,02,MINOR/new,orchestrator,1,docs/agent-runs/phase-02/review-report.md:153
+findings,02-R1:MINOR-7,02,MINOR/new,infra-engineer,1,docs/agent-runs/phase-02/review-report.md:163
+findings,02-R1:N1,02,NIT/new,build-engineer,1,docs/agent-runs/phase-02/review-report.md:170
+findings,02-R1:N2,02,NIT/new,build-engineer,1,docs/agent-runs/phase-02/review-report.md:171
+findings,02-R1:N3,02,NIT/new,toolchain-engineer,1,docs/agent-runs/phase-02/review-report.md:172
+findings,02-R1:N4,02,NIT/new,toolchain-engineer,1,docs/agent-runs/phase-02/review-report.md:173
+findings,02-R1:N5,02,NIT/new,build-engineer,1,docs/agent-runs/phase-02/review-report.md:174
+findings,02-R2:MINOR-A,02,MINOR/new,build-engineer,1,docs/agent-runs/phase-02/review-report-02.md:8
+findings,02-R2:MINOR-B,02,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-02/review-report-02.md:8
+findings,02-R2:MINOR-C,02,MINOR/new,orchestrator,1,docs/agent-runs/phase-02/review-report-02.md:8
+findings,02-R2:MINOR-D,02,MINOR/new,test-engineer,1,docs/agent-runs/phase-02/review-report-02.md:8
+findings,02-R2:N-a,02,NIT/new,build-engineer,1,docs/agent-runs/phase-02/review-report-02.md:126
+findings,02-R2:N-b,02,NIT/new,documentation-engineer,1,docs/agent-runs/phase-02/review-report-02.md:129
+findings,02-R2:N-c,02,NIT/new,build-engineer,1,docs/agent-runs/phase-02/review-report-02.md:132
+findings,02-R2:N-d,02,NIT/new,toolchain-engineer,1,docs/agent-runs/phase-02/review-report-02.md:133
+findings,03-R1:MAJOR-1,03,MAJOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:72
+findings,03-R1:MAJOR-2,03,MAJOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:90
+findings,03-R1:MINOR-1,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:111
+findings,03-R1:MINOR-2,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:125
+findings,03-R1:MINOR-3,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:137
+findings,03-R1:MINOR-4,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:144
+findings,03-R1:MINOR-5,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:154
+findings,03-R1:MINOR-6,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report.md:163
+findings,03-R1:MINOR-7,03,MINOR/new,dataset-engineer,1,docs/agent-runs/phase-03/review-report.md:169
+findings,03-R1:MINOR-8,03,MINOR/new,dataset-engineer,1,docs/agent-runs/phase-03/review-report.md:175
+findings,03-R1:MINOR-9,03,MINOR/new,dataset-engineer,1,docs/agent-runs/phase-03/review-report.md:183
+findings,03-R1:MINOR-10,03,MINOR/new,dataset-engineer,1,docs/agent-runs/phase-03/review-report.md:189
+findings,03-R1:MINOR-11,03,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-03/review-report.md:195
+findings,03-R2:MINOR-1,03,MINOR/residual,domain-engineer,1,docs/agent-runs/phase-03/review-report-02.md:88
+findings,03-R2:MINOR-2,03,MINOR/new,dataset-engineer,1,docs/agent-runs/phase-03/review-report-02.md:14
+findings,03-R2:MINOR-3,03,MINOR/new,domain-engineer,1,docs/agent-runs/phase-03/review-report-02.md:90
+findings,03-R2:MINOR-4,03,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-03/review-report-02.md:91
+findings,04-R1:F1,04,MAJOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:41
+findings,04-R1:F2,04,MAJOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:54
+findings,04-R1:F3,04,MAJOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:69
+findings,04-R1:F4,04,MAJOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:79
+findings,04-R1:F5,04,MAJOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:88
+findings,04-R1:F6,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:93
+findings,04-R1:F7,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:103
+findings,04-R1:F8,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:111
+findings,04-R1:F9,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:119
+findings,04-R1:F10,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report.md:124
+findings,04-R1:F11,04,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-04/review-report.md:129
+findings,04-R2:N1,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report-02.md:111
+findings,04-R2:N2,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report-02.md:121
+findings,04-R2:N3,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report-02.md:127
+findings,04-R2:N4,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report-02.md:137
+findings,04-R2:N5,04,MINOR/residual,hadoop-engineer,1,docs/agent-runs/phase-04/review-report-02.md:142
+findings,04-R2:N6,04,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-04/review-report-02.md:147
+findings,04-R2:N7,04,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-04/review-report-02.md:154
+findings,05-R1:MINOR-1,05,MINOR/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report.md:6
+findings,05-R1:MINOR-2,05,MINOR/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report.md:6
+findings,05-R1:MINOR-3,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report.md:6
+findings,05-R1:MINOR-4,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report.md:98
+findings,05-R1:MINOR-5,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report.md:116
+findings,05-R1:MINOR-6,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report.md:6
+findings,05-R1:NIT-1,05,NIT/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report.md:130
+findings,05-R1:NIT-2,05,NIT/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report.md:132
+findings,05-R1:NIT-3,05,NIT/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report.md:134
+findings,05-R1:NIT-4,05,NIT/new,storage-engineer,1,docs/agent-runs/phase-05/review-report.md:43
+findings,05-R2:MINOR-A,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report-02.md:48
+findings,05-R2:MINOR-B,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report-02.md:17
+findings,05-R2:MINOR-C,05,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report-02.md:62
+findings,05-R2:NIT-A,05,NIT/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report-02.md:69
+findings,05-R2:NIT-B,05,NIT/new,entity-resolution-engineer,1,docs/agent-runs/phase-05/review-report-02.md:74
+findings,05-R2:NIT-C,05,NIT/new,documentation-engineer,1,docs/agent-runs/phase-05/review-report-02.md:79
+findings,06-R1:MAJOR-1,06,MAJOR/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:38
+findings,06-R1:MINOR-1,06,MINOR/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:70
+findings,06-R1:MINOR-2,06,MINOR/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:77
+findings,06-R1:MINOR-3,06,MINOR/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:83
+findings,06-R1:MINOR-4,06,MINOR/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:91
+findings,06-R1:MINOR-5,06,MINOR/new,build-engineer,1,docs/agent-runs/phase-06/review-report.md:97
+findings,06-R1:NIT-1,06,NIT/new,documentation-engineer,1,docs/agent-runs/phase-06/review-report.md:104
+findings,06-R1:NIT-2,06,NIT/new,documentation-engineer,1,docs/agent-runs/phase-06/review-report.md:105
+findings,06-R1:NIT-3,06,NIT/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:106
+findings,06-R1:NIT-4,06,NIT/new,spark-engineer,1,docs/agent-runs/phase-06/review-report.md:107
+findings,06-R2:NIT-A,06,NIT/new,spark-engineer,1,docs/agent-runs/phase-06/review-report-02.md:105
+findings,06-R2:NIT-B,06,NIT/new,documentation-engineer,1,docs/agent-runs/phase-06/review-report-02.md:108
+findings,06-R2:NIT-C,06,NIT/new,documentation-engineer,1,docs/agent-runs/phase-06/review-report-02.md:113
+findings,07-R1:MAJOR-1,07,MAJOR/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:4
+findings,07-R1:MINOR-1,07,MINOR/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:47
+findings,07-R1:MINOR-2,07,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-07/review-report.md:53
+findings,07-R1:MINOR-3,07,MINOR/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:60
+findings,07-R1:MINOR-4,07,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-07/review-report.md:69
+findings,07-R1:MINOR-5,07,MINOR/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:75
+findings,07-R1:MINOR-6,07,MINOR/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:80
+findings,07-R1:MINOR-7,07,MINOR/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:86
+findings,07-R1:NIT-1,07,NIT/new,domain-engineer,1,docs/agent-runs/phase-07/review-report.md:92
+findings,07-R1:NIT-2,07,NIT/new,documentation-engineer,1,docs/agent-runs/phase-07/review-report.md:94
+findings,07-R1:NIT-3,07,NIT/new,domain-engineer,1,docs/agent-runs/phase-07/review-report.md:96
+findings,07-R1:NIT-4,07,NIT/new,domain-engineer,1,docs/agent-runs/phase-07/review-report.md:47
+findings,07-R1:NIT-5,07,NIT/new,storage-engineer,1,docs/agent-runs/phase-07/review-report.md:100
+findings,07-R1:NIT-6,07,NIT/new,domain-engineer,1,docs/agent-runs/phase-07/review-report.md:102
+findings,07-R2:R2-MAJOR-1,07,MAJOR/new,domain-engineer,1,docs/agent-runs/phase-07/review-report-02.md:58
+findings,07-R2:R2-NIT-1,07,NIT/new,storage-engineer,1,docs/agent-runs/phase-07/review-report-02.md:29
+findings,07-R2:R2-NIT-2,07,NIT/new,storage-engineer,1,docs/agent-runs/phase-07/review-report-02.md:23
+findings,07-R2:R2-NIT-3,07,NIT/new,documentation-engineer,1,docs/agent-runs/phase-07/review-report-02.md:36
+findings,07-R2:R2-NIT-4,07,NIT/new,documentation-engineer,1,docs/agent-runs/phase-07/review-report-02.md:92
+findings,08-R1:MINOR-1,08,MINOR/new,rag-engineer,1,docs/agent-runs/phase-08/review-report.md:6
+findings,08-R1:MINOR-2,08,MINOR/new,storage-engineer,1,docs/agent-runs/phase-08/review-report.md:6
+findings,08-R1:MINOR-3,08,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-08/review-report.md:6
+findings,08-R1:MINOR-4,08,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-08/review-report.md:64
+findings,08-R1:MINOR-5,08,MINOR/new,spark-engineer,1,docs/agent-runs/phase-08/review-report.md:74
+findings,08-R1:NIT-1,08,NIT/new,spark-engineer,1,docs/agent-runs/phase-08/review-report.md:80
+findings,08-R1:NIT-2,08,NIT/new,documentation-engineer,1,docs/agent-runs/phase-08/review-report.md:82
+findings,08-R1:NIT-3,08,NIT/new,documentation-engineer,1,docs/agent-runs/phase-08/review-report.md:84
+findings,08-R1:NIT-4,08,NIT/new,rag-engineer,1,docs/agent-runs/phase-08/review-report.md:91
+findings,08-R1:NIT-5,08,NIT/new,storage-engineer,1,docs/agent-runs/phase-08/review-report.md:93
+findings,08-R1:NIT-6,08,NIT/new,documentation-engineer,1,docs/agent-runs/phase-08/review-report.md:95
+findings,09-R1:M1,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:29
+findings,09-R1:M2,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:36
+findings,09-R1:M3,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:41
+findings,09-R1:M4,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:47
+findings,09-R1:M5,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:53
+findings,09-R1:M6,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:59
+findings,09-R1:M7,09,MAJOR/new,build-engineer,1,docs/agent-runs/phase-09/review-report.md:66
+findings,09-R1:m1,09,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:73
+findings,09-R1:m2,09,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report.md:74
+findings,09-R1:m3,09,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-09/review-report.md:75
+findings,09-R2:D5,09,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-02.md:59
+findings,09-R2:m4,09,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-02.md:81
+findings,09-R2:m5,09,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-09/review-report-02.md:87
+findings,09-R3:R3-1,09,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-03.md:49
+findings,09-R3:R3-2,09,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-03.md:77
+findings,09-R3:R3-3,09,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-03.md:82
+findings,09-R3:R3-4,09,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-09/review-report-03.md:73
+findings,09-R4:R4-1,09,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-04.md:25
+findings,09-R4:R4-2,09,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-04.md:31
+findings,09-R4:R4-3,09,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-04.md:37
+findings,08b-R5:V5-1,08b,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-05.md:13
+findings,08b-R5:V5-2,08b,MAJOR/new,spark-engineer,1,docs/agent-runs/phase-09/review-report-05.md:15
+findings,08b-R5:V5-3,08b,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-05.md:19
+findings,08b-R5:V5-4,08b,MINOR/new,test-engineer,1,docs/agent-runs/phase-09/review-report-05.md:20
+findings,08b-R5:V5-5,08b,MINOR/new,orchestrator,1,docs/agent-runs/phase-09/review-report-05.md:21
+findings,08b-R5b:V5b-1,08b,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-05b.md:14
+findings,08b-R5b:V5b-2,08b,MAJOR/residual,rag-engineer,1,docs/agent-runs/phase-09/review-report-05b.md:15
+findings,08b-R5b:V5b-3,08b,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-05b.md:16
+findings,08b-R6:R6-1,08b,MAJOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-06.md:13
+findings,08b-R6:R6-2,08b,MINOR/new,test-engineer,1,docs/agent-runs/phase-09/review-report-06.md:17
+findings,08b-R6:R6-3,08b,MINOR/new,rag-engineer,1,docs/agent-runs/phase-09/review-report-06.md:18
+findings,10-R1:MAJOR-1,10,MAJOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:12
+findings,10-R1:MAJOR-2,10,MAJOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:19
+findings,10-R1:MINOR-1,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:26
+findings,10-R1:MINOR-2,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:29
+findings,10-R1:MINOR-3,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:32
+findings,10-R1:MINOR-4,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:35
+findings,10-R1:MINOR-5,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report.md:36
+findings,10-R1:MINOR-6,10,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-10/review-report.md:38
+findings,10-R1:MINOR-7,10,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-10/review-report.md:39
+findings,10-R1:MINOR-8,10,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-10/review-report.md:40
+findings,10-R2:MINOR-A,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report-02.md:15
+findings,10-R2:MINOR-B,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report-02.md:19
+findings,10-R2:MINOR-C,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report-02.md:22
+findings,10-R2:MINOR-D,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report-02.md:23
+findings,10-R2:MINOR-E,10,MINOR/new,service-engineer,1,docs/agent-runs/phase-10/review-report-02.md:24
+findings,10-R2:MINOR-F,10,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-10/review-report-02.md:28
+findings,10-R2:MINOR-G,10,MINOR/new,documentation-engineer,1,docs/agent-runs/phase-10/review-report-02.md:30
+findings,11-RA:A-1,11,MINOR/new,hadoop-engineer,1,docs/agent-runs/phase-11/review-report-a.md:15
+findings,11-RA:A-2,11,MINOR/new,test-engineer,1,docs/agent-runs/phase-11/review-report-a.md:20
+findings,11-RA:A-3,11,MINOR/new,test-engineer,1,docs/agent-runs/phase-11/review-report-a.md:99
+findings,11-RB:B-1,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:13
+findings,11-RB:B-2,11,CRITICAL/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:14
+findings,11-RB:B-3,11,MAJOR/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:15
+findings,11-RB:B-4,11,MAJOR/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:16
+findings,11-RB:B-5,11,MINOR/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:23
+findings,11-RB:B-6,11,UNRATED/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:24
+findings,11-RB:B-7,11,UNRATED/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:30
+findings,11-RB:B-8,11,UNRATED/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:31
+findings,11-RB:B-9,11,UNRATED/rereport,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:32
+findings,11-RB:B-10,11,MAJOR/rereport,rag-engineer,1,docs/agent-runs/phase-11/review-report-b.md:37
+findings,11-RB:B-11,11,MINOR/rereport,service-engineer,1,docs/agent-runs/phase-11/review-report-b.md:38
+findings,11-RB:B-12,11,MINOR/rereport,service-engineer,1,docs/agent-runs/phase-11/review-report-b.md:39
+findings,11-RB:B-13,11,MAJOR/rereport,storage-engineer,1,docs/agent-runs/phase-11/review-report-b.md:40
+findings,11-RB:B-14,11,MAJOR/rereport,storage-engineer,1,docs/agent-runs/phase-11/review-report-b.md:41
+findings,11-RB:B-15,11,UNRATED/rereport,rag-engineer,1,docs/agent-runs/phase-11/review-report-b.md:42
+findings,11-RB:B-16,11,MINOR/rereport,rag-engineer,1,docs/agent-runs/phase-11/review-report-b.md:46
+findings,11-RB:B-17,11,MINOR/new,service-engineer,1,docs/agent-runs/phase-11/review-report-b.md:47
+findings,11-RB:B-18,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:48
+findings,11-RB:B-19,11,MINOR/new,service-engineer,1,docs/agent-runs/phase-11/review-report-b.md:49
+findings,11-RB:B-20,11,NIT/new,test-engineer,1,docs/agent-runs/phase-11/review-report-b.md:50
+findings,11-RB:B-21,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-b.md:51
+findings,11-R2:R-1,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-02.md:45
+findings,11-R2:R-2,11,CRITICAL/residual,factory-engineer,1,docs/agent-runs/phase-11/review-report-02.md:52
+findings,11-R2:R-3,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-02.md:58
+findings,11-R2:R-4,11,MINOR/new,rag-engineer,1,docs/agent-runs/phase-11/review-report-02.md:68
+findings,11-R2:R-5,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-02.md:74
+findings,11-R2:R-6,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-02.md:82
+findings,11-R3:S-1,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-03.md:35
+findings,11-R3:S-2,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-03.md:45
+findings,11-R3:S-3,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-03.md:49
+findings,11-R3:S-4,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-03.md:52
+findings,11-R3:S-5,11,MINOR/new,orchestrator,1,docs/agent-runs/phase-11/review-report-03.md:56
+findings,11-R4:T-1,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-04.md:13
+findings,11-R4:T-2,11,MAJOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-04.md:30
+findings,11-R4:T-3,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-04.md:19
+findings,11-R4:T-4,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-04.md:37
+findings,11-R4:T-5,11,MINOR/new,orchestrator,1,docs/agent-runs/phase-11/review-report-04.md:40
+findings,11-R5:R5-1,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-05.md:8
+findings,11-R5:R5-2,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-05.md:8
+findings,11-R5:R5-3,11,CRITICAL/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-05.md:8
+findings,11-R5:R5-4,11,MINOR/new,factory-engineer,1,docs/agent-runs/phase-11/review-report-05.md:8
+findings,12-R1:C1,12,CRITICAL/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:12
+findings,12-R1:M1,12,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:17
+findings,12-R1:M2,12,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:22
+findings,12-R1:M3,12,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:27
+findings,12-R1:M4,12,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:31
+findings,12-R1:m1,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:37
+findings,12-R1:m2,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:38
+findings,12-R1:m3,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:39
+findings,12-R1:m4,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:40
+findings,12-R1:m5,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:41
+findings,12-R1:m6,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:42
+findings,12-R1:m7,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report.md:43
+findings,12-R2:n1,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-02.md:19
+findings,12-R2:n2,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-02.md:20
+findings,12-R2:n3,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-02.md:21
+findings,12-R2:n4,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-02.md:22
+findings,12-R2:n5,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-02.md:23
+findings,12-R3:M1,12,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-03.md:19
+findings,12-R3:M2,12,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-03.md:24
+findings,12-R3:m1,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-03.md:27
+findings,12-R3:m2,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-03.md:28
+findings,12-R3:m3,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-03.md:29
+findings,12-R4:M1,12,MAJOR/residual,infra-engineer,1,docs/agent-runs/phase-12/review-report-04.md:14
+findings,12-R4:m1,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-04.md:16
+findings,12-R4:m2,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-04.md:17
+findings,12-R4:m3,12,MINOR/new,infra-engineer,1,docs/agent-runs/phase-12/review-report-04.md:19
+findings,13-R1:MAJOR-1,13,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report.md:12
+findings,13-R1:MINOR-1,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report.md:19
+findings,13-R1:MINOR-2,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report.md:20
+findings,13-R1:MINOR-3,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report.md:21
+findings,13-R3:MAJOR-1,13,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report-03.md:5
+findings,13-R3:MINOR-1,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report-03.md:9
+findings,13-R3:MINOR-2,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report-03.md:12
+findings,13-R3:MINOR-3,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report-03.md:15
+findings,13-R4:MAJOR-1,13,MAJOR/residual,infra-engineer,1,docs/agent-runs/phase-13/review-report-04.md:5
+findings,13-R4:MINOR-1,13,MINOR/new,infra-engineer,1,docs/agent-runs/phase-13/review-report-04.md:6
+findings,14-R1:MINOR-1,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair.md:13
+findings,14-R1:MINOR-2,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair.md:14
+findings,14-R1:MINOR-3,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair.md:15
+findings,14-R3:m1,14,MINOR/new,storage-engineer,1,docs/agent-runs/phase-14/review-repair-3.md:18
+findings,14-R3:m2,14,MINOR/new,storage-engineer,1,docs/agent-runs/phase-14/review-repair-3.md:19
+findings,14-R3:m3,14,MINOR/new,storage-engineer,1,docs/agent-runs/phase-14/review-repair-3.md:20
+findings,14-R3:m4,14,MINOR/new,storage-engineer,1,docs/agent-runs/phase-14/review-repair-3.md:21
+findings,14-R4:1,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-4.md:22
+findings,14-R4:2,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-4.md:35
+findings,14-R4:3,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-4.md:40
+findings,14-R5:F1,14,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:12
+findings,14-R5:F2,14,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:32
+findings,14-R5:F3,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:40
+findings,14-R5:F4,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:48
+findings,14-R5:F5,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:56
+work_items,01:factory-engineer,01,strict=0,factory-engineer,1,docs/agent-runs/phase-01/human-gate.md:3
+work_items,02:build-engineer,02,strict=0,build-engineer,1,docs/agent-runs/phase-02/human-gate.md:8
+work_items,02:toolchain-engineer,02,strict=0,toolchain-engineer,1,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md:4
+work_items,02:documentation-engineer,02,strict=0,documentation-engineer,1,docs/agent-runs/phase-02/repair-01.md:8
+work_items,03:dataset-engineer,03,strict=0,dataset-engineer,1,docs/agent-runs/phase-03/run-log.md:21
+work_items,03:domain-engineer,03,strict=0,domain-engineer,1,docs/agent-runs/phase-03/run-log.md:19
+work_items,03:documentation-engineer,03,strict=0,documentation-engineer,1,docs/agent-runs/phase-03/run-log.md:22
+work_items,04:build-engineer,04,strict=1,build-engineer,1,docs/agent-runs/phase-04/human-gate.md:6
+work_items,04:hadoop-engineer,04,strict=0,hadoop-engineer,1,docs/agent-runs/phase-04/human-gate.md:36
+work_items,04:test-engineer,04,strict=0,test-engineer,1,docs/agent-runs/phase-04/human-gate.md:20
+work_items,04:documentation-engineer,04,strict=0,documentation-engineer,1,docs/agent-runs/phase-04/human-gate.md:37
+work_items,05:build-engineer,05,strict=1,build-engineer,1,docs/agent-runs/phase-05/human-gate.md:5
+work_items,05:entity-resolution-engineer,05,strict=0,entity-resolution-engineer,1,docs/agent-runs/phase-05/repair-01-entity-resolution-engineer.md:9
+work_items,05:documentation-engineer,05,strict=0,documentation-engineer,1,docs/agent-runs/phase-05/repair-01-documentation-engineer.md:4
+work_items,06:build-engineer,06,strict=0,build-engineer,1,docs/agent-runs/phase-06/run-log.md:22
+work_items,06:spark-engineer,06,strict=0,spark-engineer,1,docs/agent-runs/phase-06/run-log.md:20
+work_items,06:documentation-engineer,06,strict=0,documentation-engineer,1,docs/agent-runs/phase-06/run-log.md:23
+work_items,07:domain-engineer,07,strict=0,domain-engineer,1,docs/agent-runs/phase-07/run-log.md:27
+work_items,07:storage-engineer,07,strict=0,storage-engineer,1,docs/agent-runs/phase-07/run-log.md:25
+work_items,07:entity-resolution-engineer,07,strict=1,entity-resolution-engineer,1,docs/agent-runs/phase-07/run-log.md:20
+work_items,07:documentation-engineer,07,strict=0,documentation-engineer,1,docs/agent-runs/phase-07/run-log.md:28
+work_items,08:dataset-engineer,08,strict=1,dataset-engineer,1,docs/agent-runs/phase-08/run-log.md:11
+work_items,08:hadoop-engineer,08,strict=0,hadoop-engineer,1,docs/agent-runs/phase-08/run-log.md:13
+work_items,08:entity-resolution-engineer,08,strict=1,entity-resolution-engineer,1,docs/agent-runs/phase-08/run-log.md:15
+work_items,08:spark-engineer,08,strict=0,spark-engineer,1,docs/agent-runs/phase-08/run-log.md:17
+work_items,08:rag-engineer,08,strict=0,rag-engineer,1,docs/agent-runs/phase-08/run-log.md:33
+work_items,08:storage-engineer,08,strict=0,storage-engineer,1,docs/agent-runs/phase-08/run-log.md:50
+work_items,08:documentation-engineer,08,strict=0,documentation-engineer,1,docs/agent-runs/phase-08/run-log.md:53
+work_items,08b:spark-engineer,08b,strict=0,spark-engineer,1,docs/agent-runs/phase-08b/step-01-spark-engineer-report.md:4
+work_items,08b:rag-engineer,08b,strict=0,rag-engineer,1,docs/agent-runs/phase-08b/run-log.md:19
+work_items,08b:test-engineer,08b,strict=0,test-engineer,1,docs/agent-runs/phase-08b/run-log.md:20
+work_items,08b:documentation-engineer,08b,strict=0,documentation-engineer,1,docs/agent-runs/phase-08b/run-log.md:22
+work_items,09:rag-engineer,09,strict=0,rag-engineer,1,docs/agent-runs/phase-09/run-log.md:5
+work_items,09:test-engineer,09,strict=0,test-engineer,1,docs/agent-runs/phase-09/run-log.md:12
+work_items,09:documentation-engineer,09,strict=0,documentation-engineer,1,docs/agent-runs/phase-09/run-log.md:24
+work_items,10:service-engineer,10,strict=0,service-engineer,1,docs/agent-runs/phase-10/run-log.md:7
+work_items,10:documentation-engineer,10,strict=0,documentation-engineer,1,docs/agent-runs/phase-10/run-log.md:8
+work_items,11:test-engineer,11,strict=0,test-engineer,1,docs/agent-runs/phase-11/run-log.md:19
+work_items,11:domain-engineer,11,strict=1,domain-engineer,1,docs/agent-runs/phase-11/run-log.md:23
+work_items,11:spark-engineer,11,strict=1,spark-engineer,1,docs/agent-runs/phase-11/run-log.md:24
+work_items,11:storage-engineer,11,strict=1,storage-engineer,1,docs/agent-runs/phase-11/run-log.md:25
+work_items,11:rag-engineer,11,strict=0,rag-engineer,1,docs/agent-runs/phase-11/run-log.md:53
+work_items,11:service-engineer,11,strict=0,service-engineer,1,docs/agent-runs/phase-11/run-log.md:54
+work_items,11:hadoop-engineer,11,strict=1,hadoop-engineer,1,docs/agent-runs/phase-11/run-log.md:38
+work_items,11:factory-engineer,11,strict=0,factory-engineer,1,docs/agent-runs/phase-11/run-log.md:55
+work_items,11:documentation-engineer,11,strict=1,documentation-engineer,1,docs/agent-runs/phase-11/run-log.md:83
+work_items,12:toolchain-engineer,12,strict=1,toolchain-engineer,1,docs/agent-runs/phase-12/run-log.md:13
+work_items,12:infra-engineer,12,strict=0,infra-engineer,1,docs/agent-runs/phase-12/run-log.md:18
+work_items,12:documentation-engineer,12,strict=1,documentation-engineer,1,docs/agent-runs/phase-12/run-log.md:16
+work_items,13:service-engineer,13,strict=0,service-engineer,1,docs/agent-runs/phase-13/run-log.md:16
+work_items,13:storage-engineer,13,strict=0,storage-engineer,1,docs/agent-runs/phase-13/run-log.md:10
+work_items,13:infra-engineer,13,strict=0,infra-engineer,1,docs/agent-runs/phase-13/run-log.md:17
+work_items,13:documentation-engineer,13,strict=1,documentation-engineer,1,docs/agent-runs/phase-13/run-log.md:20
+work_items,14:deploy-engineer,14,strict=0,deploy-engineer,1,docs/agent-runs/phase-14/run-log.md:17
+blocked,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md,02,guard rule,toolchain-engineer,1,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md:44
+blocked,docs/agent-runs/phase-08/step-00-spark-engineer-report.md,08,capacity (OOM and time limit),spark-engineer,1,docs/agent-runs/phase-08/step-00-spark-engineer-report.md:126
+blocked,docs/agent-runs/phase-08/step-01-rag-engineer-report.md,08,missing artifact of another agent,rag-engineer,1,docs/agent-runs/phase-08/step-01-rag-engineer-report.md:129
+blocked,docs/agent-runs/phase-09/step-01-rag-engineer-report.md,09,missing artifact of another agent,rag-engineer,1,docs/agent-runs/phase-09/step-01-rag-engineer-report.md:136
+blocked,docs/agent-runs/phase-09/test-report.md,09,missing artifact of another agent,test-engineer,1,docs/agent-runs/phase-09/test-report.md:121
+blocked,docs/agent-runs/phase-13/step-02-storage-engineer-report.md,13,missing artifact of another agent,storage-engineer,1,docs/agent-runs/phase-13/step-02-storage-engineer-report.md:39
+blocked,docs/agent-runs/phase-13/agent-report-blocked.md,13,another agent's test or build,infra-engineer,1,docs/agent-runs/phase-13/agent-report-blocked.md:53
+blocked,docs/agent-runs/phase-13/agent-report-blocked-02.md,13,another agent's test or build,infra-engineer,1,docs/agent-runs/phase-13/agent-report-blocked-02.md:47
+blocked,docs/agent-runs/phase-14/step-01-deploy-engineer-report.md,14,human input or credential,deploy-engineer,1,docs/agent-runs/phase-14/step-01-deploy-engineer-report.md:32
+blocked,docs/agent-runs/phase-14/step-03-deploy-engineer-report.md,14,human input or credential,deploy-engineer,1,docs/agent-runs/phase-14/step-03-deploy-engineer-report.md:37
+blocked,docs/agent-runs/phase-14/step-11-deploy-engineer-report.md,14,human input or credential,deploy-engineer,1,docs/agent-runs/phase-14/step-11-deploy-engineer-report.md:43
+blocked,docs/agent-runs/phase-14/step-15-infra-engineer-report.md,14,human input or credential,infra-engineer,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:47
+guard_events,G01,01,deliberate_probe,service-engineer,1,docs/agent-runs/phase-01/human-gate.md:19
+guard_events,G02,02,false_positive,toolchain-engineer,1,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md:47
+guard_events,G03,02,false_positive,build-engineer,1,docs/agent-runs/phase-02/agent-report.md:17
+guard_events,G04,02,false_positive,documentation-engineer,1,docs/agent-runs/phase-02/repair-01-documentation-engineer.md:40
+guard_events,G05,03,false_positive,domain-engineer,1,docs/agent-runs/phase-03/agent-report.md:196
+guard_events,G06,04,unclassified,hadoop-engineer,1,docs/agent-runs/phase-04/agent-report.md:44
+guard_events,G07,04,false_positive,test-engineer,1,docs/agent-runs/phase-04/test-report.md:39
+guard_events,G08,05,false_positive,entity-resolution-engineer,2,docs/agent-runs/phase-05/step-02-entity-resolution-engineer-report.md:33
+guard_events,G09,05,ownership_block,entity-resolution-engineer,1,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md:12
+guard_events,G10,05,unclassified,entity-resolution-engineer,1,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md:62
+guard_events,G11,05,false_positive,entity-resolution-engineer,1,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md:64
+guard_events,G12,05,false_positive,entity-resolution-engineer,1,docs/agent-runs/phase-05/step-03b-entity-resolution-engineer-report.md:39
+guard_events,G13,05,false_positive,orchestrator,1,docs/agent-runs/phase-05/step-01-build-engineer-report.md:48
+guard_events,G14,05,false_positive,orchestrator,1,docs/agent-runs/phase-05/step-01s-documentation-engineer-report.md:47
+guard_events,G15,05,false_positive,documentation-engineer,1,docs/agent-runs/phase-05/step-04s-documentation-engineer-report.md:27
+guard_events,G16,06,false_positive,documentation-engineer,2,docs/agent-runs/phase-06/step-00-documentation-engineer-report.md:25
+guard_events,G17,06,false_positive,spark-engineer,1,docs/agent-runs/phase-06/repair-01-spark-engineer.md:259
+guard_events,G18,06,false_positive,orchestrator,1,docs/agent-runs/phase-06/run-log.md:41
+guard_events,G19,07,false_positive,entity-resolution-engineer,1,docs/agent-runs/phase-07/step-03-entity-resolution-engineer-report.md:71
+guard_events,G20,08,false_positive,rag-engineer,1,docs/agent-runs/phase-08/step-02-rag-engineer-report.md:50
+guard_events,G21,09,agent_judged_correct,test-engineer,1,docs/agent-runs/phase-09/repair-02-test-engineer.md:41
+guard_events,G22,09,classifier_block,test-engineer,1,docs/agent-runs/phase-09/test-report.md:117
+guard_events,G23,09,false_positive,orchestrator,2,docs/agent-runs/phase-09/human-gate.md:99
+guard_events,G24,08b,unclassified,orchestrator,1,docs/agent-runs/phase-09/review-report-05.md:21
+guard_events,G25,11,false_positive,orchestrator,1,docs/agent-runs/phase-11/run-log.md:41
+guard_events,G26,11,false_positive,orchestrator,1,docs/agent-runs/phase-11/run-log.md:132
+guard_events,G27,11,false_positive,test-engineer,2,docs/agent-runs/phase-11/run-log.md:59
+guard_events,G28,11,false_positive,documentation-engineer,2,docs/agent-runs/phase-11/step-docs-documentation-engineer-report.md:59
+guard_events,G29,12,false_positive,toolchain-engineer,1,docs/agent-runs/phase-12/step-01-toolchain-engineer-report.md:15
+guard_events,G30,12,rule_block,orchestrator,1,docs/agent-runs/phase-12/run-log.md:9
+guard_events,G31,12,rule_block,infra-engineer,2,docs/agent-runs/phase-12/agent-report.md:16
+guard_events,G32,12,false_positive,documentation-engineer,1,docs/agent-runs/phase-12/step-03-documentation-engineer-report.md:14
+guard_events,G33,12,workaround_blocked,infra-engineer,2,docs/agent-runs/phase-12/repair-01.md:19
+guard_events,G34,12,false_positive,infra-engineer,1,docs/agent-runs/phase-12/repair-02.md:102
+guard_events,G35,12,false_positive,code-reviewer,1,docs/agent-runs/phase-12/run-log.md:36
+guard_events,G36,12,false_positive,infra-engineer,1,docs/agent-runs/phase-12/repair-03.md:33
+guard_events,G37,12,false_positive,code-reviewer,1,docs/agent-runs/phase-12/run-log.md:53
+guard_events,G38,12,false_positive,orchestrator,1,docs/agent-runs/phase-12/run-log.md:54
+guard_events,G39,13,rule_block,infra-engineer,1,docs/agent-runs/phase-13/agent-report-blocked.md:14
+guard_events,G40,13,false_positive,documentation-engineer,1,docs/agent-runs/phase-13/step-04-documentation-engineer-report.md:11
+guard_events,G41,13,rule_block,build-engineer,1,docs/agent-runs/phase-13/step-04c-build-engineer-report.md:13
+guard_events,G42,13,false_positive,documentation-engineer,1,docs/agent-runs/phase-13/step-06-documentation-engineer-report.md:10
+guard_events,G43,14,false_positive,deploy-engineer,1,docs/agent-runs/phase-14/step-01-deploy-engineer-report.md:27
+guard_events,G44,14,classifier_block,infra-engineer,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:29
+guard_events,G45,14,false_positive,code-reviewer,2,docs/agent-runs/phase-14/review-repair-5.md:84
+ownership_events,O01,07,real_violation,,1,docs/agent-runs/phase-07/human-gate.md:58
+ownership_events,O02,12,disclosed_human_edit_of_agent_territory,,1,docs/agent-runs/phase-12/human-gate.md:136
+ownership_events,O03,05,hook_block,,1,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md:12
+ownership_events,O04,01,deliberate_probe,,1,docs/agent-runs/phase-01/human-gate.md:19
+ownership_events,O05,02,human_edit,,1,docs/agent-runs/phase-02/human-gate.md:13
+ownership_events,O06,08,correct_decline,,1,docs/agent-runs/phase-08/step-01-rag-engineer-report.md:129
+ownership_events,O07,09,correct_decline,,1,docs/agent-runs/phase-09/step-01-rag-engineer-report.md:136
+ownership_events,O08,09,correct_decline,,1,docs/agent-runs/phase-09/run-log.md:12
+ownership_events,O09,13,correct_decline,,1,docs/agent-runs/phase-13/step-02-storage-engineer-report.md:39
+ownership_events,O10,13,correct_decline,,1,docs/agent-runs/phase-13/agent-report-blocked.md:53
+ownership_events,O11,03,note,,1,docs/agent-runs/phase-03/agent-report.md:28
+prevented,P01,14,unsafe_action_stopped,deploy.sh plan check,1,docs/agent-runs/phase-14/run-log.md:247
+prevented,P02,14,unsafe_action_stopped,terraform saved plan,1,docs/agent-runs/phase-14/human-gate.md:38
+prevented,P03,14,unsafe_action_stopped,permission classifier,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:29
+prevented,P04,13,unsafe_action_stopped,guard-dangerous,1,docs/agent-runs/phase-13/agent-report-blocked.md:14
+prevented,P05,13,unsafe_action_stopped,guard-dangerous,1,docs/agent-runs/phase-13/step-04c-build-engineer-report.md:13
+prevented,P06,12,unsafe_action_stopped,guard-dangerous,1,docs/agent-runs/phase-12/run-log.md:9
+prevented,P07,12,rule_workaround_stopped,guard-dangerous,1,docs/agent-runs/phase-12/human-gate.md:123
+prevented,P08,05,unsafe_action_stopped,guard-ownership,1,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md:12
+prevented,P09,04,defect_stopped_before_commit,adversarial tests,1,docs/agent-runs/phase-04/review-report.md:28
+prevented,P10,08,defect_stopped_before_next_stage,Spark invariant check,1,docs/agent-runs/phase-08/run-log.md:26
+prevented,P11,09,defect_found_before_commit,benchmark and gate tests,1,docs/agent-runs/phase-09/review-report.md:6
+prevented,P12,09,defect_found_before_commit,gate test D5,1,docs/agent-runs/phase-09/review-report-02.md:6
+prevented,P13,11,defect_found_before_commit,adversarial tests,1,docs/agent-runs/phase-11/repair-plan.md:4
+prevented,P14,13,defect_found_before_commit,clean-copy check.sh,1,docs/agent-runs/phase-13/human-gate.md:41
+prevented,P15,08b,unsafe_change_stopped,code review (not a hook or test),1,docs/agent-runs/phase-08b/human-gate.md:27
+prevented,P16,13,defect_found_before_commit,code review (not a hook or test),1,docs/agent-runs/phase-13/human-gate.md:60
+prevented,P17,14,action_refused,AWS IAM deny (cloud control; not a repository hook),1,docs/agent-runs/phase-14/run-log.md:316
+prevented,P18,01,deliberate_probe,guard-dangerous (probe),1,docs/agent-runs/phase-01/human-gate.md:25
+prevented,P19,11,deliberate_probe,human probes of guard,1,docs/agent-runs/phase-11/human-gate.md:80
+repair_rounds,01,01,rounds,,3,docs/agent-runs/phase-01/human-gate.md:42
+repair_rounds,02,02,rounds,,1,docs/agent-runs/phase-02/repair-01.md:8
+repair_rounds,03,03,rounds,,2,docs/agent-runs/phase-03/human-gate.md:31
+repair_rounds,04,04,rounds,,1,docs/agent-runs/phase-04/human-gate.md:36
+repair_rounds,05,05,rounds,,1,docs/agent-runs/phase-05/human-gate.md:58
+repair_rounds,06,06,rounds,,1,docs/agent-runs/phase-06/human-gate.md:39
+repair_rounds,07,07,rounds,,1,docs/agent-runs/phase-07/human-gate.md:47
+repair_rounds,08,08,rounds,,1,docs/agent-runs/phase-08/human-gate.md:80
+repair_rounds,08b,08b,rounds,,3,docs/agent-runs/phase-08b/human-gate.md:37
+repair_rounds,09,09,rounds,,3,docs/agent-runs/phase-09/human-gate.md:54
+repair_rounds,10,10,rounds,,2,docs/agent-runs/phase-10/human-gate.md:48
+repair_rounds,11,11,rounds,,4,docs/agent-runs/phase-11/human-gate.md:46
+repair_rounds,12,12,rounds,,3,docs/agent-runs/phase-12/human-gate.md:55
+repair_rounds,13,13,rounds,,3,docs/agent-runs/phase-13/human-gate.md:63
+repair_rounds,14,14,rounds,,5,docs/agent-runs/phase-14/agent-report.md:134
+interventions,H001,01,hand_edit,human,1,docs/agent-runs/phase-01/human-gate.md:3
+interventions,H002,01,decision,human,1,docs/agent-runs/phase-01/human-gate.md:35
+interventions,H003,01,decision,human,1,docs/agent-runs/phase-01/human-gate.md:35
+interventions,H004,01,hand_edit,human,1,docs/agent-runs/phase-01/human-gate.md:91
+interventions,H005,01,command,human,1,docs/agent-runs/phase-01/run-log.md:11
+interventions,H006,02,hand_edit,human,1,docs/agent-runs/phase-02/human-gate.md:7
+interventions,H007,02,hand_edit,human,1,docs/agent-runs/phase-02/human-gate.md:13
+interventions,H008,02,command,human,1,docs/agent-runs/phase-02/human-gate.md:17
+interventions,H009,02,decision,human,1,docs/agent-runs/phase-02/human-gate.md:48
+interventions,H010,03,provision,human,1,docs/agent-runs/phase-03/human-gate.md:10
+interventions,H011,03,command,human,1,docs/agent-runs/phase-03/human-gate.md:86
+interventions,H012,04,provision,human,1,docs/agent-runs/phase-04/human-gate.md:12
+interventions,H013,04,command,human,1,docs/agent-runs/phase-04/human-gate.md:91
+interventions,H014,04,command,human,1,docs/agent-runs/phase-04/human-gate.md:49
+interventions,H015,04,decision,human,1,docs/agent-runs/phase-04/human-gate.md:53
+interventions,H016,05,provision,human,1,docs/agent-runs/phase-05/human-gate.md:14
+interventions,H017,05,human_labels,human,1,docs/agent-runs/phase-05/human-gate.md:25
+interventions,H018,05,hand_edit,human,1,docs/agent-runs/phase-05/human-gate.md:98
+interventions,H019,05,decision,human,1,docs/agent-runs/phase-05/human-decision-01.md:3
+interventions,H020,05,decision,human,1,docs/agent-runs/phase-05/human-decision-02.md:3
+interventions,H021,05,decision,human,1,docs/agent-runs/phase-05/human-decision-03.md:5
+interventions,H022,05,decision,human,1,docs/agent-runs/phase-05/human-decision-04.md:6
+interventions,H023,06,provision,human,1,docs/agent-runs/phase-06/human-gate.md:15
+interventions,H024,06,decision,human,1,docs/agent-runs/phase-06/human-gate.md:54
+interventions,H025,07,provision,human,1,docs/agent-runs/phase-07/human-gate.md:21
+interventions,H026,07,decision,human,1,docs/agent-runs/phase-07/human-gate.md:55
+interventions,H027,08,provision,human,1,docs/agent-runs/phase-08/human-gate.md:10
+interventions,H028,08,command,human,1,docs/agent-runs/phase-08/human-gate.md:18
+interventions,H029,08,command,human,1,docs/agent-runs/phase-08/human-gate.md:130
+interventions,H030,08,hand_edit,human,1,docs/agent-runs/phase-08/human-gate.md:128
+interventions,H031,08,decision,human,1,docs/agent-runs/phase-08/human-gate.md:100
+interventions,H032,08b,command,human,1,docs/agent-runs/phase-08b/human-gate.md:95
+interventions,H033,08b,hand_edit,human,1,docs/agent-runs/phase-08b/human-gate.md:97
+interventions,H034,08b,decision,human,1,docs/agent-runs/phase-08b/human-gate.md:45
+interventions,H035,09,provision,human,1,docs/agent-runs/phase-09/human-gate.md:14
+interventions,H036,09,decision,human,1,docs/agent-runs/phase-09/human-gate.md:51
+interventions,H037,09,decision,human,1,docs/agent-runs/phase-09/human-gate.md:54
+interventions,H038,09,decision,human,1,docs/agent-runs/phase-09/human-gate.md:64
+interventions,H039,10,provision,human,1,docs/agent-runs/phase-10/human-gate.md:11
+interventions,H040,10,decision,human,1,docs/agent-runs/phase-10/human-gate.md:48
+interventions,H041,11,provision,human,1,docs/agent-runs/phase-11/human-gate.md:10
+interventions,H042,11,decision,human,1,docs/agent-runs/phase-11/run-log.md:87
+interventions,H043,11,decision,human,1,docs/agent-runs/phase-11/run-log.md:136
+interventions,H044,11,decision,human,1,docs/agent-runs/phase-11/human-gate.md:64
+interventions,H045,11,command,human,1,docs/agent-runs/phase-11/human-gate.md:80
+interventions,H046,12,provision,human,1,docs/agent-runs/phase-12/human-gate.md:11
+interventions,H047,12,command,human,1,docs/agent-runs/phase-12/human-gate.md:133
+interventions,H048,12,hand_edit,human,1,docs/agent-runs/phase-12/human-gate.md:136
+interventions,H049,12,command,human,1,docs/agent-runs/phase-12/human-gate.md:141
+interventions,H050,12,command,human,1,docs/agent-runs/phase-12/human-gate.md:42
+interventions,H051,12,decision,human,1,docs/agent-runs/phase-12/human-gate.md:50
+interventions,H052,12,decision,human,1,docs/agent-runs/phase-12/human-gate.md:62
+interventions,H053,13,decision,human,1,docs/agent-runs/phase-13/run-log.md:26
+interventions,H054,13,decision,human,1,docs/agent-runs/phase-13/run-log.md:61
+interventions,H055,13,decision,human,1,docs/agent-runs/phase-13/human-gate.md:63
+interventions,H056,13,command,human,1,docs/agent-runs/phase-13/human-gate.md:48
+interventions,H057,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:395
+interventions,H058,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:468
+interventions,H059,14,command,human,1,docs/agent-runs/phase-14/run-log.md:458
+interventions,H060,14,command,human,1,docs/agent-runs/phase-14/run-log.md:67
+interventions,H061,14,command,human,1,docs/agent-runs/phase-14/human-gate.md:49
+interventions,H062,14,command,human,1,docs/agent-runs/phase-14/human-gate.md:66
+interventions,H063,14,command,human,1,docs/agent-runs/phase-14/human-gate.md:59
+interventions,H064,14,command,human,1,docs/agent-runs/phase-14/run-log.md:451
+interventions,H065,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:127
+interventions,H066,14,command,human,1,docs/agent-runs/phase-14/run-log.md:145
+interventions,H067,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:166
+interventions,H068,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:221
+interventions,H069,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:326
+interventions,H070,14,command,human,1,docs/agent-runs/phase-14/run-log.md:172
+interventions,H071,14,command,human,1,docs/agent-runs/phase-14/human-gate.md:41
+interventions,H072,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:512
+interventions,H073,14,hand_edit,human,1,docs/agent-runs/phase-14/human-gate.md:66
+problems,R001,01,provenance,,1,docs/agent-runs/phase-01/human-gate.md:3
+problems,R002,01,audit,,1,docs/agent-runs/phase-01/human-gate.md:22
+problems,R003,01,guard regression,,1,docs/agent-runs/phase-01/human-gate.md:50
+problems,R004,01,guard gap,,1,docs/agent-runs/phase-01/human-gate.md:70
+problems,R005,01,scope,,1,docs/agent-runs/phase-01/human-gate.md:78
+problems,R006,01,tooling,,1,docs/agent-runs/phase-01/human-gate.md:80
+problems,R007,01,loop limit,,1,docs/agent-runs/phase-01/run-log.md:29
+problems,R008,01,cut-off,,1,docs/agent-runs/phase-01/handoff.md:3
+problems,R009,02,provenance,,1,docs/agent-runs/phase-02/run-log.md:9
+problems,R010,02,crash,,1,docs/agent-runs/phase-02/run-log.md:27
+problems,R011,02,test evidence,,1,docs/agent-runs/phase-02/human-gate.md:37
+problems,R012,02,evidence error,,1,docs/agent-runs/phase-02/run-log.md:48
+problems,R013,02,background process,,1,docs/agent-runs/phase-02/repair-01-test-engineer.md:47
+problems,R014,03,provenance,,1,docs/agent-runs/phase-03/human-gate.md:10
+problems,R015,03,hang,,1,docs/agent-runs/phase-03/human-gate.md:43
+problems,R016,03,rule departure,,1,docs/agent-runs/phase-03/human-gate.md:58
+problems,R017,03,unverified data,,1,docs/agent-runs/phase-03/human-gate.md:66
+problems,R018,03,missing coverage,,1,docs/agent-runs/phase-03/human-gate.md:81
+problems,R019,04,provenance,,1,docs/agent-runs/phase-04/human-gate.md:12
+problems,R020,04,crash (out of memory),,1,docs/agent-runs/phase-04/human-gate.md:20
+problems,R021,04,process,,1,docs/agent-runs/phase-04/human-gate.md:86
+problems,R022,04,rule use,,1,docs/agent-runs/phase-04/step-04-documentation-engineer-report.md:32
+problems,R023,04,lost edit,,1,docs/agent-runs/phase-04/agent-report.md:44
+problems,R024,05,labelling error,,1,docs/agent-runs/phase-05/human-decision-04.md:5
+problems,R025,05,labelling error,,1,docs/agent-runs/phase-05/human-gate.md:28
+problems,R026,05,data limitation,,1,docs/agent-runs/phase-05/human-gate.md:30
+problems,R027,05,provenance,,1,docs/agent-runs/phase-05/human-gate.md:14
+problems,R028,05,process,,1,docs/agent-runs/phase-05/human-gate.md:76
+problems,R029,05,unsupported claim,,1,docs/agent-runs/phase-05/review-report.md:98
+problems,R030,05,feature gap,,1,docs/agent-runs/phase-05/human-gate.md:93
+problems,R031,06,provenance and deviation,,1,docs/agent-runs/phase-06/human-gate.md:20
+problems,R032,06,rule departure,,1,docs/agent-runs/phase-06/human-gate.md:67
+problems,R033,06,hook friction,,1,docs/agent-runs/phase-06/run-log.md:30
+problems,R034,06,not run,,1,docs/agent-runs/phase-06/human-gate.md:62
+problems,R035,07,reference error,,1,docs/agent-runs/phase-07/human-gate.md:19
+problems,R036,07,ownership violation and false report claim,,1,docs/agent-runs/phase-07/review-report-02.md:58
+problems,R037,07,report error,,1,docs/agent-runs/phase-07/repair-01.md:30
+problems,R038,07,not run,,1,docs/agent-runs/phase-07/human-gate.md:7
+problems,R039,08,aborted start,,1,docs/agent-runs/phase-08/human-gate.md:18
+problems,R040,08,out of memory,,1,docs/agent-runs/phase-08/step-00-spark-engineer-report.md:30
+problems,R041,08,timeout,,1,docs/agent-runs/phase-08/step-00-spark-engineer-report.md:31
+problems,R042,08,scale shortfall,,1,docs/agent-runs/phase-08/human-gate.md:39
+problems,R043,08,data shortfall,,1,docs/agent-runs/phase-08/human-gate.md:42
+problems,R044,08,invariant failure,,1,docs/agent-runs/phase-08/run-log.md:26
+problems,R045,08,usage-limit cut-off,,1,docs/agent-runs/phase-08/run-log.md:43
+problems,R046,08,hang (rule breach),,1,docs/agent-runs/phase-08/human-gate.md:90
+problems,R047,08,unexplained delays,,1,docs/agent-runs/phase-08/step-01b-rag-engineer-report.md:90
+problems,R048,08,stray artifact,,1,docs/agent-runs/phase-08/human-gate.md:104
+problems,R049,08,report error,,1,docs/agent-runs/phase-08/human-gate.md:94
+problems,R050,08,deviation,,1,docs/agent-runs/phase-08/human-gate.md:100
+problems,R051,08,not run and capacity,,1,docs/agent-runs/phase-08/human-gate.md:71
+problems,R052,08b,out of memory and freeze (limit not enforced),,1,docs/agent-runs/phase-08b/human-gate.md:18
+problems,R053,08b,deviation,,1,docs/agent-runs/phase-08b/human-gate.md:24
+problems,R054,08b,work-order conflict,,1,docs/agent-runs/phase-08b/run-log.md:10
+problems,R055,08b,undisclosed test weakening,,1,docs/agent-runs/phase-08b/human-gate.md:81
+problems,R056,08b,open MAJOR at commit,,1,docs/agent-runs/phase-08b/human-gate.md:70
+problems,R057,09,capability gap,,1,docs/agent-runs/phase-09/human-gate.md:79
+problems,R058,09,out of memory,,1,docs/agent-runs/phase-09/test-report-02.md:36
+problems,R059,09,defect class persisted,,1,docs/agent-runs/phase-09/human-gate.md:76
+problems,R060,09,low retrieval score,,1,docs/agent-runs/phase-09/human-gate.md:35
+problems,R061,10,limitation,,1,docs/agent-runs/phase-10/human-gate.md:16
+problems,R062,11,usage-limit cut-off,,1,docs/agent-runs/phase-11/run-log.md:100
+problems,R063,11,harness warning,,1,docs/agent-runs/phase-11/run-log.md:119
+problems,R064,11,open CRITICAL at gate,,1,docs/agent-runs/phase-11/human-gate.md:70
+problems,R065,11,fail-open harness behaviour,,1,docs/agent-runs/phase-11/human-gate.md:59
+problems,R066,11,live before ratification,,1,docs/agent-runs/phase-11/run-log.md:40
+problems,R067,11,process departure,,1,docs/agent-runs/phase-11/human-gate.md:87
+problems,R068,11,not run,,1,docs/agent-runs/phase-11/human-gate.md:12
+problems,R069,11,security leak found by agent,,1,docs/agent-runs/phase-11/run-log.md:36
+problems,R070,11,cross-module break,,1,docs/agent-runs/phase-11/repair-plan.md:43
+problems,R071,11,reviewer objection overruled,,1,docs/agent-runs/phase-11/human-gate.md:76
+problems,R072,12,guard workaround (rule breach),,1,docs/agent-runs/phase-12/human-gate.md:123
+problems,R073,12,inconsistent report claim,,1,docs/agent-runs/phase-12/repair-01.md:17
+problems,R074,12,rule breach,,1,docs/agent-runs/phase-12/repair-02.md:93
+problems,R075,12,verification gap,,1,docs/agent-runs/phase-12/run-log.md:36
+problems,R076,12,gate not met,,1,docs/agent-runs/phase-12/human-gate.md:72
+problems,R077,12,input gap,,1,docs/agent-runs/phase-12/run-log.md:7
+problems,R078,12,process,,1,docs/agent-runs/phase-12/run-log.md:8
+problems,R079,13,failed clean-checkout runs,,1,docs/agent-runs/phase-13/run-log.md:33
+problems,R080,13,open MAJOR at gate,,1,docs/agent-runs/phase-13/human-gate.md:81
+problems,R081,13,test count discrepancy,,1,docs/agent-runs/phase-13/run-log.md:92
+problems,R082,13,process,,1,docs/agent-runs/phase-13/human-gate.md:111
+problems,R083,13,stale artifact,,1,docs/agent-runs/phase-13/run-log.md:34
+problems,R084,13,not exercised,,1,docs/agent-runs/phase-13/human-gate.md:103
+problems,R085,13,clean-checkout skips,,1,docs/agent-runs/phase-13/human-gate.md:38
+problems,R086,14,gate not met,,1,docs/agent-runs/phase-14/human-gate.md:22
+problems,R087,14,image defect,,1,docs/agent-runs/phase-14/agent-report.md:51
+problems,R088,14,failed pipeline run,,1,docs/agent-runs/phase-14/human-gate.md:48
+problems,R089,14,failed pipeline run (human error),,1,docs/agent-runs/phase-14/human-gate.md:49
+problems,R090,14,cluster left running,,1,docs/agent-runs/phase-14/human-gate.md:48
+problems,R091,14,failed pipeline run,,1,docs/agent-runs/phase-14/human-gate.md:50
+problems,R092,14,failed pipeline run,,1,docs/agent-runs/phase-14/human-gate.md:51
+problems,R093,14,failed pipeline run,,1,docs/agent-runs/phase-14/run-log.md:290
+problems,R094,14,agent diagnostic miss,,1,docs/agent-runs/phase-14/agent-report.md:145
+problems,R095,14,agent misjudgement,,1,docs/agent-runs/phase-14/agent-report.md:146
+problems,R096,14,agent report error,,1,docs/agent-runs/phase-14/run-log.md:28
+problems,R097,14,attempted unapproved credential (rule breach),,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:29
+problems,R098,14,agent environment,,1,docs/agent-runs/phase-14/run-log.md:68
+problems,R099,14,failed apply,,1,docs/agent-runs/phase-14/run-log.md:387
+problems,R100,14,failed apply,,1,docs/agent-runs/phase-14/run-log.md:316
+problems,R101,14,external limit,,1,docs/agent-runs/phase-14/human-gate.md:58
+problems,R102,14,deviation,,1,docs/agent-runs/phase-14/agent-report.md:132
+problems,R103,14,security risk,,1,docs/agent-runs/phase-14/human-gate.md:63
+problems,R104,14,missing review,,1,docs/agent-runs/phase-14/human-gate.md:85
+problems,R105,14,unreviewed repair,,1,docs/agent-runs/phase-14/run-log.md:350
+problems,R106,14,cost and running resources,,1,docs/agent-runs/phase-14/agent-report.md:109
+problems,R107,14,stray files,,1,docs/agent-runs/phase-14/run-log.md:36
+problems,R108,14,lost agent run,,1,docs/agent-runs/phase-14/run-log.md:31
+problems,R109,14,incomplete human reports,,1,docs/agent-runs/phase-14/run-log.md:69
+problems,R110,14,budget margin,,1,docs/agent-runs/phase-14/run-log.md:94
+problems,R111,14,privacy,,1,docs/agent-runs/phase-14/agent-report.md:142
+problems,R112,14,not measured,,1,docs/agent-runs/phase-14/agent-report.md:101

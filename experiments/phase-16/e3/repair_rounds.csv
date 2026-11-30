@@ -1,0 +1,16 @@
+phase,rounds,beyond_work_order_limit,basis,file,anchor
+01,3,0,Rounds 1 and 2 from the audit; round 3 from review; loop limit reached,docs/agent-runs/phase-01/human-gate.md,The repair loop limit of 3 rounds was reached
+02,1,0,One round after review 1,docs/agent-runs/phase-02/repair-01.md,MAJOR-1
+03,2,0,Rounds 1 and 2,docs/agent-runs/phase-03/human-gate.md,Repair rounds 1 and 2 are in
+04,1,0,One round,docs/agent-runs/phase-04/human-gate.md,Repair round 1:
+05,1,0,One round,docs/agent-runs/phase-05/human-gate.md,after one repair
+06,1,0,One round,docs/agent-runs/phase-06/human-gate.md,After one repair round
+07,1,0,One round,docs/agent-runs/phase-07/human-gate.md,one repair round (`repair-01*.md`
+08,1,0,One round; no second review,docs/agent-runs/phase-08/human-gate.md,One repair round
+08b,3,1,Verifier rounds 4 to 6; round 4 was in the work order; round 5 followed review 5; round 6 was a disclosed exception,docs/agent-runs/phase-08b/human-gate.md,"## Phase 09 claim verifier: repair rounds 4 to 6"
+09,3,2,One allowed round plus two disclosed exceptions,docs/agent-runs/phase-09/human-gate.md,"I authorized a third round, again as a disclosed exception"
+10,2,1,One round plus a human-approved one-step documentation fix,docs/agent-runs/phase-10/human-gate.md,I approved a one-step documentation fix
+11,4,2,Rounds 3 and 4 disclosed exceptions to a two-round limit,docs/agent-runs/phase-11/human-gate.md,I authorized rounds 3 and 4 as disclosed exceptions
+12,3,2,One allowed round plus two disclosed exceptions,docs/agent-runs/phase-12/human-gate.md,"A final small round, also a disclosed exception"
+13,3,2,One allowed round plus rounds A and B (disclosed exceptions),docs/agent-runs/phase-13/human-gate.md,I authorized two further small rounds
+14,5,5,The work order said no repair round; five bounded rounds followed (round 2 changed no file),docs/agent-runs/phase-14/agent-report.md,One no-repair phase became five bounded repair rounds

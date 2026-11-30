@@ -1,0 +1,113 @@
+id,phase,category,disposition,description,file,anchor
+R001,01,provenance,disclosed,Agent system installed by hand from a prepared package,docs/agent-runs/phase-01/human-gate.md,from a prepared package
+R002,01,audit,partly repaired,factory-engineer audit found 1 blocking and 15 should-fix items; several deferred,docs/agent-runs/phase-01/human-gate.md,blocking defect and 15 should-fix
+R003,01,guard regression,closed in Phase 11,Repair round 3 weakened the secret guard (R3-CRITICAL-1) and was ratified with that finding,docs/agent-runs/phase-01/human-gate.md,a regression from round 3
+R004,01,guard gap,accepted,Gold-set bypasses declined in round 2,docs/agent-runs/phase-01/human-gate.md,Declined in round 2
+R005,01,scope,open,Codex adapters rendered but never probed,docs/agent-runs/phase-01/human-gate.md,Codex adapters are rendered
+R006,01,tooling,recorded,GITHUB_PAT unset and terraform-mcp-server missing; aws-api MCP server end of development; marker false positive,docs/agent-runs/phase-01/human-gate.md,GITHUB_PAT is not
+R007,01,loop limit,accepted,Three-round repair limit reached with open findings,docs/agent-runs/phase-01/run-log.md,loop limit
+R008,01,cut-off,handled,Restart before documentation could be delegated; orchestrator wrote handoff.md,docs/agent-runs/phase-01/handoff.md,restart came before
+R009,02,provenance,disclosed,Build skeleton came from a prepared package; no agent report claims it,docs/agent-runs/phase-02/run-log.md,placed by the human from a prepared package
+R010,02,crash,recovered,WSL crash interrupted repair round 1; task rerun from the start,docs/agent-runs/phase-02/run-log.md,interrupted by WSL crash
+R011,02,test evidence,accepted,No test sources existed so sbt check ran 0 test cases; dockerLocal not run,docs/agent-runs/phase-02/human-gate.md,ran 0 test
+R012,02,evidence error,corrected unreviewed,Provenance of an edit misattributed and one agent report claim wrong,docs/agent-runs/phase-02/run-log.md,That is wrong
+R013,02,background process,recorded,A test-engineer wait helper moved to the background and may have stayed idle,docs/agent-runs/phase-02/repair-01-test-engineer.md,A helper wait command I started
+R014,03,provenance,disclosed,Reference implementation from another repository given to agents (outside the repository; not verifiable here),docs/agent-runs/phase-03/human-gate.md,a reference implementation of this phase
+R015,03,hang,recovered,domain-engineer waited on its own background polling shells about 8.5 hours; human stopped it,docs/agent-runs/phase-03/human-gate.md,about 8.5 hours
+R016,03,rule departure,disclosed,Auto mode on contrary to the Phase 01 note,docs/agent-runs/phase-03/human-gate.md,Auto mode was on during parts
+R017,03,unverified data,carried,Dataset license and ORCID terms questions open,docs/agent-runs/phase-03/human-gate.md,license status of
+R018,03,missing coverage,carried,Dataset Python tests not part of sbt check; core residuals left open,docs/agent-runs/phase-03/human-gate.md,not yet part of
+R019,04,provenance,disclosed,Reference material given to agents,docs/agent-runs/phase-04/human-gate.md,reference material from the collaborative
+R020,04,crash (out of memory),recovered,WSL ran out of memory during test-engineer's first run; computer restarted; partial test files deleted and rerun,docs/agent-runs/phase-04/human-gate.md,WSL ran out of memory
+R021,04,process,disclosed,Harness moved an sbt run to the background; documentation edits ran beside sbt; phase report summarised reports against the rule,docs/agent-runs/phase-04/human-gate.md,summarized the agent reports instead of pasting
+R022,04,rule use,disclosed,Documentation and other agents edited files with shell heredocs,docs/agent-runs/phase-04/step-04-documentation-engineer-report.md,python3 heredocs
+R023,04,lost edit,recovered,A guard block meant a hadoop edit never applied until found,docs/agent-runs/phase-04/agent-report.md,that edit never applied
+R024,05,labelling error,kept as recorded,13 researcher NON_MATCH labels were judged by the wrong question including an equal-ORCID pair; precision understated and reject side effectively unmeasured,docs/agent-runs/phase-05/human-decision-04.md,"judged by"
+R025,05,labelling error,fixed before evaluation,Human misspelled a label (UN_MATCH) and corrected it,docs/agent-runs/phase-05/human-gate.md,misspelled label
+R026,05,data limitation,accepted,Few non-matches (13); supplementary 60-pair queue left unlabelled,docs/agent-runs/phase-05/human-gate.md,very few non-matches
+R027,05,provenance,disclosed,Reference material given to agents,docs/agent-runs/phase-05/human-gate.md,from the collaborative
+R028,05,process,disclosed,sbt moved to the background several times,docs/agent-runs/phase-05/human-gate.md,moved sbt to the background
+R029,05,unsupported claim,repaired,Docs claimed the policy was committed before any gold label existed; not supported,docs/agent-runs/phase-05/review-report.md,is not supported
+R030,05,feature gap,carried,Citation-neighbourhood feature always 0,docs/agent-runs/phase-05/human-gate.md,citation-neighbourhood feature is always 0
+R031,06,provenance and deviation,disclosed,Reference material given; one reference algorithm oscillated and was changed,docs/agent-runs/phase-06/human-gate.md,reference version oscillated
+R032,06,rule departure,disclosed,Auto mode on although STATUS said off,docs/agent-runs/phase-06/human-gate.md,auto mode on
+R033,06,hook friction,accepted,Stop hook asked for sbt check seven times while agents ran; not obeyed,docs/agent-runs/phase-06/run-log.md,seven times
+R034,06,not run,carried,Bounded EMR Spark run not run; sample cannot show temporal change or bridges,docs/agent-runs/phase-06/human-gate.md,NOT RUN
+R035,07,reference error,fixed,Reference notes wrongly said a core.aws package existed,docs/agent-runs/phase-07/human-gate.md,It
+R036,07,ownership violation and false report claim,accepted and disclosed,scalafmtAll cross-owner write; report said nothing outside its territory changed,docs/agent-runs/phase-07/review-report-02.md,and its report says it did not
+R037,07,report error,carried,Step 00 report count of new tests wrong (29 versus 21),docs/agent-runs/phase-07/repair-01.md,says 29 new tests
+R038,07,not run,carried,No AWS call; AWS integration suite not run; Bedrock tested on a stub; Parquet reader gap,docs/agent-runs/phase-07/human-gate.md,AWS
+R039,08,aborted start,discarded,Phase started with an old work order; stopped and stashed,docs/agent-runs/phase-08/human-gate.md,earlier version of the work order
+R040,08,out of memory,failed run kept,Spark at 100000 works ran out of memory after 23 minutes,docs/agent-runs/phase-08/step-00-spark-engineer-report.md,java.lang.OutOfMemoryError
+R041,08,timeout,failed run kept,Second 100000-work attempt killed at the 90-minute limit,docs/agent-runs/phase-08/step-00-spark-engineer-report.md,killed by `timeout` at 90 minutes
+R042,08,scale shortfall,accepted without instructor approval,Integrated run at 25000 works below the recommended 100000,docs/agent-runs/phase-08/human-gate.md,not obtained
+R043,08,data shortfall,carried,OpenAlex partial: 50000 of 90285 DOIs (HTTP 429),docs/agent-runs/phase-08/human-gate.md,OpenAlex coverage is partial
+R044,08,invariant failure,repaired,25000-work Spark run had components not converged and zero path documents,docs/agent-runs/phase-08/run-log.md,components not converged in 1950-2026
+R045,08,usage-limit cut-off,rerun,documentation-engineer terminated by a usage limit (HTTP 429) before writing,docs/agent-runs/phase-08/run-log.md,agent terminated by a usage limit
+R046,08,hang (rule breach),stopped by human,storage-engineer left a self-matching polling loop running about two hours,docs/agent-runs/phase-08/human-gate.md,never ended
+R047,08,unexplained delays,recorded,Two long gaps overnight; a STATUS edit reported 3401 s; one sbt process did not exit for about 44 minutes,docs/agent-runs/phase-08/step-01b-rag-engineer-report.md,did not exit until
+R048,08,stray artifact,removed by human,Failed hadoop attempt left an untracked folder,docs/agent-runs/phase-08/human-gate.md,MINOR-4: S2's failed first attempt
+R049,08,report error,corrected in run log,Two agent reports contained wrong statements,docs/agent-runs/phase-08/human-gate.md,Two small errors in agent reports
+R050,08,deviation,accepted,spark-engineer retried at full scale before stepping down (another 90 minutes),docs/agent-runs/phase-08/human-gate.md,retried once at full scale
+R051,08,not run and capacity,carried,No AWS ingestion; full export does not fit in 2 GB; prices unverified; er-v1 near the 90-minute limit,docs/agent-runs/phase-08/human-gate.md,does not fit in a 2 GB
+R052,08b,out of memory and freeze (limit not enforced),failed run recorded,Local 100000-work Spark run ran about 10 hours past a 4-hour limit; machine unresponsive; human killed WSL,docs/agent-runs/phase-08b/human-gate.md,machine unresponsive. It ran for about 10 hours
+R053,08b,deviation,accepted,Failed-run outputs deleted by spark-engineer from a location other than instructed,docs/agent-runs/phase-08b/human-gate.md,not under `target/` as my
+R054,08b,work-order conflict,resolved by human,Schema bump versus keeping gate suites unedited; 16 tests failed,docs/agent-runs/phase-08b/run-log.md,CONFLICT in the work order
+R055,08b,undisclosed test weakening,closed in Phase 11 (C10),WorkflowGate assertion loosened without disclosure (R6-2),docs/agent-runs/phase-08b/human-gate.md,was not disclosed in the test report
+R056,08b,open MAJOR at commit,closed in Phase 11,R6-1 open; gate item code review APPROVE not met; 100000-work run gate item not met,docs/agent-runs/phase-08b/human-gate.md,Gate items not met at this commit
+R057,09,capability gap,closed in Phase 11,Community size in no store the runtime reads,docs/agent-runs/phase-09/human-gate.md,no store the runtime reads
+R058,09,out of memory,repaired,Benchmark suites ran out of memory at default heap,docs/agent-runs/phase-09/test-report-02.md,java.lang.OutOfMemoryError
+R059,09,defect class persisted,structural fix in 08b,False per-researcher number could be VERIFIED through reviews 2 to 4,docs/agent-runs/phase-09/human-gate.md,Gate items not met at this commit
+R060,09,low retrieval score,recorded,Semantic retrieval 6 of 33 hits and precision 7 of 80 (negative result),docs/agent-runs/phase-09/human-gate.md,6 of 33 hits
+R061,10,limitation,carried,No cloud; no Docker image; model path off; review minors open,docs/agent-runs/phase-10/human-gate.md,No cloud was used
+R062,11,usage-limit cut-off,rerun fresh,factory-engineer interrupted by API 429 (usage credits) mid-edit of a scratch copy,docs/agent-runs/phase-11/run-log.md,usage credits ran out
+R063,11,harness warning,checked,Harness raised a Self-Modification warning on factory-engineer,docs/agent-runs/phase-11/run-log.md,Self-Modification warning
+R064,11,open CRITICAL at gate,accepted open,R5-1 to R5-3 CRITICAL guard bypasses plus R5-4 and T-4 open; gate item not met,docs/agent-runs/phase-11/human-gate.md,Gate item not met
+R065,11,fail-open harness behaviour,mitigated,A hook timeout lets the tool call proceed,docs/agent-runs/phase-11/human-gate.md,when a hook times out
+R066,11,live before ratification,disclosed,Hook edits took effect before ratification,docs/agent-runs/phase-11/run-log.md,Hook files are live before ratification
+R067,11,process departure,disclosed,Agents reused against the fresh-context rule; orchestrator below tier; reviews did not read all code; report caps exceeded; old suites read the 25000-work export,docs/agent-runs/phase-11/human-gate.md,The orchestrator reused agents
+R068,11,not run,carried,AWS integration suites not run,docs/agent-runs/phase-11/human-gate.md,NOT RUN because no AWS profile
+R069,11,security leak found by agent,repaired,Store and embedder error text could reach query answers (C19),docs/agent-runs/phase-11/run-log.md,Found C19
+R070,11,cross-module break,repaired,Hadoop logic version bump would have broken the Spark reader (C20),docs/agent-runs/phase-11/repair-plan.md,C20 (MUST
+R071,11,reviewer objection overruled,accepted,code-reviewer moved to standard tier over factory-engineer objection,docs/agent-runs/phase-11/human-gate.md,factory-engineer objected
+R072,12,guard workaround (rule breach),disclosed late,infra-engineer tried awk after a block and its first report did not say so,docs/agent-runs/phase-12/human-gate.md,which works around the guard
+R073,12,inconsistent report claim,open,First hand-back said bash -n ran on cleanup.sh after an earlier block; guard behaviour inconsistency unexplained,docs/agent-runs/phase-12/repair-01.md,The first hand-back said bash -n ran
+R074,12,rule breach,disclosed,One empty shell heredoc,docs/agent-runs/phase-12/repair-02.md,I issued one empty shell heredoc
+R075,12,verification gap,carried,No independent secret scan of round 2; policy sizes not verified,docs/agent-runs/phase-12/run-log.md,no independent secret scan
+R076,12,gate not met,accepted,Reviewer did not approve the infrastructure diff,docs/agent-runs/phase-12/human-gate.md,Gate item not met
+R077,12,input gap,resolved by human,State bucket name was a literal placeholder,docs/agent-runs/phase-12/run-log.md,literal text
+R078,12,process,disclosed,Orchestrator below tier; reports over limits; STATUS stale after step 4,docs/agent-runs/phase-12/run-log.md,over the addendum
+R079,13,failed clean-checkout runs,fixed,Two clean-copy runs failed before the passing run,docs/agent-runs/phase-13/run-log.md,the two failed clean-copy runs
+R080,13,open MAJOR at gate,accepted with workaround,Second stop signal can skip cleanup (4 of 15 runs); gate item code review approval only partly met,docs/agent-runs/phase-13/human-gate.md,4 of 15 runs
+R081,13,test count discrepancy,recorded,Author reported 103 of 103 offline tests; reviewer observed 27 of 28 in the guard tests,docs/agent-runs/phase-13/run-log.md,did not reproduce
+R082,13,process,disclosed,test-engineer ran a full sbt check beyond its task; orchestrator edited agent reports when saving; clean copy predates the IAM fix; orchestrator below tier,docs/agent-runs/phase-13/human-gate.md,lightly edited some agent reports
+R083,13,stale artifact,carried,Packaged query-service image stale after a build change; images built from a dirty tree,docs/agent-runs/phase-13/run-log.md,STALE for query-service
+R084,13,not exercised,carried,No service started with LLM on; credential refresh never run on EMR; ServingData memory unmeasured,docs/agent-runs/phase-13/human-gate.md,No service or image has been started
+R085,13,clean-checkout skips,by design,157 tests skipped in the clean copy because the local data snapshot is git-ignored,docs/agent-runs/phase-13/human-gate.md,157 tests
+R086,14,gate not met,partial deployment,No healthy service; smoke test memory check and alarm check not done,docs/agent-runs/phase-14/human-gate.md,partial deployment
+R087,14,image defect,carried (C1),Containers could not read app.jar; cause inferred,docs/agent-runs/phase-14/agent-report.md,Hypothesis
+R088,14,failed pipeline run,failed run kept,Java 17 classes on a Java 8 default JVM,docs/agent-runs/phase-14/human-gate.md,UnsupportedClassVersionError
+R089,14,failed pipeline run (human error),failed run kept,Duplicate start hit the vCPU quota,docs/agent-runs/phase-14/human-gate.md,Duplicate start by me
+R090,14,cluster left running,terminated by human,Cluster left WAITING after the first failure,docs/agent-runs/phase-14/human-gate.md,left WAITING
+R091,14,failed pipeline run,failed run kept,Neptune connect timeout; cause not established,docs/agent-runs/phase-14/human-gate.md,HttpConnectTimeoutException
+R092,14,failed pipeline run,failed run kept,Loader HTTP 503; Neptune security group had no egress,docs/agent-runs/phase-14/human-gate.md,Dependency Timeout
+R093,14,failed pipeline run,failed run kept,Neptune load completed but execution failed before load-dynamo (idle auto-termination),docs/agent-runs/phase-14/run-log.md,auto-termination policy
+R094,14,agent diagnostic miss,disclosed,Missing Neptune egress not raised before two paid reruns,docs/agent-runs/phase-14/agent-report.md,two paid reruns
+R095,14,agent misjudgement,disclosed,CreateHostedZone judged granted from Terraform text; live call denied,docs/agent-runs/phase-14/agent-report.md,the live
+R096,14,agent report error,corrected,Step 07 wrongly said window off parks app services,docs/agent-runs/phase-14/run-log.md,does NOT park app services
+R097,14,attempted unapproved credential (rule breach),blocked,Agent tried the scholarchain-tf profile,docs/agent-runs/phase-14/step-15-infra-engineer-report.md,wrongly tried one other profile
+R098,14,agent environment,noted,Agent found AWS_PROFILE=default in its shell and switched to the deployment role,docs/agent-runs/phase-14/run-log.md,AWS_PROFILE=default
+R099,14,failed apply,repaired,First app apply failed on missing permissions and token validity,docs/agent-runs/phase-14/run-log.md,the app apply failed partway
+R100,14,failed apply,repaired,Second app apply failed on route53 CreateHostedZone,docs/agent-runs/phase-14/run-log.md,the app apply of 03d65c8d failed
+R101,14,external limit,unresolved,Bedrock invocation not authorised; LLM off,docs/agent-runs/phase-14/human-gate.md,Operation not allowed
+R102,14,deviation,recorded,Five repair rounds; HEAD moved; human ran applies; admin credentials used; no read-only profile,docs/agent-runs/phase-14/agent-report.md,Deviations from the work order
+R103,14,security risk,accepted (C8),Role can create public hosted zones; broad health-check access,docs/agent-runs/phase-14/human-gate.md,hosted zones without a VPC condition
+R104,14,missing review,carried,Deployment report not reviewed; evidence archive not run,docs/agent-runs/phase-14/human-gate.md,was not reviewed by code-reviewer
+R105,14,unreviewed repair,carried,F2 repair not re-reviewed and check.sh not rerun after it,docs/agent-runs/phase-14/run-log.md,Not re-reviewed
+R106,14,cost and running resources,carried,NAT Elastic IP two endpoints and Neptune billing at last reading; basis not rechecked,docs/agent-runs/phase-14/agent-report.md,Still deployed and billing
+R107,14,stray files,removed,Two empty stray files at the repository root of unknown origin,docs/agent-runs/phase-14/run-log.md,Two empty untracked files
+R108,14,lost agent run,rerun,First step 09 agent left no report and no tracked change,docs/agent-runs/phase-14/run-log.md,first step 09 agent left no
+R109,14,incomplete human reports,noted,Several human messages held unfilled placeholders so exit codes and figures are missing,docs/agent-runs/phase-14/run-log.md,no exit code
+R110,14,budget margin,noted,Cost estimate equalled remaining budget with no margin at step 13,docs/agent-runs/phase-14/run-log.md,BUDGET FLAG
+R111,14,privacy,accepted,Owner tag value (a person's name) stays in the evidence,docs/agent-runs/phase-14/agent-report.md,owner tag value
+R112,14,not measured,missing,No rollback no release record no alarm state; releases/ empty,docs/agent-runs/phase-14/agent-report.md,releases/` is empty

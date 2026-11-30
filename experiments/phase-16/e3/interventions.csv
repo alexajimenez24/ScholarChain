@@ -1,0 +1,74 @@
+id,phase,type,description,file,anchor
+H001,01,hand_edit,Installed the agent system by hand from a prepared package,docs/agent-runs/phase-01/human-gate.md,I set up the agent system by hand
+H002,01,decision,Accepted the search-pattern scrub; ratified repair rounds 1 and 2,docs/agent-runs/phase-01/human-gate.md,I ratified rounds 1 and 2
+H003,01,decision,Ratified round 3 with open findings and declined a fourth round,docs/agent-runs/phase-01/human-gate.md,I ratified
+H004,01,hand_edit,Created and removed probe fixtures and a dummy secret file; removed a stray cache folder,docs/agent-runs/phase-01/human-gate.md,I removed the stray
+H005,01,command,Ran the routing suite,docs/agent-runs/phase-01/run-log.md,human (routing suite)
+H006,02,hand_edit,Installed the build skeleton from a prepared package,docs/agent-runs/phase-02/human-gate.md,was installed by me from a
+H007,02,hand_edit,Renamed the toolchain pin file,docs/agent-runs/phase-02/human-gate.md,I renamed `toolchain/versions.env`
+H008,02,command,Installed terraform-mcp-server and verified its checksum,docs/agent-runs/phase-02/human-gate.md,I installed terraform-mcp-server 1.4.1
+H009,02,decision,Spark target; scala-library option; deferred a guard finding,docs/agent-runs/phase-02/human-gate.md,Spark target: emr-spark-8.0.0
+H010,03,provision,Provided reference implementation material,docs/agent-runs/phase-03/human-gate.md,I gave the agents reference material
+H011,03,command,Stopped the hung repair session,docs/agent-runs/phase-03/human-gate.md,I stopped the hung repair session
+H012,04,provision,Provided reference material,docs/agent-runs/phase-04/human-gate.md,I gave the agents reference material
+H013,04,command,Restarted the computer after WSL ran out of memory,docs/agent-runs/phase-04/human-gate.md,I restarted the computer after WSL ran out of memory
+H014,04,command,Ran sbt packageJobs,docs/agent-runs/phase-04/human-gate.md,run by me after Review 2
+H015,04,decision,DBLP encoding rule; repair budget; accepted javap use,docs/agent-runs/phase-04/human-gate.md,DBLP encoding: the reader decodes
+H016,05,provision,Provided reference material,docs/agent-runs/phase-05/human-gate.md,I gave the agents reference material
+H017,05,human_labels,Labelled 280 gold rows by hand,docs/agent-runs/phase-05/human-gate.md,I labeled all 280 rows by hand
+H018,05,hand_edit,Corrected a misspelled label; set file mode; deleted a scratch folder,docs/agent-runs/phase-05/human-gate.md,fixed my own label
+H019,05,decision,Human decision 01 (supplementary queue),docs/agent-runs/phase-05/human-decision-01.md,Verbatim
+H020,05,decision,Human message 02 (gold file ready),docs/agent-runs/phase-05/human-decision-02.md,Verbatim
+H021,05,decision,Human decision 03 (v1b not labelled),docs/agent-runs/phase-05/human-decision-03.md,not labeling v1b
+H022,05,decision,Human decision 04 (labelling errors kept; no relabel),docs/agent-runs/phase-05/human-decision-04.md,wrong question for researcher
+H023,06,provision,Provided reference material,docs/agent-runs/phase-06/human-gate.md,I gave the agents reference material
+H024,06,decision,Ratified identity policy (a); EMR run not run,docs/agent-runs/phase-06/human-gate.md,I ratify policy (a)
+H025,07,provision,Provided reference material (its REFERENCE.md was wrong about core.aws),docs/agent-runs/phase-07/human-gate.md,did not
+H026,07,decision,Accepted formatted files; run scoping; JSON-lines export; model ID,docs/agent-runs/phase-07/human-gate.md,R2-MAJOR-1: during repair R1-2
+H027,08,provision,Provided reference material,docs/agent-runs/phase-08/human-gate.md,I gave the agents reference material
+H028,08,command,Stopped an aborted first start and set its changes aside with git stash,docs/agent-runs/phase-08/human-gate.md,I first started this phase with an earlier version
+H029,08,command,Stopped a leftover polling shell,docs/agent-runs/phase-08/human-gate.md,I stopped the leftover background polling shell
+H030,08,hand_edit,Removed a stray untracked folder,docs/agent-runs/phase-08/human-gate.md,I removed the untracked stray folder
+H031,08,decision,Accepted retry; no OpenAlex completion; reduced scale,docs/agent-runs/phase-08/human-gate.md,MINOR-5: after the out-of-memory failure
+H032,08b,command,Stopped WSL by ending wslservice.exe,docs/agent-runs/phase-08b/human-gate.md,I stopped WSL by ending
+H033,08b,hand_edit,Changed .wslconfig and deleted leftover Spark data,docs/agent-runs/phase-08b/human-gate.md,I deleted the Phase 08 leftover Spark checkpoints
+H034,08b,decision,Construction rule for the claim verifier; later stop with R6-1 open,docs/agent-runs/phase-08b/human-gate.md,I then replaced detection with a construction rule
+H035,09,provision,Provided reference material,docs/agent-runs/phase-09/human-gate.md,I gave the agents reference material
+H036,09,decision,Second repair round for D5 (exception),docs/agent-runs/phase-09/human-gate.md,I authorized a second repair round for D5 alone
+H037,09,decision,Third repair round for R3-1 to R3-3 (exception),docs/agent-runs/phase-09/human-gate.md,I authorized a third round
+H038,09,decision,Stopped after review 4 and kept the model path off,docs/agent-runs/phase-09/human-gate.md,I am not authorizing another phrasing-by-phrasing round
+H039,10,provision,Provided reference material,docs/agent-runs/phase-10/human-gate.md,I gave the agents reference material
+H040,10,decision,Approved a one-step documentation fix,docs/agent-runs/phase-10/human-gate.md,I approved a one-step documentation fix
+H041,11,provision,Provided reference material,docs/agent-runs/phase-11/human-gate.md,gave the agents reference material
+H042,11,decision,Option (a) on S-1 (guard round 3),docs/agent-runs/phase-11/run-log.md,Option (a): a third and final guard repair round
+H043,11,decision,Guard round 4 (last),docs/agent-runs/phase-11/run-log.md,Human decision on T-1 to T-3
+H044,11,decision,Accepted the guard with open CRITICALs; ratified control-plane diffs over factory objection,docs/agent-runs/phase-11/human-gate.md,I accept the guard as installed
+H045,11,command,Ran three guard probes after restart,docs/agent-runs/phase-11/human-gate.md,I ran the three safe probes
+H046,12,provision,Provided reference Terraform,docs/agent-runs/phase-12/human-gate.md,I gave the agents reference Terraform
+H047,12,command,Created the state bucket outside Terraform,docs/agent-runs/phase-12/human-gate.md,I created the state bucket
+H048,12,hand_edit,Edited the backend file and foundation environment file,docs/agent-runs/phase-12/human-gate.md,I edited `infra/backend/dev.s3.tfbackend`
+H049,12,command,Ran the read-only foundation plan,docs/agent-runs/phase-12/human-gate.md,I ran the read-only foundation plan
+H050,12,command,Ran secret search and cleanup.sh checks,docs/agent-runs/phase-12/human-gate.md,I ran my own secret search
+H051,12,decision,Two further repair rounds (exceptions),docs/agent-runs/phase-12/human-gate.md,I then authorized a further repair round
+H052,12,decision,Accepted review 4 MAJOR and other exceptions,docs/agent-runs/phase-12/human-gate.md,Review 4's MAJOR finding
+H053,13,decision,Routed the second block to build-engineer,docs/agent-runs/phase-13/run-log.md,Human decision after the second block
+H054,13,decision,Approved the worker IAM permission,docs/agent-runs/phase-13/run-log.md,I approve the WriteLoadReports permission
+H055,13,decision,Extra repair rounds for review MINORs and trap items,docs/agent-runs/phase-13/human-gate.md,I authorized two further small rounds
+H056,13,command,Ran the cleanup dry run and script checks,docs/agent-runs/phase-13/human-gate.md,I ran the cleanup dry run
+H057,14,decision,First bounded repair round (overrode no-repair),docs/agent-runs/phase-14/run-log.md,ONE bounded repair round in Phase 14
+H058,14,decision,No scholarchain-readonly profile; deployment role for read-only checks,docs/agent-runs/phase-14/run-log.md,no `scholarchain-readonly` profile will be created
+H059,14,command,Human ran every apply from step 05 on (changed the addendum),docs/agent-runs/phase-14/run-log.md,the human runs every apply
+H060,14,command,Planned foundation with admin credentials,docs/agent-runs/phase-14/run-log.md,the human planned foundation with admin
+H061,14,command,Started the pipeline run-20261127t213754z and a duplicate start,docs/agent-runs/phase-14/human-gate.md,Duplicate start by me
+H062,14,command,Terminated a WAITING EMR cluster with admin credentials,docs/agent-runs/phase-14/human-gate.md,terminating the WAITING cluster
+H063,14,command,Requested an EC2 vCPU quota increase,docs/agent-runs/phase-14/human-gate.md,I requested 32
+H064,14,command,Opened an AWS support case for Bedrock access,docs/agent-runs/phase-14/run-log.md,opened an AWS
+H065,14,decision,Second bounded repair round (network path),docs/agent-runs/phase-14/run-log.md,a SECOND bounded repair round
+H066,14,command,Admin read-only Neptune checks and log checks,docs/agent-runs/phase-14/run-log.md,"Step 16: human checks (admin, read-only"
+H067,14,decision,Repair round 3 (loader diagnostics and retries),docs/agent-runs/phase-14/run-log.md,bounded repair round 3
+H068,14,decision,Repair round 4 (Neptune egress),docs/agent-runs/phase-14/run-log.md,"HUMAN DECISION: repair round 4, this only"
+H069,14,decision,Repair round 5 (permissions) and acceptance of two risks,docs/agent-runs/phase-14/run-log.md,"repair round 5, time-boxed"
+H070,14,command,Ran pipeline reruns and finish commands,docs/agent-runs/phase-14/run-log.md,reruns the 25k pipeline once
+H071,14,command,Ran the --finish that scaled services to zero,docs/agent-runs/phase-14/human-gate.md,I scaled the services to zero
+H072,14,decision,Closed Phase 14 as a partial deployment,docs/agent-runs/phase-14/run-log.md,close Phase 14 as a PARTIAL DEPLOYMENT
+H073,14,hand_edit,Updated BUDGET-REMAINING-USD and plan approval lines in the gate (human-only file),docs/agent-runs/phase-14/human-gate.md,updating BUDGET-REMAINING-USD

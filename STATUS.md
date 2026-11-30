@@ -5,6 +5,144 @@ resume. -->
 
 ## Where things stand
 
+### Phase 16 Part 1 (worktree scholarchain-p16, branch phase-16-prep)
+Sources: `docs/agent-runs/phase-16/prompt.md`, addendum "Today's split".
+Harness: claude-code. This edit ran on claude-haiku-5-5 (low step-down, work order).
+Part 1 runs offline and unattended in `/home/ajcreator/scholarchain-p16`.
+No AWS calls, no commit, no `cleanup.sh`.
+`~/scholarchain` may be read for raw inputs and is never written.
+One sbt or Python process at a time; no background shells, no polling.
+Part 1 has no review; the single review cycle runs on Monday.
+
+Task list (owner; done means; check):
+- T0 (documentation-engineer): this section is written.
+  - Check: the section is read back.
+- T1 partial freeze (experiment-engineer).
+  - Done means: the freeze file lists every raw input that exists today, by absolute path.
+  - Inputs: Phase 05 gold set and evaluation.
+  - Inputs: Phase 06 to 08 local run outputs.
+  - Inputs: Phase 09 benchmark v1.
+  - Inputs: Phase 13 clean-checkout and plan evidence.
+  - Inputs: Phase 14 evidence.
+  - Check: `sha256sum -c docs/agent-runs/phase-16/frozen-raw.sha256` exits 0.
+- T2 relevance labels v1 (test-engineer).
+  - Done means: the label code reads no retrieval output.
+  - Underivable questions are listed and excluded, not guessed.
+  - Ends READY-FOR-HUMAN-REVIEW; labels are not used before human review.
+  - Check: the label code runs and lists its excluded questions.
+- T3 E1 groups 1 and 2 (experiment-engineer).
+  - Done means: entity resolution metrics by matching path.
+  - Includes the NON_MATCH labeling errors from Phase 05 decision 04.
+  - Graph correctness with a sampled provenance audit of at least 20 edges.
+  - Report: `docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md`.
+  - Check: every number traces to a frozen file or a logged command.
+- T4 E3 through Phase 14 (experiment-engineer).
+  - Done means: groups 6 and 7 counted from phase-01 to phase-14 and the gate notes.
+  - Every disclosed problem is kept as recorded.
+  - A marked placeholder holds the Phase 15 counts and the plot rerun for Monday.
+  - Report: `docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md`.
+  - Check: the placeholder is marked and no disclosed problem is missing.
+- T5 final freeze check and stop (experiment-engineer).
+  - Done means: the whole freeze file passes; no review runs in Part 1.
+  - Check: `sha256sum -c docs/agent-runs/phase-16/frozen-raw.sha256` exits 0.
+
+Status: T0 DONE; T1 DONE; T2 DONE at READY-FOR-HUMAN-REVIEW; T3 DONE; T4 DONE;
+T5 DONE (orchestrator check, 2026-11-29T11:21-06:00; no review).
+PART 1 STOPPED. Nothing is committed. No review has run.
+T3 (E1 groups 1 and 2) code: `experiments/phase-16/`; outputs:
+`experiments/phase-16/results/`; report:
+`docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md`.
+T3 headlines, as the report states them:
+- 13 NON_MATCH labels are known errors (Phase 05 decision 04).
+- Provenance audit: 199 of 200 edges passed; the one year failure is kept.
+- First completeness rule: 6,248 pair-work incidences, cause not interpreted.
+- 1,203 of them are pairs of distinct Researcher nodes with one display name.
+- Route that finding to spark-engineer and entity-resolution owners.
+- Run `run-4903a4f9eabba786` not recomputed (Parquet only, no reader).
+- sbt `sparkAnalytics/test` rerun: 48 passed, 0 failed; `sbt check` not run.
+- Agent-disclosed process deviations: 3 small shell commands while sbt ran
+  in the background; one empty no-op heredoc; 2 guard-dangerous blocks, and
+  nothing from them ran.
+T4 (E3 through Phase 14) DONE. Report:
+`docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md` (model per its
+header: claude-sonnet-5-5, standard tier). Code: `experiments/phase-16/e3_tables.py`.
+Ledgers: `experiments/phase-16/e3/` (10 CSV files). Tables:
+`experiments/phase-16/results/e3-tables.md`.
+T4 headlines, as the report states them:
+- First-pass strict acceptance: 13/50 rateable items (no-rework 17/50, no-serious 37/50).
+  Reliability low: 1 to 12 items per agent, not independent.
+- Reviewer findings: 262 unique (12 CRITICAL, 52 MAJOR, 158 MINOR, 40 NIT).
+- Guard, hook and classifier blocks: 53 blocked commands or writes in 45 rows, a lower
+  bound.
+- Bounded pipeline replay: not demonstrated; all 5 of 5 Phase 14 Step Functions
+  executions are FAILED.
+- The ledger rows are hand-coded by one agent (single coder, no second pass). Several
+  counts are lower bounds: guard blocks, interventions, rule breaches and problems.
+Agent-disclosed deviations (report, "My own Part 1 deviations"):
+- shell cat and grep read the human-gate files, where the work order named the Read
+  tool (reads only).
+- guard-dangerous blocked 3 of its commands; none was retried in another form.
+- one inline Python command edited its own ledgers and stopped on an assertion after
+  partial edits; fixed with Edit.
+- shell cat and sed read some records where Read would have served.
+T4 placeholders left for Monday: Phase 15 counts, the plot-regeneration rerun and Phase 16
+events.
+T5 evidence (orchestrator): `sha256sum -c` over 1314 files, exit 0; list SHA-256
+e1419a027f81e4df86829b5f9ec31be698515c2ad351228dfda3d684767c22a6 unchanged. Replayed by
+documentation-engineer on 2026-11-29: `sha256sum --quiet -c` on
+`docs/agent-runs/phase-16/frozen-raw.sha256`, rc=0. Main checkout shows only the untracked
+Phase 15 files under `docs/agent-runs/phase-15/`.
+T2 evidence: `tests/benchmark/relevance-labels-v1-review.md` (review sheet).
+Labels: `tests/benchmark/relevance-labels-v1.json`.
+Generator: `tests/benchmark/relevance_labels_v1.py`.
+T2 result: 32 of 33 questions labelled; bq-v1-12 excluded.
+Labels are binary; nDCG is not supported.
+T2 unit test: 15 passed; not part of `sbt check`; observed by test-engineer.
+T2 report: `docs/agent-runs/phase-16/step-00t-test-engineer-report.md`.
+HUMAN GATE: the human reviews the review sheet on Monday.
+Do not use the labels before that review.
+T1 evidence: `docs/agent-runs/phase-16/frozen-raw.sha256`, 1314 files
+(462 tracked, 852 absolute main-checkout paths).
+Orchestrator re-ran `sha256sum -c`: OK.
+List SHA-256: e1419a027f81e4df86829b5f9ec31be698515c2ad351228dfda3d684767c22a6.
+Script: `experiments/phase-16/freeze-raw.sh`.
+Missing inputs and choices:
+`docs/agent-runs/phase-16/step-00f-experiment-engineer-report.md`.
+Keep the main checkout's `target/` and `datasets/samples/local/` until Phase 16 closes.
+Agents draft in scratch; the orchestrator installs `docs/agent-runs/**`.
+Half done: nothing.
+Uncommitted (this worktree, branch `phase-16-prep`): `STATUS.md` (modified) and the
+untracked `docs/agent-runs/phase-16/`, `experiments/phase-16/`, and the four files
+under `tests/benchmark/`: `relevance-labels-v1-review.md`, `relevance-labels-v1.json`,
+`relevance_labels_v1.py` and `test_relevance_labels_v1.py`.
+
+Next step: Part 2 on Monday (human present, after the Phase 15 push), in this order:
+1. Before anything, keep the main checkout's `target/` and `datasets/samples/local/`.
+2. Rebase `phase-16-prep` onto `main`. The rebase must not alter the frozen tracked
+   files; expect a `STATUS.md` merge.
+3. Extend the freeze with the Phase 15 inputs, keeping the 1314 lines unchanged. Add any
+   unfrozen file that is counted from.
+4. The human reviews `tests/benchmark/relevance-labels-v1-review.md`.
+5. E1 groups 3 and 5.
+6. E2 to READY-FOR-HUMAN-RATING.
+7. Complete E3: Phase 15 counts, the plot rerun and Phase 16 events.
+8. Route the two E1 graph findings to their owners, through the orchestrator:
+   - possible unmerged same-name Researcher nodes (T3 headline: 1,203 pairs, cause not
+     interpreted); candidates spark-engineer and entity-resolution-engineer;
+   - 849 orphan Institution nodes; the owner is named by the orchestrator per
+     `docs/agents.md`.
+9. Write `docs/evaluation.md` (documentation-engineer).
+10. One review, one repair round and one re-check.
+    The human commits and pushes from `main`.
+
+Resume command (Monday, fresh session). The backslash continues the line; the shell
+removes it inside the double quotes, so the command is the single line in the work order:
+
+```text
+cd ~/scholarchain-p16 && claude "Read STATUS.md and \
+docs/agent-runs/phase-16/prompt.md and run Part 2."
+```
+
 ### Current: Phase 14 closed as a PARTIAL DEPLOYMENT; Part 1 COMPLETE, uncommitted
 Sources: `docs/agent-runs/phase-14/agent-report.md`, `docs/agent-runs/phase-15/prompt.md`.
 Harness: claude-code. This edit ran on claude-haiku-5-5 (low step-down, work order).

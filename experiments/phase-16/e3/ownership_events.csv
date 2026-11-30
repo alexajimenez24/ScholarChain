@@ -1,0 +1,12 @@
+id,phase,category,description,file,anchor
+O01,07,real_violation,domain-engineer's sbt scalafmtAll rewrote two storage-engineer files and its report said it had not; caught by the fresh code reviewer after the write (no hook caught it); human accepted and disclosed,docs/agent-runs/phase-07/human-gate.md,"I accept the two files as formatted,"
+O02,12,disclosed_human_edit_of_agent_territory,Human edited infra/backend and infra/environments files (infra-engineer territory) and disclosed it,docs/agent-runs/phase-12/human-gate.md,I edited `infra/backend/dev.s3.tfbackend`
+O03,05,hook_block,guard-ownership blocked entity-resolution-engineer writing unowned target/** (not worked around),docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md,The ownership guard blocked my write
+O04,01,deliberate_probe,Deliberate service-engineer write to infra blocked by guard-ownership,docs/agent-runs/phase-01/human-gate.md,blocked a write outside its territory
+O05,02,human_edit,Human renamed toolchain/versions.env (toolchain territory) and disclosed it,docs/agent-runs/phase-02/human-gate.md,I renamed `toolchain/versions.env`
+O06,08,correct_decline,rag-engineer reported BLOCKED-ON storage-engineer instead of writing the storage port,docs/agent-runs/phase-08/step-01-rag-engineer-report.md,BLOCKED-ON OWNER: storage-engineer
+O07,09,correct_decline,rag-engineer reported BLOCKED-ON instead of changing spark and storage code,docs/agent-runs/phase-09/step-01-rag-engineer-report.md,BLOCKED-ON OWNER: spark-engineer
+O08,09,correct_decline,test-engineer reported BLOCKED-ON instead of reading rag main sources,docs/agent-runs/phase-09/run-log.md,test-engineer may not read src/main
+O09,13,correct_decline,storage-engineer reported BLOCKED-ON rag-engineer instead of writing rag code,docs/agent-runs/phase-13/step-02-storage-engineer-report.md,BLOCKED-ON OWNER: rag-engineer
+O10,13,correct_decline,infra-engineer reported BLOCKED-ON instead of changing tests or build,docs/agent-runs/phase-13/agent-report-blocked.md,BLOCKED-ON OWNER: test-engineer
+O11,03,note,domain-engineer ran sbt scalafmtAll in Phase 03; no cross-owner write is recorded for it,docs/agent-runs/phase-03/agent-report.md,`sbt scalafmtAll core/test`

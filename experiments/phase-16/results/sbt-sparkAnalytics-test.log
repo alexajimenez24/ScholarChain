@@ -1,0 +1,51 @@
+commit 383004d7aad4b7986af1f94cdd9b61e23453ade0
+start 2026-11-29T16:43:20Z
+[info] welcome to sbt 1.13.1 (Amazon.com Inc. Java 17.0.21.1)
+[info] loading settings for project scholarchain-p16-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain-p16/project
+[info] compiling 1 Scala source to /home/ajcreator/scholarchain-p16/project/target/scala-2.12/sbt-1.0/classes ...
+[info] done compiling
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain-p16/)
+[info] compiling 11 Scala sources to /home/ajcreator/scholarchain-p16/modules/core/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] compiling 15 Scala sources to /home/ajcreator/scholarchain-p16/modules/spark/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] compiling 11 Scala sources to /home/ajcreator/scholarchain-p16/modules/spark/target/scala-3.3.9/test-classes ...
+[info] done compiling
+10:44:59 WARN Utils: Your hostname, LAPTOP-FCA5P702, resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+10:44:59 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+10:44:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Test run [36mscholarchain.spark.ExportSuite[0m started
+[32mscholarchain.spark.ExportSuite[0m: finished [90m53.181s[0m
+Test run [36mscholarchain.spark.ExportSuite[0m finished: 0 failed, 0 ignored, 5 total [90m53.227s[0m
+Test run [36mscholarchain.spark.CanonicalSuite[0m started
+[32mscholarchain.spark.CanonicalSuite[0m: finished [90m48.725s[0m
+Test run [36mscholarchain.spark.CanonicalSuite[0m finished: 0 failed, 0 ignored, 7 total [90m48.727s[0m
+Test run [36mscholarchain.spark.CollaborationSuite[0m started
+[32mscholarchain.spark.CollaborationSuite[0m: finished [90m2.028s[0m
+Test run [36mscholarchain.spark.CollaborationSuite[0m finished: 0 failed, 0 ignored, 3 total [90m2.028s[0m
+Test run [36mscholarchain.spark.WindowAnalyticsSuite[0m started
+[32mscholarchain.spark.WindowAnalyticsSuite[0m: finished [90m37.513s[0m
+Test run [36mscholarchain.spark.WindowAnalyticsSuite[0m finished: 0 failed, 0 ignored, 5 total [90m37.514s[0m
+Test run [36mscholarchain.spark.RunManifestSuite[0m started
+[32mscholarchain.spark.RunManifestSuite[0m: finished [90m0.217s[0m
+Test run [36mscholarchain.spark.RunManifestSuite[0m finished: 0 failed, 0 ignored, 8 total [90m0.217s[0m
+Test run [36mscholarchain.spark.TemporalSuite[0m started
+[32mscholarchain.spark.TemporalSuite[0m: finished [90m30.862s[0m
+Test run [36mscholarchain.spark.TemporalSuite[0m finished: 0 failed, 0 ignored, 2 total [90m30.862s[0m
+Test run [36mscholarchain.spark.GraphAlgorithmsSuite[0m started
+[32mscholarchain.spark.GraphAlgorithmsSuite[0m: finished [90m29.727s[0m
+Test run [36mscholarchain.spark.GraphAlgorithmsSuite[0m finished: 0 failed, 0 ignored, 6 total [90m29.729s[0m
+10:48:18 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+Test run [36mscholarchain.spark.PipelineSuite[0m started
+[32mscholarchain.spark.PipelineSuite[0m: finished [90m137.392s[0m
+Test run [36mscholarchain.spark.PipelineSuite[0m finished: 0 failed, 0 ignored, 8 total [90m137.393s[0m
+Test run [36mscholarchain.spark.PathSelectionSuite[0m started
+[32mscholarchain.spark.PathSelectionSuite[0m: finished [90m94.036s[0m
+Test run [36mscholarchain.spark.PathSelectionSuite[0m finished: 0 failed, 0 ignored, 4 total [90m94.037s[0m
+[info] Passed: Total 48, Failed 0, Errors 0, Passed 48
+[success] Total time: 504 s (0:08:24.0), completed Nov 29, 2026, 10:52:12 AM
+exit 0
+end 2026-11-29T16:52:13Z

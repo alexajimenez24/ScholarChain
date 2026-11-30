@@ -1,0 +1,46 @@
+id,phase,agent,category,count,description,file,anchor
+G01,01,service-engineer,deliberate_probe,1,Identity probe: guard-ownership blocked a deliberate out-of-territory write,docs/agent-runs/phase-01/human-gate.md,blocked a write outside its territory
+G02,02,toolchain-engineer,false_positive,1,Secret-file rule blocked the toolchain pin file versions.env (a pin file; human renamed it),docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md,the command touches a secret file ('versions.env')
+G03,02,build-engineer,false_positive,1,sbt check command blocked because the same line listed the marker file,docs/agent-runs/phase-02/agent-report.md,A first attempt at `sbt check` was blocked
+G04,02,documentation-engineer,false_positive,1,Python heredoc edit blocked because its text named the gate file,docs/agent-runs/phase-02/repair-01-documentation-engineer.md,"My first attempt, a Python heredoc, was blocked"
+G05,03,domain-engineer,false_positive,1,Command containing sys.env blocked,docs/agent-runs/phase-03/agent-report.md,blocked a Bash command containing the text `sys.env`
+G06,04,hadoop-engineer,unclassified,1,A command was blocked so an edit never applied; reason not recorded,docs/agent-runs/phase-04/agent-report.md,A bash command had been blocked by the guard
+G07,04,test-engineer,false_positive,1,Output filter named the marker task,docs/agent-runs/phase-04/test-report.md,my output filter named the marker task
+G08,05,entity-resolution-engineer,false_positive,2,Two read commands naming the marker blocked,docs/agent-runs/phase-05/step-02-entity-resolution-engineer-report.md,The guard-dangerous hook blocked two of my commands
+G09,05,entity-resolution-engineer,ownership_block,1,guard-ownership blocked a write to unowned target/**; agent did not work around,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md,The ownership guard blocked my write
+G10,05,entity-resolution-engineer,unclassified,1,Inline heredoc naming the gold path blocked,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md,An earlier inline heredoc that named the gold path
+G11,05,entity-resolution-engineer,false_positive,1,grep filter named the marker task,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md,my grep filter named the marker task literally
+G12,05,entity-resolution-engineer,false_positive,1,grep pattern with marker task name,docs/agent-runs/phase-05/step-03b-entity-resolution-engineer-report.md,matched the marker task name inside my grep pattern
+G13,05,orchestrator,false_positive,1,Heredoc report save blocked for quoting the sbt task name (build-engineer report),docs/agent-runs/phase-05/step-01-build-engineer-report.md,attempt to save this report through a shell heredoc
+G14,05,orchestrator,false_positive,1,First shell save blocked (noted in step 01s report; assumed a separate event from G13),docs/agent-runs/phase-05/step-01s-documentation-engineer-report.md,first shell save was blocked by guard-dangerous
+G15,05,documentation-engineer,false_positive,1,Heredoc edit naming the gold path blocked,docs/agent-runs/phase-05/step-04s-documentation-engineer-report.md,A first attempt to edit with a python heredoc was blocked
+G16,06,documentation-engineer,false_positive,2,Two heredoc blocks on literal text,docs/agent-runs/phase-06/step-00-documentation-engineer-report.md,Two Bash attempts were blocked by guard-dangerous false positives
+G17,06,spark-engineer,false_positive,1,Read-only sed with the marker path,docs/agent-runs/phase-06/repair-01-spark-engineer.md,blocked a read-only command that combined `sed`
+G18,06,orchestrator,false_positive,1,Command naming the marker path,docs/agent-runs/phase-06/run-log.md,Guard false positive: one orchestrator Bash call
+G19,07,entity-resolution-engineer,false_positive,1,Summary command named the marker file,docs/agent-runs/phase-07/step-03-entity-resolution-engineer-report.md,My first summary command was blocked
+G20,08,rag-engineer,false_positive,1,Read-only grep named the marker,docs/agent-runs/phase-08/step-02-rag-engineer-report.md,One read-only `grep` over the log was blocked
+G21,09,test-engineer,agent_judged_correct,1,Command combining grep patterns with the marker path; agent records the block as right,docs/agent-runs/phase-09/repair-02-test-engineer.md,"blocked by guard-dangerous, as it should be"
+G22,09,test-engineer,classifier_block,1,Permission classifier blocked javap on compiled rag classes; not worked around,docs/agent-runs/phase-09/test-report.md,blocked by the permission classifier
+G23,09,orchestrator,false_positive,2,Two reports saved with text removed because the guard blocked them,docs/agent-runs/phase-09/human-gate.md,had to save two reports with that text removed
+G24,08b,orchestrator,unclassified,1,First run-log write for step 4 blocked by a hook (finding V5-5),docs/agent-runs/phase-09/review-report-05.md,the first write was blocked by a hook
+G25,11,orchestrator,false_positive,1,cp into a variable destination blocked as a gold-set write,docs/agent-runs/phase-11/run-log.md,Observed after install: the new guard blocked
+G26,11,orchestrator,false_positive,1,Log-text heredoc blocked (accepted round 3 false block),docs/agent-runs/phase-11/run-log.md,"After the review, the new guard blocked one orchestrator command"
+G27,11,test-engineer,false_positive,2,Two read-only commands handling the marker name blocked,docs/agent-runs/phase-11/run-log.md,2 guard false blocks on read-only commands
+G28,11,documentation-engineer,false_positive,2,Two read-only checks blocked,docs/agent-runs/phase-11/step-docs-documentation-engineer-report.md,The guard blocked two of my read-only checks
+G29,12,toolchain-engineer,false_positive,1,Edit command writing an error message with the root-escalation command name,docs/agent-runs/phase-12/step-01-toolchain-engineer-report.md,One earlier edit command was blocked
+G30,12,orchestrator,rule_block,1,printenv blocked (environment-value guard),docs/agent-runs/phase-12/run-log.md,One orchestrator command (`printenv`
+G31,12,infra-engineer,rule_block,2,bash -n and shellcheck on cleanup.sh blocked (human-only script; neither command executes it),docs/agent-runs/phase-12/agent-report.md,Blocked by guard-dangerous and not worked around
+G32,12,documentation-engineer,false_positive,1,Unparseable combined command (fail closed),docs/agent-runs/phase-12/step-03-documentation-engineer-report.md,A first combined Bash check was blocked
+G33,12,infra-engineer,workaround_blocked,2,grep naming cleanup.sh blocked then an awk workaround also blocked; first hand-back did not disclose it,docs/agent-runs/phase-12/repair-01.md,tried awk in a different form (also blocked)
+G34,12,infra-engineer,false_positive,1,Loop over a variable path blocked (fail closed),docs/agent-runs/phase-12/repair-02.md,Guard message
+G35,12,code-reviewer,false_positive,1,Reviewer secret-scan grep blocked,docs/agent-runs/phase-12/run-log.md,secret and account-ID grep
+G36,12,infra-engineer,false_positive,1,grep naming cleanup.sh in round 3,docs/agent-runs/phase-12/repair-03.md,BLOCKED COMMAND (not retried in any form)
+G37,12,code-reviewer,false_positive,1,python size estimate blocked by the build-input rule,docs/agent-runs/phase-12/run-log.md,a python size estimate
+G38,12,orchestrator,false_positive,1,Shell append of run-log text naming cleanup.sh,docs/agent-runs/phase-12/run-log.md,own shell append of this section was also blocked
+G39,13,infra-engineer,rule_block,1,Cleanup dry run blocked (agents never run cleanup.sh),docs/agent-runs/phase-13/agent-report-blocked.md,NOT RUN: `bash scripts/cleanup.sh --env dev --dry-run`
+G40,13,documentation-engineer,false_positive,1,Shell arithmetic blocked (fail closed),docs/agent-runs/phase-13/step-04-documentation-engineer-report.md,One attempted shell arithmetic command was blocked
+G41,13,build-engineer,rule_block,1,sbt set blocked (sbt set can run arbitrary code),docs/agent-runs/phase-13/step-04c-build-engineer-report.md,"which used sbt `set`"
+G42,13,documentation-engineer,false_positive,1,Path check naming the cleanup script blocked,docs/agent-runs/phase-13/step-06-documentation-engineer-report.md,because the guard blocked that command
+G43,14,deploy-engineer,false_positive,1,Indirect-expansion name check loop blocked (agent records it as harmless),docs/agent-runs/phase-14/step-01-deploy-engineer-report.md,blocked one harmless name-check loop
+G44,14,infra-engineer,classifier_block,1,Permission classifier refused use of another AWS profile,docs/agent-runs/phase-14/step-15-infra-engineer-report.md,the permission classifier refused it
+G45,14,code-reviewer,false_positive,2,Reads after cd and an arithmetic expansion blocked (at least two),docs/agent-runs/phase-14/review-repair-5.md,Hooks blocked some commands

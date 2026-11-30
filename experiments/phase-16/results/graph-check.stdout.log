@@ -1,0 +1,860 @@
+{
+ "runId": "run-ccf619c509611f06",
+ "nodes": {
+  "rows": 118960,
+  "rowsByLabel": {
+   "Researcher": 81351,
+   "Work": 25020,
+   "Topic": 1945,
+   "Institution": 5318,
+   "Venue": 5326
+  },
+  "duplicateNodeIdRate": {
+   "numerator": 0,
+   "denominator": 118960,
+   "value": 0.0
+  },
+  "duplicateNodeIdRows": 0
+ },
+ "edges": {
+  "rows": 543699,
+  "byType": {
+   "AUTHORED": {
+    "rows": 92675,
+    "referentialIntegrity_edges": {
+     "numerator": 92675,
+     "denominator": 92675,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "numerator": 185350,
+     "denominator": 185350,
+     "value": 1.0
+    },
+    "duplicateLogicalEdgeRate": {
+     "numerator": 0,
+     "denominator": 92675,
+     "value": 0.0
+    },
+    "selfLoops": 0
+   },
+   "COAUTHORED_WITH": {
+    "rows": 337677,
+    "referentialIntegrity_edges": {
+     "numerator": 337677,
+     "denominator": 337677,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "numerator": 675354,
+     "denominator": 675354,
+     "value": 1.0
+    },
+    "duplicateLogicalEdgeRate": {
+     "numerator": 0,
+     "denominator": 337677,
+     "value": 0.0
+    },
+    "selfLoops": 0
+   },
+   "AFFILIATED_WITH": {
+    "rows": 38941,
+    "referentialIntegrity_edges": {
+     "numerator": 38941,
+     "denominator": 38941,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "numerator": 77882,
+     "denominator": 77882,
+     "value": 1.0
+    },
+    "duplicateLogicalEdgeRate": {
+     "numerator": 0,
+     "denominator": 38941,
+     "value": 0.0
+    },
+    "selfLoops": 0
+   },
+   "HAS_TOPIC": {
+    "rows": 37239,
+    "referentialIntegrity_edges": {
+     "numerator": 37239,
+     "denominator": 37239,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "numerator": 74478,
+     "denominator": 74478,
+     "value": 1.0
+    },
+    "duplicateLogicalEdgeRate": {
+     "numerator": 0,
+     "denominator": 37239,
+     "value": 0.0
+    },
+    "selfLoops": 0
+   },
+   "PUBLISHED_IN": {
+    "rows": 37167,
+    "referentialIntegrity_edges": {
+     "numerator": 37167,
+     "denominator": 37167,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "numerator": 74334,
+     "denominator": 74334,
+     "value": 1.0
+    },
+    "duplicateLogicalEdgeRate": {
+     "numerator": 0,
+     "denominator": 37167,
+     "value": 0.0
+    },
+    "selfLoops": 0
+   }
+  },
+  "duplicateEdgeIdRate": {
+   "numerator": 0,
+   "denominator": 543699,
+   "value": 0.0
+  },
+  "referentialIntegrityAll_edges": {
+   "numerator": 543699,
+   "denominator": 543699,
+   "value": 1.0
+  }
+ },
+ "orphans": {
+  "Researcher": {
+   "noEdgeOfAnyType": {
+    "numerator": 0,
+    "denominator": 81351,
+    "value": 0.0
+   },
+   "missingDefiningEdge": {
+    "AUTHORED": {
+     "numerator": 0,
+     "denominator": 81351,
+     "value": 0.0
+    }
+   },
+   "noCoauthorEdgeInAnyWindow": {
+    "numerator": 36,
+    "denominator": 81351,
+    "value": 0.000442526828188959
+   }
+  },
+  "Work": {
+   "noEdgeOfAnyType": {
+    "numerator": 0,
+    "denominator": 25020,
+    "value": 0.0
+   },
+   "missingDefiningEdge": {
+    "AUTHORED": {
+     "numerator": 0,
+     "denominator": 25020,
+     "value": 0.0
+    }
+   },
+   "noVenueEdge_optionalLink": {
+    "numerator": 74,
+    "denominator": 25020,
+    "value": 0.0029576338928856915
+   },
+   "noTopicEdge_optionalLink": {
+    "numerator": 12607,
+    "denominator": 25020,
+    "value": 0.503876898481215
+   }
+  },
+  "Topic": {
+   "noEdgeOfAnyType": {
+    "numerator": 0,
+    "denominator": 1945,
+    "value": 0.0
+   },
+   "missingDefiningEdge": {
+    "HAS_TOPIC": {
+     "numerator": 0,
+     "denominator": 1945,
+     "value": 0.0
+    }
+   }
+  },
+  "Institution": {
+   "noEdgeOfAnyType": {
+    "numerator": 849,
+    "denominator": 5318,
+    "value": 0.15964648364046635
+   },
+   "missingDefiningEdge": {
+    "AFFILIATED_WITH": {
+     "numerator": 849,
+     "denominator": 5318,
+     "value": 0.15964648364046635
+    }
+   }
+  },
+  "Venue": {
+   "noEdgeOfAnyType": {
+    "numerator": 0,
+    "denominator": 5326,
+    "value": 0.0
+   },
+   "missingDefiningEdge": {
+    "PUBLISHED_IN": {
+     "numerator": 0,
+     "denominator": 5326,
+     "value": 0.0
+    }
+   }
+  },
+  "allNodes_noEdgeOfAnyType": {
+   "numerator": 849,
+   "denominator": 118960,
+   "value": 0.007136852723604573
+  }
+ },
+ "authored": {
+  "edges": 92675,
+  "yearDiffersFromWorkNode": 0,
+  "worksWithMoreResearchersThanTeamCap": 0,
+  "pairWorkIncidencesRecomputed": 176992,
+  "pairWorkIncidencesCoListedInASourceRecord": 170744,
+  "pairWorkIncidencesNotCoListed": 6248,
+  "notCoListedWithIdenticalDisplayNames": 1203,
+  "worksWithMoreResearchersThanEverySourceTeam": 2501
+ },
+ "researcherMentions": {
+  "mentionReferences": 136266,
+  "distinctMentions": 136266,
+  "mentionInTwoResearchersRate": {
+   "numerator": 0,
+   "denominator": 136266,
+   "value": 0.0
+  }
+ },
+ "coauthorTable": {
+  "rows": 337677,
+  "duplicateEdgeIdWithinWindowRate": {
+   "numerator": 0,
+   "denominator": 337677,
+   "value": 0.0
+  },
+  "duplicatePairWithinWindowRate": {
+   "numerator": 0,
+   "denominator": 337677,
+   "value": 0.0
+  },
+  "matchingCoauthoredWithGraphEdge": {
+   "numerator": 337677,
+   "denominator": 337677,
+   "value": 1.0
+  },
+  "coauthoredWithGraphEdgeRows": 337677
+ },
+ "windows": {
+  "1950-2026": {
+   "tableRows": 168577,
+   "expectedPairsFromAuthored": 174597,
+   "expectedPairsMissingFromTable": 6020,
+   "tablePairsNotExpected": 0,
+   "coListedDefinition": {
+    "expectedPairs": 168577,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0,
+    "edgeSupportSetEqualsExpected": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    }
+   },
+   "coauthorEdgeSupportRate": {
+    "numerator": 168577,
+    "denominator": 168577,
+    "value": 1.0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "numerator": 168566,
+    "denominator": 168577,
+    "value": 0.9999347479193484
+   },
+   "supportReferenceIntegrity": {
+    "numerator": 170744,
+    "denominator": 170744,
+    "value": 1.0
+   },
+   "supportReferenceBothAuthorsRate": {
+    "numerator": 170744,
+    "denominator": 170744,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "numerator": 170744,
+    "denominator": 170744,
+    "value": 1.0
+   },
+   "checks": {
+    "allSupportValid": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    },
+    "weightEqualsDistinctSupport": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "numerator": 168566,
+     "denominator": 168577,
+     "value": 0.9999347479193484
+    },
+    "windowFields": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    },
+    "runId": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "numerator": 168577,
+     "denominator": 168577,
+     "value": 1.0
+    }
+   },
+   "metricsRows": 81351,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "recomputed": {
+    "distinctCoauthorCount_equals_degree": {
+     "numerator": 81351,
+     "denominator": 81351,
+     "value": 1.0
+    },
+    "publicationCount_equals_authoredWorksInWindow": {
+     "numerator": 81351,
+     "denominator": 81351,
+     "value": 1.0
+    },
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "numerator": 81351,
+     "denominator": 81351,
+     "value": 1.0
+    },
+    "componentPartitionEqualsUnionFind": true,
+    "components": 15830,
+    "largestComponent": 8615,
+    "componentSize_matches": {
+     "numerator": 81351,
+     "denominator": 81351,
+     "value": 1.0
+    },
+    "coreness_equals_peeling_capped": {
+     "numerator": 81351,
+     "denominator": 81351,
+     "value": 1.0
+    },
+    "maxCorenessUncapped": 74,
+    "researchersAtOrAboveCoreCap": 75
+   }
+  },
+  "2000-2009": {
+   "tableRows": 47286,
+   "expectedPairsFromAuthored": 51061,
+   "expectedPairsMissingFromTable": 3775,
+   "tablePairsNotExpected": 0,
+   "coListedDefinition": {
+    "expectedPairs": 47286,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0,
+    "edgeSupportSetEqualsExpected": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    }
+   },
+   "coauthorEdgeSupportRate": {
+    "numerator": 47286,
+    "denominator": 47286,
+    "value": 1.0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "numerator": 47279,
+    "denominator": 47286,
+    "value": 0.999851964640697
+   },
+   "supportReferenceIntegrity": {
+    "numerator": 48000,
+    "denominator": 48000,
+    "value": 1.0
+   },
+   "supportReferenceBothAuthorsRate": {
+    "numerator": 48000,
+    "denominator": 48000,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "numerator": 48000,
+    "denominator": 48000,
+    "value": 1.0
+   },
+   "checks": {
+    "allSupportValid": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    },
+    "weightEqualsDistinctSupport": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "numerator": 47279,
+     "denominator": 47286,
+     "value": 0.999851964640697
+    },
+    "windowFields": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    },
+    "runId": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "numerator": 47286,
+     "denominator": 47286,
+     "value": 1.0
+    }
+   },
+   "metricsRows": 30135,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "recomputed": {
+    "distinctCoauthorCount_equals_degree": {
+     "numerator": 30135,
+     "denominator": 30135,
+     "value": 1.0
+    },
+    "publicationCount_equals_authoredWorksInWindow": {
+     "numerator": 30135,
+     "denominator": 30135,
+     "value": 1.0
+    },
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "numerator": 30135,
+     "denominator": 30135,
+     "value": 1.0
+    },
+    "componentPartitionEqualsUnionFind": true,
+    "components": 7725,
+    "largestComponent": 154,
+    "componentSize_matches": {
+     "numerator": 30135,
+     "denominator": 30135,
+     "value": 1.0
+    },
+    "coreness_equals_peeling_capped": {
+     "numerator": 30135,
+     "denominator": 30135,
+     "value": 1.0
+    },
+    "maxCorenessUncapped": 19,
+    "researchersAtOrAboveCoreCap": 0
+   }
+  },
+  "2010-2014": {
+   "tableRows": 31668,
+   "expectedPairsFromAuthored": 32804,
+   "expectedPairsMissingFromTable": 1136,
+   "tablePairsNotExpected": 0,
+   "coListedDefinition": {
+    "expectedPairs": 31668,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0,
+    "edgeSupportSetEqualsExpected": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    }
+   },
+   "coauthorEdgeSupportRate": {
+    "numerator": 31668,
+    "denominator": 31668,
+    "value": 1.0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "numerator": 31667,
+    "denominator": 31668,
+    "value": 0.9999684223822155
+   },
+   "supportReferenceIntegrity": {
+    "numerator": 31932,
+    "denominator": 31932,
+    "value": 1.0
+   },
+   "supportReferenceBothAuthorsRate": {
+    "numerator": 31932,
+    "denominator": 31932,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "numerator": 31932,
+    "denominator": 31932,
+    "value": 1.0
+   },
+   "checks": {
+    "allSupportValid": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    },
+    "weightEqualsDistinctSupport": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "numerator": 31667,
+     "denominator": 31668,
+     "value": 0.9999684223822155
+    },
+    "windowFields": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    },
+    "runId": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "numerator": 31668,
+     "denominator": 31668,
+     "value": 1.0
+    }
+   },
+   "metricsRows": 17347,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "recomputed": {
+    "distinctCoauthorCount_equals_degree": {
+     "numerator": 17347,
+     "denominator": 17347,
+     "value": 1.0
+    },
+    "publicationCount_equals_authoredWorksInWindow": {
+     "numerator": 17347,
+     "denominator": 17347,
+     "value": 1.0
+    },
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "numerator": 17347,
+     "denominator": 17347,
+     "value": 1.0
+    },
+    "componentPartitionEqualsUnionFind": true,
+    "components": 4505,
+    "largestComponent": 66,
+    "componentSize_matches": {
+     "numerator": 17347,
+     "denominator": 17347,
+     "value": 1.0
+    },
+    "coreness_equals_peeling_capped": {
+     "numerator": 17347,
+     "denominator": 17347,
+     "value": 1.0
+    },
+    "maxCorenessUncapped": 54,
+    "researchersAtOrAboveCoreCap": 0
+   }
+  },
+  "2015-2026": {
+   "tableRows": 90146,
+   "expectedPairsFromAuthored": 91347,
+   "expectedPairsMissingFromTable": 1201,
+   "tablePairsNotExpected": 0,
+   "coListedDefinition": {
+    "expectedPairs": 90146,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0,
+    "edgeSupportSetEqualsExpected": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    }
+   },
+   "coauthorEdgeSupportRate": {
+    "numerator": 90146,
+    "denominator": 90146,
+    "value": 1.0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "numerator": 90144,
+    "denominator": 90146,
+    "value": 0.9999778137687751
+   },
+   "supportReferenceIntegrity": {
+    "numerator": 90812,
+    "denominator": 90812,
+    "value": 1.0
+   },
+   "supportReferenceBothAuthorsRate": {
+    "numerator": 90812,
+    "denominator": 90812,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "numerator": 90812,
+    "denominator": 90812,
+    "value": 1.0
+   },
+   "checks": {
+    "allSupportValid": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    },
+    "weightEqualsDistinctSupport": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "numerator": 90144,
+     "denominator": 90146,
+     "value": 0.9999778137687751
+    },
+    "windowFields": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    },
+    "runId": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "numerator": 90146,
+     "denominator": 90146,
+     "value": 1.0
+    }
+   },
+   "metricsRows": 38767,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "recomputed": {
+    "distinctCoauthorCount_equals_degree": {
+     "numerator": 38767,
+     "denominator": 38767,
+     "value": 1.0
+    },
+    "publicationCount_equals_authoredWorksInWindow": {
+     "numerator": 38767,
+     "denominator": 38767,
+     "value": 1.0
+    },
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "numerator": 38767,
+     "denominator": 38767,
+     "value": 1.0
+    },
+    "componentPartitionEqualsUnionFind": true,
+    "components": 7894,
+    "largestComponent": 909,
+    "componentSize_matches": {
+     "numerator": 38767,
+     "denominator": 38767,
+     "value": 1.0
+    },
+    "coreness_equals_peeling_capped": {
+     "numerator": 38767,
+     "denominator": 38767,
+     "value": 1.0
+    },
+    "maxCorenessUncapped": 74,
+    "researchersAtOrAboveCoreCap": 75
+   }
+  }
+ },
+ "provenanceRunIdMismatches": {}
+}
+recorded-run mismatches: [{'item': "pair-work incidences, every pair of a work's AUTHORED researchers", 'recorded': 170744, 'recomputed': 176992, 'match': False}]
+{
+ "simple-random": {
+  "edges": 200,
+  "passed": 199,
+  "passRate": {
+   "numerator": 199,
+   "denominator": 200,
+   "value": 0.995
+  },
+  "wilson95": [
+   0.9722262956021069,
+   0.9991168312843989
+  ],
+  "failuresByCheck": {
+   "yearSupportedByASourceRecord": 1
+  },
+  "supportingWorkReferences": 201,
+  "supportRefsWithBothAuthorsInOneSourceRecord": 201,
+  "traceRows": 568,
+  "traceRowsBySource": {
+   "DBLP": 388,
+   "OPENALEX": 162,
+   "CROSSREF": 18
+  },
+  "byWindow": {
+   "1950-2026": 97,
+   "2010-2014": 26,
+   "2000-2009": 22,
+   "2015-2026": 55
+  }
+ },
+ "multi-publication supplement": {
+  "edges": 50,
+  "passed": 50,
+  "passRate": {
+   "numerator": 50,
+   "denominator": 50,
+   "value": 1.0
+  },
+  "wilson95": [
+   0.9286524008666414,
+   1.0
+  ],
+  "failuresByCheck": {},
+  "supportingWorkReferences": 103,
+  "supportRefsWithBothAuthorsInOneSourceRecord": 103,
+  "traceRows": 285,
+  "traceRowsBySource": {
+   "DBLP": 197,
+   "OPENALEX": 76,
+   "CROSSREF": 12
+  },
+  "byWindow": {
+   "2015-2026": 10,
+   "1950-2026": 26,
+   "2000-2009": 9,
+   "2010-2014": 5
+  }
+ },
+ "both": {
+  "edges": 250,
+  "passed": 249,
+  "passRate": {
+   "numerator": 249,
+   "denominator": 250,
+   "value": 0.996
+  },
+  "wilson95": null,
+  "failuresByCheck": {
+   "yearSupportedByASourceRecord": 1
+  },
+  "supportingWorkReferences": 304,
+  "supportRefsWithBothAuthorsInOneSourceRecord": 304,
+  "traceRows": 853,
+  "traceRowsBySource": {
+   "DBLP": 585,
+   "OPENALEX": 238,
+   "CROSSREF": 30
+  },
+  "byWindow": {
+   "1950-2026": 123,
+   "2010-2014": 31,
+   "2000-2009": 31,
+   "2015-2026": 65
+  }
+ }
+}
+{
+ "sparkManifestNamesHadoopRun": true,
+ "sparkManifestNamesErRun": true,
+ "erManifestNamesHadoopRun": true,
+ "hadoopManifestNamesSampleFiles": [
+  true,
+  true,
+  true
+ ],
+ "sourceFileHashEqualsRetrievalRecord": {
+  "dblp": true,
+  "openalex": true,
+  "crossref": true
+ },
+ "runIdFromManifestHash_informational": {
+  "run-ccf619c509611f06": {
+   "recomputed": "run-ccf619c509611f06",
+   "match": true
+  },
+  "run-cb5a0421c406737d": {
+   "recomputed": "run-cb5a0421c406737d",
+   "match": true
+  },
+  "run-03a81f6f54f3fc3c": {
+   "recomputed": "run-03a81f6f54f3fc3c",
+   "match": true
+  }
+ }
+}
+inputs verified: 47

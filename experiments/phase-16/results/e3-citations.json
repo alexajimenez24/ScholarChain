@@ -1,0 +1,1852 @@
+{
+ "files_read": {
+  "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261127t213754z-8e62b2a/describe-execution.json": {
+   "frozen": true,
+   "sha256": "a53783e8c4a9dd615a4df324bf5d9b75d9479e0be3557d3b0ff59321fbf8505c",
+   "source": "freeze list"
+  },
+  "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261127t214149z-8e62b2a/describe-execution.json": {
+   "frozen": true,
+   "sha256": "f99133c678f4b6ffdb52105d13c877fc9704c263b0b39d42692b84ac9e17e60d",
+   "source": "freeze list"
+  },
+  "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t052312z-6493ab9/describe-execution.json": {
+   "frozen": true,
+   "sha256": "d8334c34a04fb32bffa4bb910d69845140288f7883e2fcdc8cface49345ebb45",
+   "source": "freeze list"
+  },
+  "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t173716z-48e171a/describe-execution.json": {
+   "frozen": true,
+   "sha256": "3d583cc1b263883af7bb2e547c1b2e8703253123f13f9716b772fb85a0e4838f",
+   "source": "freeze list"
+  },
+  "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t195548z-bc4d671/describe-execution.json": {
+   "frozen": true,
+   "sha256": "f4343b47ecbcb1ac1b39cb7398d61fc6fea56a14613c9fe5b653f7069341ef24",
+   "source": "freeze list"
+  },
+  "STATUS.md": {
+   "frozen": false,
+   "sha256": "8f283b9e1d6c8a52ad91840b5d0cf78a49b9a38f90f672f1f36c3249419955d9",
+   "source": "git blob 383004d"
+  },
+  "docs/agent-runs/phase-01/agent-report.md": {
+   "frozen": true,
+   "sha256": "d1b6cfed7950e1308308a1f360bf1891823ede0ea2d5175819e3428ccd90164d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/claude-post-ratification-probes-02.md": {
+   "frozen": true,
+   "sha256": "e169a4f21b77c7cb5b2ea4ef4d9f1ed67f79dd9f39f4bd7f48ddd4fac4abae9d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/claude-post-ratification-probes-03.md": {
+   "frozen": true,
+   "sha256": "abaa7adc07775134d87c2015f2e07aaccc95340b8f1f7c36d9dc4b083e7a6608",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/claude-post-ratification-probes.md": {
+   "frozen": true,
+   "sha256": "a02e4ab7d0bee1990506d612f13b8897c2547ef4b6ddac7e0ec0830bb2394ff7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/handoff.md": {
+   "frozen": true,
+   "sha256": "93fbe64330beccb75f44d6fa5615b29b7d60b4d0a47d1cc9b440124f011109e7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/human-gate.md": {
+   "frozen": true,
+   "sha256": "8821f669e6327698783d7ad4efc6597f341e9725289983dbf2d59cc38749cd2c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/repair-01.md": {
+   "frozen": true,
+   "sha256": "dd668cd27147729b9734afa6485caf64d5c7e8e9dde26f6267905243d66a8973",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/repair-02.md": {
+   "frozen": true,
+   "sha256": "83ee00f9e01671db0119bcdc75e3902fdbabfe2f67f58ffc31dddcc4e366c848",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/repair-03.md": {
+   "frozen": true,
+   "sha256": "c009cea522d52bce80816574d18a92debbb2cb7f10fe353ccc40e3acc05a73c9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/review-report-02.md": {
+   "frozen": true,
+   "sha256": "c0a8e2fcd6cd5b4bde4cba78723ae218c63725b18be5ac713cf6290feaa403df",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/review-report.md": {
+   "frozen": true,
+   "sha256": "39a6aa11eabb3a41e32006a2934f0199d7c51bea1daa4e9c9267a2eeb41a3997",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-01/run-log.md": {
+   "frozen": true,
+   "sha256": "6092db5e95eb8c9d7560f226f615c658d1e634454e2495758e55335b609ed141",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/agent-report.md": {
+   "frozen": true,
+   "sha256": "588878584dc0cd005cb6837b26da44ccaa16bc3add2d0db177f7f2b0d024a3b8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/human-gate.md": {
+   "frozen": true,
+   "sha256": "276ed324c6f8c0ef0ffcf71d66c1b99382d031dca99f0d7d81c3562e5ffa09e7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-build-engineer.md": {
+   "frozen": true,
+   "sha256": "f83742ffc9a8210857a576e85ca7fc254d26a0a8755c97410a2c95c346f62534",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "270dde83fde639ebfe5666bb84748fd1d11d204e5f7c11918d25fac88d231a6d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-infra-engineer.md": {
+   "frozen": true,
+   "sha256": "829a34691b5c30e994de76b8ff04bb626443aebd410ec2d836af7bba8caa1c61",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-status-r1-2-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "269ba7de58b5e8bb471b7168bd9c520dfa569d32cf42b02017687a0f703ef1da",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-status-r1-3-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "df5dd71b550d4989dbffbdb2fc7802460f626a2e3ed9ade1b7e51ad09c586ce2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-status-r1-4-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "b271b306388df7d990bb2734515deec12cc0958d507d7cfbb454ea734a6d6b7d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-status-r1-7-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "6b6e929f6aee5158d53e30bfac5d0cb725b75bb7f7e21afdfd96af4f10052f00",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-status-review-2-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "758f3db2ffa340e3b2c0c231dba08f77e5e9623a2b4736dc2d30b4d8ec4f69c7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-test-engineer.md": {
+   "frozen": true,
+   "sha256": "b9059234240ca02f8fecec8b03a3b163ff171ed3deed672bc47c220b7ed657a8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01-toolchain-engineer.md": {
+   "frozen": true,
+   "sha256": "4ff4c497013af1ae7fcd87030669b12a183256d98badc3d9ce5fbc200dfa75af",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/repair-01.md": {
+   "frozen": true,
+   "sha256": "ef0d9781b36787870b1ad44aaab09ba7f01af033a2cf8b6e9ae870d13460bdb3",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/review-report-02.md": {
+   "frozen": true,
+   "sha256": "fb39a2c586e01f92e47352cad67e2556b6c9698d00f637ac4109e35a78359b95",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/review-report.md": {
+   "frozen": true,
+   "sha256": "567995400b04bfa16fda894a56b03739e6dca8a757f0f879ae95deff79f4c30f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/run-log.md": {
+   "frozen": true,
+   "sha256": "4294b3825366e980fa1cd58bac6fc70a805ded31cd1548c3fbdf40c94ef941bf",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md": {
+   "frozen": true,
+   "sha256": "56b67f8ebffed5364456c008962113000a4835a46da82176119d39e515720d12",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/step-01b-toolchain-engineer-report.md": {
+   "frozen": true,
+   "sha256": "247d1f0d40e0c32a09bcea91e0cc4daa8cb065ea891c189339515405fa689699",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/step-03-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "27780f91bf34733c5819422c4995441e1c7d790fd66f0ba82f5a51ea15155afb",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-02/step-04-build-engineer-report.md": {
+   "frozen": true,
+   "sha256": "163ebfc20d59716dca1695e5c2da74fe6f386d81448589a85cc0cf092c9600b8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/agent-report.md": {
+   "frozen": true,
+   "sha256": "59f8361fba32cf7dcfa4da5a3822a57e79f15ef1dfd3edafa35d3375c1247397",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/human-gate.md": {
+   "frozen": true,
+   "sha256": "7fd40eee177da2a7e62af18177b8752447f0f821713e4769a9f6c98e50c95830",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-01-dataset-engineer.md": {
+   "frozen": true,
+   "sha256": "de79a313ddd660c923d1aa5564e38d139fbdf2552f3b46a257615734aaf84428",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "9a1bc3fbf1c788e956be087dceae26562c71d902fd7ff89cf992019ce713d202",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-01-domain-engineer.md": {
+   "frozen": true,
+   "sha256": "8d7a56f62e23932a18c70c008da5301253d0fa5ded7f16df5754f4509eaea41a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-01-status-r1-1-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "3389b50f7e2c6d5f5f7b4b849fef218f2de3ab4f9ea9a7f6fe9bbfd5eaa43ffa",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-01.md": {
+   "frozen": true,
+   "sha256": "0fc8755023451c54b14da816406316b24928abfc7682acdf140b34489ed87aef",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-02-dataset-engineer.md": {
+   "frozen": true,
+   "sha256": "a24f44975917ea091a9e7d368f5326aac5080818ae441626ff50b6b1d5426715",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-02-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "a06edbefde9d4aa096f68ba42018c8bb53eec384e3e88a3022ba36c76612b3f6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-02-domain-engineer.md": {
+   "frozen": true,
+   "sha256": "e50a0772d41efaa9e49752755a054f5cad256ec9782ec4d4aa2c6651e5403cc3",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/repair-02.md": {
+   "frozen": true,
+   "sha256": "c02a0044ebd7601110d8099c538e2bdb41762f3e52265228bfc2c886e2998fa7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/review-report-02.md": {
+   "frozen": true,
+   "sha256": "160c9efd1da4afbef0fdcc93657aced88d219ae00f632906234588da679ee836",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/review-report-03.md": {
+   "frozen": true,
+   "sha256": "ed6b845f3d9c2212a86bff28be143c027b4643e499c37475269dfc6246e30501",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/review-report.md": {
+   "frozen": true,
+   "sha256": "2d17aa3e7a41ef745a274b8dc16bed3808203ac173a5d386c44d62c7a3410089",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/run-log.md": {
+   "frozen": true,
+   "sha256": "af552b5c10beb0a7dd919b86f991854f4f03afe9fd3140cfe405df132f8a5261",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/step-00-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "a1b176d951f23245c443ef340a8aca58ecf5c920db6d1621c333b8e85d17ae52",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/step-01-dataset-engineer-report.md": {
+   "frozen": true,
+   "sha256": "423f489cf167eb1cc4bbc256583330d5194c2eaba162cec36fc6b8538d8a79da",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/step-01s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "1c9b58bf088343b1c62604b422c842b0ea653f509689d40f6badf454ce01bd12",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/step-02d-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "e26ebe99b3781f76b0255751cd5c6b4798e3b84c4366bb9c9f869670194099a5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/step-03s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "183284ef4b1a4fa1cadb295dd3b9d281e341f3e0a40137e62e078574d17dab3f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-03/step-r3s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "fc9ccd31414b9532166a702885c2688e47835be87281ff75ecef085fa8c0dcd1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/agent-report.md": {
+   "frozen": true,
+   "sha256": "09b76580ed68431e9b68dec434ddcc9fdb2594109c6fdbfac5cac688315e9933",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/human-gate.md": {
+   "frozen": true,
+   "sha256": "03ef82a77824ac88acedff6730fc856f4951ce1e1c7707ac3e9b8550fd92a290",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "7e0ffa17d2199d19f3835fa90306ff52010f45af73b5c1abbda3993d6010e97e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/repair-01-hadoop-engineer.md": {
+   "frozen": true,
+   "sha256": "0ccb578692dfbbe39de1c61e1d1ca8e88c8dff4270023112ea63bbbffcfd6cb8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/repair-01-test-engineer.md": {
+   "frozen": true,
+   "sha256": "aa7b4829ed4d56cdd84a7e263cd775de7693bc0a4d35e1c8e0375081c1fce08b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/review-report-02.md": {
+   "frozen": true,
+   "sha256": "c2be4ae7f55a3bd3390988b97a7da68cfbf764bd5af3445a2a7711f56c544715",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/review-report.md": {
+   "frozen": true,
+   "sha256": "9162366e1bdab5e095536e7dba7a2b2396b4f3ca5a0601e0d56ebc4b9b00baf4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-00-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f3824884e9ca28840a3fad8c1c15f2876068723f02bc2ec09d83f9c6583b06e5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-01-build-engineer-report.md": {
+   "frozen": true,
+   "sha256": "86e3566e055c1c35b9dbd2c9aa2fb40e10a721e280f15ba66e1b7d719c64416b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-01s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f956a21ae0b87205b1cbe108d6ef9b9b6bf61778b76d84a2b382cce003e37cf7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-02s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f60a22983ca28ccb8eeeba1fb82300162eb6eb65a5608c19ef5ba3a455983603",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-03a-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "51ebf7cc48c5e43ec36f3b234eeca52f576abbc594fbedb05b40d5a5f8ba51f6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-04-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4d296d71313770ad6d4dff24168e19e2b755f7ac0aecb355ad53c23ff83b8ea5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-05s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "6d3e2ff524e0a898df7c58c75c86df13a66b408c740c70da6778c0b5462dccab",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-06s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "5588963a9a02f19c1fd25f899a14cc3d07a07d82fd927544b7280bf7524f1656",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/step-07s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "eb82e8d3673fb594813388f72962d7038e20ee9ac466517a4e5a1da9d52409fd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-04/test-report.md": {
+   "frozen": true,
+   "sha256": "f25a3f21d31bbc817fc4feab28ef6a9fc66a846ede525e61e9a2499682eb32bd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/agent-report.md": {
+   "frozen": true,
+   "sha256": "5e6801f3b2e2526c45cf6eaa9280dde98fd3b028faf1c99c4ea1eaae361b6475",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/human-decision-01.md": {
+   "frozen": true,
+   "sha256": "cdbeb02b6fff04a1ae67a80f5a2fc6c7348c865bb27955f656d96d2698d9b85d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/human-decision-02.md": {
+   "frozen": true,
+   "sha256": "6b07b6373246e42d3e15d4422f21d48c17eb4e042fb6a2e3701b7d82de62a892",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/human-decision-03.md": {
+   "frozen": true,
+   "sha256": "80aa4450ed77ec0a0cda355eb35b020b39b11995d474ac2c33573171def67153",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/human-decision-04.md": {
+   "frozen": true,
+   "sha256": "76181dab8ed5b4df655c683d6e848ff58f7d155f78b051889e8e498da8f03939",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/human-gate.md": {
+   "frozen": true,
+   "sha256": "6f87993e22842908ed7489b03aabd3b7458607d5dcca87e7f99f519837b4ab84",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/output-er-evaluation.md": {
+   "frozen": true,
+   "sha256": "274b0f6e15e454820c65aede3145bca86b9c00f50603457b3a0677562555f7e2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "7402d66fec5e4330bdc0b7fc6301b90eba4a1f6540dd3ec78eb4be45dd0f2723",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/repair-01-entity-resolution-engineer.md": {
+   "frozen": true,
+   "sha256": "6442914fdf2b7b57a71326078a123a3a37045d733aec4a56132b214e7f026d11",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/repair-01b-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "0bf308eaaa9f68d842a0669b7cc4bee11a786933908ced6b6acdbbdb907db2bf",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/review-report-02.md": {
+   "frozen": true,
+   "sha256": "141484a87966c05992f6655dfbcaa0c3ff4c34a9b66f42032e8931e89fda05e2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/review-report.md": {
+   "frozen": true,
+   "sha256": "9f43bb098fa41ce2b9cda13090a5922f7aa01e14f0586fbb14dc60dd4d31a404",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-00-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "9929bad6a61415b3deb2299840b4d3b6fab98494098622ef972d380e4ba84caa",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-01-build-engineer-report.md": {
+   "frozen": true,
+   "sha256": "82e6ec7e66314451b46e3d1ba6b31feb0f379b8eed5ca1f5bf7045eeae1cce11",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-01s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "48a5db8f8f7ba4bb0d7ae7f414d318e45ac35767867b6e01f0261349c69ae24b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-02-entity-resolution-engineer-report.md": {
+   "frozen": true,
+   "sha256": "56ee6f522e06a56b21d499cffb53e1414310fc3d0304b86fba9a748482c118b1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-02d-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "57b7305cfd91bf1b6e35a5cd56e838fe71bf0f194bf068fcedb7d0f35bb50005",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-02s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "8903ff17e80c0863e9c1fa67a01e6f30a8b097fd50019a3ef7b6f88ca1449189",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f2f139ee3c6eb6e204963aabaf8eedf5fbf1ee0d24ba99f4c41e2def120f99ae",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-03b-entity-resolution-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4dafeccdd59e24f8cc77acc234c926fae38be60fa095ea6fe43547924cd5aeb0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-03bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "77c4efb8e2b7139e501c5197028d3724c5169310a3c7af218678aa298ea635cf",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-03ds-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "d86d011c9fc6c25d0bb2a188bc64abc0b6c70bc7228c6dc6152867e69bfc2f98",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-03s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "6cf8ef5a92cb40b4c60937cbc9cb48d1ecd3af139104f46f94d6337c0f5b3bb3",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-04-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "c12bf3f51938dc3b31977c323a114dd219370ae67812fd5259bf5c50e372ea12",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-04s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b7c13c518db0d2cbe320d6c2efa10a49fdb618650efd40bc740eba7d7d85d499",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-05/step-05s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ee49efb2f94e186c57a9cab929bae293d980f457fb14a44443381876d73b0022",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/agent-report.md": {
+   "frozen": true,
+   "sha256": "80f896dafeaa281927d74c076aa97103f5febabbc0ccac41ff5ff84d0f1f6b7a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/human-gate.md": {
+   "frozen": true,
+   "sha256": "04de0b3187d439e99ec2c5e1fe79b9c210e90fce921a54c67d674b4843f592bf",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/output-spark-local-run-r1.md": {
+   "frozen": true,
+   "sha256": "919a42e8856e804ba58952167b729c20aebd5fe94323ee977b3b20fb0a652454",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/output-spark-local-run.md": {
+   "frozen": true,
+   "sha256": "9d5ce5d92acd16f47d5b1b89d63095b6b24f60ade21b3f6076ee2c7d60a2de4c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/repair-01-build-engineer.md": {
+   "frozen": true,
+   "sha256": "b66d48fbb4a8d1cd2e003f6b7e7912befcd83cbebf37c9563e9f934bbd7035e7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "5a587ca86ae3ee8fd010b0aca72c1ae5e26d9ec7c00ec3a91e96d4fff959530b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/repair-01-spark-engineer.md": {
+   "frozen": true,
+   "sha256": "7ec19bed3ca08c8e4dbb5695bce2da049a7760f20ec87c86cb02f2396153f81a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/repair-01-status-r1-1-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "0791cd0205d65818a75e6478644d502b53313137e9694ff4b17e19c00ff7eb08",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/repair-01.md": {
+   "frozen": true,
+   "sha256": "c4deb6ceb2afac34c38aa6a9f242fe41b12691da74f6a769b1701d188563b463",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/review-report-02.md": {
+   "frozen": true,
+   "sha256": "3e8b9b3ba17c58ba257a566f7f61f2e7da9de4754f8c1932b396889692c8bb3f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/review-report.md": {
+   "frozen": true,
+   "sha256": "70efd89cd13f51f19ff88aec51ac1ad800ebe56e0b78b62e2f74e3287429e2e2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/run-log.md": {
+   "frozen": true,
+   "sha256": "61225f74b0a5cd7b431e3989fd1864b5007e9f311b8c2d2d246f90f6f458b9d2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-00-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "c3a161e2f9f4dc4910338601e2df54e2d537c1bee4b7091592ea7ab8002a827d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-01-build-engineer-report.md": {
+   "frozen": true,
+   "sha256": "3e108d58942b3461f539273050d4c8974cb5e3df63a8ece798bb07e0b3ced013",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-01s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "550fd397d866f19bff8b2b77934eaf0d49336f5dc8ed017a543a01bf3b24f303",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-02-spark-engineer-report.md": {
+   "frozen": true,
+   "sha256": "47a7151c0782b6ad30fec3794a48641ab443e28b1b27e9331c79cb9ca7ce01c2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-02s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "a6af267c6f5dbe6d3170990392eee7eb9cfd8977fa5bbcf6d2fb6eb3c4435c50",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-03-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ef8d96843b98c5065180596a1f5d31492c73b49e63b6b68b5708a306c47792e9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-03s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f360a8a8dbc918c507bfbd47b37d1c7d4e3ef44020730736d1655b4a0c934656",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-review1s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "aff0ddc324f87b32f8b2a9c0dd9a9b0ea6d8398ccc365c59fdde12fb4ef597e6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-06/step-review2s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "443a412cc11f0022566b7aa6ca09ee6e363c6aaf215a22d58bd5f851fea467d6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/agent-report.md": {
+   "frozen": true,
+   "sha256": "65a6b53012427448977beac439fb5d802fc5a3f4572c364de29080cffbd259e1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/human-gate.md": {
+   "frozen": true,
+   "sha256": "71bf200b79078392158b2bd24841f633bc739b1e89a3b5ca8e4fb68682de168b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "4e23f7759eb9a392757dea8aadb821a951bd2d02c6aba560edc4d356b5d1821f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/repair-01-domain-engineer.md": {
+   "frozen": true,
+   "sha256": "9c875315d99fd1ed9d981568856cc2575161af459f000b844b96feb5fa5da585",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/repair-01-status-r1-0-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "cc3dedd5607257f2916393ce35f4e3b2458f35a349bfd5d64f6354e07e7e63f9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/repair-01-status-r1-1-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "704a465c4a666cdc49abc8e42c600a80b1b78f1c58eb7fe6d915af3de1840c1f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/repair-01-storage-engineer.md": {
+   "frozen": true,
+   "sha256": "6465f7c5dd8e7a523244c66e90f6ef9a245572c93ee7e535f54807909d205ec5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/repair-01.md": {
+   "frozen": true,
+   "sha256": "fd9c20a5434c32471706b1ed91ce5b3dc4eed7e11ac5a4bf3eab3666fb5ea9cd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/review-report-02.md": {
+   "frozen": true,
+   "sha256": "a26b5f7e9c580f409ad0b3cc51ec9ebab1121e9f31dcb91f41229ea0e7cffdc7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/review-report.md": {
+   "frozen": true,
+   "sha256": "92353f2ce9ea410077a0d1460ef08270d2e19cf161778f63fee290f461449333",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/run-log.md": {
+   "frozen": true,
+   "sha256": "ab23fc40b621c384b9a5ad4923bf0c52e58366d98cb8290640bf36c271755160",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-00-domain-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ba78be18042536a351486ad6253780cd1c211df7adf94a0b98d32937400c0bcc",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-00s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "27cf13d8b405675753b8b5faf1bfe57b029532f01646c30cb773c4465b3717d2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-01-storage-engineer-report.md": {
+   "frozen": true,
+   "sha256": "176e678496b90531275cbaa56b02789ae86a63b1a307025c45b2df465dd3bff4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-01s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f92c746c83f67e95b25023b572fa0ff39f9db948368d97ccfce82bfe1c3b5d8b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-02-storage-engineer-report.md": {
+   "frozen": true,
+   "sha256": "89aaf271c20b0b962553a1fd1e3ced57aef30b2648ed0f7bb3572d4373c31516",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-02s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "6d6acb151b80e462de81001afc890a7db2e861544100d7b17fa142f7c3909abe",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-03-entity-resolution-engineer-report.md": {
+   "frozen": true,
+   "sha256": "7f5c2d83555c28eccc8f1ec222ba4ef836414be690bbd2f88d14cc5e459b8c2e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-03s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ae1e5d39dbab6ab519da4f716b0dd51e4745676d03e3b39df4e821eea749b05e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-04-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "92296aa38facf09c207ccbfb4d6957f8c8ae0553eed106d0ba74a7a8d1992e04",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-pre-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "cd23527058c7a65553246625052c71b031071a702a94079ac000c0ad9c0a4470",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-07/step-review2s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4df198892cb4f0472098e0ee9f8ca7449eba67f5b2ce2720b5d9291c6c823bcc",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/agent-report.md": {
+   "frozen": true,
+   "sha256": "df00e8f0907ee1873387ccaebca4ebdfe7758606a91ab872411ee3da96a1b7e1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/human-gate.md": {
+   "frozen": true,
+   "sha256": "d4545f449721a92ae122531f10c59f068b80d835e11333cc011e6f4307b8e173",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/output-local-ingestion.md": {
+   "frozen": true,
+   "sha256": "e5e4e41960bb3d87e778688b5fa61dc154ec4a84d150524055b1e87022b61868",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "a836006864ce02b6d8e94ca223c0f9dcc7349dff3172ec0d942e4f6def6d67e0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "f8c37335fd6f1b463e310f3e509bfd0dfd6a2b05d979f05ff08436d3267d078a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-spark-engineer.md": {
+   "frozen": true,
+   "sha256": "5dd87a18d33d14a28f69f46958a67a4c6ff7d4ee8777bc6ca1ce23ed8106c6cd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-status-r1-0-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "7aa3b6d7e173f664773fb7d9db4a007cd71fb6abe68a1087168692513537d8c7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-status-r1-1-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "82b41b13e60e2dcb25a88559a8d0ef0cdaf2184958e5a78cb72044cc15336ee6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-status-r1-2-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "abfebf7b054eeb8469f908f394568b16370cac16cc1912026936e6ec5f70ce0c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01-storage-engineer.md": {
+   "frozen": true,
+   "sha256": "7f1eb5314859c138ebfb422868709eb7d88e83a890fe081648cbd80ae8e24979",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/repair-01.md": {
+   "frozen": true,
+   "sha256": "09a430cb0aab2ef160bc0a8d78252fdd9955017b00e62e47c6869d1bd760d8ca",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/review-report.md": {
+   "frozen": true,
+   "sha256": "4be625c31235b1b612e91df2772643ae0fd8c2b0747cb2c3bb464f18c2fbb06d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/run-log.md": {
+   "frozen": true,
+   "sha256": "350c4a0478cad5fc471570edee7febb67384396d3a8d828a1dc3dd9fcde13b92",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00-spark-engineer-report.md": {
+   "frozen": true,
+   "sha256": "39ad7e8b3d831e442f83f035468d7b9cee65943fa74a6252660f118c78be8a72",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00b-spark-engineer-report.md": {
+   "frozen": true,
+   "sha256": "906664c12650bd89dd49fa13991a798886f1f9d1bbe00ca17e43d198fac91035",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "33a0249146276bb0c209c12889a75b7243c5b4eb48965f7df3e769961435e7dd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00c-domain-engineer-report.md": {
+   "frozen": true,
+   "sha256": "5cbffb64eed84c2452e7e2afbed7415c091016c82c7a3b845caa390135835b78",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00cs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "3c461bfa4e80c690a18adc65083a7c6b19292d3af34ac89dbc7243dc70538f59",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00d-spark-engineer-report.md": {
+   "frozen": true,
+   "sha256": "d17ddc9cff2cfeb41f5dde29fbd667576af4e74cc42f23d28b9143be69fd778d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00ds-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "bf9e0588bdb48e0231809d06a98715ee9ecd444fad7ed8707d3d387fe3ea91fe",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-00s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "8ddfde53c3da8c9335e29b158deaaaf39c522e50cbf011e31208937bd1667659",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-01-rag-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b989583e1987d8dfc3fb6663cf7ed0bbbae9ad2bb0286a80339c35747e9e974e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-01b-rag-engineer-report.md": {
+   "frozen": true,
+   "sha256": "517140fcfc0057aa8c1a89426180a798d88f376b2304b124457d412b1aed6e60",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-01bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "0b87fedd4e78f13150cb700fc82abc6961f81dbeda7f86373d94bad4d78fd7e9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-01s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "9c550357ef8db4c78ac83219cecc5167df11fb8323ee459f4ba6513b49e630fb",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-02-rag-engineer-report.md": {
+   "frozen": true,
+   "sha256": "1ee81ba06514bb316539b7a9b2b0aeaf408e7ee252ea3c43b1267d1e00da4db2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-02a-storage-engineer-report.md": {
+   "frozen": true,
+   "sha256": "df45afae14dc6e78a619d1afe8aa18d4f064977742864652579fa8be76f209e6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-02as-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "e47e916c051888c596d1e42f86fd77aa8a5d5599ca3273dba76d1f13845c1642",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-02bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "9dc3e57e8b147161cc86a70926a5358f2372d8916cac00135c7b6e9d83dbc03d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-03-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "64f24632829c618e88f926ff681c3e97eef213dcdc8e49f56ea759b4842d112e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S1-dataset-engineer-report.md": {
+   "frozen": true,
+   "sha256": "d0146f76d6d732e7a31970566eb5597657cde1a4e2f08db37621a54dc54c25a0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S1b-dataset-engineer-report.md": {
+   "frozen": true,
+   "sha256": "049b3219b6487da6ce70862cf5b62fb7fa7c7bc3d461c89185af8cf7fa40f189",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S1bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "11d26ece49d30289eec63105a445ba1469102d2f1ca9a34fe04e30788d1910a6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S1s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "78659846751ce960417c8a86fd0a3eee70a413f91c3e2b7daba2fa18cb2042ff",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S2-hadoop-engineer-report.md": {
+   "frozen": true,
+   "sha256": "71a5b2b58a9f2fe10394558ef57bc2fbdab1dc45c4e0dd0c568be5b4399364e8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S2b-hadoop-engineer-report.md": {
+   "frozen": true,
+   "sha256": "dc5559543e3e2752bb6d28ea3c0420dc60ce992094b81032c37e595b03b0b631",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S2bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4bcdf24f527ad8572e80cbb00b55b9d878ab305e3d1ab8d28935c460ce381881",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S2s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "0cf922b8e31ea07acb26f61afda6e73406d1eac0581fee614f5098283fab2ebc",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S3-entity-resolution-engineer-report.md": {
+   "frozen": true,
+   "sha256": "beb5351e6c22a1d736cf4591160c95c89ff140be9e81dccd82475f4a21f06198",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S3b-entity-resolution-engineer-report.md": {
+   "frozen": true,
+   "sha256": "c2a3154fbf8e32350a29886d24eb5e5f0f8d29fce465caaa1aa03090aed0e259",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S3bs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f6744d2ce6f9507432de0c9a70e78b7c1d7ee0b1960fe271ae3970a5ea84dd39",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-S3s-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b49dec7a88d3d716d20efa1a4fbdffea88613226cacfff73cbb212e8216cd3d5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08/step-pre-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "512ebc829d39ace63d329896c9f232a2c75f35ac5efc113a417974e9f82eb034",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/human-gate.md": {
+   "frozen": true,
+   "sha256": "a069dcd3d4698282e5e589ad8c772305afc5b242d7e5e2244a8ac2af569c1a90",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/output-benchmark.md": {
+   "frozen": true,
+   "sha256": "4f227567faacec8a7afe47bb41915f94308b7023a14a628d2173da5352e92377",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/run-log.md": {
+   "frozen": true,
+   "sha256": "94a88ddf9c65d6a4a2c4aacccb13d846be4c75f9b40405225ddcab0a34880237",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/step-01-spark-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4598c8338dc8f9e872f8bd0260c477be70cfd0e4d720f7762eceb29438adede0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/step-06-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "2ce8b3a2479f88b214f49c458bf737435c7c464acda13b4ed69dda2b8cf0e620",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/step-07-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "a68f2655f2e1524cd9477def0cae31084de93c5fa6a0e464f502d619b9dcf487",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/test-report-rerun.md": {
+   "frozen": true,
+   "sha256": "80c190f6dfe3c56af8bba11467d96880c6b55d2768a50d6d6e1453023e0ea1c0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-08b/test-report.md": {
+   "frozen": true,
+   "sha256": "de5841d3ccea97c7ff7b3c441f1fe36cc2edfe03f6d7ebfbb700883fe43b7101",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/agent-report.md": {
+   "frozen": true,
+   "sha256": "396c68a729f6fce33f93b7ac7356a6edc7658d7c08e94939722abde0ad100b25",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/human-gate.md": {
+   "frozen": true,
+   "sha256": "5b00d929f58f8c3766a28a976c1ecfd01617f9369562b6fda48c3d604c310384",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/output-benchmark.md": {
+   "frozen": true,
+   "sha256": "481f715f5df1fb07b7a0c9ec4cd7369748580c79467aeabfafed2eb9d3411ebc",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-01-build-engineer.md": {
+   "frozen": true,
+   "sha256": "cc7427b4415faab18924b41690f9e1fd757e7a142597a33e2ea2fe80a780dff3",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "9bc4f680521aa891f631983286165ccfe35698ccbac0e79741c4add59a7770bd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-01-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "cf56dee625098a1acbf7b25c4f0e180f4275b9ba54187291c2221b59c7df1722",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-01-test-engineer.md": {
+   "frozen": true,
+   "sha256": "2f52e0e3d732e785b35100f45dcdf26fd071248933ad4063d4a114c15e7ef2c7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-02-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "6832f63956b56b40684a0609fbe70251ea98c848ea123d43e2de7e7849a17932",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-02-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "38c7e05bc40d3bb265359e7dcaf8996e5251ea0d3bc18517bbbd810d8d21ce19",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-02-test-engineer.md": {
+   "frozen": true,
+   "sha256": "4a7db94a06c1b70537db14711f627d481698c3c63f5df1116a7d546394c30f3c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-03-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "f911404c8c7ea93c1ac95882a1ef6bd38b7226c810f5c2c8794c955f26440fb3",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-03-test-engineer.md": {
+   "frozen": true,
+   "sha256": "00ebfe476a2576939556ab13aeec5f1dea5d799bd3539a0b5e1fe4c8dd8289fd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-04-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "89c417fec15e4fe37e3f16fbc876df73f97427fd677335c00342278ae3ef4884",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-04-test-engineer.md": {
+   "frozen": true,
+   "sha256": "718a96f49bf506354afd7c25470301633e6056d7dd11a19ecec4df619f50ccc0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-05-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "dc56f2a5edc0db2bdfc0e7939c6d39ed819c354ca1bfb21e38d96045e967371a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-06-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "6eb820a88df0c305ecafcfe87909d51843e8a9825b733a8f1ed6fe2ba40443de",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/repair-06-test-engineer.md": {
+   "frozen": true,
+   "sha256": "23d25f580dfe09d0572650ecf5d8c7631945b79d34e404aa8ce66797ed77ea0f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report-02.md": {
+   "frozen": true,
+   "sha256": "3fce1e8bc320070a45e3d619f7a3e449830790b7a3c19adeadbcacf5590c11b5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report-03.md": {
+   "frozen": true,
+   "sha256": "025009dada73531a4302660170d12eb768c82da70ceeb72e318774800f46698b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report-04.md": {
+   "frozen": true,
+   "sha256": "57c6432b64c2701dc20a8a32f9fcb0c88efe5e522340d44bbeb06e38ff19a02a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report-05.md": {
+   "frozen": true,
+   "sha256": "9e701b2ddc96ce619bb7a91b6fa034b85b26e4fe6d1a15e6f439d2cb2d98ccec",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report-05b.md": {
+   "frozen": true,
+   "sha256": "c657e8f5b5fbc2a67d50a1a5b8d77847c89e4575f9639a67f58b2490d3d6f4b2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report-06.md": {
+   "frozen": true,
+   "sha256": "811c06b3e038a89629d86a3bdb7787adfe484e43a0a180f19aae40833f682448",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/review-report.md": {
+   "frozen": true,
+   "sha256": "51dbb33afb8051d88c181f5f8ce165ce012fe4fb5bc4c944883975cde397e900",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/run-log.md": {
+   "frozen": true,
+   "sha256": "5d0ddd0d1c64a1f5a6bf6eeafedfe0e3a38b7d415043905b6e66853243e2e25c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/step-01-rag-engineer-report.md": {
+   "frozen": true,
+   "sha256": "6f757150f7d6cd711d44d3f07a67b6ba5183dbdced23a746307f969ce5cf430b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/step-02-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "2a6b43e5194baef8c92b08abefb41cffa45654071cdc966c5a6eac10b3c9de9f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/step-03a-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4ac1e95cfdf8db4c8cf06f38e7cb49fb9e104a9b4bb849baa39a1aa85fc75936",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/test-report-02.md": {
+   "frozen": true,
+   "sha256": "be85897e792e28d96301c563b6fc32522480d57a6e639733ea1c9d9f318ccd22",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-09/test-report.md": {
+   "frozen": true,
+   "sha256": "e4436bcdc3dc0e45492fbb9e563c3087056f02dd2bba5a2332bccf894bb718d7",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/agent-report.md": {
+   "frozen": true,
+   "sha256": "e5cac7300f6bbdbdbfe2d5d0865806faaafe00ae3fba3517b4bae99a58b1860c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/human-gate.md": {
+   "frozen": true,
+   "sha256": "1252bdb4e46148c9bc0a24edc9c46cb1457bc5c4d43e771a410278fde186b0a6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/repair-01-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "337a02d5dcf49a3dadfadc606906a14e15314f34338827319a9b13eeba9a4a29",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/repair-01-service-engineer.md": {
+   "frozen": true,
+   "sha256": "5c7e5f17b6861cf777193fecade0361d3a4adbebd57e8601b707b3a7836bdbc4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/repair-02-documentation-engineer.md": {
+   "frozen": true,
+   "sha256": "d0640a9e67f110e5b6b4af20cdf24c390c38a6daf7c7dd616f08688ef79d01fa",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/review-report-02.md": {
+   "frozen": true,
+   "sha256": "88e3eae2c6b9cad4d96003de96f5fe60ec7458024a2719ec7b5934f681c56939",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/review-report.md": {
+   "frozen": true,
+   "sha256": "0bd6bc759fb24a502b27f482b6b7facd9f2d0a990b9b74f71bc8dbd27d081323",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/run-log.md": {
+   "frozen": true,
+   "sha256": "bfb23718f0c72c9e4d3ee8ab00851fee751a86418e52868626c5d490c36eaa28",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/step-01-service-engineer-report.md": {
+   "frozen": true,
+   "sha256": "a12cd2f9fb56164977b67aa84345d25996c09edb5a747751e6d97a677fc7b991",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-10/step-03-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "bedebda893cf56f9abc7d51411a8e09db52f4604b7c3605a7cb1cdb372984d03",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/carried-items.md": {
+   "frozen": true,
+   "sha256": "ce9eb376226f3f4241c1871a42d700ed650cff9664d2abcbaa8d106a0ce886cf",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/coverage-before.md": {
+   "frozen": true,
+   "sha256": "4d37705017c96324079bb0f824d007be80781897b7f394cd96be0693b02ed085",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/human-gate.md": {
+   "frozen": true,
+   "sha256": "ae14d8ac2d85c6bb18e7fa1fbcb6051e15ad64d747d1e302e0dc53072b4d3887",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-domain-engineer.md": {
+   "frozen": true,
+   "sha256": "6262d3a3b86d2202070b294bbb745cfc9238d8eaecbd5ebbe8c251033476c929",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-factory-engineer.md": {
+   "frozen": true,
+   "sha256": "ec6474fc47a272c14125bcc2f99eeb1f42f159222288f944c6b3c2e34275fec8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-hadoop-engineer.md": {
+   "frozen": true,
+   "sha256": "25474149d3d63bedd9b41572a7e7a49fd2e61664329308cd4ceb4069864adf05",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-rag-engineer-c19.md": {
+   "frozen": true,
+   "sha256": "ddc347e6d697707b923247e205613fadca52a7c7bf28db1e5054a3d8b549565f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "7a231efc5c33538b96e4271af6ffdb1c8763a9eb2d94879e4702a1f7af35e77d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-service-engineer.md": {
+   "frozen": true,
+   "sha256": "edd48036ae1371f733f6d357278e5b723b309c2239a834cbb20823fbbacc246c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-spark-engineer-c20.md": {
+   "frozen": true,
+   "sha256": "9710edc1e504535cba9c25728d6afc060e76d7416803428e154b39fe8fbfa0d6",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-spark-engineer.md": {
+   "frozen": true,
+   "sha256": "36d58b37ebb8bb327c5690145c248b54e5d00ad9c0b3f1f4c85a8481e1a1861c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-01-storage-engineer.md": {
+   "frozen": true,
+   "sha256": "e58c29192164df5a57f77e6ca40c7008cda52842017e7cce468495d76528cc96",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-02-factory-engineer.md": {
+   "frozen": true,
+   "sha256": "fd2976ab4ef4015af026e944f61017fa46ca94223c38ddd84b7bafd1a1f74112",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-02-rag-engineer.md": {
+   "frozen": true,
+   "sha256": "1502bfaad58f88edb2b82654a8021f30c818d4f42d33a79a8c293023ab759540",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-02-service-engineer.md": {
+   "frozen": true,
+   "sha256": "09ca3104924bee0cccd6b9dc30f2ed99a0d9ed07ff1451dd3472a3be29118402",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-03-factory-engineer.md": {
+   "frozen": true,
+   "sha256": "757fd892cd49bb1835b99ed348b3bcb078cd2c6b636e094e24e298031716927a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-04-factory-engineer.md": {
+   "frozen": true,
+   "sha256": "d97d7a07b04f8646d9e05b225447351d0796e42fdcd334a7d4bf8952bf0daadb",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/repair-plan.md": {
+   "frozen": true,
+   "sha256": "c69921444ced98996419ce2c1d7373091f3fe00acbf32c1180e9da8d2e011da2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/review-report-02.md": {
+   "frozen": true,
+   "sha256": "819178b801e8628dc8937fadebf5190c8bba9cba4cd339ebbe40f6e6aab783e0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/review-report-03.md": {
+   "frozen": true,
+   "sha256": "e4f0eb6d7b7e995cb2615820a9ed7632a32b91b880bf89d20e1b89b22d8b3c90",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/review-report-04.md": {
+   "frozen": true,
+   "sha256": "1bea9ac30ed9818f967275e8151d9edb0750c09e0af23cdcf1602e48d9050c54",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/review-report-05.md": {
+   "frozen": true,
+   "sha256": "ad3c493aadd2ad39cf234b195823dc1bddbde57a404fa6576983ef87adeb4995",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/review-report-a.md": {
+   "frozen": true,
+   "sha256": "80fdf256a58cfe564cde617031e27152d273dbd2a5b3afd7215dc11e5e48d92f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/review-report-b.md": {
+   "frozen": true,
+   "sha256": "afd6f00939e71af2e8e9907a685ce2fc6d48f860ff14c0185420dcedfdff357a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/run-log.md": {
+   "frozen": true,
+   "sha256": "8261492a378f5f446ae9cc3301853ad538173b65c616d94e36cf8eee295a3a19",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/step-docs-02-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ee92bf77c9212c57d7e4c19e71f489146a24bdb488333e2a249b8dd2daab9dfe",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/step-docs-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "768250b2ed1f4dc31e074f9d7678ef21a05a60606f7855b0aed97eb580c4eb86",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/test-report-02.md": {
+   "frozen": true,
+   "sha256": "85838d7f567eb0cf452cfdc734c3144a6c934343b345ba9957ef4f3af2c404f5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/test-report-03.md": {
+   "frozen": true,
+   "sha256": "49520f45c4e5dd67339d346423e7e42c7350d2d5a1b18a1793f40a76479f5347",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-11/test-report.md": {
+   "frozen": true,
+   "sha256": "504275169fc0b3fe949b9160789e642957e5d69116a3f8799e5142c6d57d9389",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/agent-report.md": {
+   "frozen": true,
+   "sha256": "69e88d27e038289145046d4a8062ff62088945951196e60b7bb483226d95bb20",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/human-gate.md": {
+   "frozen": true,
+   "sha256": "bc2bb1ca6aae085be62c7e4505cccb6aedd5cf46521e796831d9562ef1a3da17",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/repair-01.md": {
+   "frozen": true,
+   "sha256": "ab582cbf06795626e2dc9dccb45fc0b72cdba871b015f88f70ddccd67c4ca045",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/repair-02.md": {
+   "frozen": true,
+   "sha256": "811f6965a2ccca454ba9667187104b4163fb1ca3261aa92b8cdd1c5a06c35445",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/repair-03.md": {
+   "frozen": true,
+   "sha256": "16c1e1e3a945b3bad7de005da3e1586aba9fa841aec0024f972c09da438eeadc",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/review-report-02.md": {
+   "frozen": true,
+   "sha256": "cefd89647dba918c09731db510dd71af66b44b765cfe6226f17912d89e00d22a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/review-report-03.md": {
+   "frozen": true,
+   "sha256": "603af3045afc42de07becee6edcb5b933bf9227e9c26b66574ad787773873488",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/review-report-04.md": {
+   "frozen": true,
+   "sha256": "c737b7c95bec3c41a50b1c5abd63efe23b076197268b4b8d6bd5e85184219735",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/review-report.md": {
+   "frozen": true,
+   "sha256": "3be29d67ca988238ad47061166400d75b52d189b717e21f5f7e744a0987d6a1e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/run-log.md": {
+   "frozen": true,
+   "sha256": "6ce19c27d47357ee0bc5e59d7ee4b2970e0c81e19bf808c03714e77ec446ef03",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/step-01-toolchain-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b1b931609244985332e28da7b1652256a0505105a538b025455b7b680e93aeb4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/step-02-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "1b82c1ec2be52a116fa5db059876e94c4cc22951a22db68a3b7d4daae36eec17",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-12/step-03-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "033cf0447cda7abff14b8cbf9bc698b75a2c0908eb0bff6aefcee1ec9730eadd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/agent-report-blocked-02.md": {
+   "frozen": true,
+   "sha256": "50be834a84c3470f7f66fa5313defc995482512a1069fe008ccbe4ae646246e4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/agent-report-blocked.md": {
+   "frozen": true,
+   "sha256": "b936ebd4c3a50dc2bfa8fbc5fdcd5c9decf66de3ddc56422903f74250ec5114c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/agent-report.md": {
+   "frozen": true,
+   "sha256": "869f79b97af281357b1b621788c0b5ed550bbdf5124925ada6e4604678ae79cb",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/human-gate.md": {
+   "frozen": true,
+   "sha256": "96649174bbc63eb30bf8cc69259039fcab1be842eec25cfdc8135a37588f0bc2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/output-check-clean-rerun-failed.txt": {
+   "frozen": true,
+   "sha256": "083566bffce71d84d486d2f7d01ae3a6889a3f3f6ae6026b2444c0ce9dd74e76",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/output-check-clean-rerun-services.txt": {
+   "frozen": true,
+   "sha256": "6e60aa8ee7b3138f014130c0c9103e89b648b147ea8ac4e3833bd0e6b42507f3",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/output-check-clean-run1.txt": {
+   "frozen": true,
+   "sha256": "f7cb01ecdc86d3dfca2f4899f534cc4977f977d30e518e5dea49c8da260aa864",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/output-check-clean-run2.txt": {
+   "frozen": true,
+   "sha256": "328c9871fc087cd697455bb9703505be708333ba8f3025888d4c69393f0f91e9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/output-check-clean.txt": {
+   "frozen": true,
+   "sha256": "0efcbd449d9116ebffeec24bf9cc8da049df91cdfadd02ec3c57dc1b273c25cf",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/output-sbt-check-final.txt": {
+   "frozen": true,
+   "sha256": "9dfe89f7764e2f8460a112514fca1f584b0bff670225cdd155a9ec180bfc0686",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/repair-01.md": {
+   "frozen": true,
+   "sha256": "b079988bc269f57ff4b46e886d27309dc6d36dae05700de212fba5f3a2e808b0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/repair-02.md": {
+   "frozen": true,
+   "sha256": "e6bb14f47f5d86ff2cab75d054d914b8ebc590c6b564fabbeebc05c51a69ad5f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/repair-03.md": {
+   "frozen": true,
+   "sha256": "879070f6ea651915a0f44556f6df049cd22fd4fa30269ae83d7d6518a64ba073",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/review-report-02.md": {
+   "frozen": true,
+   "sha256": "4e3fa0ad3198c6f0ffa953f77e30fac3d2a1574364253c510bf6012636ca7b7d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/review-report-03.md": {
+   "frozen": true,
+   "sha256": "01ef2e7a583de53879dcb96c53bc411a258a6b974915af71b0c45c4ca63dc3e0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/review-report-04.md": {
+   "frozen": true,
+   "sha256": "6f3a803a5a060270dad1b5e993d508bf4817087dd5b0245249827ee3e1ea1805",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/review-report.md": {
+   "frozen": true,
+   "sha256": "230e925f33bd873239b6214f0490badb62abdd94c87f249bd6a37033f678cca8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/run-log.md": {
+   "frozen": true,
+   "sha256": "3f67f470c38c8e584f1fc4eb6f99d15670ffc145a9db95770ac07ca19ca91c69",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-01-service-engineer-report.md": {
+   "frozen": true,
+   "sha256": "c6ccbe6e12f16ef7c9e0edca0f513c2bf58d7dad0f2d2fdc113e85c70b6a5a17",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-02-storage-engineer-report.md": {
+   "frozen": true,
+   "sha256": "733f459649301f34285f8c957d4de3989de3d4dfc26c6f59b834a212b1f50f33",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-02a-rag-engineer-report.md": {
+   "frozen": true,
+   "sha256": "1de948a990a8ae4cde5da82e6070059019cb92ffc3967be1329244cb05cf2a62",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-02b-storage-engineer-rerun-report.md": {
+   "frozen": true,
+   "sha256": "de5c9e271780a599ccbdbc242b76adb17a1589ed5fb2f7028fa3532d161b4991",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-03-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "a369fc280edf1e24da8687cf855fa8b368a119ba00aae0151abb0ae38578943d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-04-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f2a10a0bf8a90efda3ece3dbac07afd5f7317071d8495fab07cf43c0152d51b4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-04a-test-engineer-report.md": {
+   "frozen": true,
+   "sha256": "46e88397f29aa74de647b39ad622f77a4997494619e5b037504f24f9c411e622",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-04b-service-engineer-report.md": {
+   "frozen": true,
+   "sha256": "eaefeeebdb9d840d2afd59650afb8249974f84b280b03941563a94b04e169d2b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-04c-build-engineer-report.md": {
+   "frozen": true,
+   "sha256": "44a7c3c04c2214cf3aa68708279da230866d426d4e89275e83c72e9c08098468",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-05-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "65e0439bd492010f2d61f910b55030dc726e062a74ac8371bd4404a818b0d1b9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-13/step-06-documentation-engineer-report.md": {
+   "frozen": true,
+   "sha256": "0a56b767c0fd375673fcfca5f08589afb0b92b6651d71de3c5b9469a62b391b9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/agent-report.md": {
+   "frozen": true,
+   "sha256": "177dbfeed618787e67049ad50df4ef0904ea31f4f2e3211349378bc39d079f1d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-app-4.txt": {
+   "frozen": true,
+   "sha256": "52e65dce5462f50c7fc9fbb7367d2176a6260ebd28c33267adf252a52e6f87be",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-app-5.txt": {
+   "frozen": true,
+   "sha256": "9333b2a4dce16a96a99ce5f092a2a1eb4ccd2c2cce11b35c7ee50ec39c7cb813",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-app.txt": {
+   "frozen": true,
+   "sha256": "dad2513e29705b6c211f17c216d309aeb4767b6866ae7ba32fafdaf52f379975",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-compute-2.txt": {
+   "frozen": true,
+   "sha256": "6529366a1e539323a0827e9f807b9d295bb87b8f4d1934b2758201edb0091f4b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-compute-3.txt": {
+   "frozen": true,
+   "sha256": "0f15332eb6c39c7471778ac1d908da696af6c6cb4f132faa8ac7405a91873486",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-compute-4.txt": {
+   "frozen": true,
+   "sha256": "42a927dfb73448361e597ed56fc713a81407d239c6b1ee5c933d0488b1ba4439",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-compute.txt": {
+   "frozen": true,
+   "sha256": "72fd35a268013bd150e565b6e04fe490b629a6ccfc24fb91585e75e2158aba87",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-data.txt": {
+   "frozen": true,
+   "sha256": "16f3f90595c8ff3011ca4ab98b41d5b1f98ed0c6b8e4c71f2b4c00e975a1e05f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-foundation-2.txt": {
+   "frozen": true,
+   "sha256": "b93de316ff2ff4b35792814226169184f766403ed8415dbbbedd836e2efa845b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-foundation-3.txt": {
+   "frozen": true,
+   "sha256": "f507d74b2c421498d2f5fa292b69bd0e541750bc04ee79f3ea2b0f01ea34e8c4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-foundation-4.txt": {
+   "frozen": true,
+   "sha256": "b185401caad17b8f8cf8a906a391814776b098b229a0725af5906477f1597f45",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-foundation-5.txt": {
+   "frozen": true,
+   "sha256": "bd453b6f6fa1254e83d952d4e932d6c645ea191e2235b239ccc0d36fe0cdb21e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/deploy-foundation.txt": {
+   "frozen": true,
+   "sha256": "8bf7b5da57b7dd5a689fbfdaa5738bbbc90b73fc814691fbaf8fa97f57790c6c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/human-gate.md": {
+   "frozen": true,
+   "sha256": "261b3e91c7b181e94a66cad3bd8926a93f8c849e153413208d266cd5c4a58241",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-app-2.txt": {
+   "frozen": true,
+   "sha256": "fe0288990efc5d71f210005ceb2a880ad80af9d6a50f19c150c57021782bf00b",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-app-3.txt": {
+   "frozen": true,
+   "sha256": "8bd1acfe8566ba8da97b89ee9a9a40e59fc7d335fcdeb8b2ffa23c769b1a6682",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-app-4.txt": {
+   "frozen": true,
+   "sha256": "590ba95955341868f78f84accaaf3ca72d1e5f07001ed4f825da4186ffd4077d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-app-5.txt": {
+   "frozen": true,
+   "sha256": "1284f03eb961aebb3610978984457d5d310c98ff727f44f475dc1171c0904052",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-app.txt": {
+   "frozen": true,
+   "sha256": "f7fee8e9d8409e206b2b8fda99208eb19384cc96345d763a8c391b2e8c043c4f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-compute-2.txt": {
+   "frozen": true,
+   "sha256": "3092a04df0a0b45499351513356e1030195b75f802f913140a51e7cef3e3a708",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-compute-3.txt": {
+   "frozen": true,
+   "sha256": "2733a81dc46cdd60696e5a0968e18d8c8679054b1b87b0d73ecab39fd277b447",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-compute-4.txt": {
+   "frozen": true,
+   "sha256": "a270d06c711c4e76daa5eacf9c7f099a8134bc495ebf5e3e9c7f98691acc2951",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-compute.txt": {
+   "frozen": true,
+   "sha256": "38c37df9546fbe7359c8ab9d3e5bb53452314bf735d9ea5f68b4eef26cb57f55",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-data.txt": {
+   "frozen": true,
+   "sha256": "7b439fbc523f80477e5f1a7af14cee361ea43f379e6ae79113614a8e84992062",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-foundation-2.txt": {
+   "frozen": true,
+   "sha256": "78d5735559ffbb7502bca8c3b6d5e6add4711cb540cd7d6f8fb6c15dc57119db",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-foundation-3.txt": {
+   "frozen": true,
+   "sha256": "c99c06a12be8861e8560ee8671ddf51edd617a4db377f2cb5551dc75a437c235",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-foundation-4.txt": {
+   "frozen": true,
+   "sha256": "91bc17943add8a6e3df8025548cd854b889c749e462d9ec5d0d538aaab6cca0a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-foundation-5.txt": {
+   "frozen": true,
+   "sha256": "93ae4053855e38d371af1073e42ca7b0066a065d804d15b9585226d6411cf04c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/plan-foundation.txt": {
+   "frozen": true,
+   "sha256": "2b8106c34d708094f688b5aeaa5220bc77613c58ddf77a017481884d65342c61",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/review-repair-3.md": {
+   "frozen": true,
+   "sha256": "5c8aae1f1594c0e66bd2264a8bc75b8b4d59105053c76173bca92248af2ee8e1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/review-repair-4.md": {
+   "frozen": true,
+   "sha256": "42080c5416ea7de4a9b10789fa236588351e77720717ec45c7785ce38dd638a8",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/review-repair-5.md": {
+   "frozen": true,
+   "sha256": "299a44915695a1e9196ca135638759741320a166140526577f7ae28373f3ec2d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/review-repair.md": {
+   "frozen": true,
+   "sha256": "43e63d4b9f9a42b7e269337a4c6a3cbeac5418d7738cd675d666b333cccb9988",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/run-log.md": {
+   "frozen": true,
+   "sha256": "dfbc1ea9c212c4e79619e5330ddaefec7aa53dcbdc8df6ca6a1b2d022f1ce2e2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-01-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "d4b5fd45a1a395e8aae543ff660634d048e6d31a2290f5b843d2c8952a8ca586",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-02-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f4019260b783f987da913e32299f635f7364f582c6e8ae896658949a88799dcc",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-03-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b40396ab77c13fccf96b9099be6eab4fe423ecdd673eae6729895281b4e46add",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-04-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "fc19060ae73cbcf2bb072cc37315e0d72b1158b424db06d4fa757975bc02ab8a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-05-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "8b14e79a7c727fc328eb26eaf08411b45c64b1a61450caee32c059c6a4c6ce5a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-06-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4ccceb090bdc9e9b114a37a9517daf394b0db13b9a7e73dd0dfbf059d05150e2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-07-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ad0ff155ef0873bc1a79f0d41d4f73069d802ae6ff3a98c29c6a3afa9108b35c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-08-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "e00a5805dbae7b8fc82aa3e9de1862a1854a6ac76f69082a2c8729d47f36816e",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-09-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "e809ffcd4f7d0bbe93040c35ced5b6445c93e609f00a8ae1d2c259cbdb83e170",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-11-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "3367693a17beaf1fb04dda9d96f3b6ad8cb45d4a45085481f6d538e8c141ba9c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-12-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f0afc393d7f2a3cba09c1e4e39ded10f59cc6c9644656be177ed4fbd8d3612a1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-13-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4d3ab75a606b449404dae9326e6f48aa312512d0daa2e5c027c014df5aaa9868",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-14-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "c33d71423e85816fe5bb0cddfb940560658404d8e4d59234cbd827c1a6ce7631",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-15-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "f711b81984d4ada673871b702c100f44160a1cd5cd2bc7d9c9978a8058ca0126",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-16-storage-engineer-report.md": {
+   "frozen": true,
+   "sha256": "78e2035e83ab0e86bc98fe496da4edda7e44766b9e0e3e5d7962c9094fff8284",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-17a-domain-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b94dc9a19a259e9d5d76fb74fe85c1ad5f1eb41aa67e2f41e44ac62150f65e46",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-17b-storage-engineer-report.md": {
+   "frozen": true,
+   "sha256": "ec9d5bcbc058a75c0f4d51d7ae364851f50ce1581c22ab9380b186bceee71f2a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-18-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "cc3fce689898110a8ab43e17395b4eeb50a78c17877e0fd54c42f1f79f77a4ac",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-19a-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "4f8aa0b286427f7dd0ec928affba1aa2808db587ceb09440806b0fae3e61903f",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-20-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "df754b315db27c7a7fc78ad7e9b02cca0eafd5e8f60403e786d1a64e4d8087f9",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-21a-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "3136b35c8b96fe01a7ffeb071b3c47727747c5d30e7b406758ef161fe6edf163",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-21b-rag-engineer-report.md": {
+   "frozen": true,
+   "sha256": "1bbc220a32c97fe93691a2ee77b2cfa7c371b04299d40a4fd97e278f0e86b2a5",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-21c-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "8ccf55de4845e1ed7956ef1af9c0d96c9fc2f0283b5ea071f5d88376d0003c11",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-22a-infra-engineer-report.md": {
+   "frozen": true,
+   "sha256": "516e7fe577f99bddc283822e08cca423c0d35199b7886dc12e10b59712963c5c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-14/step-23-deploy-engineer-report.md": {
+   "frozen": true,
+   "sha256": "627c3eb67d833354b9c8d162d0f52c8c6ae33f1be8f9e4624751c2a148608df0",
+   "source": "freeze list"
+  }
+ },
+ "freeze_list": "docs/agent-runs/phase-16/frozen-raw.sha256",
+ "not_frozen": {
+  "STATUS.md": {
+   "frozen": false,
+   "sha256": "8f283b9e1d6c8a52ad91840b5d0cf78a49b9a38f90f672f1f36c3249419955d9",
+   "source": "git blob 383004d"
+  }
+ }
+}

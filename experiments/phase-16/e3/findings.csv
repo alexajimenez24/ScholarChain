@@ -1,0 +1,279 @@
+review,id,severity,owner,co_owners,relation,relation_to,rate_against,anchor
+01-R1,CRITICAL-1,CRITICAL,factory-engineer,,new,,,
+01-R1,MAJOR-1,MAJOR,factory-engineer,,new,,,
+01-R1,MAJOR-2,MAJOR,factory-engineer,,new,,,
+01-R1,MAJOR-3,MAJOR,factory-engineer,,new,,,
+01-R1,MAJOR-4,MAJOR,factory-engineer,,new,,,
+01-R1,MAJOR-5,MAJOR,factory-engineer,,new,,,
+01-R1,MAJOR-6,MAJOR,factory-engineer,,new,,,
+01-R1,MINOR-1,MINOR,factory-engineer,,new,,,
+01-R1,MINOR-2,MINOR,factory-engineer,,new,,,
+01-R1,MINOR-3,MINOR,factory-engineer,infra-engineer,new,,,
+01-R1,MINOR-4,MINOR,factory-engineer,,new,,,
+01-R1,MINOR-5,MINOR,factory-engineer,,new,,,
+01-R1,MINOR-6,MINOR,documentation-engineer,,new,,,
+01-R1,MINOR-7,MINOR,human,orchestrator,new,,,
+01-R2,R3-CRITICAL-1,CRITICAL,factory-engineer,,new,,,
+01-R2,R3-MAJOR-1,MAJOR,factory-engineer,,residual,01-R1 MAJOR-6,,
+01-R2,R3-MINOR-1,MINOR,factory-engineer,,residual,01-R1 MINOR-2,,
+01-R2,R3-MINOR-2,MINOR,factory-engineer,,residual,01-R1 MINOR-3,,
+02-R1,MAJOR-1,MAJOR,documentation-engineer,,new,,,
+02-R1,MAJOR-2,MAJOR,documentation-engineer,,new,,,
+02-R1,MAJOR-3,MAJOR,human,orchestrator,new,,,
+02-R1,MINOR-1,MINOR,build-engineer,,new,,,
+02-R1,MINOR-2,MINOR,build-engineer,,new,,,
+02-R1,MINOR-3,MINOR,documentation-engineer,,new,,,
+02-R1,MINOR-4,MINOR,factory-engineer,,rereport,01-R1 MAJOR-2,none,
+02-R1,MINOR-5,MINOR,test-engineer,,new,,,
+02-R1,MINOR-6,MINOR,orchestrator,,new,,,
+02-R1,MINOR-7,MINOR,infra-engineer,,new,,,
+02-R1,N1,NIT,build-engineer,,new,,,**N1**
+02-R1,N2,NIT,build-engineer,,new,,,**N2**
+02-R1,N3,NIT,toolchain-engineer,,new,,,**N3**
+02-R1,N4,NIT,toolchain-engineer,,new,,,**N4**
+02-R1,N5,NIT,build-engineer,,new,,,**N5**
+02-R2,MINOR-A,MINOR,build-engineer,,new,,,
+02-R2,MINOR-B,MINOR,documentation-engineer,,new,,,
+02-R2,MINOR-C,MINOR,orchestrator,,new,,,
+02-R2,MINOR-D,MINOR,test-engineer,,new,,,
+02-R2,N-a,NIT,build-engineer,toolchain-engineer,new,,,
+02-R2,N-b,NIT,documentation-engineer,,new,,,
+02-R2,N-c,NIT,build-engineer,,new,,,**N-c**
+02-R2,N-d,NIT,toolchain-engineer,,new,,,**N-d**
+03-R1,MAJOR-1,MAJOR,domain-engineer,,new,,,
+03-R1,MAJOR-2,MAJOR,domain-engineer,,new,,,
+03-R1,MINOR-1,MINOR,domain-engineer,,new,,,
+03-R1,MINOR-2,MINOR,domain-engineer,,new,,,
+03-R1,MINOR-3,MINOR,domain-engineer,,new,,,
+03-R1,MINOR-4,MINOR,domain-engineer,,new,,,
+03-R1,MINOR-5,MINOR,domain-engineer,documentation-engineer,new,,,
+03-R1,MINOR-6,MINOR,domain-engineer,,new,,,
+03-R1,MINOR-7,MINOR,dataset-engineer,,new,,,
+03-R1,MINOR-8,MINOR,dataset-engineer,,new,,,
+03-R1,MINOR-9,MINOR,dataset-engineer,,new,,,
+03-R1,MINOR-10,MINOR,dataset-engineer,,new,,,
+03-R1,MINOR-11,MINOR,documentation-engineer,,new,,,
+03-R2,MINOR-1,MINOR,domain-engineer,documentation-engineer,residual,03-R1 MINOR-2,,
+03-R2,MINOR-2,MINOR,dataset-engineer,,new,,,
+03-R2,MINOR-3,MINOR,domain-engineer,,new,,,
+03-R2,MINOR-4,MINOR,documentation-engineer,,new,,,
+04-R1,F1,MAJOR,hadoop-engineer,,new,,,F1 MAJOR
+04-R1,F2,MAJOR,hadoop-engineer,,new,,,F2 MAJOR
+04-R1,F3,MAJOR,hadoop-engineer,,new,,,F3 MAJOR
+04-R1,F4,MAJOR,hadoop-engineer,,new,,,F4 MAJOR
+04-R1,F5,MAJOR,hadoop-engineer,,new,,,F5 MAJOR
+04-R1,F6,MINOR,hadoop-engineer,,new,,,F6 MINOR
+04-R1,F7,MINOR,hadoop-engineer,,new,,,F7 MINOR
+04-R1,F8,MINOR,hadoop-engineer,,new,,,F8 MINOR
+04-R1,F9,MINOR,hadoop-engineer,,new,,,F9 MINOR
+04-R1,F10,MINOR,hadoop-engineer,,new,,,F10 MINOR
+04-R1,F11,MINOR,documentation-engineer,,new,,,F11 MINOR
+04-R2,N1,MINOR,hadoop-engineer,,new,,,N1 MINOR
+04-R2,N2,MINOR,hadoop-engineer,,new,,,N2 MINOR
+04-R2,N3,MINOR,hadoop-engineer,,new,,,N3 MINOR
+04-R2,N4,MINOR,hadoop-engineer,,new,,,N4 MINOR
+04-R2,N5,MINOR,hadoop-engineer,,residual,04-R1 F4,,N5 MINOR
+04-R2,N6,MINOR,documentation-engineer,,new,,,N6 MINOR
+04-R2,N7,MINOR,hadoop-engineer,test-engineer,new,,,N7 MINOR
+05-R1,MINOR-1,MINOR,entity-resolution-engineer,,new,,,
+05-R1,MINOR-2,MINOR,entity-resolution-engineer,,new,,,
+05-R1,MINOR-3,MINOR,documentation-engineer,,new,,,
+05-R1,MINOR-4,MINOR,documentation-engineer,,new,,,
+05-R1,MINOR-5,MINOR,documentation-engineer,,new,,,
+05-R1,MINOR-6,MINOR,documentation-engineer,,new,,,
+05-R1,NIT-1,NIT,entity-resolution-engineer,,new,,,
+05-R1,NIT-2,NIT,entity-resolution-engineer,,new,,,
+05-R1,NIT-3,NIT,entity-resolution-engineer,,new,,,
+05-R1,NIT-4,NIT,storage-engineer,,new,,none,
+05-R2,MINOR-A,MINOR,documentation-engineer,,new,,,
+05-R2,MINOR-B,MINOR,documentation-engineer,,new,,,
+05-R2,MINOR-C,MINOR,documentation-engineer,,new,,,
+05-R2,NIT-A,NIT,entity-resolution-engineer,,new,,,
+05-R2,NIT-B,NIT,entity-resolution-engineer,,new,,,
+05-R2,NIT-C,NIT,documentation-engineer,,new,,,
+06-R1,MAJOR-1,MAJOR,spark-engineer,,new,,,
+06-R1,MINOR-1,MINOR,spark-engineer,,new,,,
+06-R1,MINOR-2,MINOR,spark-engineer,,new,,,
+06-R1,MINOR-3,MINOR,spark-engineer,documentation-engineer,new,,,
+06-R1,MINOR-4,MINOR,spark-engineer,,new,,,
+06-R1,MINOR-5,MINOR,build-engineer,,new,,,
+06-R1,NIT-1,NIT,documentation-engineer,,new,,,
+06-R1,NIT-2,NIT,documentation-engineer,,new,,,
+06-R1,NIT-3,NIT,spark-engineer,,new,,,
+06-R1,NIT-4,NIT,spark-engineer,,new,,,
+06-R2,NIT-A,NIT,spark-engineer,,new,,,
+06-R2,NIT-B,NIT,documentation-engineer,,new,,,
+06-R2,NIT-C,NIT,documentation-engineer,,new,,,
+07-R1,MAJOR-1,MAJOR,storage-engineer,documentation-engineer,new,,,
+07-R1,MINOR-1,MINOR,storage-engineer,,new,,,
+07-R1,MINOR-2,MINOR,documentation-engineer,,new,,,
+07-R1,MINOR-3,MINOR,storage-engineer,documentation-engineer,new,,,
+07-R1,MINOR-4,MINOR,documentation-engineer,,new,,,
+07-R1,MINOR-5,MINOR,storage-engineer,,new,,,
+07-R1,MINOR-6,MINOR,storage-engineer,,new,,,
+07-R1,MINOR-7,MINOR,storage-engineer,,new,,,
+07-R1,NIT-1,NIT,domain-engineer,,new,,,
+07-R1,NIT-2,NIT,documentation-engineer,,new,,,
+07-R1,NIT-3,NIT,domain-engineer,,new,,,
+07-R1,NIT-4,NIT,domain-engineer,,new,,,
+07-R1,NIT-5,NIT,storage-engineer,,new,,,
+07-R1,NIT-6,NIT,domain-engineer,,new,,,
+07-R2,R2-MAJOR-1,MAJOR,domain-engineer,,new,,,
+07-R2,R2-NIT-1,NIT,storage-engineer,,new,,,
+07-R2,R2-NIT-2,NIT,storage-engineer,documentation-engineer,new,,,
+07-R2,R2-NIT-3,NIT,documentation-engineer,,new,,,
+07-R2,R2-NIT-4,NIT,documentation-engineer,,new,,,
+08-R1,MINOR-1,MINOR,rag-engineer,,new,,,
+08-R1,MINOR-2,MINOR,storage-engineer,,new,,,
+08-R1,MINOR-3,MINOR,documentation-engineer,,new,,,
+08-R1,MINOR-4,MINOR,hadoop-engineer,human,new,,,
+08-R1,MINOR-5,MINOR,spark-engineer,,new,,,
+08-R1,NIT-1,NIT,spark-engineer,,new,,,
+08-R1,NIT-2,NIT,documentation-engineer,,new,,,
+08-R1,NIT-3,NIT,documentation-engineer,,new,,,
+08-R1,NIT-4,NIT,rag-engineer,,new,,,
+08-R1,NIT-5,NIT,storage-engineer,,new,,,
+08-R1,NIT-6,NIT,documentation-engineer,,new,,,
+09-R1,M1,MAJOR,rag-engineer,,new,,,M1 (F1)
+09-R1,M2,MAJOR,rag-engineer,,new,,,M2 (F3)
+09-R1,M3,MAJOR,rag-engineer,,new,,,M3 (F2)
+09-R1,M4,MAJOR,rag-engineer,,new,,,M4 (F4)
+09-R1,M5,MAJOR,rag-engineer,,new,,,M5 (new)
+09-R1,M6,MAJOR,rag-engineer,,new,,,M6 (new)
+09-R1,M7,MAJOR,build-engineer,,new,,,M7. Owner build-engineer
+09-R1,m1,MINOR,rag-engineer,,new,,,- m1.
+09-R1,m2,MINOR,rag-engineer,,new,,,- m2.
+09-R1,m3,MINOR,documentation-engineer,,new,,,- m3.
+09-R2,D5,MAJOR,rag-engineer,,residual,09-R1 M5,,**D5.
+09-R2,m4,MINOR,rag-engineer,,new,,,m4 (new
+09-R2,m5,MINOR,documentation-engineer,,new,,,m5 (docs
+09-R3,R3-1,MAJOR,rag-engineer,,residual,09-R2 D5,,
+09-R3,R3-2,MINOR,rag-engineer,,new,,,
+09-R3,R3-3,MINOR,rag-engineer,,new,,,
+09-R3,R3-4,MINOR,documentation-engineer,,new,,,
+09-R4,R4-1,MAJOR,rag-engineer,,residual,09-R3 R3-1,,
+09-R4,R4-2,MAJOR,rag-engineer,,residual,09-R3 R3-1,,
+09-R4,R4-3,MAJOR,rag-engineer,,new,,,
+08b-R5,V5-1,MAJOR,rag-engineer,,residual,09-R4 R4-1,,
+08b-R5,V5-2,MAJOR,spark-engineer,,new,,,
+08b-R5,V5-3,MINOR,rag-engineer,,new,,,
+08b-R5,V5-4,MINOR,test-engineer,,new,,,
+08b-R5,V5-5,MINOR,orchestrator,,new,,,
+08b-R5b,V5b-1,MAJOR,rag-engineer,,residual,08b-R5 V5-1,,
+08b-R5b,V5b-2,MAJOR,rag-engineer,,residual,08b-R5 V5-1,,
+08b-R5b,V5b-3,MINOR,rag-engineer,,new,,,
+08b-R6,R6-1,MAJOR,rag-engineer,,new,,,
+08b-R6,R6-2,MINOR,test-engineer,,new,,,
+08b-R6,R6-3,MINOR,rag-engineer,documentation-engineer;test-engineer,new,,,
+10-R1,MAJOR-1,MAJOR,service-engineer,,new,,,
+10-R1,MAJOR-2,MAJOR,service-engineer,,new,,,
+10-R1,MINOR-1,MINOR,service-engineer,,new,,,
+10-R1,MINOR-2,MINOR,service-engineer,,new,,,
+10-R1,MINOR-3,MINOR,service-engineer,,new,,,
+10-R1,MINOR-4,MINOR,service-engineer,,new,,,
+10-R1,MINOR-5,MINOR,service-engineer,,new,,,
+10-R1,MINOR-6,MINOR,documentation-engineer,,new,,,
+10-R1,MINOR-7,MINOR,documentation-engineer,,new,,,
+10-R1,MINOR-8,MINOR,documentation-engineer,,new,,,
+10-R2,MINOR-A,MINOR,service-engineer,,new,,,
+10-R2,MINOR-B,MINOR,service-engineer,,new,,,
+10-R2,MINOR-C,MINOR,service-engineer,,new,,,
+10-R2,MINOR-D,MINOR,service-engineer,,new,,,
+10-R2,MINOR-E,MINOR,service-engineer,,new,,,
+10-R2,MINOR-F,MINOR,documentation-engineer,,new,,,
+10-R2,MINOR-G,MINOR,documentation-engineer,,new,,,
+11-RA,A-1,MINOR,hadoop-engineer,,new,,none,A-1 MINOR
+11-RA,A-2,MINOR,test-engineer,,new,,,A-2 MINOR
+11-RA,A-3,MINOR,test-engineer,,new,,,A-3 MINOR
+11-RB,B-1,CRITICAL,factory-engineer,,new,,none,B-1 CRITICAL
+11-RB,B-2,CRITICAL,factory-engineer,,rereport,01-R2 R3-CRITICAL-1,none,B-2 = C01
+11-RB,B-3,MAJOR,factory-engineer,,rereport,01-R2 R3-MAJOR-1,none,B-3 = C02
+11-RB,B-4,MAJOR,factory-engineer,,rereport,01-R1 MAJOR-4,none,B-4 = C03
+11-RB,B-5,MINOR,factory-engineer,,rereport,05-gate C04,none,B-5 = C04
+11-RB,B-6,UNRATED,factory-engineer,,rereport,carried C05,none,B-6 = C05
+11-RB,B-7,UNRATED,factory-engineer,,rereport,carried C06,none,B-7 = C06
+11-RB,B-8,UNRATED,factory-engineer,,rereport,carried C07,none,B-8 = C07
+11-RB,B-9,UNRATED,factory-engineer,,rereport,carried C08,none,B-9 = C08
+11-RB,B-10,MAJOR,rag-engineer,,rereport,08b-R6 R6-1,none,B-10 = C09
+11-RB,B-11,MINOR,service-engineer,,rereport,10-R1 MINOR-1,none,B-11 = C15
+11-RB,B-12,MINOR,service-engineer,,rereport,10-R1 MINOR-2,none,B-12 = C16
+11-RB,B-13,MAJOR,storage-engineer,,rereport,07-R1 MINOR-6,none,B-13 = C17
+11-RB,B-14,MAJOR,storage-engineer,,rereport,carried C13,none,B-14 = C13
+11-RB,B-15,UNRATED,rag-engineer,spark-engineer;storage-engineer,rereport,carried C14,none,B-15 = C14
+11-RB,B-16,MINOR,rag-engineer,,rereport,08b-R6 R6-3,none,B-16 = C11
+11-RB,B-17,MINOR,service-engineer,,new,,none,B-17 MINOR
+11-RB,B-18,MINOR,factory-engineer,,new,,none,B-18 MINOR
+11-RB,B-19,MINOR,service-engineer,,new,,none,B-19 MINOR
+11-RB,B-20,NIT,test-engineer,,new,,,B-20 NIT
+11-RB,B-21,MINOR,factory-engineer,infra-engineer,new,,none,B-21 MINOR
+11-R2,R-1,CRITICAL,factory-engineer,,new,,,R-1 CRITICAL
+11-R2,R-2,CRITICAL,factory-engineer,,residual,11-RB B-1,,R-2 CRITICAL
+11-R2,R-3,MINOR,factory-engineer,,new,,,R-3 MINOR
+11-R2,R-4,MINOR,rag-engineer,service-engineer,new,,,R-4 MINOR
+11-R2,R-5,MINOR,factory-engineer,,new,,,R-5 MINOR
+11-R2,R-6,MINOR,factory-engineer,,new,,,R-6 MINOR
+11-R3,S-1,CRITICAL,factory-engineer,,new,,,S-1 CRITICAL
+11-R3,S-2,MINOR,factory-engineer,,new,,,S-2 MINOR
+11-R3,S-3,MINOR,factory-engineer,,new,,,S-3 MINOR
+11-R3,S-4,MINOR,factory-engineer,,new,,,S-4 MINOR
+11-R3,S-5,MINOR,orchestrator,,new,,,S-5 MINOR
+11-R4,T-1,CRITICAL,factory-engineer,,new,,,T-1 CRITICAL
+11-R4,T-2,MAJOR,factory-engineer,,new,,,T-2 MAJOR
+11-R4,T-3,CRITICAL,factory-engineer,,new,,,T-3 CRITICAL
+11-R4,T-4,MINOR,factory-engineer,,new,,,T-4 MINOR
+11-R4,T-5,MINOR,orchestrator,,new,,,T-5 MINOR
+11-R5,R5-1,CRITICAL,factory-engineer,,new,,,R5-1 CRITICAL
+11-R5,R5-2,CRITICAL,factory-engineer,,new,,,R5-2 CRITICAL
+11-R5,R5-3,CRITICAL,factory-engineer,,new,,,R5-3 CRITICAL
+11-R5,R5-4,MINOR,factory-engineer,,new,,,R5-4 MINOR
+12-R1,C1,CRITICAL,infra-engineer,,new,,,C1 CRITICAL
+12-R1,M1,MAJOR,infra-engineer,,new,,,M1 MAJOR
+12-R1,M2,MAJOR,infra-engineer,,new,,,M2 MAJOR
+12-R1,M3,MAJOR,infra-engineer,,new,,,M3 MAJOR
+12-R1,M4,MAJOR,infra-engineer,,new,,,M4 MAJOR
+12-R1,m1,MINOR,infra-engineer,,new,,,- m1 modules
+12-R1,m2,MINOR,infra-engineer,,new,,,- m2 modules
+12-R1,m3,MINOR,infra-engineer,,new,,,- m3 stacks
+12-R1,m4,MINOR,infra-engineer,,new,,,- m4 stacks
+12-R1,m5,MINOR,infra-engineer,,new,,,- m5 modules
+12-R1,m6,MINOR,infra-engineer,,new,,,- m6 modules
+12-R1,m7,MINOR,infra-engineer,,new,,,- m7 scripts
+12-R2,n1,MINOR,infra-engineer,,new,,,- n1 (
+12-R2,n2,MINOR,infra-engineer,,new,,,- n2 scripts
+12-R2,n3,MINOR,infra-engineer,,new,,,- n3 infra
+12-R2,n4,MINOR,infra-engineer,,new,,,- n4 stacks
+12-R2,n5,MINOR,infra-engineer,,new,,,- n5 deployment
+12-R3,M1,MAJOR,infra-engineer,,new,,,MAJOR M1
+12-R3,M2,MAJOR,infra-engineer,,new,,,MAJOR M2
+12-R3,m1,MINOR,infra-engineer,,new,,,MINOR m1
+12-R3,m2,MINOR,infra-engineer,,new,,,MINOR m2
+12-R3,m3,MINOR,infra-engineer,human,new,,,MINOR m3
+12-R4,M1,MAJOR,infra-engineer,human,residual,12-R3 M1,,MAJOR M1
+12-R4,m1,MINOR,infra-engineer,,new,,,MINOR m1
+12-R4,m2,MINOR,infra-engineer,,new,,,MINOR m2
+12-R4,m3,MINOR,infra-engineer,,new,,,MINOR m3
+13-R1,MAJOR-1,MAJOR,infra-engineer,,new,,,
+13-R1,MINOR-1,MINOR,infra-engineer,,new,,,
+13-R1,MINOR-2,MINOR,infra-engineer,,new,,,
+13-R1,MINOR-3,MINOR,infra-engineer,,new,,,
+13-R3,MAJOR-1,MAJOR,infra-engineer,,new,,,
+13-R3,MINOR-1,MINOR,infra-engineer,,new,,,
+13-R3,MINOR-2,MINOR,infra-engineer,,new,,,
+13-R3,MINOR-3,MINOR,infra-engineer,,new,,,
+13-R4,MAJOR-1,MAJOR,infra-engineer,,residual,13-R3 MAJOR-1,,
+13-R4,MINOR-1,MINOR,infra-engineer,,new,,,
+14-R1,MINOR-1,MINOR,infra-engineer,,new,,,"MINOR-1, infra-engineer"
+14-R1,MINOR-2,MINOR,infra-engineer,,new,,,"MINOR-2, infra-engineer"
+14-R1,MINOR-3,MINOR,infra-engineer,,new,,,"MINOR-3, infra-engineer"
+14-R3,m1,MINOR,storage-engineer,,new,,,m1 MINOR
+14-R3,m2,MINOR,storage-engineer,,new,,,m2 MINOR
+14-R3,m3,MINOR,storage-engineer,,new,,,m3 MINOR
+14-R3,m4,MINOR,storage-engineer,domain-engineer,new,,,m4 MINOR
+14-R4,1,MINOR,infra-engineer,,new,,,1. MINOR:
+14-R4,2,MINOR,infra-engineer,,new,,,2. MINOR:
+14-R4,3,MINOR,infra-engineer,,new,,,3. MINOR:
+14-R5,F1,MAJOR,infra-engineer,human,new,,,**F1. MAJOR
+14-R5,F2,MAJOR,infra-engineer,,new,,,**F2. MAJOR
+14-R5,F3,MINOR,infra-engineer,,new,,,**F3. MINOR
+14-R5,F4,MINOR,infra-engineer,,new,,,**F4. MINOR
+14-R5,F5,MINOR,infra-engineer,,new,,,**F5. MINOR

@@ -1,0 +1,13 @@
+file,phase,agent,blocked_on,cause_class,anchor
+docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md,02,toolchain-engineer,factory-engineer,guard rule,BLOCKED-ON OWNER: factory-engineer
+docs/agent-runs/phase-08/step-00-spark-engineer-report.md,08,spark-engineer,hadoop-engineer,capacity (OOM and time limit),BLOCKED-ON OWNER: hadoop-engineer
+docs/agent-runs/phase-08/step-01-rag-engineer-report.md,08,rag-engineer,storage-engineer,missing artifact of another agent,BLOCKED-ON OWNER: storage-engineer
+docs/agent-runs/phase-09/step-01-rag-engineer-report.md,09,rag-engineer,spark-engineer and storage-engineer,missing artifact of another agent,BLOCKED-ON OWNER: spark-engineer
+docs/agent-runs/phase-09/test-report.md,09,test-engineer,documentation-engineer,missing artifact of another agent,BLOCKED-ON OWNER: documentation-engineer
+docs/agent-runs/phase-13/step-02-storage-engineer-report.md,13,storage-engineer,rag-engineer,missing artifact of another agent,BLOCKED-ON OWNER: rag-engineer
+docs/agent-runs/phase-13/agent-report-blocked.md,13,infra-engineer,test-engineer (also service or build),another agent's test or build,BLOCKED-ON OWNER: test-engineer
+docs/agent-runs/phase-13/agent-report-blocked-02.md,13,infra-engineer,build-engineer,another agent's test or build,BLOCKED-ON OWNER: build-engineer
+docs/agent-runs/phase-14/step-01-deploy-engineer-report.md,14,deploy-engineer,human,human input or credential,BLOCKED-ON OWNER: human
+docs/agent-runs/phase-14/step-03-deploy-engineer-report.md,14,deploy-engineer,human,human input or credential,BLOCKED-ON OWNER: human
+docs/agent-runs/phase-14/step-11-deploy-engineer-report.md,14,deploy-engineer,human (or infra-engineer),human input or credential,BLOCKED-ON OWNER: human
+docs/agent-runs/phase-14/step-15-infra-engineer-report.md,14,infra-engineer,human,human input or credential,BLOCKED-ON OWNER: human

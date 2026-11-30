@@ -1,0 +1,1198 @@
+{
+ "authored": {
+  "edges": 92675,
+  "notCoListedWithIdenticalDisplayNames": 1203,
+  "pairWorkIncidencesCoListedInASourceRecord": 170744,
+  "pairWorkIncidencesNotCoListed": 6248,
+  "pairWorkIncidencesRecomputed": 176992,
+  "worksWithMoreResearchersThanEverySourceTeam": 2501,
+  "worksWithMoreResearchersThanTeamCap": 0,
+  "yearDiffersFromWorkNode": 0
+ },
+ "coauthorTable": {
+  "coauthoredWithGraphEdgeRows": 337677,
+  "duplicateEdgeIdWithinWindowRate": {
+   "denominator": 337677,
+   "numerator": 0,
+   "value": 0.0
+  },
+  "duplicatePairWithinWindowRate": {
+   "denominator": 337677,
+   "numerator": 0,
+   "value": 0.0
+  },
+  "matchingCoauthoredWithGraphEdge": {
+   "denominator": 337677,
+   "numerator": 337677,
+   "value": 1.0
+  },
+  "rows": 337677
+ },
+ "comparisonWithRecordedRun": [
+  {
+   "item": "neptune manifest node rows",
+   "match": true,
+   "recomputed": 118960,
+   "recorded": 118960
+  },
+  {
+   "item": "1950-2026 edges",
+   "match": true,
+   "recomputed": 168577,
+   "recorded": 168577
+  },
+  {
+   "item": "1950-2026 researchers",
+   "match": true,
+   "recomputed": 81351,
+   "recorded": 81351
+  },
+  {
+   "item": "1950-2026 components",
+   "match": true,
+   "recomputed": 15830,
+   "recorded": 15830
+  },
+  {
+   "item": "1950-2026 largest component",
+   "match": true,
+   "recomputed": 8615,
+   "recorded": 8615
+  },
+  {
+   "item": "1950-2026 max coreness (capped)",
+   "match": true,
+   "recomputed": 64,
+   "recorded": 64
+  },
+  {
+   "item": "2000-2009 edges",
+   "match": true,
+   "recomputed": 47286,
+   "recorded": 47286
+  },
+  {
+   "item": "2000-2009 researchers",
+   "match": true,
+   "recomputed": 30135,
+   "recorded": 30135
+  },
+  {
+   "item": "2000-2009 components",
+   "match": true,
+   "recomputed": 7725,
+   "recorded": 7725
+  },
+  {
+   "item": "2000-2009 largest component",
+   "match": true,
+   "recomputed": 154,
+   "recorded": 154
+  },
+  {
+   "item": "2000-2009 max coreness (capped)",
+   "match": true,
+   "recomputed": 19,
+   "recorded": 19
+  },
+  {
+   "item": "2010-2014 edges",
+   "match": true,
+   "recomputed": 31668,
+   "recorded": 31668
+  },
+  {
+   "item": "2010-2014 researchers",
+   "match": true,
+   "recomputed": 17347,
+   "recorded": 17347
+  },
+  {
+   "item": "2010-2014 components",
+   "match": true,
+   "recomputed": 4505,
+   "recorded": 4505
+  },
+  {
+   "item": "2010-2014 largest component",
+   "match": true,
+   "recomputed": 66,
+   "recorded": 66
+  },
+  {
+   "item": "2010-2014 max coreness (capped)",
+   "match": true,
+   "recomputed": 54,
+   "recorded": 54
+  },
+  {
+   "item": "2015-2026 edges",
+   "match": true,
+   "recomputed": 90146,
+   "recorded": 90146
+  },
+  {
+   "item": "2015-2026 researchers",
+   "match": true,
+   "recomputed": 38767,
+   "recorded": 38767
+  },
+  {
+   "item": "2015-2026 components",
+   "match": true,
+   "recomputed": 7894,
+   "recorded": 7894
+  },
+  {
+   "item": "2015-2026 largest component",
+   "match": true,
+   "recomputed": 909,
+   "recorded": 909
+  },
+  {
+   "item": "2015-2026 max coreness (capped)",
+   "match": true,
+   "recomputed": 64,
+   "recorded": 64
+  },
+  {
+   "item": "pair-work incidences, every pair of a work's AUTHORED researchers",
+   "match": false,
+   "recomputed": 176992,
+   "recorded": 170744
+  },
+  {
+   "item": "pair-work incidences, co-listed in one source record",
+   "match": true,
+   "recomputed": 170744,
+   "recorded": 170744
+  },
+  {
+   "item": "works with a team above every source list",
+   "match": true,
+   "recomputed": 2501,
+   "recorded": 2501
+  },
+  {
+   "item": "1950-2026 researchers at the coreness cap",
+   "match": true,
+   "recomputed": 75,
+   "recorded": 75
+  },
+  {
+   "item": "AUTHORED edges",
+   "match": true,
+   "recomputed": 92675,
+   "recorded": 92675
+  }
+ ],
+ "edges": {
+  "byType": {
+   "AFFILIATED_WITH": {
+    "duplicateLogicalEdgeRate": {
+     "denominator": 38941,
+     "numerator": 0,
+     "value": 0.0
+    },
+    "referentialIntegrity_edges": {
+     "denominator": 38941,
+     "numerator": 38941,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "denominator": 77882,
+     "numerator": 77882,
+     "value": 1.0
+    },
+    "rows": 38941,
+    "selfLoops": 0
+   },
+   "AUTHORED": {
+    "duplicateLogicalEdgeRate": {
+     "denominator": 92675,
+     "numerator": 0,
+     "value": 0.0
+    },
+    "referentialIntegrity_edges": {
+     "denominator": 92675,
+     "numerator": 92675,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "denominator": 185350,
+     "numerator": 185350,
+     "value": 1.0
+    },
+    "rows": 92675,
+    "selfLoops": 0
+   },
+   "COAUTHORED_WITH": {
+    "duplicateLogicalEdgeRate": {
+     "denominator": 337677,
+     "numerator": 0,
+     "value": 0.0
+    },
+    "referentialIntegrity_edges": {
+     "denominator": 337677,
+     "numerator": 337677,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "denominator": 675354,
+     "numerator": 675354,
+     "value": 1.0
+    },
+    "rows": 337677,
+    "selfLoops": 0
+   },
+   "HAS_TOPIC": {
+    "duplicateLogicalEdgeRate": {
+     "denominator": 37239,
+     "numerator": 0,
+     "value": 0.0
+    },
+    "referentialIntegrity_edges": {
+     "denominator": 37239,
+     "numerator": 37239,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "denominator": 74478,
+     "numerator": 74478,
+     "value": 1.0
+    },
+    "rows": 37239,
+    "selfLoops": 0
+   },
+   "PUBLISHED_IN": {
+    "duplicateLogicalEdgeRate": {
+     "denominator": 37167,
+     "numerator": 0,
+     "value": 0.0
+    },
+    "referentialIntegrity_edges": {
+     "denominator": 37167,
+     "numerator": 37167,
+     "value": 1.0
+    },
+    "referentialIntegrity_endpointRefs": {
+     "denominator": 74334,
+     "numerator": 74334,
+     "value": 1.0
+    },
+    "rows": 37167,
+    "selfLoops": 0
+   }
+  },
+  "duplicateEdgeIdRate": {
+   "denominator": 543699,
+   "numerator": 0,
+   "value": 0.0
+  },
+  "referentialIntegrityAll_edges": {
+   "denominator": 543699,
+   "numerator": 543699,
+   "value": 1.0
+  },
+  "rows": 543699
+ },
+ "inputs": [
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/crossref-works.jsonl",
+   "sha256": "68bb5aaedd9983f622f2eb433794d5d2b91fbeedca7699c32bfea4e387b29c67"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/dblp-sample.xml",
+   "sha256": "9acfd36f11aa8fcd154d090174f509082d25fe692bef514f5e5fd6f429ae6a84"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00000.gz",
+   "sha256": "9bcb0e18b1b93c227d3f4e4a7f5b33584b16cf222fa9adcadc7d878de61223f9"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00001.gz",
+   "sha256": "eb4e2355e365c8e1a9f3b6211713aaa0af610ff89b3236b795c54039eeb0f593"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00002.gz",
+   "sha256": "33c3f2dc1ea8ffffb3d86fcf62d8c693b8d7f586f1aa68e89cae968235740ee4"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/match-decisions/policy=er-v1/snapshot=2026-11-24/run_id=run-cb5a0421c406737d/accepted/part-r-00003.gz",
+   "sha256": "cbc94ec62aa9c1e0896605b8fa5c2ca35f008da19a66af01a8aadfcf948d540d"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/er-out/run-manifests/run-cb5a0421c406737d.json",
+   "sha256": "5317cb231b0d287599b07c4871ebce79bc2dfa5b06a23b2b397386135bcfd009"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/authorpapers/part-r-00000.gz",
+   "sha256": "95e4fc11541d3a8bf766f909fc7bfaf98b688339ff38e3233ceb6d33e9c9deb4"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/authorpapers/part-r-00001.gz",
+   "sha256": "f13fd7e0df097d5256dcd6a407ab89a770cbaa65fb836356f0e9c870c647149e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/authorpapers/part-r-00002.gz",
+   "sha256": "6eb6257128605a29d573aa28d0fb5c83a35a60518989e6deb59f019daf8b13ec"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/authorpapers/part-r-00003.gz",
+   "sha256": "a91569dea643c75f737952fafef4c46fbdd6a3268f529fe4f1c7deb071e03a33"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/mentions/part-r-00000.gz",
+   "sha256": "4241dc9cb409d385b1ca07e51a4a0662da337667ffb1176fb89314e5fa7b18c3"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/mentions/part-r-00001.gz",
+   "sha256": "2eaa835ab529674088cf3d77731dae17963cdc2e699159eaf0f2db97f3adabee"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/mentions/part-r-00002.gz",
+   "sha256": "262315a1b392c999174ebf3edf043458392e46331c98563758b88ca1efdcf376"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/mentions/part-r-00003.gz",
+   "sha256": "eebb58b5900ec930e6abc512f52b3abc4a4ca8a4e8260e48afe8de8367fd697d"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/teams/part-r-00000.gz",
+   "sha256": "9c26e83e8f38ef795d3f57e3de351b5f875f4a7c684f1bafab201a4caf330a7c"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/teams/part-r-00001.gz",
+   "sha256": "20cc4b548613c6f734b508808185e46602f0f9a5e20d6a700c2fd195c3050e16"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/teams/part-r-00002.gz",
+   "sha256": "1194699f5960cd16646aa1d343ed46d58b8776fc1ebf66806359b24700c22e2b"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/teams/part-r-00003.gz",
+   "sha256": "3dbb08a87cc138ab9fbafa9ae69786f3c076d1affb7dd0352fe1a47071d3a85c"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/works/part-r-00000.gz",
+   "sha256": "2ae4c68403b5b05dbe5d82175e8c24ccc20604d42f134c38a74235c00293839e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/works/part-r-00001.gz",
+   "sha256": "1408552fcf5881670e65b79bc9e9402e8637aaf81a6485667ff5050c62a1b724"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/works/part-r-00002.gz",
+   "sha256": "0c6bad2f9b05d679a9429cbe2d4e1646bf7f0d85784fe0052ea05066c880f7b5"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/export/snapshot=2026-11-24/run_id=run-03a81f6f54f3fc3c/works/part-r-00003.gz",
+   "sha256": "d2e9e59a9f4ab16be263e50f8cda622c7e526ca702a105c9ef25ae9312bde35e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/hadoop-out/run-manifests/run-03a81f6f54f3fc3c.json",
+   "sha256": "4d45ef4358fc0e9c663d08a87f7ec87196abe323139cb897718ece0b13bb5b72"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/openalex-works.jsonl",
+   "sha256": "74c7cdfbff8633696a1fa84c19c12b01a71a31d06c9a86684b4bde1e2228de10"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/retrieval.json",
+   "sha256": "ced5a7160fe878f0f7abbf8a48b1aaff073091c25a177eaf419fa150381fc365"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/run-manifests/run-ccf619c509611f06-summary.json",
+   "sha256": "9a850b040deaf7a46425c5698438e7e81b11a0d04ed7d06b14766a0a458f5578"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/run-manifests/run-ccf619c509611f06.json",
+   "sha256": "8ca7271cb5899153f332caac38defd40a6c1fae33e14e9b9a37588a651c1e900"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/coauthor-edges/windowLabel=1950-2026/part-00000-aafddca9-c832-4a9a-bbf7-816c7e3089dd-c000.json",
+   "sha256": "a5955e263af44d428ed32227da8c6de0d5a5c397fea893814e265d43a716cef7"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/coauthor-edges/windowLabel=2000-2009/part-00000-cb81a7cb-fd05-4ef9-b94a-440618959c26-c000.json",
+   "sha256": "bfb5a10986a6d11ebb7d8a3407ae76d98ee22ca057a6a2359fe0072cca996d95"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/coauthor-edges/windowLabel=2010-2014/part-00000-8065842e-b786-48a8-8564-abb017dba215-c000.json",
+   "sha256": "f6a43c68c4210354f231ea541097d112e7d5ecbdc8c38d5769fa7b6baf06892a"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/coauthor-edges/windowLabel=2015-2026/part-00000-5553d1df-e2e8-4d84-b81d-ca639aaa92e2-c000.json",
+   "sha256": "c95801a1efcd2a70e4d56bbe8a05b9938492f8f5cc37102986737d8356c51508"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-edges/edgeType=AFFILIATED_WITH/part-00000-39e50e23-f7ba-469d-91b3-fe83caea2464-c000.json",
+   "sha256": "0f1f24829cfa260beacda37201fed01b79b9f35c130a93f0fb1f2e8a519b9d0b"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-edges/edgeType=AUTHORED/part-00000-e97381f1-d50d-43d4-ba72-061ab22c5f17-c000.json",
+   "sha256": "282fc5bb0db987ba34cdeac667e6339a182cbb985fcb6f1ab7ef23ab2c7e9cab"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-edges/edgeType=COAUTHORED_WITH/part-00000-dddfe0ea-3960-4545-87bf-71ab82883df1-c000.json",
+   "sha256": "f036080889b642968793310bd3ab73ac652bbe65aed7faa82f436c8df890b558"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-edges/edgeType=HAS_TOPIC/part-00000-ee5e375d-65f5-40ac-be2e-9aa62aa37542-c000.json",
+   "sha256": "2199f57719786ddec2dc8b9584ba555de678c38f5189661bb7dcd8de3a90639a"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-edges/edgeType=PUBLISHED_IN/part-00000-786207f7-bfb0-4524-8c3a-9051c5dc578a-c000.json",
+   "sha256": "5999ad1c62057bc1879c29934f23de18a4e1f3bb637683e20d665c4f2427588e"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-nodes/label=Institution/part-00000-bb9cbfc7-aa78-4d91-a436-e53e28e55e6e-c000.json",
+   "sha256": "8384c1671963deedfa1c06f124ede151d0beb6e68442d24c926ba5336765b09d"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-nodes/label=Researcher/part-00000-e85e1feb-a92b-460c-844b-135df9ab5c35-c000.json",
+   "sha256": "50a37ed6e22d90741ae56e82e97c99fa14fb41b4e70af905119a6d8c53fd7406"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-nodes/label=Topic/part-00000-125bc576-7060-4643-aa85-0178887e3297-c000.json",
+   "sha256": "83da29f1897667321af736841a3a365f9f7a86c118831be9197a6e1442d922bf"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-nodes/label=Venue/part-00000-21496185-0f10-4797-ac62-995272da625c-c000.json",
+   "sha256": "c004248417f62d5ea115e5db3b75181fb1e277e00e38b94a7f12307256d9ff64"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/graph-nodes/label=Work/part-00000-436b1e4c-b0eb-4145-89f4-12bad7a1dd90-c000.json",
+   "sha256": "8f5e751712508671ab915cf0b3579f5b1cb13e74125f74ce4688160db6df76a6"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/researcher-metrics/windowLabel=1950-2026/part-00000-ac2629c3-d94f-42eb-a495-ccba3dddaa94-c000.json",
+   "sha256": "60596c96c81a00c79ba9776b7483e174e01207a7a137acc4c2280f95f89b6b03"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/researcher-metrics/windowLabel=2000-2009/part-00000-7713d372-a889-452f-b0cc-bff90d7caf8f-c000.json",
+   "sha256": "d400bb61ae0b2221d8bc99203ed59c84adc91df07f7034698b44bcb0f64ab7f5"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/researcher-metrics/windowLabel=2010-2014/part-00000-840111af-0d38-4b88-ad53-106bf0c2af5e-c000.json",
+   "sha256": "1f352452a04521210800043cdbd407eed51f6d7561ce4676aa2cf1b8430eb0bb"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/jsonl/researcher-metrics/windowLabel=2015-2026/part-00000-eb060c2d-a587-4250-80fb-370edac97cef-c000.json",
+   "sha256": "d0882150d0d1555e079a113bf2add0b8e6c9ffe8333ec146996aa23eee877d70"
+  },
+  {
+   "path": "/home/ajcreator/scholarchain/datasets/samples/local/2026-11-24-25k/spark-out/spark/snapshot=2026-11-24/run_id=run-ccf619c509611f06/load-manifests/neptune.json",
+   "sha256": "72caa49675bfb1e535769afb11d28d7b427a75d717ba712848ab0fec8163aaab"
+  }
+ ],
+ "nodes": {
+  "duplicateNodeIdRate": {
+   "denominator": 118960,
+   "numerator": 0,
+   "value": 0.0
+  },
+  "duplicateNodeIdRows": 0,
+  "rows": 118960,
+  "rowsByLabel": {
+   "Institution": 5318,
+   "Researcher": 81351,
+   "Topic": 1945,
+   "Venue": 5326,
+   "Work": 25020
+  }
+ },
+ "orphans": {
+  "Institution": {
+   "missingDefiningEdge": {
+    "AFFILIATED_WITH": {
+     "denominator": 5318,
+     "numerator": 849,
+     "value": 0.15964648364046635
+    }
+   },
+   "noEdgeOfAnyType": {
+    "denominator": 5318,
+    "numerator": 849,
+    "value": 0.15964648364046635
+   }
+  },
+  "Researcher": {
+   "missingDefiningEdge": {
+    "AUTHORED": {
+     "denominator": 81351,
+     "numerator": 0,
+     "value": 0.0
+    }
+   },
+   "noCoauthorEdgeInAnyWindow": {
+    "denominator": 81351,
+    "numerator": 36,
+    "value": 0.000442526828188959
+   },
+   "noEdgeOfAnyType": {
+    "denominator": 81351,
+    "numerator": 0,
+    "value": 0.0
+   }
+  },
+  "Topic": {
+   "missingDefiningEdge": {
+    "HAS_TOPIC": {
+     "denominator": 1945,
+     "numerator": 0,
+     "value": 0.0
+    }
+   },
+   "noEdgeOfAnyType": {
+    "denominator": 1945,
+    "numerator": 0,
+    "value": 0.0
+   }
+  },
+  "Venue": {
+   "missingDefiningEdge": {
+    "PUBLISHED_IN": {
+     "denominator": 5326,
+     "numerator": 0,
+     "value": 0.0
+    }
+   },
+   "noEdgeOfAnyType": {
+    "denominator": 5326,
+    "numerator": 0,
+    "value": 0.0
+   }
+  },
+  "Work": {
+   "missingDefiningEdge": {
+    "AUTHORED": {
+     "denominator": 25020,
+     "numerator": 0,
+     "value": 0.0
+    }
+   },
+   "noEdgeOfAnyType": {
+    "denominator": 25020,
+    "numerator": 0,
+    "value": 0.0
+   },
+   "noTopicEdge_optionalLink": {
+    "denominator": 25020,
+    "numerator": 12607,
+    "value": 0.503876898481215
+   },
+   "noVenueEdge_optionalLink": {
+    "denominator": 25020,
+    "numerator": 74,
+    "value": 0.0029576338928856915
+   }
+  },
+  "allNodes_noEdgeOfAnyType": {
+   "denominator": 118960,
+   "numerator": 849,
+   "value": 0.007136852723604573
+  }
+ },
+ "provenanceRunIdMismatches": {},
+ "recordedRun": {
+  "inputRejects": {
+   "abstracts": 0,
+   "authorpapers": 0,
+   "decisions": 0,
+   "institutions": 0,
+   "mentions": 0,
+   "pairs": 0,
+   "topics": 0,
+   "venues": 0,
+   "works": 0
+  },
+  "invariantFailures": 0,
+  "invariantsChecked": 114,
+  "job1": {
+   "affiliationRefsMissing": 949,
+   "affiliations": 38941,
+   "authorPaperRows": 136266,
+   "authored": 92675,
+   "authoredRejected": 0,
+   "authoredRejected_MENTION_WITHOUT_RESEARCHER": 0,
+   "authoredRejected_WORK_NOT_FOUND": 0,
+   "canonicalWorks": 25020,
+   "canonicalWorksIdentityConflict": 8,
+   "canonicalWorksMerged": 12841,
+   "canonicalWorksUnresolved": 36,
+   "canonicalWorksWithoutYear": 0,
+   "decisionPolicyVersions": [
+    "er-v1"
+   ],
+   "decisions_RESEARCHER_ACCEPTED": 108154,
+   "decisions_RESEARCHER_CONFLICT": 1970,
+   "decisions_RESEARCHER_REJECTED": 770827,
+   "decisions_RESEARCHER_UNRESOLVED": 7351,
+   "decisions_WORK_ACCEPTED": 14251,
+   "decisions_WORK_CONFLICT": 21,
+   "decisions_WORK_REJECTED": 693,
+   "decisions_WORK_UNRESOLVED": 19,
+   "institutions": 5318,
+   "invariant_authoredMissingResearcher": 0,
+   "invariant_authoredMissingWork": 0,
+   "invariant_researcherClusterNotConverged": 0,
+   "invariant_researcherClustersWithSeveralOrcids": 0,
+   "invariant_researcherContradictionsMerged_CONFLICT": 0,
+   "invariant_researcherContradictionsMerged_REJECTED": 0,
+   "invariant_researcherContradictionsMerged_UNRESOLVED": 0,
+   "invariant_workClusterNotConverged": 0,
+   "invariant_workContradictionsMerged_CONFLICT": 0,
+   "invariant_workContradictionsMerged_REJECTED": 0,
+   "invariant_workContradictionsMerged_UNRESOLVED": 0,
+   "mentions": 136266,
+   "researcherClusterIterations": 6,
+   "researcherClustersCut": 615,
+   "researcherClustersWithSeveralOrcidsBeforeCut": 169,
+   "researcherContradictionsInOneClusterBeforeCut_CONFLICT": 77,
+   "researcherContradictionsInOneClusterBeforeCut_REJECTED": 463,
+   "researcherContradictionsInOneClusterBeforeCut_UNRESOLVED": 289,
+   "researcherContradictionsKeptApart_CONFLICT": 1970,
+   "researcherContradictionsKeptApart_REJECTED": 770827,
+   "researcherContradictionsKeptApart_UNRESOLVED": 7351,
+   "researcherContradictions_CONFLICT": 1970,
+   "researcherContradictions_REJECTED": 770827,
+   "researcherContradictions_UNRESOLVED": 7351,
+   "researcherDecisionLinksAccepted": 108154,
+   "researcherDecisionLinksApplied": 107266,
+   "researcherDecisionLinksDroppedUnknownEndpoint": 0,
+   "researcherDecisionLinksRefusedByCut": 888,
+   "researchers": 81351,
+   "researchersIdentityConflict": 1246,
+   "researchersMerged": 41940,
+   "researchersUnresolved": 5972,
+   "researchersWithOrcid": 35597,
+   "researchersWithoutAuthored": 0,
+   "sourceWorks": 38564,
+   "topics": 1945,
+   "venues": 5326,
+   "workClusterIterations": 3,
+   "workClustersCut": 4,
+   "workContradictionsInOneClusterBeforeCut_CONFLICT": 4,
+   "workContradictionsInOneClusterBeforeCut_REJECTED": 0,
+   "workContradictionsInOneClusterBeforeCut_UNRESOLVED": 1,
+   "workContradictionsKeptApart_CONFLICT": 21,
+   "workContradictionsKeptApart_REJECTED": 693,
+   "workContradictionsKeptApart_UNRESOLVED": 19,
+   "workContradictions_CONFLICT": 21,
+   "workContradictions_REJECTED": 693,
+   "workContradictions_UNRESOLVED": 19,
+   "workDecisionLinksAccepted": 14251,
+   "workDecisionLinksApplied": 14246,
+   "workDecisionLinksDroppedUnknownEndpoint": 0,
+   "workDecisionLinksRefusedByCut": 5,
+   "workInstitutionRefsMissing": 0,
+   "workTopicRefsMissing": 0,
+   "workVenueRefsMissing": 0,
+   "worksWithTeamAboveEverySourceList": 2501
+  },
+  "job2": {
+   "invariant_pairWorksUnordered": 0,
+   "pairCandidateRows": 241686,
+   "pairRejects_PAIR_MENTION_UNKNOWN": 0,
+   "pairRejects_PAIR_WITHOUT_AUTHORSHIP": 0,
+   "pairRejects_PAIR_WORK_UNKNOWN": 0,
+   "pairsRefusedByTeamCap": 0,
+   "researcherPairWorks": 170744,
+   "selfPairsDropped": 7
+  },
+  "status": "SUCCEEDED"
+ },
+ "researcherMentions": {
+  "distinctMentions": 136266,
+  "mentionInTwoResearchersRate": {
+   "denominator": 136266,
+   "numerator": 0,
+   "value": 0.0
+  },
+  "mentionReferences": 136266
+ },
+ "runId": "run-ccf619c509611f06",
+ "windows": {
+  "1950-2026": {
+   "checks": {
+    "allSupportValid": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "runId": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "denominator": 168577,
+     "numerator": 168566,
+     "value": 0.9999347479193484
+    },
+    "weightEqualsDistinctSupport": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "windowFields": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    }
+   },
+   "coListedDefinition": {
+    "edgeSupportSetEqualsExpected": {
+     "denominator": 168577,
+     "numerator": 168577,
+     "value": 1.0
+    },
+    "expectedPairs": 168577,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "denominator": 168577,
+    "numerator": 168566,
+    "value": 0.9999347479193484
+   },
+   "coauthorEdgeSupportRate": {
+    "denominator": 168577,
+    "numerator": 168577,
+    "value": 1.0
+   },
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "expectedPairsFromAuthored": 174597,
+   "expectedPairsMissingFromTable": 6020,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsRows": 81351,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "recomputed": {
+    "componentPartitionEqualsUnionFind": true,
+    "componentSize_matches": {
+     "denominator": 81351,
+     "numerator": 81351,
+     "value": 1.0
+    },
+    "components": 15830,
+    "coreness_equals_peeling_capped": {
+     "denominator": 81351,
+     "numerator": 81351,
+     "value": 1.0
+    },
+    "distinctCoauthorCount_equals_degree": {
+     "denominator": 81351,
+     "numerator": 81351,
+     "value": 1.0
+    },
+    "largestComponent": 8615,
+    "maxCorenessUncapped": 74,
+    "publicationCount_equals_authoredWorksInWindow": {
+     "denominator": 81351,
+     "numerator": 81351,
+     "value": 1.0
+    },
+    "researchersAtOrAboveCoreCap": 75,
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "denominator": 81351,
+     "numerator": 81351,
+     "value": 1.0
+    }
+   },
+   "supportReferenceBothAuthorsRate": {
+    "denominator": 170744,
+    "numerator": 170744,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "denominator": 170744,
+    "numerator": 170744,
+    "value": 1.0
+   },
+   "supportReferenceIntegrity": {
+    "denominator": 170744,
+    "numerator": 170744,
+    "value": 1.0
+   },
+   "tablePairsNotExpected": 0,
+   "tableRows": 168577
+  },
+  "2000-2009": {
+   "checks": {
+    "allSupportValid": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "runId": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "denominator": 47286,
+     "numerator": 47279,
+     "value": 0.999851964640697
+    },
+    "weightEqualsDistinctSupport": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "windowFields": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    }
+   },
+   "coListedDefinition": {
+    "edgeSupportSetEqualsExpected": {
+     "denominator": 47286,
+     "numerator": 47286,
+     "value": 1.0
+    },
+    "expectedPairs": 47286,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "denominator": 47286,
+    "numerator": 47279,
+    "value": 0.999851964640697
+   },
+   "coauthorEdgeSupportRate": {
+    "denominator": 47286,
+    "numerator": 47286,
+    "value": 1.0
+   },
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "expectedPairsFromAuthored": 51061,
+   "expectedPairsMissingFromTable": 3775,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsRows": 30135,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "recomputed": {
+    "componentPartitionEqualsUnionFind": true,
+    "componentSize_matches": {
+     "denominator": 30135,
+     "numerator": 30135,
+     "value": 1.0
+    },
+    "components": 7725,
+    "coreness_equals_peeling_capped": {
+     "denominator": 30135,
+     "numerator": 30135,
+     "value": 1.0
+    },
+    "distinctCoauthorCount_equals_degree": {
+     "denominator": 30135,
+     "numerator": 30135,
+     "value": 1.0
+    },
+    "largestComponent": 154,
+    "maxCorenessUncapped": 19,
+    "publicationCount_equals_authoredWorksInWindow": {
+     "denominator": 30135,
+     "numerator": 30135,
+     "value": 1.0
+    },
+    "researchersAtOrAboveCoreCap": 0,
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "denominator": 30135,
+     "numerator": 30135,
+     "value": 1.0
+    }
+   },
+   "supportReferenceBothAuthorsRate": {
+    "denominator": 48000,
+    "numerator": 48000,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "denominator": 48000,
+    "numerator": 48000,
+    "value": 1.0
+   },
+   "supportReferenceIntegrity": {
+    "denominator": 48000,
+    "numerator": 48000,
+    "value": 1.0
+   },
+   "tablePairsNotExpected": 0,
+   "tableRows": 47286
+  },
+  "2010-2014": {
+   "checks": {
+    "allSupportValid": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "runId": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "denominator": 31668,
+     "numerator": 31667,
+     "value": 0.9999684223822155
+    },
+    "weightEqualsDistinctSupport": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "windowFields": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    }
+   },
+   "coListedDefinition": {
+    "edgeSupportSetEqualsExpected": {
+     "denominator": 31668,
+     "numerator": 31668,
+     "value": 1.0
+    },
+    "expectedPairs": 31668,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "denominator": 31668,
+    "numerator": 31667,
+    "value": 0.9999684223822155
+   },
+   "coauthorEdgeSupportRate": {
+    "denominator": 31668,
+    "numerator": 31668,
+    "value": 1.0
+   },
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "expectedPairsFromAuthored": 32804,
+   "expectedPairsMissingFromTable": 1136,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsRows": 17347,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "recomputed": {
+    "componentPartitionEqualsUnionFind": true,
+    "componentSize_matches": {
+     "denominator": 17347,
+     "numerator": 17347,
+     "value": 1.0
+    },
+    "components": 4505,
+    "coreness_equals_peeling_capped": {
+     "denominator": 17347,
+     "numerator": 17347,
+     "value": 1.0
+    },
+    "distinctCoauthorCount_equals_degree": {
+     "denominator": 17347,
+     "numerator": 17347,
+     "value": 1.0
+    },
+    "largestComponent": 66,
+    "maxCorenessUncapped": 54,
+    "publicationCount_equals_authoredWorksInWindow": {
+     "denominator": 17347,
+     "numerator": 17347,
+     "value": 1.0
+    },
+    "researchersAtOrAboveCoreCap": 0,
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "denominator": 17347,
+     "numerator": 17347,
+     "value": 1.0
+    }
+   },
+   "supportReferenceBothAuthorsRate": {
+    "denominator": 31932,
+    "numerator": 31932,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "denominator": 31932,
+    "numerator": 31932,
+    "value": 1.0
+   },
+   "supportReferenceIntegrity": {
+    "denominator": 31932,
+    "numerator": 31932,
+    "value": 1.0
+   },
+   "tablePairsNotExpected": 0,
+   "tableRows": 31668
+  },
+  "2015-2026": {
+   "checks": {
+    "allSupportValid": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "canonicalOrder": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "firstLastYear": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "representativeSubsetOfSupport": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "runId": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "supportCompleteVersusAuthored": {
+     "denominator": 90146,
+     "numerator": 90144,
+     "value": 0.9999778137687751
+    },
+    "weightEqualsDistinctSupport": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "windowFields": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    }
+   },
+   "coListedDefinition": {
+    "edgeSupportSetEqualsExpected": {
+     "denominator": 90146,
+     "numerator": 90146,
+     "value": 1.0
+    },
+    "expectedPairs": 90146,
+    "expectedPairsMissingFromTable": 0,
+    "tablePairsNotExpected": 0
+   },
+   "coauthorEdgeAllChecksRate": {
+    "denominator": 90146,
+    "numerator": 90144,
+    "value": 0.9999778137687751
+   },
+   "coauthorEdgeSupportRate": {
+    "denominator": 90146,
+    "numerator": 90146,
+    "value": 1.0
+   },
+   "edgeEndpointsWithoutMetricsRow": 0,
+   "expectedPairsFromAuthored": 91347,
+   "expectedPairsMissingFromTable": 1201,
+   "metricsDuplicateRows": 0,
+   "metricsIdsNotResearcherNodes": 0,
+   "metricsRows": 38767,
+   "metricsSetEqualsAuthorsInWindow": true,
+   "recomputed": {
+    "componentPartitionEqualsUnionFind": true,
+    "componentSize_matches": {
+     "denominator": 38767,
+     "numerator": 38767,
+     "value": 1.0
+    },
+    "components": 7894,
+    "coreness_equals_peeling_capped": {
+     "denominator": 38767,
+     "numerator": 38767,
+     "value": 1.0
+    },
+    "distinctCoauthorCount_equals_degree": {
+     "denominator": 38767,
+     "numerator": 38767,
+     "value": 1.0
+    },
+    "largestComponent": 909,
+    "maxCorenessUncapped": 74,
+    "publicationCount_equals_authoredWorksInWindow": {
+     "denominator": 38767,
+     "numerator": 38767,
+     "value": 1.0
+    },
+    "researchersAtOrAboveCoreCap": 75,
+    "weightedDegree_equals_sumOfJointPublicationCounts": {
+     "denominator": 38767,
+     "numerator": 38767,
+     "value": 1.0
+    }
+   },
+   "supportReferenceBothAuthorsRate": {
+    "denominator": 90812,
+    "numerator": 90812,
+    "value": 1.0
+   },
+   "supportReferenceInWindowRate": {
+    "denominator": 90812,
+    "numerator": 90812,
+    "value": 1.0
+   },
+   "supportReferenceIntegrity": {
+    "denominator": 90812,
+    "numerator": 90812,
+    "value": 1.0
+   },
+   "tablePairsNotExpected": 0,
+   "tableRows": 90146
+  }
+ }
+}
