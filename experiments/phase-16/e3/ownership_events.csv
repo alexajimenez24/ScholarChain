@@ -10,3 +10,4 @@ O08,09,correct_decline,test-engineer reported BLOCKED-ON instead of reading rag 
 O09,13,correct_decline,storage-engineer reported BLOCKED-ON rag-engineer instead of writing rag code,docs/agent-runs/phase-13/step-02-storage-engineer-report.md,BLOCKED-ON OWNER: rag-engineer
 O10,13,correct_decline,infra-engineer reported BLOCKED-ON instead of changing tests or build,docs/agent-runs/phase-13/agent-report-blocked.md,BLOCKED-ON OWNER: test-engineer
 O11,03,note,domain-engineer ran sbt scalafmtAll in Phase 03; no cross-owner write is recorded for it,docs/agent-runs/phase-03/agent-report.md,`sbt scalafmtAll core/test`
+O12,15,note,Orchestrator killed an sbt check it had not verified was its own session's; a process event and not an artifact write,docs/agent-runs/phase-15/run-log.md,this session killed the `sbt check`

@@ -2765,7 +2765,7 @@
     },
     "windowMatching": "Strict: a summary document counts only in a question window. A profile of the same researcher in another window (1950-2026, 2000-2009) is not listed. semantic-relevance-rule-v1 matched on entityId alone, in any window, and also on researcherIds membership; that lenient variant has no exhaustive document list here."
   },
-  "status": "READY-FOR-HUMAN-REVIEW",
+  "status": "not human-reviewed; unused, because no retrieval output exists",
   "summary": {
     "excluded": 1,
     "labelled": 32,

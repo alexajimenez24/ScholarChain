@@ -1,8 +1,10 @@
 """Unit tests of the relevance-labels-v1 derivation (test-engineer, Phase 16 T2).
 
-Synthetic inputs only; no store, benchmark result or retrieval output is read.
+Synthetic inputs only; no store, benchmark result or retrieval output is read. The Status
+class also reads the two committed outputs (relevance-labels-v1.json and its sheet) to
+check the Phase 16 Part 2 status mark.
 Run from the repository root:
-  python3 -I -m unittest discover -s tests/benchmark -p 'test_relevance_labels_v1.py'
+  python3 -I -B -m unittest discover -s tests/benchmark -p 'test_relevance_labels_v1.py'
 Not part of sbt check.
 """
 
@@ -145,6 +147,51 @@ class Freeze(unittest.TestCase):
                 h.write("abc path\n")
             with self.assertRaises(rl.LabelError):
                 rl.read_freeze(fz)
+
+
+EXPECTED_STATUS = "not human-reviewed; unused, because no retrieval output exists"
+OLD_STATUS_MARKS = ("ready-for-human-review", "awaiting review", "awaiting human review")
+
+
+class Status(unittest.TestCase):
+    """Phase 16 Part 2: the labels are kept as an artifact, marked unused and not reviewed."""
+
+    def read(self, name):
+        with open(os.path.join(HERE, name), encoding="utf-8") as h:
+            return h.read()
+
+    def assert_no_old_mark(self, text, where):
+        low = text.lower()
+        for m in OLD_STATUS_MARKS:
+            self.assertNotIn(m, low, f"{where} still carries the status text {m!r}")
+
+    def test_generator_status_is_exact(self):
+        self.assertEqual(rl.STATUS, EXPECTED_STATUS)
+        self.assert_no_old_mark(self.read("relevance_labels_v1.py"), "relevance_labels_v1.py")
+
+    def test_json_artifact_carries_the_status_and_is_not_for_use(self):
+        import json
+        doc = json.loads(self.read("relevance-labels-v1.json"))
+        self.assertEqual(doc["status"], EXPECTED_STATUS)
+        self.assertIs(doc["useBeforeHumanReview"], False)
+        self.assertEqual(doc["version"], "relevance-labels-v1")
+        self.assert_no_old_mark(self.read("relevance-labels-v1.json"), "relevance-labels-v1.json")
+
+    def test_review_sheet_carries_the_status(self):
+        sheet = self.read("relevance-labels-v1-review.md")
+        self.assertIn(f"Status: **{EXPECTED_STATUS}**.", sheet.splitlines()[2])
+        self.assert_no_old_mark(sheet, "relevance-labels-v1-review.md")
+
+    def test_sheet_renderer_writes_the_status_from_the_result(self):
+        r = {"status": rl.STATUS, "generator": rl.GENERATOR,
+             "provenance": {"ruleVersion": "v", "benchmarkVersion": "b", "graphRunId": "g", "erRunId": "e",
+                            "snapshot": "s", "inputs": [], "freezeList": {"path": "f"}},
+             "summary": {"questions": 0, "labelled": 0, "excluded": 0, "labelsByType": {},
+                         "relevantDocumentsByType": {}, "questionsWithNoRelevantDocument": []},
+             "semantics": rl.SEMANTICS, "questions": [], "excluded": []}
+        sheet = rl.review_sheet(r)
+        self.assertIn(f"Status: **{EXPECTED_STATUS}**.", sheet)
+        self.assert_no_old_mark(sheet, "review_sheet()")
 
 
 if __name__ == "__main__":

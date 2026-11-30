@@ -5,7 +5,201 @@ resume. -->
 
 ## Where things stand
 
+### Phase 16 Part 2 (worktree scholarchain-p16, branch phase-16-prep)
+Sources: `docs/agent-runs/phase-16/prompt.md`, with the human's Part 2 changes
+(2026-11-29 23:25 CST) overriding it.
+Harness: claude-code. This edit ran on claude-haiku-5-5 (low step-down, work order).
+Base: HEAD b5d9eea (the Part 1 commit) on top of main 0995df0 (the Phase 15 push).
+Start state: tree clean (`git status`), 1314-line freeze check rc=0 at 23:23 CST.
+The human is asleep: no stop for questions; choices are recorded.
+Stop only at the end or on BLOCKED-ON.
+Offline: no AWS calls, no commit, no push, no `cleanup.sh`, no `~/scholarchain` writes.
+`datasets/gold/` is human-only.
+
+Human's Part 2 changes, summarised:
+- Phase 15: only experiment B ran, and it TIMED_OUT (Neptune loader out of memory).
+  load-dynamo and the enqueue never ran; the app was never deployed in sc2.
+  Experiments A, C, D, E, F and G did not run.
+- Freeze: add the Phase 15 raw inputs; the existing 1314 lines do not change.
+- Groups 3 (retrieval) and 4 (answer quality): MISSING DATA, because G never ran.
+  Nothing is generated or substituted.
+  Relevance labels v1 stay as an artifact, marked "not human-reviewed; unused, because
+  no retrieval output exists". No rating sheet; the human-rating item is missing data.
+- Group 5 from experiment B only: scale-out 3 to 4 at 10:26:59 CST, scale-in at
+  11:58:58, durations, failure causes and a cost estimate.
+  Throughput and latency percentiles are MISSING DATA (D did not run).
+- Complete E3 (groups 6 and 7) with Phase 15 and Phase 16 events, and rerun the Phase 15
+  analysis script. Every disclosed problem is kept.
+- Then docs/evaluation.md, one code-reviewer trace check, one repair round and one
+  fresh re-check.
+- End with the exact commands for the human: commit, fast-forward main, push.
+
+State at the end of Part 2 (P2-T9):
+- Done: P2-T0 to P2-T8. P2-T8 (fresh code-reviewer re-check, review-report-02.md)
+  returned APPROVE: F1 to F5 and N1 to N3 MET; 4 new NITs carried to the human, not
+  repaired.
+- Running: nothing.
+- Next: the human's gate. Phase 16 is complete up to the human gate, and no STATUS task
+  is left to run. The human reads `docs/evaluation.md` and the two review reports,
+  rescans the changes, commits on `phase-16-prep`, fast-forwards `main` and pushes.
+- Half done: nothing.
+- Open BLOCKED-ON: none.
+- Nothing is committed. HEAD is b5d9eea on `phase-16-prep`.
+- Uncommitted file state (`git status --short`, read at P2-T9):
+  - Modified (23): `STATUS.md`, `docs/agent-runs/phase-16/frozen-raw.sha256`,
+    `docs/agent-runs/phase-16/run-log.md`, the ten ledgers in
+    `experiments/phase-16/e3/`, `experiments/phase-16/e3_tables.py`, the five
+    `experiments/phase-16/results/e3-*` files and the four `tests/benchmark/relevance*`
+    files.
+  - Untracked (16): `docs/evaluation.md`; in `docs/agent-runs/phase-16/`, the
+    agent-report, repair-01, review-report, review-report-02, versions and step-00g,
+    step-01, step-02, step-02t and step-03 files;
+    `experiments/phase-16/e3/p2t4-own-events.md`,
+    `experiments/phase-16/extend-freeze.sh`, `experiments/phase-16/g5_perf.py`,
+    `experiments/phase-16/results/g5-perf.json` and
+    `experiments/phase-16/results/g5-tables.md`.
+- Harness: claude-code.
+
+Carried to the human at the Part 2 close (none repaired in Part 2):
+- Four NITs from `review-report-02.md` (owner documentation-engineer). The two that name
+  STATUS.md text are left unchanged here; their line numbers move as text is added above.
+  1. "review-report.md gives a verdict for each traced number" (the P2-T6 check line,
+     cited as STATUS.md:141) is false. Correct: one overall verdict, F1 to F5 and N1 to
+     N3, with targeted coverage.
+  2. The Part 2 header line "This edit ran on claude-haiku-5-5" (cited as STATUS.md:11)
+     is stale. P2-T5 and P2-T7 ran on claude-sonnet-5-5 and edited this section.
+  3. `docs/evaluation.md` lines 1185 to 1193: the analyze.py rerun rests on scratch
+     output and is not marked "report only, no saved output".
+  4. `docs/evaluation.md` line 1315: repair-01 deviation e says the 100k manifest was
+     read and its folder listed; E mentions only the read.
+- Two E1 graph findings, recorded and not repaired: 1,203 pairs of distinct Researcher
+  nodes with one display name (owners spark-engineer and entity-resolution-engineer);
+  849 orphan Institution nodes (the record names no owner; the orchestrator names one
+  per `docs/agents.md`).
+- MISSING DATA: groups 3 and 4 (experiment G never ran; no rating sheet); the throughput
+  and latency percentiles of group 5 (experiment D never ran).
+- The Phase 15 mismatches from P2-T3 (Spark step, Neptune-load start in `human-gate.md`,
+  CloudWatch window) stay in the P2-T3 entry above.
+- Frozen-input warning: nine of the 149 appended freeze lines are Spark JUnit XML under
+  `target/`. Any sparkAnalytics test or `sbt check` overwrites them, so the freeze check
+  breaks on them after a build. The 15 appended lines and the Part 1 absolute-path lines
+  check only on this machine. Keep this worktree, its `target/`, the main checkout's
+  `target/` and `datasets/samples/local/` until the freeze is no longer needed. Do not
+  run `sbt check` in this worktree.
+- Commit safety: the rescan in `review-report-02.md` covers the files as they were then.
+  STATUS.md changed after it, and the report files added after it are unscanned, so the
+  human rescans before the commit.
+
+Orchestrator choices:
+- No code repair in this phase; the changes ask for none.
+- The two E1 graph findings are recorded and carried to their owners:
+  - 1,203 pairs of distinct Researcher nodes with one display name (Part 1 T3, cause
+    not interpreted); owners spark-engineer and entity-resolution-engineer.
+  - 849 orphan Institution nodes; the orchestrator names the owner per `docs/agents.md`.
+- Each agent drafts its report in the scratchpad; the orchestrator installs it under
+  `docs/agent-runs/**`.
+
+Task list (owner; done means; check):
+- P2-T0 documentation-engineer: DONE. This section is written.
+  - Check: the section is read back.
+- P2-T1 experiment-engineer: DONE. Extend the freeze with the Phase 15 inputs.
+  - Done means: the freeze lists the Phase 15 raw inputs; the first 1314 lines are
+    unchanged.
+  - Check: `sha256sum --quiet -c docs/agent-runs/phase-16/frozen-raw.sha256` exits 0,
+    and `git diff b5d9eea -- docs/agent-runs/phase-16/frozen-raw.sha256` shows added
+    lines only.
+  - Evidence (orchestrator observed 23:30 CST): the freeze list has 1463 lines (1314
+    old and 149 new); `sha256sum --quiet -c` exited 0; the list SHA-256 is
+    af33f5813cb787a4f334f5d730def0e4176652fbcbec85c16bb22bb77a00fd9d; the first 1314
+    lines still hash to e1419a027f81e4df86829b5f9ec31be698515c2ad351228dfda3d684767c22a6.
+  - Report: `docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md`.
+  - Note: nine of the 149 new lines are Spark JUnit XML files in `target/`; any
+    sparkAnalytics test or `sbt check` overwrites them, so they are not stable raw
+    inputs and their hashes can change after a build.
+- P2-T2 test-engineer: DONE. Relevance labels v1 are marked "not human-reviewed; unused,
+  because no retrieval output exists"; no rating sheet.
+  - Note (Phase 16 event for E3): the orchestrator first started test-engineer on
+    sonnet, below its high tier. It was stopped before it changed anything, and it was
+    relaunched on opus.
+  - Done means: the label artifact and the review sheet carry the marking.
+  - Check: the label unit test, `tests/benchmark/test_relevance_labels_v1.py`, passes.
+  - Evidence: test-engineer report
+    `docs/agent-runs/phase-16/step-02t-test-engineer-report.md`.
+    19 tests passed, 0 failed (DeriveLabels 10, MatchSummary 3, Freeze 2, Status 4);
+    not part of `sbt check`; no sbt or Python run in this edit.
+  - Evidence: the generator's regeneration is byte-identical to the committed files
+    (`cmp`); the diff against HEAD is one JSON line (status) and two sheet lines (status
+    and the decision-points heading). No label, exclusion or question changed.
+  - Choice recorded (test-engineer assumption 2): the sheet heading "What the reviewer
+    decides" now reads "Decision points, if the labels are ever reviewed". The
+    orchestrator may ask for the old heading back.
+- P2-T3 experiment-engineer: DONE. E1 groups 3 and 5 (report step-01); group 4
+  (report step-02).
+  - Done means: groups 3 and 4 are MISSING DATA; group 5 comes from B only; every number
+    traces to a frozen file or a committed computation.
+  - Check: each number in both reports names its frozen file or committed computation.
+  - Evidence: `step-01-experiment-engineer-report.md` and
+    `step-02-experiment-engineer-report.md`; the script `experiments/phase-16/g5_perf.py`
+    gave identical output on two runs; `frozen-raw.sha256` check rc=0.
+  - Group 3 (retrieval): MISSING DATA, because experiment G never ran. No rating sheet.
+    Relevance labels v1 stay "not human-reviewed; unused".
+  - Group 4 (answer quality): MISSING DATA, because G never ran.
+    The human rating is missing too.
+  - Group 5 (experiment B only): one run, TIMED_OUT, in two collections (A1 and B1), both
+    failed. Experiment A (baseline) did not run, so there is no comparison.
+  - New mismatches, found while tracing; the owners decide:
+    - Spark step: Phase 15 report line 54 says 4108 s; raw says 4068.417 s.
+    - Neptune-load start: `human-gate.md` line 36 says 12:57; raw says 11:57:44.766 CST.
+      The human owns that file; it was not edited.
+    - Likely collector defect: the CloudWatch time window keeps a -06:00 offset but is
+      formatted with a literal Z, so it ends before the execution starts. Not confirmed
+      against AWS; no AWS call was made. Owner: experiment-engineer.
+- P2-T4 experiment-engineer: DONE. Complete E3 (groups 6 and 7) with Phase 15 and 16
+  events; rerun the Phase 15 analysis script (report agent-report.md).
+  - Done means: the rerun output is compared with the frozen derived files.
+  - Check: the comparison result is written in the report, with any difference disclosed.
+  - Evidence (as the report states): `diff -r` of the rerun output against
+    `experiments/derived` exited 0; 22 files (20 CSV tables, 2 SVG plots) identical.
+    This shows determinism, not that the values are right.
+  - The E3 counts end with P2-T4; Report: `docs/agent-runs/phase-16/agent-report.md`.
+  - Headlines, as the report states them (counts end with P2-T4; no Phase 16 review yet):
+    - BLOCKED-ON events: 13 in total (12 through Phase 14; 1 in Phase 15, run log only).
+    - Reviewer findings: 276 unique (262 through Phase 14; 14 in Phase 15).
+    - Bounded pipeline replay: not demonstrated; 0 of 6 frozen executions SUCCEEDED.
+- P2-T5 documentation-engineer: DONE. Wrote `docs/evaluation.md` (report step-03).
+  - Done means: one section per group, with MISSING DATA where it applies.
+  - Check: one section per group; every link and path exists.
+  - Report: `docs/agent-runs/phase-16/step-03-documentation-engineer-report.md`.
+- P2-T6 code-reviewer: DONE. Trace check (review-report.md).
+  - Done means: each number in `docs/evaluation.md` is traced to its source or flagged.
+  - Check: review-report.md gives a verdict for each traced number.
+  - Verdict: REQUEST_CHANGES; 0 CRITICAL, 0 MAJOR, 5 MINOR (F1 to F5), 3 NIT
+    (N1 to N3). Its trace coverage was targeted, not exhaustive.
+  - Report: `docs/agent-runs/phase-16/review-report.md`.
+- P2-T7 documentation-engineer: DONE. One repair round.
+  - Done means: each P2-T6 finding is answered by its owner.
+  - Check: each finding has a repair-01 report with its evidence.
+  - Report: `docs/agent-runs/phase-16/repair-01-documentation-engineer.md`.
+  - Reported FIXED by that report: F1 to F5 and N1 to N3.
+    Its document edits are to `docs/evaluation.md`, plus its STATUS.md Part 2 update.
+    These are the repair agent's claims; P2-T8 re-checks them.
+- P2-T8 code-reviewer, freshly spawned: DONE. Re-check (review-report-02.md).
+  - Done means: each repair is verdicted; open findings are listed.
+  - Check: open findings are carried to the human in review-report-02.md.
+  - Evidence: APPROVE; F1 to F5 and N1 to N3 MET; 0 CRITICAL, 0 MAJOR, 0 MINOR; 4 NITs
+    carried to the human, not repaired.
+- P2-T9 orchestrator and documentation-engineer: DONE. Run log, final STATUS, commit
+  commands.
+  - Done means: run log, final STATUS and the human's commands (commit, fast-forward
+    main, push) are written.
+  - Check: `git status` and `git log --oneline -3` are read back.
+  - Evidence: `run-log.md` has the Part 2 close; `git log --oneline -3` shows b5d9eea,
+    0995df0 and c531d26. The commit, fast-forward and push commands are not written here:
+    the work order leaves them to the orchestrator's message, and none was run.
+
 ### Phase 16 Part 1 (worktree scholarchain-p16, branch phase-16-prep)
+History: Part 1 is committed (HEAD b5d9eea, on top of main 0995df0).
+Its "Uncommitted" and "Next step" text below is superseded by Part 2.
 Sources: `docs/agent-runs/phase-16/prompt.md`, addendum "Today's split".
 Harness: claude-code. This edit ran on claude-haiku-5-5 (low step-down, work order).
 Part 1 runs offline and unattended in `/home/ajcreator/scholarchain-p16`.
@@ -101,6 +295,9 @@ T2 unit test: 15 passed; not part of `sbt check`; observed by test-engineer.
 T2 report: `docs/agent-runs/phase-16/step-00t-test-engineer-report.md`.
 HUMAN GATE: the human reviews the review sheet on Monday.
 Do not use the labels before that review.
+SUPERSEDED by Part 2 (2026-11-29): the two lines above, and item 4 of the Next step
+below, no longer apply. Labels v1 stay an artifact marked "not human-reviewed; unused,
+because no retrieval output exists"; no review of them is pending.
 T1 evidence: `docs/agent-runs/phase-16/frozen-raw.sha256`, 1314 files
 (462 tracked, 852 absolute main-checkout paths).
 Orchestrator re-ran `sha256sum -c`: OK.

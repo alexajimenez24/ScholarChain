@@ -277,3 +277,17 @@ review,id,severity,owner,co_owners,relation,relation_to,rate_against,anchor
 14-R5,F3,MINOR,infra-engineer,,new,,,**F3. MINOR
 14-R5,F4,MINOR,infra-engineer,,new,,,**F4. MINOR
 14-R5,F5,MINOR,infra-engineer,,new,,,**F5. MINOR
+15-R1,1,MAJOR,infra-engineer,,new,,,| 1 | MAJOR |
+15-R1,2,MINOR,experiment-engineer,,new,,,| 2 | MINOR |
+15-R1,3,MINOR,experiment-engineer,,new,,,| 3 | MINOR |
+15-R1,4,MINOR,experiment-engineer,,new,,,| 4 | MINOR |
+15-R1,5,MINOR,experiment-engineer,,new,,,| 5 | MINOR |
+15-R1,6,MINOR,infra-engineer,,new,,,| 6 | MINOR |
+15-R2,1,MINOR,orchestrator,,new,,,"| 1 | agent-report, defect 4 |"
+15-R2,2,MINOR,orchestrator,,new,,,"| 2 | agent-report, defect 4 and gate table |"
+15-R2,3,MINOR,orchestrator,,new,,,| 3 | findings-b |
+15-R2,4,MINOR,orchestrator,,new,,,| 4 | agent-report |
+15-R2,5,MINOR,orchestrator,,new,,,"| 5 | agent-report, scale-in note |"
+15-R2,6,MINOR,orchestrator,,new,,,"| 6 | agent-report, elapsed time |"
+15-R2,7,MINOR,orchestrator,,new,,,"| 7 | agent-report, experiment A |"
+15-R2,8,MINOR,orchestrator,,new,,,"| 8 | agent-report, cost table |"

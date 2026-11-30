@@ -1,0 +1,669 @@
+{
+ "cloudwatch": {
+  "failedToPull": [],
+  "recordedWindow": [
+   "2026-11-29T16:15:00.000Z",
+   "2026-11-29T20:16:00.000Z"
+  ],
+  "requested": 30,
+  "requestedWithoutSeries": [
+   "ddb.ThrottledRequests.Sum"
+  ],
+  "returnedSeries": 29,
+  "returnedWithDatapoints": 0,
+  "returnedWithUnverifiedName": 16
+ },
+ "collectionSamples": {
+  "lines": 1,
+  "sample": {
+   "activeInstances": 0,
+   "emrCostUsd": 2.674,
+   "groups": [],
+   "ncuMax": 1.0,
+   "neptuneCostUsd": 2.1764,
+   "runId": "exp-20261130t041558z",
+   "state": [
+    "NeptuneBulkLoad"
+   ],
+   "status": "TIMED_OUT",
+   "ts": "2026-11-30T04:16:12.906Z"
+  }
+ },
+ "collectorWindowDefect": {
+  "argumentWindowEndsBeforeExecutionStarts": true,
+  "argumentsBuiltByCommittedCode": [
+   "2026-11-29T10:15:00Z",
+   "2026-11-29T14:16:00Z"
+  ],
+  "executionInUtc": [
+   "2026-11-29T16:15:30.161Z",
+   "2026-11-29T20:15:30.161Z"
+  ],
+  "firstLiveSample": {
+   "atLeastNcuMinutesFromOutsideThatWindow": 61.0,
+   "ceilingNcuMinutesIfWindowStartedAtExecutionStart": 32,
+   "impliedNcuMinutes": 93.0,
+   "maxNcu": 8,
+   "minutesCounted": 4,
+   "neptuneCostUsd": 0.2493,
+   "ts": "2026-11-29T16:17:46.730Z"
+  },
+  "note": "The request actually sent to AWS is not stored in raw.",
+  "startDateAsRecorded": "2026-11-29T10:15:30.161000-06:00"
+ },
+ "comparisons": [
+  {
+   "match": true,
+   "phase15": 626,
+   "recomputed": 626.182,
+   "what": "agent-report.md line 52, HadoopIngest EMR step seconds"
+  },
+  {
+   "match": true,
+   "phase15": 828,
+   "recomputed": 828.122,
+   "what": "agent-report.md line 53, EntityResolution EMR step seconds"
+  },
+  {
+   "match": false,
+   "phase15": 4108,
+   "recomputed": 4068.417,
+   "what": "agent-report.md line 54, SparkAnalytics EMR step seconds"
+  },
+  {
+   "match": true,
+   "phase15": 295.03,
+   "recomputed": 295.03,
+   "what": "derived/pipeline-stages.csv CreateCluster"
+  },
+  {
+   "match": true,
+   "phase15": 824.001,
+   "recomputed": 824.001,
+   "what": "derived/pipeline-stages.csv HadoopIngest"
+  },
+  {
+   "match": true,
+   "phase15": 859.026,
+   "recomputed": 859.026,
+   "what": "derived/pipeline-stages.csv EntityResolution"
+  },
+  {
+   "match": true,
+   "phase15": 4155.804,
+   "recomputed": 4155.804,
+   "what": "derived/pipeline-stages.csv SparkAnalytics"
+  },
+  {
+   "match": true,
+   "phase15": 0.0,
+   "recomputed": 0.0,
+   "what": "derived/pipeline-stages.csv ChooseNeptuneLoad"
+  },
+  {
+   "match": true,
+   "phase15": 8275,
+   "recomputed": 8274.731,
+   "what": "neptune-load step seconds ('about 8275')"
+  },
+  {
+   "match": true,
+   "phase15": 8266,
+   "recomputed": 8266.12,
+   "what": "NeptuneBulkLoad seconds to the stop ('about 8266')"
+  },
+  {
+   "match": true,
+   "phase15": 77,
+   "recomputed": 76.746,
+   "what": "fourth node ready time in the hadoop step ('about 77 s')"
+  },
+  {
+   "match": true,
+   "phase15": 2.674,
+   "recomputed": 2.674,
+   "what": "EMR cost USD"
+  },
+  {
+   "match": false,
+   "phase15": 30,
+   "recomputed": 29,
+   "what": "CloudWatch series 'all 30 came back empty'"
+  },
+  {
+   "match": false,
+   "phase15": 17,
+   "recomputed": 16,
+   "what": "CloudWatch names never verified offline"
+  }
+ ],
+ "cost": {
+  "emrInstanceHours": 13.8911,
+  "emrNodeHourUsd": 0.1925,
+  "emrUsd": 2.674,
+  "endpointBasisNotRaw": "2 endpoints, 0.01 USD per hour, hours from the Phase 15 report and review",
+  "endpointUsdAt12_1h": 0.242,
+  "endpointUsdAt12_5h": 0.25,
+  "lastGoodLiveSample": {
+   "emrCostUsd": 1.6802,
+   "neptuneCostUsd": 0.6298,
+   "ts": "2026-11-29T18:39:39.265Z"
+  },
+  "manifestCostBoundUsd": 4.75,
+  "neptuneNcuHourUsd": 0.1608,
+  "neptuneSampleNcuHours": 13.535,
+  "neptuneSampleUsd": 2.1764,
+  "priceSource": "EMR m6g.xlarge node-hour (EC2 plus EMR fee) and Neptune NCU-hour: Phase 12 prices read 2026-11-26, derived from the T4 hand-off figures. LLM per-million-token prices for Claude Haiku 4.5 through the US profile: NOT verified offline; check https://aws.amazon.com/bedrock/pricing/ before approval.",
+  "scaledInstanceUsd": 0.2951,
+  "sumUsdWith12_1h": 5.092,
+  "sumUsdWith12_5h": 5.1
+ },
+ "derivedCellsNotToQuote": {
+  "pipeline-cost.csv": [
+   {
+    "emrCostEstimateUsd": "0.0",
+    "experiment": "b-emr-burst",
+    "neptuneCostEstimateUsd": "0.0",
+    "peakActiveInstances": "4",
+    "peakNcu": "1.0",
+    "pipelineRun": "",
+    "runId": "exp-20261129t161731z"
+   },
+   {
+    "emrCostEstimateUsd": "2.674",
+    "experiment": "b-emr-burst",
+    "neptuneCostEstimateUsd": "2.1764",
+    "peakActiveInstances": "0",
+    "peakNcu": "1.0",
+    "pipelineRun": "run-20261129t161529z-383004d",
+    "runId": "exp-20261130t041558z"
+   }
+  ]
+ },
+ "errors": {
+  "collectorErrorLines": {
+   "A1": {
+    "byCall": {
+     "aws cloudwatch get-metric-data": 1,
+     "aws emr list-instance-groups": 126,
+     "aws emr list-instances": 1,
+     "aws stepfunctions get-execution-history": 1
+    },
+    "total": 129
+   },
+   "B1": {
+    "byCall": {
+     "aws emr describe-cluster": 1,
+     "aws emr list-instance-groups": 2
+    },
+    "total": 3
+   }
+  },
+  "controllerTail": [
+   "INFO waitProcessCompletion ended with exit code 143 : hadoop jar /var/lib/aws/emr/step-runner/hadoop-...",
+   "INFO total process run time: 8274 seconds"
+  ],
+  "emrStepsByState": {
+   "CANCELLED": 1,
+   "COMPLETED": 3
+  },
+  "erDecisions": 4561097,
+  "failedShufflesLines": 10,
+  "failedShufflesSum": 0,
+  "loaderLogLinesNamingLoadIdOrRecordCount": 0,
+  "loaderStderrOomLines": 4,
+  "loaderStderrSigtermWarnings": 2,
+  "loaderStdoutBoundLines": [
+   "==> [emr-step] PipelineCli neptune-load --spark-output s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark --wait-seconds 7200 (bounded by 8100s)"
+  ],
+  "loaderStdoutFirstOomLine": 9,
+  "loaderStdoutOomLines": 9,
+  "mapReduceJobsCompletedLines": 10,
+  "mapReduceJobsFailedLines": 0,
+  "openAlexRejectedRecords": 19,
+  "sparkInvariantFailures": 0,
+  "sparkInvariantsChecked": 116,
+  "sparkStageSecondsSum": 4037.85,
+  "sparkStatus": "SUCCEEDED",
+  "taskCounters": {
+   "entity-resolution: Killed map tasks": 2,
+   "entity-resolution: Launched map tasks": 26,
+   "entity-resolution: Launched reduce tasks": 8,
+   "hadoop-ingest: Killed map tasks": 3,
+   "hadoop-ingest: Killed reduce tasks": 5,
+   "hadoop-ingest: Launched map tasks": 81,
+   "hadoop-ingest: Launched reduce tasks": 28
+  }
+ },
+ "execution": {
+  "capSeconds": 14400,
+  "pipelineExecutions": 1,
+  "seconds": 14400.0,
+  "start": {
+   "cst": "2026-11-29T10:15:30.161-06:00",
+   "utc": "2026-11-29T16:15:30.161Z"
+  },
+  "status": "TIMED_OUT",
+  "stop": {
+   "cst": "2026-11-29T14:15:30.161-06:00",
+   "utc": "2026-11-29T20:15:30.161Z"
+  }
+ },
+ "inputs": [
+  {
+   "path": "docs/agent-runs/phase-15/agent-report.md",
+   "sha256": "887ea8726505ab71111155cfbe386fbd5690c2983075a254ddd4d9c8ca670358"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261129t161731z/capacity-samples.jsonl",
+   "sha256": "957fb170315dbcb1bea139f802670c9448eed33ebbe96c0e8ea2679b9ed59232"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261129t161731z/errors.jsonl",
+   "sha256": "c9059cce744236898ba1e1d3df2729adc67c19065003a23efb560761609d1a7a"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261129t161731z/run-end.json",
+   "sha256": "723f3785c86bf0e5fcfa9e9a4a551d55bc02f70e5b754ef0d8769ce523ab781b"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/capacity-samples.jsonl",
+   "sha256": "e83e7006ece08bac697653308b113a4ca839abcd338bc1134108c5777ca53c3a"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/cloudwatch.json",
+   "sha256": "34a1d863a7b8874f3a07b0d75e16df73840002a789488b9734926c436eccc55d"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/describe-execution.json",
+   "sha256": "1f5e80284ba7995f13ab9aa1f2e9e7af89ffc03e13d84398a145157968617916"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr-step-logs/j-00958253RGZVH6EVRQG6/s-02856051L39VXZFIUJLV/syslog.txt",
+   "sha256": "eebd30d9806c3a98dacee05687ef83579cc6aac18600e9aaf8fc6c5e659e2e56"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr-step-logs/j-00958253RGZVH6EVRQG6/s-03675111VMFYRITRC4QA/controller.txt",
+   "sha256": "daecf5e20149a777238760e3d6bc3bbbe4e97c8b74241b7077c8f8a79f84f25a"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr-step-logs/j-00958253RGZVH6EVRQG6/s-03675111VMFYRITRC4QA/stderr.txt",
+   "sha256": "7d5f8eb06e17eeff3e4656bcadcfd0d294aa2a6498be3bef4099a1951c32df34"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr-step-logs/j-00958253RGZVH6EVRQG6/s-03675111VMFYRITRC4QA/stdout.txt",
+   "sha256": "9b5015c44d5cf65fbcf78715cb9c03c9af99739cdc7f2e67ce5b0f6484d853bf"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr-step-logs/j-00958253RGZVH6EVRQG6/s-089195229PN1LFA1UASL/syslog.txt",
+   "sha256": "84e9528de04083a8acbfa8f84dd79969ab70685ed920d16694c785b87b3a8fd2"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr/j-00958253RGZVH6EVRQG6/instances.json",
+   "sha256": "7a3cb7eea970a49a3a7f0f39ab60dc509616c27cf9ee8ddec18a2d9b4d3f3b26"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr/j-00958253RGZVH6EVRQG6/managed-scaling-policy.json",
+   "sha256": "da2fc286be2c3c82a3f41e1f4e85457b01cc01312d9aac71a5a92c4cf33c35e9"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/emr/j-00958253RGZVH6EVRQG6/steps.json",
+   "sha256": "fd51ec61e0a1a1a9dd8cffc7ae7e5e6b9402f4be9c4c1965c16d3cc37ff9323a"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/errors.jsonl",
+   "sha256": "48d5e249550e53f4356f482a82513966102d33e5e7d571c61d1b2c32cac0b67a"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/execution-history.json",
+   "sha256": "620d493d83c11b731798cd0045b471c64cbeec7e5bb2bac551698c0d70eadd25"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/manifests/er/run-5c802b508ee56a63-summary.json",
+   "sha256": "f877da7d0eafc616ee5ad76dc81de1da04c9aed24cca337530ca8be619955abc"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/manifests/hadoop/run-8f46260ecd2efb18-summary.json",
+   "sha256": "bc6d12c081de8cf1ce191020a9083aeca5b27b0a754a728ce74d1d905e0ea7d8"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/manifests/spark/run-72330a1a8e651ef2-summary.json",
+   "sha256": "4e03a316d1874ad29227482d933b00a08e95efc5d994d1c421242eb9dd3de632"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/meta.json",
+   "sha256": "30d298be9f7d5246ecd72f3bee9f9043944884ff9ad1f5eb9be6cf22d272dfd2"
+  },
+  {
+   "path": "experiments/b-emr-burst/raw/exp-20261130t041558z/run-end.json",
+   "sha256": "67b99b807152ca461971a2021838fb6c38ac5540cb7f62e45cfa0ab3e4bc68bb"
+  },
+  {
+   "path": "experiments/derived/pipeline-cost.csv",
+   "sha256": "ae2c6db0c6e635ed3163b7a4c57a19d28192bddaf54683b1ee3252d983318f8e"
+  },
+  {
+   "path": "experiments/derived/pipeline-stages.csv",
+   "sha256": "8339d8b367c41e1b411b80639fe8abaa04071ee47249d840e113c5bd95ebfa09"
+  },
+  {
+   "path": "experiments/lib/common.py",
+   "sha256": "0c1b8754f4c3a88b1d36195dce61135c7e376845f8ec7a23eec871b691754793"
+  },
+  {
+   "path": "experiments/lib/pipeline_watch.py",
+   "sha256": "97d03934ee3fd0412ffb84df6cfd77c29dc34435cdba848d2c8dcff5424ae675"
+  }
+ ],
+ "instances": {
+  "i-04f84af9ea4aca7d0": {
+   "created": {
+    "cst": "2026-11-29T10:15:38.925-06:00",
+    "utc": "2026-11-29T16:15:38.925Z"
+   },
+   "creationToEndSeconds": 14829.718,
+   "creationToReadySeconds": 195.797,
+   "ended": {
+    "cst": "2026-11-29T14:22:48.643-06:00",
+    "utc": "2026-11-29T20:22:48.643Z"
+   },
+   "group": "ig-02247322TJKA56J9Q23R",
+   "ready": {
+    "cst": "2026-11-29T10:18:54.722-06:00",
+    "utc": "2026-11-29T16:18:54.722Z"
+   },
+   "stateChangeReason": {
+    "Code": "INSTANCE_FAILURE",
+    "Message": "Instance was terminated."
+   }
+  },
+  "i-095a1ce849c61b897": {
+   "created": {
+    "cst": "2026-11-29T10:15:38.922-06:00",
+    "utc": "2026-11-29T16:15:38.922Z"
+   },
+   "creationToEndSeconds": 14829.721,
+   "creationToReadySeconds": 215.355,
+   "ended": {
+    "cst": "2026-11-29T14:22:48.643-06:00",
+    "utc": "2026-11-29T20:22:48.643Z"
+   },
+   "group": "ig-04770325GA42AS16YWN",
+   "ready": {
+    "cst": "2026-11-29T10:19:14.277-06:00",
+    "utc": "2026-11-29T16:19:14.277Z"
+   },
+   "stateChangeReason": {
+    "Code": "INSTANCE_FAILURE",
+    "Message": "Instance was terminated."
+   }
+  },
+  "i-0ab2fbad259ef94ec": {
+   "created": {
+    "cst": "2026-11-29T10:15:38.908-06:00",
+    "utc": "2026-11-29T16:15:38.908Z"
+   },
+   "creationToEndSeconds": 14829.735,
+   "creationToReadySeconds": 215.37,
+   "ended": {
+    "cst": "2026-11-29T14:22:48.643-06:00",
+    "utc": "2026-11-29T20:22:48.643Z"
+   },
+   "group": "ig-04770325GA42AS16YWN",
+   "ready": {
+    "cst": "2026-11-29T10:19:14.278-06:00",
+    "utc": "2026-11-29T16:19:14.278Z"
+   },
+   "stateChangeReason": {
+    "Code": "INSTANCE_FAILURE",
+    "Message": "Instance was terminated."
+   }
+  },
+  "i-0ef580babd641ed0d": {
+   "created": {
+    "cst": "2026-11-29T10:26:59.991-06:00",
+    "utc": "2026-11-29T16:26:59.991Z"
+   },
+   "creationToEndSeconds": 5518.656,
+   "creationToReadySeconds": 155.63,
+   "ended": {
+    "cst": "2026-11-29T11:58:58.647-06:00",
+    "utc": "2026-11-29T17:58:58.647Z"
+   },
+   "group": "ig-1JAGFRXBFAKN9",
+   "ready": {
+    "cst": "2026-11-29T10:29:35.621-06:00",
+    "utc": "2026-11-29T16:29:35.621Z"
+   },
+   "stateChangeReason": {
+    "Message": "Instance group was resized."
+   }
+  }
+ },
+ "intervalsSeconds": {
+  "executionStopToNeptuneStepEnd": 9.336,
+  "executionStopToOtherInstancesEnd": [
+   438.482,
+   438.482,
+   438.482
+  ],
+  "hadoopStepStartToScaledInstanceCreation": 393.806,
+  "scaledInstanceCreationToReady": 155.63,
+  "scaledInstanceReadyToHadoopStepEnd": 76.746,
+  "sparkStateExitToScaledInstanceEnd": 74.606,
+  "sparkStepEndToScaledInstanceEnd": 161.517,
+  "stateExitMinusStepEnd": {
+   "EntityResolution": 30.077,
+   "HadoopIngest": 196.844,
+   "SparkAnalytics": 86.911
+  }
+ },
+ "lastHistoryEvent": "ExecutionTimedOut",
+ "liveSamples": {
+  "countedStates": "PROVISIONING, BOOTSTRAPPING, RUNNING, AWAITING_FULFILLMENT",
+  "failedReadLines": [
+   126
+  ],
+  "firstGood": "2026-11-29T16:17:46.730Z",
+  "goodSamples": 125,
+  "lastGood": "2026-11-29T18:39:39.265Z",
+  "lines": 126,
+  "maxGapSeconds": 92.799,
+  "minGapSeconds": 65.422,
+  "samplesWithInstanceGroupData": 0,
+  "transitions": [
+   {
+    "bracketSeconds": 66.483,
+    "firstAfter": {
+     "line": 10,
+     "state": [
+      "HadoopIngest"
+     ],
+     "ts": "2026-11-29T16:27:51.565Z"
+    },
+    "from": 3,
+    "lastBefore": {
+     "line": 9,
+     "state": [
+      "HadoopIngest"
+     ],
+     "ts": "2026-11-29T16:26:45.082Z"
+    },
+    "to": 4
+   },
+   {
+    "bracketSeconds": 67.755,
+    "firstAfter": {
+     "line": 89,
+     "state": [
+      "NeptuneBulkLoad"
+     ],
+     "ts": "2026-11-29T17:59:10.637Z"
+    },
+    "from": 4,
+    "lastBefore": {
+     "line": 88,
+     "state": [
+      "NeptuneBulkLoad"
+     ],
+     "ts": "2026-11-29T17:58:02.882Z"
+    },
+    "to": 3
+   }
+  ]
+ },
+ "managedScalingPolicy": {
+  "MaximumCapacityUnits": 3,
+  "MaximumCoreCapacityUnits": 2,
+  "MaximumOnDemandCapacityUnits": 3,
+  "MinimumCapacityUnits": 2,
+  "UnitType": "Instances"
+ },
+ "runCollections": {
+  "A1": {
+   "error": "aws stepfunctions describe-execution failed rc=255: aws: [ERROR]: Your session has expired. Please reauthenticate using 'aws login'.",
+   "runId": "exp-20261129t161731z",
+   "status": "failed"
+  },
+  "B1": {
+   "error": "pipeline execution run-20261129t161529z-383004d ended TIMED_OUT (collected; this is a failed run and stays in the results)",
+   "runId": "exp-20261130t041558z",
+   "status": "failed"
+  }
+ },
+ "states": [
+  {
+   "entered": {
+    "cst": "2026-11-29T10:15:30.180-06:00",
+    "utc": "2026-11-29T16:15:30.180Z"
+   },
+   "exited": {
+    "cst": "2026-11-29T10:20:25.210-06:00",
+    "utc": "2026-11-29T16:20:25.210Z"
+   },
+   "seconds": 295.03,
+   "secondsToExecutionStop": null,
+   "state": "CreateCluster"
+  },
+  {
+   "entered": {
+    "cst": "2026-11-29T10:20:25.210-06:00",
+    "utc": "2026-11-29T16:20:25.210Z"
+   },
+   "exited": {
+    "cst": "2026-11-29T10:34:09.211-06:00",
+    "utc": "2026-11-29T16:34:09.211Z"
+   },
+   "seconds": 824.001,
+   "secondsToExecutionStop": null,
+   "state": "HadoopIngest"
+  },
+  {
+   "entered": {
+    "cst": "2026-11-29T10:34:09.211-06:00",
+    "utc": "2026-11-29T16:34:09.211Z"
+   },
+   "exited": {
+    "cst": "2026-11-29T10:48:28.237-06:00",
+    "utc": "2026-11-29T16:48:28.237Z"
+   },
+   "seconds": 859.026,
+   "secondsToExecutionStop": null,
+   "state": "EntityResolution"
+  },
+  {
+   "entered": {
+    "cst": "2026-11-29T10:48:28.237-06:00",
+    "utc": "2026-11-29T16:48:28.237Z"
+   },
+   "exited": {
+    "cst": "2026-11-29T11:57:44.041-06:00",
+    "utc": "2026-11-29T17:57:44.041Z"
+   },
+   "seconds": 4155.804,
+   "secondsToExecutionStop": null,
+   "state": "SparkAnalytics"
+  },
+  {
+   "entered": {
+    "cst": "2026-11-29T11:57:44.041-06:00",
+    "utc": "2026-11-29T17:57:44.041Z"
+   },
+   "exited": {
+    "cst": "2026-11-29T11:57:44.041-06:00",
+    "utc": "2026-11-29T17:57:44.041Z"
+   },
+   "seconds": 0.0,
+   "secondsToExecutionStop": null,
+   "state": "ChooseNeptuneLoad"
+  },
+  {
+   "entered": {
+    "cst": "2026-11-29T11:57:44.041-06:00",
+    "utc": "2026-11-29T17:57:44.041Z"
+   },
+   "exited": null,
+   "seconds": null,
+   "secondsToExecutionStop": 8266.12,
+   "state": "NeptuneBulkLoad"
+  }
+ ],
+ "steps": {
+  "entity-resolution": {
+   "end": {
+    "cst": "2026-11-29T10:47:58.160-06:00",
+    "utc": "2026-11-29T16:47:58.160Z"
+   },
+   "id": "s-02856051L39VXZFIUJLV",
+   "seconds": 828.122,
+   "start": {
+    "cst": "2026-11-29T10:34:10.038-06:00",
+    "utc": "2026-11-29T16:34:10.038Z"
+   },
+   "state": "COMPLETED",
+   "stateChangeReason": null
+  },
+  "hadoop-ingest": {
+   "end": {
+    "cst": "2026-11-29T10:30:52.367-06:00",
+    "utc": "2026-11-29T16:30:52.367Z"
+   },
+   "id": "s-089195229PN1LFA1UASL",
+   "seconds": 626.182,
+   "start": {
+    "cst": "2026-11-29T10:20:26.185-06:00",
+    "utc": "2026-11-29T16:20:26.185Z"
+   },
+   "state": "COMPLETED",
+   "stateChangeReason": null
+  },
+  "neptune-load": {
+   "end": {
+    "cst": "2026-11-29T14:15:39.497-06:00",
+    "utc": "2026-11-29T20:15:39.497Z"
+   },
+   "id": "s-03675111VMFYRITRC4QA",
+   "seconds": 8274.731,
+   "start": {
+    "cst": "2026-11-29T11:57:44.766-06:00",
+    "utc": "2026-11-29T17:57:44.766Z"
+   },
+   "state": "CANCELLED",
+   "stateChangeReason": "Cancelled by user"
+  },
+  "spark-analytics": {
+   "end": {
+    "cst": "2026-11-29T11:56:17.130-06:00",
+    "utc": "2026-11-29T17:56:17.130Z"
+   },
+   "id": "s-03181252BGY3SB7PBN1R",
+   "seconds": 4068.417,
+   "start": {
+    "cst": "2026-11-29T10:48:28.713-06:00",
+    "utc": "2026-11-29T16:48:28.713Z"
+   },
+   "state": "COMPLETED",
+   "stateChangeReason": null
+  }
+ }
+}

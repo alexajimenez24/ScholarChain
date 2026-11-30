@@ -72,3 +72,20 @@ H070,14,command,Ran pipeline reruns and finish commands,docs/agent-runs/phase-14
 H071,14,command,Ran the --finish that scaled services to zero,docs/agent-runs/phase-14/human-gate.md,I scaled the services to zero
 H072,14,decision,Closed Phase 14 as a partial deployment,docs/agent-runs/phase-14/run-log.md,close Phase 14 as a PARTIAL DEPLOYMENT
 H073,14,hand_edit,Updated BUDGET-REMAINING-USD and plan approval lines in the gate (human-only file),docs/agent-runs/phase-14/human-gate.md,updating BUDGET-REMAINING-USD
+H074,15,decision,Moved the deployment to a second account,docs/agent-runs/phase-15/human-gate.md,A second account in the same organization
+H075,15,command,Checked Bedrock model access read-only in the second account before switching,docs/agent-runs/phase-15/human-gate.md,I checked it read-only
+H076,15,decision,Lowered cost limits before the Part 1 commit,docs/agent-runs/phase-15/human-gate.md,Before the commit I lowered the cost limits
+H077,15,decision,Accepted the owner tag value in raw data and plan files,docs/agent-runs/phase-15/human-gate.md,I accepted the owner tag
+H078,15,decision,Reordered the run so B came right after compute with new bounds,docs/agent-runs/phase-15/run-log.md,human decisions of 08:55
+H079,15,decision,Accepted expected and worst-case costs with a manual EMR stop,docs/agent-runs/phase-15/run-log.md,The human accepted the expected cost
+H080,15,command,Applied the foundation plan with administrator credentials (all applies in the work order were the human's),docs/agent-runs/phase-15/deploy-foundation.txt,applied with the human's administrator credentials
+H081,15,command,Checked whether the EMR cleanup service-linked role existed,docs/agent-runs/phase-15/run-log.md,the human reported NoSuchEntity
+H082,15,command,Terminated the WAITING EMR cluster from a phone,docs/agent-runs/phase-15/human-gate.md,"From my phone, I terminated it"
+H083,15,decision,No rerun of B; finish Phase 15 on its output,docs/agent-runs/phase-15/run-log.md,"Decision: no rerun; option (c)"
+H084,15,command,Checked the management account bill by hand,docs/agent-runs/phase-15/human-gate.md,I checked the management account
+H085,15,hand_edit,Set the gate cost lines to 6.00 and recorded plan and experiment approvals (human-only file),docs/agent-runs/phase-15/human-gate.md,set the gate lines to
+H086,15,command,Tore down the second account and reran the foundation destroy after a DeleteConflict,docs/agent-runs/phase-15/human-gate.md,torn down at about 23:10
+H087,15,command,Tore down the first account with cleanup.sh from the Phase 14 worktree,docs/agent-runs/phase-15/human-gate.md,torn down tonight with cleanup.sh
+H088,15,decision,Closed Phase 15 as partial with every unrun experiment recorded,docs/agent-runs/phase-15/run-log.md,"Human, about 22:15"
+H089,16,decision,Split Phase 16 into an unattended offline Part 1 in a separate worktree,docs/agent-runs/phase-16/prompt.md,Part 1 runs unattended in a separate worktree
+H090,16,decision,Part 2 changes: groups 3 and 4 missing data; group 5 from B only; no rating sheet,docs/agent-runs/phase-16/run-log.md,Work order: the human's Part 2 changes

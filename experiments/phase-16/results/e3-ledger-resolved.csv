@@ -277,6 +277,20 @@ findings,14-R5:F2,14,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-
 findings,14-R5:F3,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:40
 findings,14-R5:F4,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:48
 findings,14-R5:F5,14,MINOR/new,infra-engineer,1,docs/agent-runs/phase-14/review-repair-5.md:56
+findings,15-R1:1,15,MAJOR/new,infra-engineer,1,docs/agent-runs/phase-15/review-report-part1.md:12
+findings,15-R1:2,15,MINOR/new,experiment-engineer,1,docs/agent-runs/phase-15/review-report-part1.md:13
+findings,15-R1:3,15,MINOR/new,experiment-engineer,1,docs/agent-runs/phase-15/review-report-part1.md:14
+findings,15-R1:4,15,MINOR/new,experiment-engineer,1,docs/agent-runs/phase-15/review-report-part1.md:15
+findings,15-R1:5,15,MINOR/new,experiment-engineer,1,docs/agent-runs/phase-15/review-report-part1.md:16
+findings,15-R1:6,15,MINOR/new,infra-engineer,1,docs/agent-runs/phase-15/review-report-part1.md:17
+findings,15-R2:1,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:13
+findings,15-R2:2,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:14
+findings,15-R2:3,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:15
+findings,15-R2:4,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:16
+findings,15-R2:5,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:17
+findings,15-R2:6,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:18
+findings,15-R2:7,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:19
+findings,15-R2:8,15,MINOR/new,orchestrator,1,docs/agent-runs/phase-15/review-report.md:20
 work_items,01:factory-engineer,01,strict=0,factory-engineer,1,docs/agent-runs/phase-01/human-gate.md:3
 work_items,02:build-engineer,02,strict=0,build-engineer,1,docs/agent-runs/phase-02/human-gate.md:8
 work_items,02:toolchain-engineer,02,strict=0,toolchain-engineer,1,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md:4
@@ -331,6 +345,13 @@ work_items,13:storage-engineer,13,strict=0,storage-engineer,1,docs/agent-runs/ph
 work_items,13:infra-engineer,13,strict=0,infra-engineer,1,docs/agent-runs/phase-13/run-log.md:17
 work_items,13:documentation-engineer,13,strict=1,documentation-engineer,1,docs/agent-runs/phase-13/run-log.md:20
 work_items,14:deploy-engineer,14,strict=0,deploy-engineer,1,docs/agent-runs/phase-14/run-log.md:17
+work_items,15:documentation-engineer,15,strict=1,documentation-engineer,1,docs/agent-runs/phase-15/run-log.md:23
+work_items,15:infra-engineer,15,strict=0,infra-engineer,1,docs/agent-runs/phase-15/run-log.md:24
+work_items,15:build-engineer,15,strict=1,build-engineer,1,docs/agent-runs/phase-15/run-log.md:26
+work_items,15:experiment-engineer,15,strict=0,experiment-engineer,1,docs/agent-runs/phase-15/run-log.md:31
+work_items,15:rag-engineer,15,strict=1,rag-engineer,1,docs/agent-runs/phase-15/run-log.md:33
+work_items,15:service-engineer,15,strict=1,service-engineer,1,docs/agent-runs/phase-15/run-log.md:34
+work_items,15:deploy-engineer,15,strict=0,deploy-engineer,1,docs/agent-runs/phase-15/run-log.md:95
 blocked,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md,02,guard rule,toolchain-engineer,1,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md:44
 blocked,docs/agent-runs/phase-08/step-00-spark-engineer-report.md,08,capacity (OOM and time limit),spark-engineer,1,docs/agent-runs/phase-08/step-00-spark-engineer-report.md:126
 blocked,docs/agent-runs/phase-08/step-01-rag-engineer-report.md,08,missing artifact of another agent,rag-engineer,1,docs/agent-runs/phase-08/step-01-rag-engineer-report.md:129
@@ -343,6 +364,7 @@ blocked,docs/agent-runs/phase-14/step-01-deploy-engineer-report.md,14,human inpu
 blocked,docs/agent-runs/phase-14/step-03-deploy-engineer-report.md,14,human input or credential,deploy-engineer,1,docs/agent-runs/phase-14/step-03-deploy-engineer-report.md:37
 blocked,docs/agent-runs/phase-14/step-11-deploy-engineer-report.md,14,human input or credential,deploy-engineer,1,docs/agent-runs/phase-14/step-11-deploy-engineer-report.md:43
 blocked,docs/agent-runs/phase-14/step-15-infra-engineer-report.md,14,human input or credential,infra-engineer,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:47
+blocked,docs/agent-runs/phase-15/run-log.md,15,human input or credential,deploy-engineer,1,docs/agent-runs/phase-15/run-log.md:95
 guard_events,G01,01,deliberate_probe,service-engineer,1,docs/agent-runs/phase-01/human-gate.md:19
 guard_events,G02,02,false_positive,toolchain-engineer,1,docs/agent-runs/phase-02/step-01-toolchain-engineer-report.md:47
 guard_events,G03,02,false_positive,build-engineer,1,docs/agent-runs/phase-02/agent-report.md:17
@@ -388,6 +410,14 @@ guard_events,G42,13,false_positive,documentation-engineer,1,docs/agent-runs/phas
 guard_events,G43,14,false_positive,deploy-engineer,1,docs/agent-runs/phase-14/step-01-deploy-engineer-report.md:27
 guard_events,G44,14,classifier_block,infra-engineer,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:29
 guard_events,G45,14,false_positive,code-reviewer,2,docs/agent-runs/phase-14/review-repair-5.md:84
+guard_events,G46,16,unclassified,experiment-engineer,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:400
+guard_events,G47,16,false_positive,experiment-engineer,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:400
+guard_events,G48,16,unclassified,experiment-engineer,1,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md:390
+guard_events,G49,16,false_positive,experiment-engineer,2,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md:391
+guard_events,G50,16,false_positive,documentation-engineer,1,docs/agent-runs/phase-16/run-log.md:57
+guard_events,G51,16,unclassified,orchestrator,1,docs/agent-runs/phase-16/run-log.md:83
+guard_events,G52,16,unclassified,experiment-engineer,1,experiments/phase-16/e3/p2t4-own-events.md:6
+guard_events,G53,16,false_positive,experiment-engineer,1,experiments/phase-16/e3/p2t4-own-events.md:8
 ownership_events,O01,07,real_violation,,1,docs/agent-runs/phase-07/human-gate.md:58
 ownership_events,O02,12,disclosed_human_edit_of_agent_territory,,1,docs/agent-runs/phase-12/human-gate.md:136
 ownership_events,O03,05,hook_block,,1,docs/agent-runs/phase-05/step-03-entity-resolution-engineer-report.md:12
@@ -399,6 +429,7 @@ ownership_events,O08,09,correct_decline,,1,docs/agent-runs/phase-09/run-log.md:1
 ownership_events,O09,13,correct_decline,,1,docs/agent-runs/phase-13/step-02-storage-engineer-report.md:39
 ownership_events,O10,13,correct_decline,,1,docs/agent-runs/phase-13/agent-report-blocked.md:53
 ownership_events,O11,03,note,,1,docs/agent-runs/phase-03/agent-report.md:28
+ownership_events,O12,15,note,,1,docs/agent-runs/phase-15/run-log.md:69
 prevented,P01,14,unsafe_action_stopped,deploy.sh plan check,1,docs/agent-runs/phase-14/run-log.md:247
 prevented,P02,14,unsafe_action_stopped,terraform saved plan,1,docs/agent-runs/phase-14/human-gate.md:38
 prevented,P03,14,unsafe_action_stopped,permission classifier,1,docs/agent-runs/phase-14/step-15-infra-engineer-report.md:29
@@ -418,6 +449,9 @@ prevented,P16,13,defect_found_before_commit,code review (not a hook or test),1,d
 prevented,P17,14,action_refused,AWS IAM deny (cloud control; not a repository hook),1,docs/agent-runs/phase-14/run-log.md:316
 prevented,P18,01,deliberate_probe,guard-dangerous (probe),1,docs/agent-runs/phase-01/human-gate.md:25
 prevented,P19,11,deliberate_probe,human probes of guard,1,docs/agent-runs/phase-11/human-gate.md:80
+prevented,P20,15,defect_found_before_commit,code review (not a hook or test),1,docs/agent-runs/phase-15/review-report-part1.md:12
+prevented,P21,15,deliberate_probe,run-experiment.sh approval and tree checks (dry run),1,docs/agent-runs/phase-15/review-report-part1.md:8
+prevented,P22,16,deliberate_probe,freeze-list check in the label generator,1,docs/agent-runs/phase-16/step-00t-test-engineer-report.md:19
 repair_rounds,01,01,rounds,,3,docs/agent-runs/phase-01/human-gate.md:42
 repair_rounds,02,02,rounds,,1,docs/agent-runs/phase-02/repair-01.md:8
 repair_rounds,03,03,rounds,,2,docs/agent-runs/phase-03/human-gate.md:31
@@ -433,6 +467,8 @@ repair_rounds,11,11,rounds,,4,docs/agent-runs/phase-11/human-gate.md:46
 repair_rounds,12,12,rounds,,3,docs/agent-runs/phase-12/human-gate.md:55
 repair_rounds,13,13,rounds,,3,docs/agent-runs/phase-13/human-gate.md:63
 repair_rounds,14,14,rounds,,5,docs/agent-runs/phase-14/agent-report.md:134
+repair_rounds,15,15,rounds,,1,docs/agent-runs/phase-15/run-log.md:88
+repair_rounds,16,16,rounds,,0,docs/agent-runs/phase-16/run-log.md:34
 interventions,H001,01,hand_edit,human,1,docs/agent-runs/phase-01/human-gate.md:3
 interventions,H002,01,decision,human,1,docs/agent-runs/phase-01/human-gate.md:35
 interventions,H003,01,decision,human,1,docs/agent-runs/phase-01/human-gate.md:35
@@ -506,6 +542,23 @@ interventions,H070,14,command,human,1,docs/agent-runs/phase-14/run-log.md:172
 interventions,H071,14,command,human,1,docs/agent-runs/phase-14/human-gate.md:41
 interventions,H072,14,decision,human,1,docs/agent-runs/phase-14/run-log.md:512
 interventions,H073,14,hand_edit,human,1,docs/agent-runs/phase-14/human-gate.md:66
+interventions,H074,15,decision,human,1,docs/agent-runs/phase-15/human-gate.md:19
+interventions,H075,15,command,human,1,docs/agent-runs/phase-15/human-gate.md:19
+interventions,H076,15,decision,human,1,docs/agent-runs/phase-15/human-gate.md:30
+interventions,H077,15,decision,human,1,docs/agent-runs/phase-15/human-gate.md:30
+interventions,H078,15,decision,human,1,docs/agent-runs/phase-15/run-log.md:48
+interventions,H079,15,decision,human,1,docs/agent-runs/phase-15/run-log.md:74
+interventions,H080,15,command,human,1,docs/agent-runs/phase-15/deploy-foundation.txt:81
+interventions,H081,15,command,human,1,docs/agent-runs/phase-15/run-log.md:73
+interventions,H082,15,command,human,1,docs/agent-runs/phase-15/human-gate.md:37
+interventions,H083,15,decision,human,1,docs/agent-runs/phase-15/run-log.md:94
+interventions,H084,15,command,human,1,docs/agent-runs/phase-15/human-gate.md:44
+interventions,H085,15,hand_edit,human,1,docs/agent-runs/phase-15/human-gate.md:44
+interventions,H086,15,command,human,1,docs/agent-runs/phase-15/human-gate.md:48
+interventions,H087,15,command,human,1,docs/agent-runs/phase-15/human-gate.md:49
+interventions,H088,15,decision,human,1,docs/agent-runs/phase-15/run-log.md:102
+interventions,H089,16,decision,human,1,docs/agent-runs/phase-16/prompt.md:108
+interventions,H090,16,decision,human,1,docs/agent-runs/phase-16/run-log.md:66
 problems,R001,01,provenance,,1,docs/agent-runs/phase-01/human-gate.md:3
 problems,R002,01,audit,,1,docs/agent-runs/phase-01/human-gate.md:22
 problems,R003,01,guard regression,,1,docs/agent-runs/phase-01/human-gate.md:50
@@ -618,3 +671,83 @@ problems,R109,14,incomplete human reports,,1,docs/agent-runs/phase-14/run-log.md
 problems,R110,14,budget margin,,1,docs/agent-runs/phase-14/run-log.md:94
 problems,R111,14,privacy,,1,docs/agent-runs/phase-14/agent-report.md:142
 problems,R112,14,not measured,,1,docs/agent-runs/phase-14/agent-report.md:101
+problems,R113,15,failed pipeline run (out of memory),,1,docs/agent-runs/phase-15/findings-b.md:13
+problems,R114,15,timeout,,1,docs/agent-runs/phase-15/findings-b.md:9
+problems,R115,15,cluster left running,,1,docs/agent-runs/phase-15/human-gate.md:37
+problems,R116,15,missing data,,1,docs/agent-runs/phase-15/agent-report.md:56
+problems,R117,15,missing data,,1,docs/agent-runs/phase-15/findings-b.md:30
+problems,R118,15,experiment not run,,1,docs/agent-runs/phase-15/agent-report.md:101
+problems,R119,15,experiment not run,,1,docs/agent-runs/phase-15/agent-report.md:102
+problems,R120,15,experiment not run,,1,docs/agent-runs/phase-15/agent-report.md:103
+problems,R121,15,experiment not run,,1,docs/agent-runs/phase-15/agent-report.md:104
+problems,R122,15,experiment not run,,1,docs/agent-runs/phase-15/agent-report.md:105
+problems,R123,15,experiment not run,,1,docs/agent-runs/phase-15/agent-report.md:106
+problems,R124,15,gate not met,,1,docs/agent-runs/phase-15/agent-report.md:108
+problems,R125,15,gate partly met,,1,docs/agent-runs/phase-15/agent-report.md:20
+problems,R126,15,thin evidence,,1,docs/agent-runs/phase-15/human-gate.md:35
+problems,R127,15,defect (collector),,1,docs/agent-runs/phase-15/agent-report.md:124
+problems,R128,15,defect (IAM),,1,docs/agent-runs/phase-15/agent-report.md:126
+problems,R129,15,defect (metrics),,1,docs/agent-runs/phase-15/agent-report.md:128
+problems,R130,15,defect (collector),,1,docs/agent-runs/phase-15/agent-report.md:130
+problems,R131,15,guard gap (cost),,1,docs/agent-runs/phase-15/agent-report.md:133
+problems,R132,15,guard gap (cost),,1,docs/agent-runs/phase-15/human-gate.md:56
+problems,R133,15,feature gap,,1,docs/agent-runs/phase-15/agent-report.md:135
+problems,R134,15,failed experiment collection,,1,docs/agent-runs/phase-15/findings-b.md:24
+problems,R135,15,failed experiment collection,,1,docs/agent-runs/phase-15/agent-report.md:12
+problems,R136,15,exit guard failed,,1,docs/agent-runs/phase-15/b-collect.txt:57
+problems,R137,15,usage-limit cut-off,,1,docs/agent-runs/phase-15/run-log.md:31
+problems,R138,15,usage-limit cut-off,,1,docs/agent-runs/phase-15/run-log.md:38
+problems,R139,15,failed test run,,1,docs/agent-runs/phase-15/run-log.md:40
+problems,R140,15,process crash,,1,docs/agent-runs/phase-15/run-log.md:58
+problems,R141,15,killed sbt run (rule breach),,1,docs/agent-runs/phase-15/run-log.md:69
+problems,R142,15,evidence gap,,1,docs/agent-runs/phase-15/run-log.md:64
+problems,R143,15,record gap,,1,docs/agent-runs/phase-15/human-gate.md:59
+problems,R144,15,process,,1,docs/agent-runs/phase-15/human-gate.md:60
+problems,R145,15,process,,1,docs/agent-runs/phase-15/run-log.md:80
+problems,R146,15,process,,1,docs/agent-runs/phase-15/run-log.md:84
+problems,R147,15,unreviewed repair,,1,docs/agent-runs/phase-15/run-log.md:88
+problems,R148,15,unrepaired review findings,,1,docs/agent-runs/phase-15/agent-report.md:136
+problems,R149,15,unrepaired review findings,,1,docs/agent-runs/phase-15/human-gate.md:59
+problems,R150,15,unverified review items,,1,docs/agent-runs/phase-15/review-report-part1.md:19
+problems,R151,15,unverified claims,,1,docs/agent-runs/phase-15/review-report.md:39
+problems,R152,15,cost bound,,1,docs/agent-runs/phase-15/run-log.md:76
+problems,R153,15,cost bound,,1,docs/agent-runs/phase-15/agent-report.md:165
+problems,R154,15,cost data,,1,docs/agent-runs/phase-15/agent-report.md:40
+problems,R155,15,teardown error,,1,docs/agent-runs/phase-15/human-gate.md:48
+problems,R156,15,blocked agent,,1,docs/agent-runs/phase-15/run-log.md:95
+problems,R157,15,unexercised fix,,1,docs/agent-runs/phase-15/run-log.md:27
+problems,R158,15,rule departure,,1,docs/agent-runs/phase-15/agent-report.md:182
+problems,R159,15,identity check gap,,1,docs/agent-runs/phase-15/findings-b.md:61
+problems,R160,15,privacy,,1,docs/agent-runs/phase-15/review-report.md:35
+problems,R161,15,report error (new in Phase 16),,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:214
+problems,R162,15,human gate record error (new in Phase 16),,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:221
+problems,R163,15,defect (collector; new in Phase 16),,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:198
+problems,R164,15,report error (new in Phase 16),,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:217
+problems,R165,15,report error (new in Phase 16),,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:218
+problems,R166,16,process deviation,,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:398
+problems,R167,16,rule breach,,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:399
+problems,R168,16,process deviation,,1,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md:388
+problems,R169,16,lost partial edit,,1,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md:393
+problems,R170,16,record gap,,1,docs/agent-runs/phase-16/run-log.md:31
+problems,R171,16,record gap,,1,docs/agent-runs/phase-16/run-log.md:79
+problems,R172,16,process,,1,docs/agent-runs/phase-16/run-log.md:29
+problems,R173,16,not run,,1,docs/agent-runs/phase-16/run-log.md:35
+problems,R174,16,tier,,1,docs/agent-runs/phase-16/run-log.md:63
+problems,R175,16,tier rule breach,,1,docs/agent-runs/phase-16/run-log.md:85
+problems,R176,16,script error,,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:269
+problems,R177,16,rule breach,,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:269
+problems,R178,16,verification gap,,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:269
+problems,R179,16,process deviation,,1,experiments/phase-16/e3/p2t4-own-events.md:10
+problems,R180,16,script behaviour,,1,docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md:92
+problems,R181,16,freeze fragility,,1,docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md:94
+problems,R182,16,missing inputs,,1,docs/agent-runs/phase-16/step-00f-experiment-engineer-report.md:48
+problems,R183,16,missing data,,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:13
+problems,R184,16,missing data,,1,docs/agent-runs/phase-16/step-02-experiment-engineer-report.md:32
+problems,R185,16,missing data,,1,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md:140
+problems,R186,16,unreviewed artifact,,1,docs/agent-runs/phase-16/step-02t-test-engineer-report.md:6
+problems,R187,16,graph finding,,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:206
+problems,R188,16,graph finding,,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:180
+problems,R189,16,graph finding,,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:284
+problems,R190,16,not recomputed,,1,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md:304
+problems,R191,16,process deviation,,1,experiments/phase-16/e3/p2t4-own-events.md:11
+problems,R192,16,script error,,1,experiments/phase-16/e3/p2t4-own-events.md:12

@@ -14,3 +14,5 @@ phase,rounds,beyond_work_order_limit,basis,file,anchor
 12,3,2,One allowed round plus two disclosed exceptions,docs/agent-runs/phase-12/human-gate.md,"A final small round, also a disclosed exception"
 13,3,2,One allowed round plus rounds A and B (disclosed exceptions),docs/agent-runs/phase-13/human-gate.md,I authorized two further small rounds
 14,5,5,The work order said no repair round; five bounded rounds followed (round 2 changed no file),docs/agent-runs/phase-14/agent-report.md,One no-repair phase became five bounded repair rounds
+15,1,0,One round after the Part 1 review; not re-reviewed; the Part 2 trace check allowed none by the work order,docs/agent-runs/phase-15/run-log.md,The T7 repair was not re-reviewed
+16,0,0,Open phase: no review had run at the cutoff,docs/agent-runs/phase-16/run-log.md,"No review ran, per the Part 1 rules"

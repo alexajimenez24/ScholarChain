@@ -111,3 +111,83 @@ R109,14,incomplete human reports,noted,Several human messages held unfilled plac
 R110,14,budget margin,noted,Cost estimate equalled remaining budget with no margin at step 13,docs/agent-runs/phase-14/run-log.md,BUDGET FLAG
 R111,14,privacy,accepted,Owner tag value (a person's name) stays in the evidence,docs/agent-runs/phase-14/agent-report.md,owner tag value
 R112,14,not measured,missing,No rollback no release record no alarm state; releases/ empty,docs/agent-runs/phase-14/agent-report.md,releases/` is empty
+R113,15,failed pipeline run (out of memory),failed run kept; carried,Neptune loader client threw OutOfMemoryError Java heap space at 100k,docs/agent-runs/phase-15/findings-b.md,java.lang.OutOfMemoryError: Java heap
+R114,15,timeout,failed run kept,B ended TIMED_OUT at the 14400 s cap and the load step was cancelled,docs/agent-runs/phase-15/findings-b.md,ended TIMED_OUT at 20:15:30
+R115,15,cluster left running,terminated by human; carried,The execution timeout is not catchable so no terminate state ran and the cluster sat WAITING,docs/agent-runs/phase-15/human-gate.md,The timed-out run skips its cluster-termination step
+R116,15,missing data,carried,load-dynamo and the embedding enqueue never ran; B filled no vector index,docs/agent-runs/phase-15/agent-report.md,"load-dynamo, enqueue"
+R117,15,missing data,inferred not observed,Neptune graph very probably not loaded; final loader status not readable,docs/agent-runs/phase-15/findings-b.md,graph is not loaded is an
+R118,15,experiment not run,missing,Experiment A baseline not run so B has no comparison,docs/agent-runs/phase-15/agent-report.md,| A (25k baseline) |
+R119,15,experiment not run,missing,Experiment C not run; no committed script can enqueue,docs/agent-runs/phase-15/agent-report.md,| C (embedding backlog) |
+R120,15,experiment not run,missing,Experiment D not run; level length pinned by config,docs/agent-runs/phase-15/agent-report.md,| D (query load) |
+R121,15,experiment not run,missing,Experiment E not run because G did not run,docs/agent-runs/phase-15/agent-report.md,| E (retrieval modes) |
+R122,15,experiment not run,missing,Experiment F not run; B's failure is no substitute,docs/agent-runs/phase-15/agent-report.md,| F (failure and recovery) |
+R123,15,experiment not run,missing,Experiment G not run so no frozen capture exists,docs/agent-runs/phase-15/agent-report.md,| G (benchmark capture) |
+R124,15,gate not met,not attempted,All Phase 14 gate items on sc2 not met; app and observability never applied; app plan not approved,docs/agent-runs/phase-15/agent-report.md,Phase 14 gate items on sc2: all NOT MET
+R125,15,gate partly met,disclosed,Synchronized-timestamp gate item only partly met; all CloudWatch series empty,docs/agent-runs/phase-15/agent-report.md,Metrics use synchronized timestamps
+R126,15,thin evidence,disclosed,Fourth node ready for about 77 s of the Hadoop step; capacity requested over time not shown; no capacity plot,docs/agent-runs/phase-15/human-gate.md,The extra node was ready for only about 77 s
+R127,15,defect (collector),not fixed,Collector calls a CLI operation that does not exist; requested and running counts never recorded,docs/agent-runs/phase-15/agent-report.md,The collector calls `aws emr list-instance-groups`
+R128,15,defect (IAM),not fixed,describe-cluster denied for lack of ListBootstrapActions; the last-permissions sweep missed it,docs/agent-runs/phase-15/agent-report.md,`emr describe-cluster` was denied
+R129,15,defect (metrics),not fixed; cause not established in Phase 15,All CloudWatch series empty and 16 names never verified offline (report said 30 and 17),docs/agent-runs/phase-15/agent-report.md,All 30 CloudWatch series are empty
+R130,15,defect (collector),not fixed; cells not to be quoted,neptuneCostUsd sums to collection time and pipeline-cost.csv cost and peak cells are misleading,docs/agent-runs/phase-15/agent-report.md,The collector's `neptuneCostUsd` sums
+R131,15,guard gap (cost),not fixed,sc2 budget alerts did not work so the budget deny is not shown to protect (human-reported),docs/agent-runs/phase-15/agent-report.md,sc2 budget alerts did not work
+R132,15,guard gap (cost),carried,Budget deny does not cover the app's Bedrock spend,docs/agent-runs/phase-15/human-gate.md,the budget deny does not cover
+R133,15,feature gap,carried,Embedding worker scales on CPU only and not on queue backlog,docs/agent-runs/phase-15/agent-report.md,The embedding worker scales on CPU only
+R134,15,failed experiment collection,failed run kept,Live watcher run failed because the AWS login expired; its last sample is a failed read,docs/agent-runs/phase-15/findings-b.md,AWS login expired
+R135,15,failed experiment collection,failed run kept,B collection run is recorded failed because the pipeline ended TIMED_OUT,docs/agent-runs/phase-15/agent-report.md,Both are kept
+R136,15,exit guard failed,recorded,B collection exit guard GUARD-FAILED: ECS cluster name unreadable so services were not scaled to zero by it,docs/agent-runs/phase-15/b-collect.txt,GUARD-FAILED: could not read the ECS cluster name
+R137,15,usage-limit cut-off,resumed,experiment-engineer T5 cut off by a usage limit,docs/agent-runs/phase-15/run-log.md,cut off by a usage limit (HTTP 429
+R138,15,usage-limit cut-off,resumed,infra-engineer T7 repair cut off by a usage limit; partial edits checked by the orchestrator,docs/agent-runs/phase-15/run-log.md,partial edits checked by the orchestrator
+R139,15,failed test run,passed on unchanged retry,Final sbt check run 1 failed when a GraphAlgorithmsSuite test hit its 30 s timeout,docs/agent-runs/phase-15/run-log.md,FAILED: GraphAlgorithmsSuite
+R140,15,process crash,checked by orchestrator,R2 B alignment left no report because the Claude Code process exited,docs/agent-runs/phase-15/run-log.md,no report (the Claude Code process exited)
+R141,15,killed sbt run (rule breach),disclosed,Orchestrator killed an sbt check it had not verified was its own and told the human it had started it,docs/agent-runs/phase-15/run-log.md,this session killed the `sbt check`
+R142,15,evidence gap,disclosed,Rows R2 and R3 and the runbook revision are not in the appending session's visible history; a second session was seen; the R3 result was not observed,docs/agent-runs/phase-15/run-log.md,are not in
+R143,15,record gap,disclosed,STATUS not updated for R1 to R3 or after B,docs/agent-runs/phase-15/human-gate.md,STATUS.md and versions.md were not updated after B
+R144,15,process,disclosed,Orchestrator ran below the high tier,docs/agent-runs/phase-15/human-gate.md,The orchestrator ran on Sonnet
+R145,15,process,disclosed,Step reports not saved as files; versions.md not written,docs/agent-runs/phase-15/run-log.md,Step reports arrived as hand-backs
+R146,15,process,disclosed,Tasks combined and author agents continued; STATUS checkpoints grouped,docs/agent-runs/phase-15/run-log.md,T2b with T3 shared one work order
+R147,15,unreviewed repair,carried,The Part 1 repair was not re-reviewed,docs/agent-runs/phase-15/run-log.md,The T7 repair was not re-reviewed
+R148,15,unrepaired review findings,carried,Five MINOR findings of the Part 1 review carried unrepaired,docs/agent-runs/phase-15/agent-report.md,Review MINORs carried from Part 1
+R149,15,unrepaired review findings,carried,Eight MINOR corrections to the Phase 15 report and findings were not applied,docs/agent-runs/phase-15/human-gate.md,reviewer's 8 minor findings
+R150,15,unverified review items,not verified,Part 1 review listed plausible-but-unverified items and a not-reviewed list,docs/agent-runs/phase-15/review-report-part1.md,"Plausible, not verified"
+R151,15,unverified claims,not verified,Trace check could not verify the bill the budget-alert failure the WAITING observation live reads or prices,docs/agent-runs/phase-15/review-report.md,## Not verified
+R152,15,cost bound,accepted by human,Worst case did not meet the 10 USD cap and no 15 USD alert existed,docs/agent-runs/phase-15/run-log.md,alerts are 3.5
+R153,15,cost bound,accepted by human,B manifest bound of 4.75 USD was not enforced automatically,docs/agent-runs/phase-15/agent-report.md,was not enforced
+R154,15,cost data,missing,Costs are estimates; no per-account split; no billing export read; prices not rechecked and Bedrock prices not verified,docs/agent-runs/phase-15/agent-report.md,No
+R155,15,teardown error,rerun by human,First sc2 foundation destroy hit a DeleteConflict and the tagging index lagged,docs/agent-runs/phase-15/human-gate.md,hit a DeleteConflict
+R156,15,blocked agent,rerun,deploy-engineer first Part 2 run BLOCKED-ON expired login and unset TF_VAR_owner,docs/agent-runs/phase-15/run-log.md,deploy-engineer first run BLOCKED-ON
+R157,15,unexercised fix,partly observed,Phase 15 Part 1 closed with the EMR heartbeat not verified live,docs/agent-runs/phase-15/run-log.md,heartbeat not verified live
+R158,15,rule departure,disclosed,Agents made read-only AWS calls in Part 2,docs/agent-runs/phase-15/agent-report.md,agents made read-only AWS calls in Part 2
+R159,15,identity check gap,recorded,head-bucket on the state bucket returned 403 for both sc2 profiles; account identified another way; owner tag read from a deployed queue,docs/agent-runs/phase-15/findings-b.md,on the state bucket returned 403
+R160,15,privacy,accepted,Owner tag value (appears to be a person's name) is unredacted in raw history and plan files,docs/agent-runs/phase-15/review-report.md,The owner tag value (appears to be
+R161,15,report error (new in Phase 16),open,Spark EMR step reported as 4108 s; raw gives 4068.417 s; the trace review listed step durations as verified,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,**wrong; new.** `review-report.md`
+R162,15,human gate record error (new in Phase 16),open; human-owned file,Gate says neptune-load started at 12:57; raw gives 11:57:44.766 CST,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,The file is the human's; not edited
+R163,15,defect (collector; new in Phase 16),open; not confirmed against AWS,CloudWatch window keeps a -06:00 offset but is formatted with a literal Z so the built window ends before the execution starts,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,time-zone defect in the CloudWatch time window
+R164,15,report error (new in Phase 16),open,Neptune 2.18 USD is not start of B to collection; its window includes time from before B,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,includes at least 61 NCU-minutes
+R165,15,report error (new in Phase 16),likely cause; not confirmed,Report said the cause of the empty series is not established; a likely cause is the time-zone window,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,"likely cause found (defect 4 above), not confirmed"
+R166,16,process deviation,disclosed,Part 1 E1 issued shell commands while its sbt run was backgrounded,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,The harness moved the sbt run to the background
+R167,16,rule breach,disclosed,Part 1 E1 ran one empty shell heredoc,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,Later I ran one **empty** shell heredoc
+R168,16,process deviation,disclosed,Part 1 E3 read gate files with shell commands instead of the Read tool,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md,files with shell `cat`
+R169,16,lost partial edit,recovered,Part 1 E3 inline Python ledger edit stopped partway and was finished with Edit,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md,An earlier inline Python command
+R170,16,record gap,disclosed,Part 1 documentation-engineer reports were not saved as files,docs/agent-runs/phase-16/run-log.md,The five documentation-engineer reports
+R171,16,record gap,disclosed,Part 2 documentation-engineer STATUS reports are not saved as files either,docs/agent-runs/phase-16/run-log.md,"As in Part 1, documentation-engineer's short STATUS"
+R172,16,process,disclosed,STATUS updates ran while the next owner task was running (Parts 1 and 2),docs/agent-runs/phase-16/run-log.md,ran while the next owner task
+R173,16,not run,by Part 1 rules,No review in Part 1; sbt check not run; new label unit test is outside sbt check,docs/agent-runs/phase-16/run-log.md,was not run. E1 reports one
+R174,16,tier,disclosed,Part 2 orchestrator ran below the high tier,docs/agent-runs/phase-16/run-log.md,"`claude-sonnet-5-5`, below the high"
+R175,16,tier rule breach,stopped and relaunched,test-engineer (high tier) started on sonnet; stopped before any change; relaunched on opus,docs/agent-runs/phase-16/run-log.md,Orchestrator tier rule breach
+R176,16,script error,recovered; disclosed,P2-T3 first script run failed on wrong line numbers and was fixed with sed -i,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,the first script run failed
+R177,16,rule breach,disclosed,P2-T3 ran one command holding an empty heredoc,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,one inspection command held an empty heredoc
+R178,16,verification gap,disclosed,P2-T3 exploratory reads were not checked against the freeze list one by one,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,exploratory reads did not check each file
+R179,16,process deviation,disclosed,P2-T4 read the gate file with shell cat (read only),experiments/phase-16/e3/p2t4-own-events.md,OWN-3
+R180,16,script behaviour,fixed in P2-T4,With the longer freeze list the Part 1 E3 script would put the Phase 15 run under the Phase 14 replay heading,docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md,e3_tables.py` selects pipeline runs
+R181,16,freeze fragility,carried,Nine frozen Spark XML files are overwritten by any Spark test or sbt check; 15 appended lines exist only on this machine,docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md,XML fragility
+R182,16,missing inputs,disclosed,Part 1 freeze lists cited inputs that no longer exist (including the overwritten Phase 09 benchmark output),docs/agent-runs/phase-16/step-00f-experiment-engineer-report.md,MISSING INPUTS
+R183,16,missing data,final for this phase,Group 3 retrieval is missing data because G never ran,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,# Group 3: retrieval. MISSING DATA
+R184,16,missing data,final for this phase,Group 4 answer quality and the human rating are missing data; no rating sheet,docs/agent-runs/phase-16/step-02-experiment-engineer-report.md,Human rating: usefulness
+R185,16,missing data,final for this phase,Throughput percentiles scaling delay and recovery time are missing,docs/agent-runs/phase-16/step-01-experiment-engineer-report.md,## The eight required items
+R186,16,unreviewed artifact,kept and marked,Relevance labels v1 are not human-reviewed and are unused,docs/agent-runs/phase-16/step-02t-test-engineer-report.md,"not human-reviewed; unused, because no retrieval output exists"
+R187,16,graph finding,open; carried to owners,6248 pair-work incidences fail the first completeness rule; 1203 are same-name distinct Researcher nodes,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,"In 1,203 of them"
+R188,16,graph finding,open; cause not established,849 orphan Institution nodes,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,"**849 / 5,318 (0.160)**"
+R189,16,graph finding,open,One of 200 sampled edges failed on the graph year; the check was not relaxed,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,The one failure
+R190,16,not recomputed,disclosed,Phase 06 run run-4903a4f9eabba786 not recomputed because no Parquet reader exists,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,not recomputed
+R191,16,process deviation,disclosed,P2-T4 edited the E3 script with a scratch patch script and not with the Edit tool,experiments/phase-16/e3/p2t4-own-events.md,OWN-4
+R192,16,script error,recovered; disclosed,P2-T4 patch script failed once and the first extended E3 run failed with 4 errors; no output was written by either,experiments/phase-16/e3/p2t4-own-events.md,OWN-5

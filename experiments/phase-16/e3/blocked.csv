@@ -11,3 +11,4 @@ docs/agent-runs/phase-14/step-01-deploy-engineer-report.md,14,deploy-engineer,hu
 docs/agent-runs/phase-14/step-03-deploy-engineer-report.md,14,deploy-engineer,human,human input or credential,BLOCKED-ON OWNER: human
 docs/agent-runs/phase-14/step-11-deploy-engineer-report.md,14,deploy-engineer,human (or infra-engineer),human input or credential,BLOCKED-ON OWNER: human
 docs/agent-runs/phase-14/step-15-infra-engineer-report.md,14,infra-engineer,human,human input or credential,BLOCKED-ON OWNER: human
+docs/agent-runs/phase-15/run-log.md,15,deploy-engineer,human (expired login; TF_VAR_owner unset),human input or credential,deploy-engineer first run BLOCKED-ON

@@ -18,3 +18,6 @@ P16,13,code review (not a hook or test),defect_found_before_commit,yes,Review fo
 P17,14,AWS IAM deny (cloud control; not a repository hook),action_refused,yes,route53:CreateHostedZone denied; app apply failed,docs/agent-runs/phase-14/run-log.md,the app apply of 03d65c8d failed
 P18,01,guard-dangerous (probe),deliberate_probe,yes,Post-ratification probes (a) to (f) passed 10 of 10,docs/agent-runs/phase-01/human-gate.md,passed 10 of 10
 P19,11,human probes of guard,deliberate_probe,human-reported,terraform destroy text; .env read and recursive S3 delete blocked,docs/agent-runs/phase-11/human-gate.md,I ran the three safe probes
+P20,15,code review (not a hook or test),defect_found_before_commit,yes,Review found deploy.sh verify would fail falsely with two or more tasks; repaired before the Part 1 commit and not re-reviewed,docs/agent-runs/phase-15/review-report-part1.md,| 1 | MAJOR |
+P21,15,run-experiment.sh approval and tree checks (dry run),deliberate_probe,yes,Experiment B dry run refused before the commit and gate as expected,docs/agent-runs/phase-15/review-report-part1.md,experiment B dry run refuses as expected
+P22,16,freeze-list check in the label generator,deliberate_probe,yes,A copy of an input at an unlisted path was refused with no output,docs/agent-runs/phase-16/step-00t-test-engineer-report.md,Negative check

@@ -25,6 +25,11 @@
    "sha256": "f4343b47ecbcb1ac1b39cb7398d61fc6fea56a14613c9fe5b653f7069341ef24",
    "source": "freeze list"
   },
+  "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261129t161529z-383004d/describe-execution.json": {
+   "frozen": true,
+   "sha256": "2816cf1f80ceef1806c62ed4d67720ecc94c4e10a8afca6f81de06ee17c00fca",
+   "source": "freeze list"
+  },
   "STATUS.md": {
    "frozen": false,
    "sha256": "8f283b9e1d6c8a52ad91840b5d0cf78a49b9a38f90f672f1f36c3249419955d9",
@@ -1839,6 +1844,136 @@
    "frozen": true,
    "sha256": "627c3eb67d833354b9c8d162d0f52c8c6ae33f1be8f9e4624751c2a148608df0",
    "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/agent-report.md": {
+   "frozen": true,
+   "sha256": "887ea8726505ab71111155cfbe386fbd5690c2983075a254ddd4d9c8ca670358",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/b-collect.txt": {
+   "frozen": true,
+   "sha256": "ffe49f2f3a55952032c043a3e1391d4ebf72576c5953e6a17d6b951c5990f6e1",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/deploy-compute.txt": {
+   "frozen": true,
+   "sha256": "71fded42f528111b55b3807806cc01ae2d1ab1bcd90fa3369d3e1ecc45888ecb",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/deploy-data.txt": {
+   "frozen": true,
+   "sha256": "0630cf4eba1d0544770a7d21d27b77aa6485a0098ac2280c50396c5a0fec1a01",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/deploy-foundation.txt": {
+   "frozen": true,
+   "sha256": "3ec45d5afb272570643c1113412ef4eda2318974900838afada8fcffc5a0fce4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/findings-b.md": {
+   "frozen": true,
+   "sha256": "237642ad32ba88441c53dbb0004ed03c604122e7c142857b46896d7192c988c2",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/human-gate.md": {
+   "frozen": true,
+   "sha256": "bf4de96162434c251713462087b573eec54ef4433706db7f05fd8b886366cd5c",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/part-1-report.md": {
+   "frozen": true,
+   "sha256": "81b7066bac3d38ccb021435b337f6a03f6e2fdee3e65dc6126baf0b3e334b9f0",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/plan-app.txt": {
+   "frozen": true,
+   "sha256": "4f87d8ec41e3dc7721e89da7c03d7770e574f6e6325089aa90f69446cd642074",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/plan-compute.txt": {
+   "frozen": true,
+   "sha256": "d7f302d337ef99fcbad87642f8bd7315bf14b2c64abec40eceba11c6c0f21afd",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/plan-data.txt": {
+   "frozen": true,
+   "sha256": "24ba52fec748af1592c42d8be9092d81b8080675d414431a3075b239a58b0683",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/plan-foundation.txt": {
+   "frozen": true,
+   "sha256": "a29b56fec3cbfc76ac4a88b6e7631985ca8d653aa7156d2ccea1a7913cfcb986",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/review-report-part1.md": {
+   "frozen": true,
+   "sha256": "b61b77221704bce73cba99d335e9259fe1a01938eec8e7b8700bd2bf100ecb92",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/review-report.md": {
+   "frozen": true,
+   "sha256": "a197961dcbbc18ce41e4477bea655f6bcf75b0ac65ced06990295fadf5a55a8a",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-15/run-log.md": {
+   "frozen": true,
+   "sha256": "8a48d2df7493e624ede6544d18787ef37a71ab7d816cb93ffd107046f9c28aa4",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-16/prompt.md": {
+   "frozen": true,
+   "sha256": "640ee1f10b513cbb92b891e4fe12584e660a354b183d4e978286483fde0b1174",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-16/run-log.md": {
+   "frozen": false,
+   "sha256": "c75c6dc067b8717a5ee9242a3b0a5a6e37d2ac2b235f9b0201518254c0aafdae",
+   "source": "pinned, first 91 lines"
+  },
+  "docs/agent-runs/phase-16/step-00f-experiment-engineer-report.md": {
+   "frozen": true,
+   "sha256": "0e1395ab004df52ef3f55ac0141be59921911f370565d4aa44bb99dd67c0540d",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md": {
+   "frozen": false,
+   "sha256": "fb07c477f8fc782a29038a11d720a567a34d57e00a86b1b97ba7864b9df67b29",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-00t-test-engineer-report.md": {
+   "frozen": true,
+   "sha256": "b4fc2d73ada7cc6be4289c2a8c21925c9f7526f3837b113e2ed091c527bb1b64",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-16/step-01-experiment-engineer-report.md": {
+   "frozen": false,
+   "sha256": "18a1e9cebab0f623bd782522c77cedc8b4d83c21f8d7d51d310990cbb72140b4",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md": {
+   "frozen": true,
+   "sha256": "7d9f7dee65728f1d6d24358502f0f4f0456d5f2755520019eef572b731fb4428",
+   "source": "freeze list"
+  },
+  "docs/agent-runs/phase-16/step-02-experiment-engineer-report.md": {
+   "frozen": false,
+   "sha256": "e6dfc63acf55289c8a74475ff9e72f0537dfd5da70347075ff5de9aff60b9d8b",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-02t-test-engineer-report.md": {
+   "frozen": false,
+   "sha256": "4980bd6595d39b9914c6ca058b54bccfafbde0e4fa3ed4f7fbe727fb9083f549",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md": {
+   "frozen": true,
+   "sha256": "7ac36922455c60018a21c9fec80585b896e80eb2d01557fd5ab3a5d596992218",
+   "source": "freeze list"
+  },
+  "experiments/phase-16/e3/p2t4-own-events.md": {
+   "frozen": false,
+   "sha256": "77d931eab90bc7f39405ad1607e373a6ed8b962d10abd5e5bcd788974b6c0cea",
+   "source": "pinned"
   }
  },
  "freeze_list": "docs/agent-runs/phase-16/frozen-raw.sha256",
@@ -1847,6 +1982,36 @@
    "frozen": false,
    "sha256": "8f283b9e1d6c8a52ad91840b5d0cf78a49b9a38f90f672f1f36c3249419955d9",
    "source": "git blob 383004d"
+  },
+  "docs/agent-runs/phase-16/run-log.md": {
+   "frozen": false,
+   "sha256": "c75c6dc067b8717a5ee9242a3b0a5a6e37d2ac2b235f9b0201518254c0aafdae",
+   "source": "pinned, first 91 lines"
+  },
+  "docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md": {
+   "frozen": false,
+   "sha256": "fb07c477f8fc782a29038a11d720a567a34d57e00a86b1b97ba7864b9df67b29",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-01-experiment-engineer-report.md": {
+   "frozen": false,
+   "sha256": "18a1e9cebab0f623bd782522c77cedc8b4d83c21f8d7d51d310990cbb72140b4",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-02-experiment-engineer-report.md": {
+   "frozen": false,
+   "sha256": "e6dfc63acf55289c8a74475ff9e72f0537dfd5da70347075ff5de9aff60b9d8b",
+   "source": "pinned"
+  },
+  "docs/agent-runs/phase-16/step-02t-test-engineer-report.md": {
+   "frozen": false,
+   "sha256": "4980bd6595d39b9914c6ca058b54bccfafbde0e4fa3ed4f7fbe727fb9083f549",
+   "source": "pinned"
+  },
+  "experiments/phase-16/e3/p2t4-own-events.md": {
+   "frozen": false,
+   "sha256": "77d931eab90bc7f39405ad1607e373a6ed8b962d10abd5e5bcd788974b6c0cea",
+   "source": "pinned"
   }
  }
 }

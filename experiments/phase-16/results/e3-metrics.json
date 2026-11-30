@@ -93,8 +93,8 @@
   }
  ],
  "approved_plan_lines": 12,
- "blocked_on_events": 12,
- "carried_items_parsed": 46,
+ "blocked_on_events": 13,
+ "carried_items_parsed": 61,
  "clean_checkout": [
   {
    "failed": 5,
@@ -183,6 +183,7 @@
    "skipped": 0
   }
  ],
+ "cutoff": "end of Phase 16 task P2-T4; run log read to line 91",
  "file_counts": {
   "01": {
    "records": 18,
@@ -258,14 +259,24 @@
    "records": 76,
    "repair_files": 0,
    "review_files": 4
+  },
+  "15": {
+   "records": 23,
+   "repair_files": 0,
+   "review_files": 2
+  },
+  "16": {
+   "records": 10,
+   "repair_files": 0,
+   "review_files": 0
   }
  },
- "findings_rows": 278,
- "findings_unique": 262,
+ "findings_rows": 292,
+ "findings_unique": 276,
  "findings_unique_by_severity": {
   "CRITICAL": 12,
-  "MAJOR": 52,
-  "MINOR": 158,
+  "MAJOR": 53,
+  "MINOR": 171,
   "NIT": 40
  },
  "first_pass": {
@@ -700,77 +711,298 @@
    "no_serious": 1,
    "rateable": "1",
    "strict": 0
+  },
+  "15:build-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "15:deploy-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 0,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "15:documentation-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "15:experiment-engineer": {
+   "crit_major": 0,
+   "findings": 4,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 0
+  },
+  "15:infra-engineer": {
+   "crit_major": 1,
+   "findings": 2,
+   "no_rework": 0,
+   "no_serious": 0,
+   "rateable": "1",
+   "strict": 0
+  },
+  "15:rag-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
+  },
+  "15:service-engineer": {
+   "crit_major": 0,
+   "findings": 0,
+   "no_rework": 1,
+   "no_serious": 1,
+   "rateable": "1",
+   "strict": 1
   }
+ },
+ "first_pass_by_period": {
+  "01 to 14": [
+   "13/50 [0.16, 0.40]",
+   "17/50 [0.22, 0.48]",
+   "37/50 [0.60, 0.84]"
+  ],
+  "01 to 16": [
+   "17/57 [0.20, 0.43]",
+   "22/57 [0.27, 0.52]",
+   "43/57 [0.63, 0.85]"
+  ],
+  "15": [
+   "4/7 [0.25, 0.84]",
+   "5/7 [0.36, 0.92]",
+   "6/7 [0.49, 0.97]"
+  ]
  },
  "first_pass_totals": {
   "no_rework": [
-   17,
-   50
+   22,
+   57
   ],
   "no_serious": [
-   37,
-   50
+   43,
+   57
   ],
   "strict": [
-   13,
-   50
+   17,
+   57
   ]
  },
  "guard_blocks_by_category": {
   "agent_judged_correct": 1,
   "classifier_block": 2,
   "deliberate_probe": 1,
-  "false_positive": 38,
+  "false_positive": 43,
   "ownership_block": 1,
   "rule_block": 5,
-  "unclassified": 3,
+  "unclassified": 7,
   "workaround_blocked": 2
  },
- "guard_blocks_recorded": 53,
- "interventions_rows": 73,
- "pending": [
-  "PENDING PART 2 (Monday): Phase 15 counts",
-  "PENDING PART 2 (Monday): plot-regeneration rerun"
+ "guard_blocks_recorded": 62,
+ "interventions_rows": 90,
+ "phase15_approved_plan_distinct": 3,
+ "phase15_approved_plan_lines": 4,
+ "phase15_deployment": [
+  {
+   "applied_at": "2026-11-29T15:39:05Z",
+   "apply": "121/0/0",
+   "in_gate": true,
+   "plan_sha": "16be55dc55e729c83ad197eeab4f85e53f816aca472f61eb5c2356d78f48703c",
+   "planned_add": "121",
+   "release_sha_matches_plan": true,
+   "stack": "foundation"
+  },
+  {
+   "applied_at": "2026-11-29T15:52:18Z",
+   "apply": "109/0/0",
+   "in_gate": true,
+   "plan_sha": "1065fb29a2b92edfecde1eb262c5438e54712b5741418448e40bf4dc203860e0",
+   "planned_add": "109",
+   "release_sha_matches_plan": true,
+   "stack": "data"
+  },
+  {
+   "applied_at": "2026-11-29T16:10:16Z",
+   "apply": "43/0/0",
+   "in_gate": true,
+   "plan_sha": "afd7a2d3711caa1eb5e2b8033300c9ca35025046a030468afee3cf238d09956f",
+   "planned_add": "43",
+   "release_sha_matches_plan": true,
+   "stack": "compute"
+  },
+  {
+   "applied_at": null,
+   "apply": null,
+   "in_gate": false,
+   "plan_sha": "f885a215a5fc2d49905d1a789c1cefbc1a6c98aca7bbee66cc702bf1f133b11f",
+   "planned_add": "63",
+   "release_sha_matches_plan": null,
+   "stack": "app"
+  },
+  {
+   "applied_at": null,
+   "apply": null,
+   "in_gate": null,
+   "plan_sha": null,
+   "planned_add": null,
+   "release_sha_matches_plan": null,
+   "stack": "observability"
+  }
  ],
  "pipeline_runs": [
   {
    "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261127t213754z-8e62b2a/describe-execution.json",
+   "phase": "14",
    "run": "run-20261127t213754z-8e62b2a",
    "status": "FAILED"
   },
   {
    "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261127t214149z-8e62b2a/describe-execution.json",
+   "phase": "14",
    "run": "run-20261127t214149z-8e62b2a",
    "status": "FAILED"
   },
   {
    "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t052312z-6493ab9/describe-execution.json",
+   "phase": "14",
    "run": "run-20261128t052312z-6493ab9",
    "status": "FAILED"
   },
   {
    "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t173716z-48e171a/describe-execution.json",
+   "phase": "14",
    "run": "run-20261128t173716z-48e171a",
    "status": "FAILED"
   },
   {
    "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261128t195548z-bc4d671/describe-execution.json",
+   "phase": "14",
    "run": "run-20261128t195548z-bc4d671",
    "status": "FAILED"
+  },
+  {
+   "file": "/home/ajcreator/scholarchain/target/pipeline-evidence/run-20261129t161529z-383004d/describe-execution.json",
+   "phase": "15",
+   "run": "run-20261129t161529z-383004d",
+   "status": "TIMED_OUT"
   }
  ],
- "prevented_rows": 19,
- "problem_register_rows": 112,
+ "prevented_rows": 22,
+ "problem_register_rows": 192,
  "reconciliation_mismatches": [
   "04-R1"
  ],
  "repair_rounds_beyond_limit": 15,
- "repair_rounds_total": 34,
+ "repair_rounds_total": 35,
  "report_status_values": {
   "BLOCKED-ON": 12,
-  "COMPLETE": 260,
+  "COMPLETE": 270,
   "FAILED": 1,
-  "PARTIAL": 1
+  "PARTIAL": 2
  },
- "risk_blocks": 278
+ "risk_blocks": 289,
+ "totals_by_period_01to14_15_16_all": {
+  "BLOCKED-ON events": [
+   12,
+   1,
+   0,
+   13
+  ],
+  "CRITICAL": [
+   12,
+   0,
+   0,
+   12
+  ],
+  "MAJOR": [
+   52,
+   1,
+   0,
+   53
+  ],
+  "MINOR": [
+   158,
+   13,
+   0,
+   171
+  ],
+  "NIT": [
+   40,
+   0,
+   0,
+   40
+  ],
+  "curated problem register rows": [
+   112,
+   53,
+   27,
+   192
+  ],
+  "guard, hook and classifier blocks (lower bound)": [
+   53,
+   0,
+   9,
+   62
+  ],
+  "manual intervention rows (lower bound)": [
+   73,
+   15,
+   2,
+   90
+  ],
+  "of which with a parsed report": [
+   12,
+   0,
+   0,
+   12
+  ],
+  "ownership ledger rows (all categories)": [
+   11,
+   1,
+   0,
+   12
+  ],
+  "real cross-owner writes recorded": [
+   1,
+   0,
+   0,
+   1
+  ],
+  "repair rounds": [
+   34,
+   1,
+   0,
+   35
+  ],
+  "reviewer findings, unique": [
+   262,
+   14,
+   0,
+   276
+  ],
+  "rounds beyond the work-order limit": [
+   15,
+   0,
+   0,
+   15
+  ],
+  "tests, hooks and checks table rows": [
+   19,
+   2,
+   1,
+   22
+  ]
+ }
 }

@@ -1,14 +1,18 @@
-"""Phase 16 E3 (evaluation groups 6 and 7), Phases 01 to 14.
+"""Phase 16 E3 (evaluation groups 6 and 7), Phases 01 to 16.
 
 Regenerates every E3 table from the hand-coded ledgers in experiments/phase-16/e3/ and
-from what can be parsed mechanically out of the frozen records. It stops with a non-zero
-exit status when a cited file is missing, differs from the freeze list, is neither frozen
-nor declared as not frozen, when a citation anchor is not in the cited file, or when the
-mechanically parsed BLOCKED-ON reports differ from the ledger.
+from what can be parsed mechanically out of the records. It stops with a non-zero exit
+status when a cited file is missing, differs from the freeze list or from its pin below,
+is neither frozen, pinned nor declared as not frozen, when a citation anchor is not in
+the cited file, when the mechanically parsed BLOCKED-ON reports differ from the ledger,
+or when the pipeline runs are not five Phase 14 runs and one Phase 15 run.
 
-Run (from the worktree root):  python3 -I experiments/phase-16/e3_tables.py
+Cutoff: events up to the end of task P2-T4. The Phase 16 run log is read only up to its
+line 91; the documentation, review and repair tasks that follow are not counted.
+
+Run (from the worktree root):  python3 -I -B experiments/phase-16/e3_tables.py
 Output is deterministic: no clock, no random numbers, sorted file walks.
-Phase 15 and Phase 16 records are not read. Relevance labels are not read.
+The relevance labels are not read.
 """
 
 import collections
@@ -28,11 +32,36 @@ LEDGER = HERE / "e3"
 PINNED = "383004d"
 # Cited or read, but not in frozen-raw.sha256.
 NOT_FROZEN = {"PROJECT_MEMORY.md", "STATUS.md"}
+# Phase 16 records written or changed in Part 2: name -> (SHA-256, lines read or None).
+PINNED_FILES = {
+    "docs/agent-runs/phase-16/run-log.md":
+        ("c75c6dc067b8717a5ee9242a3b0a5a6e37d2ac2b235f9b0201518254c0aafdae",
+         91),
+    "docs/agent-runs/phase-16/step-00g-experiment-engineer-report.md":
+        ("fb07c477f8fc782a29038a11d720a567a34d57e00a86b1b97ba7864b9df67b29",
+         None),
+    "docs/agent-runs/phase-16/step-01-experiment-engineer-report.md":
+        ("18a1e9cebab0f623bd782522c77cedc8b4d83c21f8d7d51d310990cbb72140b4",
+         None),
+    "docs/agent-runs/phase-16/step-02-experiment-engineer-report.md":
+        ("e6dfc63acf55289c8a74475ff9e72f0537dfd5da70347075ff5de9aff60b9d8b",
+         None),
+    "docs/agent-runs/phase-16/step-02t-test-engineer-report.md":
+        ("4980bd6595d39b9914c6ca058b54bccfafbde0e4fa3ed4f7fbe727fb9083f549",
+         None),
+    "experiments/phase-16/e3/p2t4-own-events.md":
+        ("77d931eab90bc7f39405ad1607e373a6ed8b962d10abd5e5bcd788974b6c0cea",
+         None),
+}
 PHASES = ["01", "02", "03", "04", "05", "06", "07", "08", "08b", "09",
-          "10", "11", "12", "13", "14"]
+          "10", "11", "12", "13", "14", "15", "16"]
+GATE_PHASES = PHASES[:-1]  # Phase 16 has no gate note at the cutoff.
+# Phase 15 markdown that is not an agent report.
+NOT_REPORTS = {"docs/agent-runs/phase-15/findings-b.md",
+               "docs/agent-runs/phase-15/part-2-runbook.md",
+               "experiments/phase-16/e3/p2t4-own-events.md"}
+P15_RUN = "run-20261129t161529z-383004d"
 SEVS = ["CRITICAL", "MAJOR", "MINOR", "NIT", "UNRATED"]
-PENDING_COUNTS = "PENDING PART 2 (Monday): Phase 15 counts"
-PENDING_PLOTS = "PENDING PART 2 (Monday): plot-regeneration rerun"
 
 frozen = Frozen()
 errors = []
@@ -50,6 +79,16 @@ def text_of(name):
                 check=True, capture_output=True).stdout
             cited[name] = {"frozen": False, "source": f"git blob {PINNED}",
                            "sha256": hashlib.sha256(data).hexdigest()}
+        elif name in PINNED_FILES:
+            digest, lines = PINNED_FILES[name]
+            data = (ROOT / name).read_bytes()
+            if lines:
+                data = b"".join(data.splitlines(keepends=True)[:lines])
+            actual = hashlib.sha256(data).hexdigest()
+            if actual != digest:
+                raise SystemExit(f"pinned record changed: {name}: {actual}")
+            cited[name] = {"frozen": False, "sha256": actual,
+                           "source": f"pinned, first {lines} lines" if lines else "pinned"}
         elif name in NOT_FROZEN:
             data = (ROOT / name).read_bytes()
             cited[name] = {"frozen": False, "source": "worktree",
@@ -95,7 +134,7 @@ def table(headers, rows):
 
 def frozen_records(phase):
     prefix = f"docs/agent-runs/phase-{phase}/"
-    return sorted(n for n in frozen.hashes if n.startswith(prefix))
+    return sorted({n for n in [*frozen.hashes, *PINNED_FILES] if n.startswith(prefix)})
 
 
 # --- ledgers and citations -------------------------------------------------------
@@ -138,7 +177,7 @@ reports = []
 for phase in PHASES:
     for name in frozen_records(phase):
         base = name.rsplit("/", 1)[1]
-        if base.endswith(".md") and not base.startswith(SKIP):
+        if base.endswith(".md") and not base.startswith(SKIP) and name not in NOT_REPORTS:
             reports.append((phase, name))
 
 statuses = []
@@ -151,7 +190,10 @@ for phase, name in reports:
     if m:
         statuses.append((phase, name, m.group(0)))
 mech_blocked = {n for _, n, s in statuses if s == "BLOCKED-ON"}
-ledger_blocked = {r["file"] for r in blocked}
+# A BLOCKED-ON recorded only in a run log has no report file to parse.
+ledger_blocked = {r["file"] for r in blocked if not r["file"].endswith("/run-log.md")}
+for r in blocked:
+    r["basis"] = "run log only" if r["file"].endswith("/run-log.md") else "report STATUS"
 if mech_blocked != ledger_blocked:
     errors.append("BLOCKED-ON mismatch: parsed only %s, ledger only %s" % (
         sorted(mech_blocked - ledger_blocked), sorted(ledger_blocked - mech_blocked)))
@@ -161,8 +203,9 @@ FIELD = re.compile(r"^[-*# ]*(MANUAL ACTION REQUIRED|BLOCKED-ON OWNER|BLOCKED-ON
                    r"NEXT GATE|ASSUMPTIONS|TEST RESULTS|VALIDATION RESULTS|STATUS)\b")
 extract = ["# E3 appendix: disclosed risks and gate gaps, verbatim", "",
            "Generated by experiments/phase-16/e3_tables.py. Do not edit.",
-           "Every RISKS block of every report in Phases 01 to 14, the gap sections of",
-           "each human gate note, and the carried-forward sections of STATUS.md at",
+           "Every RISKS block of every report in Phases 01 to 16, the gap sections of",
+           "the gate notes (every section for Phase 15), the deviation sections of the",
+           "Phase 15 and 16 run logs, and the carried-forward sections of STATUS.md at",
            f"commit {PINNED} (not frozen).", ""]
 risk_blocks = 0
 no_risks = []
@@ -213,12 +256,15 @@ def sections(name, level_pattern, wanted):
 
 gate_sections = 0
 gate_manual = {}
-for phase in PHASES:
+for phase in GATE_PHASES:
     gate = f"docs/agent-runs/phase-{phase}/human-gate.md"
-    gate_sections += sections(gate, r"^## ", GAP_HEADING)
+    gate_sections += sections(gate, r"^## ", re.compile("") if phase == "15" else GAP_HEADING)
     flat = " ".join(text_of(gate).split())
     gate_manual[phase] = bool(re.search(
         r"Manual changes to agent-owned files[^:]*: none", flat))
+log_sections = sum(sections(f"docs/agent-runs/phase-{p}/run-log.md", r"^## ",
+                            re.compile(r"Deviations|Part 2 events"))
+                   for p in ["15", "16"])
 status_sections = sections("STATUS.md", r"^## ", re.compile(
     r"Carried forward|Open findings|Open decisions"))
 
@@ -245,6 +291,34 @@ for number, line in enumerate(lines14, 1):
             j += 1
         carried.append(("P14-" + m.group(1), "14 to 15", " ".join(body),
                         f"{name14}:{number}"))
+
+def numbered(name, heading, prefix, label):
+    lines = text_of(name).splitlines()
+    inside, found = False, []
+    for number, line in enumerate(lines, 1):
+        if line.startswith(heading):
+            inside = True
+            continue
+        if not inside:
+            continue
+        m = re.match(r"^(\d+)\. (.*)", line)
+        if m:
+            found.append([f"{prefix}{m.group(1)}", label, m.group(2), f"{name}:{number}"])
+        elif found and line.startswith("   "):
+            found[-1][2] += " " + line.strip()
+        elif line.startswith("##") or (found and line.startswith("Review MINORs")):
+            break
+    return [tuple(f) for f in found]
+
+
+gate15 = numbered("docs/agent-runs/phase-15/human-gate.md", "## Carried to Phase 16",
+                  "P15-G", "15 to 16 and 17")
+defects15 = numbered("docs/agent-runs/phase-15/agent-report.md",
+                     "### Defects found in Part 2", "P15-D", "15 Part 2 defects")
+if (len(gate15), len(defects15)) != (8, 7):
+    errors.append("expected 8 Phase 15 carried items and 7 defects, parsed %d and %d" % (
+        len(gate15), len(defects15)))
+carried += gate15 + defects15
 p14 = [c for c in carried if c[0].startswith("P14-")]
 if len(p14) != 13:
     errors.append(f"expected 13 Phase 14 carried items, parsed {len(p14)}")
@@ -290,8 +364,14 @@ for name in sorted(n for n in frozen.hashes
                    and n.endswith("/describe-execution.json")):
     data = frozen.json(name)
     cited[name] = {"frozen": True, "source": "freeze list", "sha256": frozen.hashes[name]}
-    pipeline.append({"run": name.rsplit("/", 2)[1], "status": data.get("status"),
-                     "file": name})
+    run = name.rsplit("/", 2)[1]
+    pipeline.append({"run": run, "status": data.get("status"), "file": name,
+                     "phase": "15" if run == P15_RUN else "14"})
+pipeline14 = [p for p in pipeline if p["phase"] == "14"]
+pipeline15 = [p for p in pipeline if p["phase"] == "15"]
+if (len(pipeline14), len(pipeline15)) != (5, 1):
+    errors.append("expected 5 Phase 14 and 1 Phase 15 pipeline runs, found %d and %d" % (
+        len(pipeline14), len(pipeline15)))
 
 # Reproducibility: deployment from approved plans.
 gate14 = text_of("docs/agent-runs/phase-14/human-gate.md")
@@ -316,6 +396,33 @@ for name in frozen_records("14"):
             "release_sha_approved": (sha.group(1) in approved) if sha else None,
             "failed_step": failed.group(1) if failed else None})
 unapproved = [a["file"] for a in applies if a["release_sha"] and not a["release_sha_approved"]]
+
+# Reproducibility: Phase 15 deployment from approved plans (committed records only).
+approved15 = re.findall(r"^APPROVED-PLAN-SHA256: ([0-9a-f]{64})",
+                        text_of("docs/agent-runs/phase-15/human-gate.md"), re.M)
+stacks15 = []
+for stack in ["foundation", "data", "compute", "app", "observability"]:
+    row = {"stack": stack, "plan_sha": None, "in_gate": None, "planned_add": None,
+           "apply": None, "release_sha_matches_plan": None, "applied_at": None}
+    plan = f"docs/agent-runs/phase-15/plan-{stack}.txt"
+    if plan in frozen.hashes:
+        body = text_of(plan)
+        sha = re.search(r"PLAN-SHA256 ([0-9a-f]{64})", body)
+        add = re.search(r"^Plan: (\d+) to add", body, re.M)
+        row["plan_sha"] = sha.group(1) if sha else None
+        row["in_gate"] = row["plan_sha"] in approved15
+        row["planned_add"] = add.group(1) if add else None
+    output = f"docs/agent-runs/phase-15/deploy-{stack}.txt"
+    if output in frozen.hashes:
+        body = text_of(output)
+        done = re.search(r"Apply complete! Resources: (\d+) added, (\d+) changed, "
+                         r"(\d+) destroyed", body)
+        sha = re.search(r"RELEASE plan-sha256=([0-9a-f]{64})", body)
+        at = re.search(r"RELEASE applied-at=(\S+)", body)
+        row["apply"] = "/".join(done.groups()) if done else "not completed"
+        row["release_sha_matches_plan"] = bool(sha) and sha.group(1) == row["plan_sha"]
+        row["applied_at"] = at.group(1) if at else None
+    stacks15.append(row)
 
 if errors:
     print("\n".join(errors))
@@ -399,6 +506,10 @@ for agent in agents:
                        " ".join(i["phase"] for i in rows),
                        " ".join(i["phase"] for i in rows if i["strict"]) or "none",
                        sum(i["code_reviewed"] == "0" for i in rows)])
+period_pass = {}
+for label, wanted in [("01 to 14", PHASES[:-2]), ("15", ["15"]), ("01 to 16", PHASES)]:
+    rows = [i for i in rateable if i["phase"] in wanted]
+    period_pass[label] = [ratio(rows, k) for k in ["strict", "no_rework", "no_serious"]]
 first_pass.append(["all rateable", ratio(rateable, "strict"), ratio(rateable, "no_rework"),
                    ratio(rateable, "no_serious"), "", "",
                    sum(i["code_reviewed"] == "0" for i in rateable)])
@@ -418,13 +529,50 @@ rounds_total = sum(int(r["rounds"]) for r in rounds)
 beyond_total = sum(int(r["beyond_work_order_limit"]) for r in rounds)
 status_counts = collections.Counter(s for _, _, s in statuses)
 
-md = ["# E3 tables: groups 6 and 7, Phases 01 to 14", "",
-      "Generated by `python3 -I experiments/phase-16/e3_tables.py`. Do not edit.",
+
+def period(rows, weight=None, key="phase"):
+    """[through Phase 14, Phase 15, Phase 16, all]."""
+    def total(sel):
+        return sum(int(r[weight]) if weight else 1 for r in sel)
+    return [total([r for r in rows if r[key] not in ("15", "16")]),
+            total([r for r in rows if r[key] == "15"]),
+            total([r for r in rows if r[key] == "16"]), total(rows)]
+
+
+def severity(sevs):
+    return period([f for f in unique if f["severity"] in sevs])
+
+
+totals = [["BLOCKED-ON events", *period(blocked)],
+          ["of which with a parsed report", *period(
+              [b for b in blocked if b["basis"] == "report STATUS"])],
+          ["ownership ledger rows (all categories)", *period(ownership)],
+          ["real cross-owner writes recorded", *period(
+              [o for o in ownership if o["category"] == "real_violation"])],
+          ["guard, hook and classifier blocks (lower bound)", *period(guards, "count")],
+          ["reviewer findings, unique", *period(unique)],
+          ["CRITICAL", *severity(["CRITICAL"])], ["MAJOR", *severity(["MAJOR"])],
+          ["MINOR", *severity(["MINOR"])], ["NIT", *severity(["NIT"])],
+          ["repair rounds", *period(rounds, "rounds")],
+          ["rounds beyond the work-order limit", *period(rounds, "beyond_work_order_limit")],
+          ["manual intervention rows (lower bound)", *period(interventions)],
+          ["tests, hooks and checks table rows", *period(prevented)],
+          ["curated problem register rows", *period(problems)]]
+
+md = ["# E3 tables: groups 6 and 7, Phases 01 to 16", "",
+      "Generated by `python3 -I -B experiments/phase-16/e3_tables.py`. Do not edit.",
       "Ledger rows are hand-coded from records by one coder; counts are not independent",
-      "audits. See the E3 step report for definitions and threats to validity.", "",
+      "audits. See the Phase 16 agent report for definitions and threats to validity.",
+      "Cutoff: the end of task P2-T4. Later Phase 16 tasks (documentation, review,",
+      "repair, re-check, close) are not counted; Phase 16 is therefore incomplete.", "",
+      "## 6.0 Totals by period", "",
+      table(["count", "01 to 14", "15", "16 to cutoff", "all"], totals),
+      table(["first pass, phases", "strict", "no-rework", "no-serious"],
+            [[k, *v] for k, v in period_pass.items()]),
       "## 6.1 First-pass acceptance by agent", "",
       "Work item: one producing agent's initial assignment in one phase. Phases 01 and",
       "02 are excluded as not rateable (deliverables came from human-prepared packages).",
+      "Phase 16 has no work items: it was open and unreviewed at the cutoff.",
       "strict: no repair task, no own BLOCKED-ON or FAILED report, and no reviewer",
       "finding of any severity owned or co-owned. no-rework: first two conditions only.",
       "no-serious: no CRITICAL or MAJOR finding and no FAILED report.",
@@ -433,13 +581,15 @@ md = ["# E3 tables: groups 6 and 7, Phases 01 to 14", "",
              "strict-accepted phases", "items without code review"], first_pass),
       f"Strict rate including the Phase 01 and 02 items: {with_package}.", "",
       "## 6.2 BLOCKED-ON events", "",
-      f"Reports whose STATUS line says BLOCKED-ON (parsed): {len(blocked)}.",
+      f"Events: {len(blocked)}, of which {len(ledger_blocked)} are reports whose STATUS "
+      "line says BLOCKED-ON (parsed) and the rest are recorded only in a run log.",
       "All parsed report STATUS values: " + ", ".join(
           f"{k} {status_counts[k]}" for k in sorted(status_counts)) + ".", "",
       table(["phase", "events"], count_by(blocked, "phase")),
       table(["cause class (hand-coded)", "events"], count_by(blocked, "cause_class")),
-      table(["phase", "agent", "blocked on", "cause class", "citation"],
-            [[r["phase"], r["agent"], r["blocked_on"], r["cause_class"], r["citation"]]
+      table(["phase", "agent", "blocked on", "cause class", "basis", "citation"],
+            [[r["phase"], r["agent"], r["blocked_on"], r["cause_class"], r["basis"],
+              r["citation"]]
              for r in blocked]),
       "## 6.3 Ownership events", "",
       table(["category", "events"], count_by(ownership, "category")),
@@ -481,15 +631,16 @@ md = ["# E3 tables: groups 6 and 7, Phases 01 to 14", "",
             [[r[k] for k in ["id", "phase", "type", "description", "citation"]]
              for r in interventions]),
       "Gate notes with the exact disclosure 'Manual changes to agent-owned files: none' "
-      "(parsed): " + ", ".join(p for p in PHASES if gate_manual[p]) + ". Without it: "
-      + ", ".join(p for p in PHASES if not gate_manual[p]) + ".", "",
+      "(parsed): " + ", ".join(p for p in GATE_PHASES if gate_manual[p]) + ". Without it: "
+      + ", ".join(p for p in GATE_PHASES if not gate_manual[p])
+      + ". Phase 16 has no gate note yet.", "",
       "## 6.8 Tests, hooks and checks that stopped an unsafe action or a defect", "",
       table(["class", "rows"], count_by(prevented, "class")),
       table(["id", "phase", "mechanism", "class", "observed", "description", "citation"],
             [[r[k] for k in ["id", "phase", "mechanism", "class", "observed",
                              "description", "citation"]] for r in prevented]),
       "## 6.9 Agent-generated artifacts that needed substantial human rewrite", "",
-      "The Phase 01 to 14 records read for this ledger contain no entry saying that a",
+      "The Phase 01 to 16 records read for this ledger contain no entry saying that a",
       "human substantially rewrote an agent-generated artifact. No record field collects",
       "this systematically, so this is NOT evidence that none occurred. No diff-based",
       "measurement was made. Related records: Phase 01 and 02 deliverables came from",
@@ -505,12 +656,20 @@ md = ["# E3 tables: groups 6 and 7, Phases 01 to 14", "",
              for c in clean]),
       "run1 and run2 are the two failed full clean-copy attempts; the rerun files are",
       "partial reruns of failing projects; output-check-clean.txt is the passing run;",
-      "output-sbt-check-final.txt is in the repository, not a clean copy.", "",
+      "output-sbt-check-final.txt is in the repository, not a clean copy.",
+      "No Phase 15 or Phase 16 record shows a new clean-checkout build.", "",
       "## 7.2 Replay of the bounded pipeline (frozen Phase 14 evidence)", "",
       table(["run", "Step Functions status"],
-            [[p["run"], p["status"]] for p in pipeline]),
-      f"SUCCEEDED: {sum(p['status'] == 'SUCCEEDED' for p in pipeline)} of "
-      f"{len(pipeline)}.", "",
+            [[p["run"], p["status"]] for p in pipeline14]),
+      f"SUCCEEDED: {sum(p['status'] == 'SUCCEEDED' for p in pipeline14)} of "
+      f"{len(pipeline14)}.", "",
+      "### Phase 15 pipeline execution (experiment B; not a replay of a Phase 14 run)", "",
+      table(["run", "Step Functions status"],
+            [[p["run"], p["status"]] for p in pipeline15]),
+      f"SUCCEEDED: {sum(p['status'] == 'SUCCEEDED' for p in pipeline15)} of "
+      f"{len(pipeline15)}. All frozen executions of both phases: "
+      f"{sum(p['status'] == 'SUCCEEDED' for p in pipeline)} SUCCEEDED of {len(pipeline)}.",
+      "",
       "## 7.3 Deployment from approved plans (Phase 14)", "",
       f"APPROVED-PLAN-SHA256 lines in the gate: {len(approved)}; of those found in a "
       f"saved plan output: {sum(a in plans for a in approved)}. Saved plan outputs with "
@@ -529,27 +688,36 @@ md = ["# E3 tables: groups 6 and 7, Phases 01 to 14", "",
                if a["release_sha"] else "-"),
               "-" if a["release_sha_approved"] is None
               else a["release_sha_approved"]] for a in applies]),
+      "### Phase 15 deployment from approved plans (committed records only)", "",
+      f"APPROVED-PLAN-SHA256 lines in the gate: {len(approved15)}; distinct: "
+      f"{len(set(approved15))}. Plan files were not re-hashed. A dash means no such",
+      "committed file.", "",
+      table(["stack", "saved plan SHA-256 (first 12)", "in gate", "planned add",
+             "apply added/changed/destroyed", "RELEASE equals plan", "applied at"],
+            [[r["stack"], r["plan_sha"][:12] if r["plan_sha"] else "-",
+              *["-" if r[k] is None else r[k] for k in
+                ["in_gate", "planned_add", "apply", "release_sha_matches_plan",
+                 "applied_at"]]] for r in stacks15]),
       "## 7.4 Regeneration of tables and plots", "",
-      "E3 tables: `python3 -I experiments/phase-16/e3_tables.py` rewrites",
+      "E3 tables: `python3 -I -B experiments/phase-16/e3_tables.py` rewrites",
       "e3-tables.md, e3-metrics.json, e3-ledger-resolved.csv, e3-citations.json and",
       "e3-risks-verbatim.md. It reproduces tables from the ledgers; it does not",
-      "re-derive the hand-coded rows.", "",
-      f"**{PENDING_PLOTS}**", "",
-      "## Phase 15", "",
-      f"**{PENDING_COUNTS}**", "",
-      "Nothing from Phase 15 is counted above. On Monday, also consider Phase 16's own",
-      "events, including the Part 1 deviations disclosed in docs/agent-runs/phase-16/.",
+      "re-derive the hand-coded rows.",
+      "Phase 15 tables and plots: this script does not run the analysis. Task P2-T4",
+      "ran experiments/analysis/analyze.py separately; the Phase 16 agent report holds",
+      "the command and the comparison.",
       "", "## Problem register (curated)", "",
       f"{len(problems)} curated entries. The complete verbatim disclosures are in",
       f"e3-risks-verbatim.md: {risk_blocks} RISKS blocks, {gate_sections} gate-note "
-      f"sections and {status_sections} STATUS.md sections.",
+      f"sections, {log_sections} run-log sections and {status_sections} STATUS.md sections.",
       f"Every reviewer finding ({len(findings)} rows) is in e3-ledger-resolved.csv.", "",
       table(["id", "phase", "category", "disposition", "problem", "citation"],
             [[r[k] for k in ["id", "phase", "category", "disposition", "description",
                              "citation"]] for r in problems]),
       "## Carried items parsed from the records", "",
-      "Phase 11 inputs (C = MUST, K = CARRY, dispositions as of the Phase 11 input list)",
-      "and the Phase 14 items carried to Phase 15. Their current state is not re-checked.",
+      "Phase 11 inputs (C = MUST, K = CARRY, dispositions as of the Phase 11 input list),",
+      "the Phase 14 items carried to Phase 15, the Phase 15 gate items carried to Phases 16",
+      "and 17 and the Phase 15 Part 2 defects. Their current state is not re-checked.",
       "", table(["id", "list", "item", "citation"], carried),
       "## Reports without a RISKS block", "",
       f"{len(no_risks)} of {len(reports)} report files:", "",
@@ -574,7 +742,11 @@ write_json("e3-metrics.json", {
     "risk_blocks": risk_blocks, "clean_checkout": clean, "pipeline_runs": pipeline,
     "approved_plan_lines": len(approved), "applies": applies,
     "file_counts": file_counts,
-    "pending": [PENDING_COUNTS, PENDING_PLOTS]})
+    "cutoff": "end of Phase 16 task P2-T4; run log read to line 91",
+    "totals_by_period_01to14_15_16_all": {t[0]: t[1:] for t in totals},
+    "first_pass_by_period": period_pass,
+    "phase15_deployment": stacks15, "phase15_approved_plan_lines": len(approved15),
+    "phase15_approved_plan_distinct": len(set(approved15))})
 
 resolved = HERE / "results" / "e3-ledger-resolved.csv"
 with open(resolved, "w", newline="", encoding="utf-8") as f:
@@ -613,3 +785,7 @@ print("first pass strict/no_rework/no_serious:",
       [sum(i[k] for i in rateable) for k in ["strict", "no_rework", "no_serious"]],
       "of", len(rateable))
 print("reconciliation mismatches:", mismatch)
+for row in totals:
+    print("TOTAL", row)
+for key, value in period_pass.items():
+    print("FIRST-PASS", key, value)

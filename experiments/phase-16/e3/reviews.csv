@@ -42,3 +42,5 @@ review,phase,file,verdict,stated_critical,stated_major,stated_minor,stated_nit,a
 14-R3,14,docs/agent-runs/phase-14/review-repair-3.md,APPROVE,0,0,4,,NO CRITICAL and no MAJOR; 4 MINOR
 14-R4,14,docs/agent-runs/phase-14/review-repair-4.md,APPROVE,0,0,3,,No CRITICAL or MAJOR findings. Three MINOR
 14-R5,14,docs/agent-runs/phase-14/review-repair-5.md,CHANGES_REQUIRED,0,2,3,,"F1 MAJOR, F2 MAJOR, F3 to F5 MINOR. No CRITICAL"
+15-R1,15,docs/agent-runs/phase-15/review-report-part1.md,REQUEST_CHANGES,0,1,5,,"REQUEST_CHANGES (1 MAJOR, 5 MINOR)"
+15-R2,15,docs/agent-runs/phase-15/review-report.md,APPROVE,0,0,8,,"no CRITICAL or MAJOR finding, 8 MINOR"

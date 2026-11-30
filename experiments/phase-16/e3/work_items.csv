@@ -53,3 +53,10 @@ phase,agent,rateable,code_reviewed,repair_task,own_blocked,own_failed,note,file,
 13,infra-engineer,1,1,1,1,0,Step 4 BLOCKED-ON twice; three repair rounds,docs/agent-runs/phase-13/run-log.md,BLOCKED-ON build-engineer (second block
 13,documentation-engineer,1,1,0,0,0,STATUS written again by human order; no finding recorded,docs/agent-runs/phase-13/run-log.md,5 | documentation-engineer
 14,deploy-engineer,1,0,0,1,0,BLOCKED-ON in steps 01 03 11 (human-owned causes); deployment report never reviewed,docs/agent-runs/phase-14/run-log.md,BLOCKED-ON human: TF_VAR inputs
+15,documentation-engineer,1,0,0,0,0,STATUS tasks T0 T3-cp T8; no repair or finding recorded; STATUS not updated after B is recorded as a phase problem,docs/agent-runs/phase-15/run-log.md,| T0 | documentation-engineer
+15,infra-engineer,1,1,1,0,0,T7 repair for the MAJOR deploy.sh finding; the repair run was cut by a usage limit,docs/agent-runs/phase-15/run-log.md,| T1 | infra-engineer
+15,build-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-15/run-log.md,| T2a | build-engineer
+15,experiment-engineer,1,1,0,0,0,Four MINOR findings carried unrepaired; R1 and R2 followed a human decision and are not repairs; T5 cut by a usage limit,docs/agent-runs/phase-15/run-log.md,| T5 | experiment-engineer
+15,rag-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-15/run-log.md,| T5b | rag-engineer
+15,service-engineer,1,1,0,0,0,No repair or finding recorded,docs/agent-runs/phase-15/run-log.md,| T5c | service-engineer
+15,deploy-engineer,1,0,0,1,0,First Part 2 run BLOCKED-ON (expired login and unset owner variable); no report file; second run not reviewed as a deployment report,docs/agent-runs/phase-15/run-log.md,deploy-engineer first run BLOCKED-ON

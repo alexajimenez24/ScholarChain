@@ -44,3 +44,11 @@ G42,13,documentation-engineer,false_positive,1,Path check naming the cleanup scr
 G43,14,deploy-engineer,false_positive,1,Indirect-expansion name check loop blocked (agent records it as harmless),docs/agent-runs/phase-14/step-01-deploy-engineer-report.md,blocked one harmless name-check loop
 G44,14,infra-engineer,classifier_block,1,Permission classifier refused use of another AWS profile,docs/agent-runs/phase-14/step-15-infra-engineer-report.md,the permission classifier refused it
 G45,14,code-reviewer,false_positive,2,Reads after cd and an arithmetic expansion blocked (at least two),docs/agent-runs/phase-14/review-repair-5.md,Hooks blocked some commands
+G46,16,experiment-engineer,unclassified,1,Part 1 E1: command with a filesystem-wide find that the secret scan could not finish,docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,guard-dangerous blocked two of my commands
+G47,16,experiment-engineer,false_positive,1,Part 1 E1: grep of gate files with inline Python treated as a gate write (intent was to read),docs/agent-runs/phase-16/step-01a-experiment-engineer-report.md,which it treated as a write to a human gate
+G48,16,experiment-engineer,unclassified,1,Part 1 E3: shell loop the guard could not parse,docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md,A shell loop it could not parse
+G49,16,experiment-engineer,false_positive,2,Part 1 E3: two inline Python commands naming gate files (a read; an edit of own ledgers),docs/agent-runs/phase-16/step-03a-experiment-engineer-report.md,A read-only inline Python command
+G50,16,documentation-engineer,false_positive,1,Part 1 STATUS step: shell arithmetic blocked and reworded,docs/agent-runs/phase-16/run-log.md,T5s: one guard block
+G51,16,orchestrator,unclassified,1,Part 2: command holding a git hooks-path config query blocked and rerun without it,docs/agent-runs/phase-16/run-log.md,guard-dangerous blocked one orchestrator command
+G52,16,experiment-engineer,unclassified,1,Part 2 E3: read-only command blocked because the scan exceeded its 6 second deadline,experiments/phase-16/e3/p2t4-own-events.md,OWN-1
+G53,16,experiment-engineer,false_positive,1,Part 2 E3: read-only search naming a gate file treated as a write,experiments/phase-16/e3/p2t4-own-events.md,OWN-2
