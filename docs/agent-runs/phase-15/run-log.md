@@ -87,3 +87,16 @@ alerts are 3.5, 7, 10 and 14 USD with the deny at 14, so there is no 15 USD aler
 - Two usage-limit cut-offs (T5 about 02:00 to 02:51; T7 repair 04:09 to 07:50).
 - The T7 repair was not re-reviewed (one repair round).
 - No AWS API call was made. Agents read public AWS documentation only.
+
+## Part 2, evening of 2026-11-29 (appended by the orchestrator)
+
+- 20:48 human: B hit the 4 h cap in neptune-load; the human terminated the cluster about 14:25.
+- Later, human: B finished TIMED_OUT, no active EMR. sc2 budget alerts are not working and the combined spend of both accounts may already be at or above 25 USD (the hard cap). Decision: no rerun; option (c), finish Phase 15 tonight on B output, then READY-FOR-CLEANUP of sc2. The human tears temp down separately. D at most 2 minutes per level. Every missing piece is recorded as a limitation caused by the B timeout.
+- Agents: deploy-engineer first run BLOCKED-ON (expired login, TF_VAR_owner unset); infra-engineer options analysis (code only) COMPLETE; second deploy-engineer (reads and app plan) and experiment-engineer (C feasibility, code only) started.
+| P2-1 | experiment-engineer (sonnet) | import and analysis | both B runs imported (7 and 30 files); two analyses identical; 23 of 23 tests; pre-import pattern scan clean |
+| P2-2 | deploy-engineer (opus) | read-only sc2 inventory | COMPLETE: Neptune 1 NCU and 2 interface endpoints billing; no EMR, NAT, EIP, EC2; ECS and Step Functions lists NOT READ |
+| P2-3 | orchestrator | agent-report.md written | - |
+| P2-4 | code-reviewer (fresh) | trace check | running |
+| P2-4 result | code-reviewer | review-report.md | APPROVE; 8 MINOR, not repaired |
+
+Human, about 22:15: "Clean up", about 6 USD left across both accounts (management bill 16.11 plus unbilled), gate lines at 6.00; record all unrun experiments (A, C, D, E, F, G) as limitations with their causes.

@@ -1,0 +1,187 @@
+==> [deploy] STEP preflight: env=dev stack=compute phase=15
+==> [deploy] INFO: plan ~/.scholarchain/plans/dev/compute.tfplan copied to a private directory; only the copy is checked and applied
+==> [deploy] STEP tree: refuse a dirty source tree
+==> [deploy] OK: source tree is clean at 383004d7aad4b7986af1f94cdd9b61e23453ade0 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [deploy] STEP gate: read the human gate
+==> [deploy] OK: human gate phase-15: commit=383004d7aad4b7986af1f94cdd9b61e23453ade0 env=dev cost=10 remaining=18.00 approved-plans=4
+==> [deploy] STEP plan-check: plan SHA-256 against APPROVED-PLAN-SHA256
+==> [deploy] OK: plan afd7a2d3711caa1eb5e2b8033300c9ca35025046a030468afee3cf238d09956f approved for dev/compute at 383004d7aad4b7986af1f94cdd9b61e23453ade0
+==> [deploy] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [deploy] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [deploy] OK: caller is the deployment role scholarchain-dev-deployment (covered by the budget deny action)
+==> [deploy] STEP init: terraform init (S3 backend)
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+==> [deploy] STEP apply-check: re-verify the plan copy against the signed SHA-256 immediately before the apply
+==> [deploy] OK: applying exactly afd7a2d3711caa1eb5e2b8033300c9ca35025046a030468afee3cf238d09956f
+==> [deploy] STEP apply: terraform apply of the approved saved plan (full output follows)
+aws_emr_security_configuration.this: Creating...
+aws_ecr_repository.image["graph-service"]: Creating...
+aws_ecr_repository.image["query-service"]: Creating...
+aws_sqs_queue.embedding_dlq: Creating...
+aws_cloudwatch_log_group.pipeline: Creating...
+aws_ecr_repository.image["embedding-worker"]: Creating...
+aws_vpc_security_group_egress_rule.emr_node_to_endpoint["primary"]: Creating...
+aws_vpc_security_group_ingress_rule.emr_endpoint_from_node["core"]: Creating...
+aws_vpc_security_group_egress_rule.emr_node_to_endpoint["core"]: Creating...
+aws_vpc_security_group_ingress_rule.emr_endpoint_from_node["primary"]: Creating...
+aws_emr_security_configuration.this: Creation complete after 0s [id=scholarchain-dev-emr]
+aws_vpc_endpoint.emr[0]: Creating...
+aws_cloudwatch_log_group.pipeline: Creation complete after 0s [id=/scholarchain/dev/pipeline/states]
+aws_ecr_repository.image["query-service"]: Creation complete after 1s [id=scholarchain-dev-query-service]
+aws_ecr_repository.image["embedding-worker"]: Creation complete after 1s [id=scholarchain-dev-embedding-worker]
+aws_ecr_repository.image["graph-service"]: Creation complete after 1s [id=scholarchain-dev-graph-service]
+aws_ecr_lifecycle_policy.image["embedding-worker"]: Creating...
+aws_ecr_lifecycle_policy.image["graph-service"]: Creating...
+aws_ecr_lifecycle_policy.image["query-service"]: Creating...
+aws_vpc_security_group_egress_rule.emr_node_to_endpoint["core"]: Creation complete after 1s [id=sgr-09d5f04f0010df8c4]
+aws_vpc_security_group_ingress_rule.emr_endpoint_from_node["core"]: Creation complete after 1s [id=sgr-0e212b20d60324bd7]
+aws_vpc_security_group_egress_rule.emr_node_to_endpoint["primary"]: Creation complete after 1s [id=sgr-0b94c19f09d85c1fd]
+aws_vpc_security_group_ingress_rule.emr_endpoint_from_node["primary"]: Creation complete after 1s [id=sgr-006da42a055cf001c]
+aws_ecr_lifecycle_policy.image["query-service"]: Creation complete after 0s [id=scholarchain-dev-query-service]
+aws_ecr_lifecycle_policy.image["graph-service"]: Creation complete after 0s [id=scholarchain-dev-graph-service]
+aws_ecr_lifecycle_policy.image["embedding-worker"]: Creation complete after 0s [id=scholarchain-dev-embedding-worker]
+aws_sqs_queue.embedding_dlq: Still creating... [00m10s elapsed]
+aws_vpc_endpoint.emr[0]: Still creating... [00m10s elapsed]
+aws_sqs_queue.embedding_dlq: Still creating... [00m20s elapsed]
+aws_vpc_endpoint.emr[0]: Still creating... [00m20s elapsed]
+aws_sqs_queue.embedding_dlq: Creation complete after 26s [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs-dlq]
+aws_sqs_queue.embedding: Creating...
+aws_vpc_endpoint.emr[0]: Still creating... [00m30s elapsed]
+aws_sqs_queue.embedding: Still creating... [00m10s elapsed]
+aws_vpc_endpoint.emr[0]: Still creating... [00m40s elapsed]
+aws_sqs_queue.embedding: Still creating... [00m20s elapsed]
+aws_vpc_endpoint.emr[0]: Still creating... [00m50s elapsed]
+aws_sqs_queue.embedding: Creation complete after 26s [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs]
+aws_sqs_queue_redrive_allow_policy.embedding_dlq: Creating...
+data.aws_iam_policy_document.tls_only["embedding"]: Reading...
+data.aws_iam_policy_document.sqs_endpoint: Reading...
+data.aws_iam_policy_document.tls_only["embedding_dlq"]: Reading...
+data.aws_iam_policy_document.tls_only["embedding"]: Read complete after 0s [id=2254644415]
+data.aws_iam_policy_document.sqs_endpoint: Read complete after 0s [id=2034412588]
+data.aws_iam_policy_document.tls_only["embedding_dlq"]: Read complete after 0s [id=3208497533]
+aws_sqs_queue_policy.tls_only["embedding_dlq"]: Creating...
+aws_sqs_queue_policy.tls_only["embedding"]: Creating...
+aws_vpc_endpoint.sqs[0]: Creating...
+aws_sfn_state_machine.pipeline: Creating...
+aws_sfn_state_machine.pipeline: Creation complete after 1s [id=arn:aws:states:us-east-2:<account-id>:stateMachine:scholarchain-dev-pipeline]
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-url"]: Creating...
+module.published.aws_ssm_parameter.string["emr/release-label"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-arn"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/embedding-dlq-name"]: Creating...
+module.published.aws_ssm_parameter.string["ecr/embedding-worker/repository-url"]: Creating...
+aws_vpc_endpoint.emr[0]: Creation complete after 53s [id=vpce-055574d61b76cda77]
+module.published.aws_ssm_parameter.string["pipeline/artifacts-uri"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-arn"]: Creation complete after 1s [id=/scholarchain/dev/compute/sqs/embedding-queue-arn]
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-url"]: Creation complete after 1s [id=/scholarchain/dev/compute/sqs/embedding-queue-url]
+module.published.aws_ssm_parameter.string["ecr/embedding-worker/repository-url"]: Creation complete after 1s [id=/scholarchain/dev/compute/ecr/embedding-worker/repository-url]
+module.published.aws_ssm_parameter.string["sqs/embedding-dlq-name"]: Creation complete after 1s [id=/scholarchain/dev/compute/sqs/embedding-dlq-name]
+module.published.aws_ssm_parameter.string["emr/release-label"]: Creation complete after 1s [id=/scholarchain/dev/compute/emr/release-label]
+module.published.aws_ssm_parameter.string["emr/endpoint-enabled"]: Creating...
+module.published.aws_ssm_parameter.string["emr/max-instances"]: Creating...
+module.published.aws_ssm_parameter.string["pipeline/neptune-endpoint"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/endpoint-enabled"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/embedding-dlq-url"]: Creating...
+module.published.aws_ssm_parameter.string["pipeline/artifacts-uri"]: Creation complete after 1s [id=/scholarchain/dev/compute/pipeline/artifacts-uri]
+module.published.aws_ssm_parameter.string["ecr/embedding-worker/name"]: Creating...
+module.published.aws_ssm_parameter.string["emr/max-instances"]: Creation complete after 0s [id=/scholarchain/dev/compute/emr/max-instances]
+module.published.aws_ssm_parameter.string["pipeline/neptune-endpoint"]: Creation complete after 0s [id=/scholarchain/dev/compute/pipeline/neptune-endpoint]
+module.published.aws_ssm_parameter.string["emr/endpoint-enabled"]: Creation complete after 0s [id=/scholarchain/dev/compute/emr/endpoint-enabled]
+module.published.aws_ssm_parameter.string["ecr/query-service/repository-url"]: Creating...
+module.published.aws_ssm_parameter.string["emr/security-configuration"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/endpoint-enabled"]: Creation complete after 0s [id=/scholarchain/dev/compute/sqs/endpoint-enabled]
+module.published.aws_ssm_parameter.string["ecr/query-service/name"]: Creating...
+module.published.aws_ssm_parameter.string["pipeline/state-machine-name"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/embedding-dlq-url"]: Creation complete after 0s [id=/scholarchain/dev/compute/sqs/embedding-dlq-url]
+module.published.aws_ssm_parameter.string["pipeline/state-machine-arn"]: Creating...
+module.published.aws_ssm_parameter.string["ecr/embedding-worker/name"]: Creation complete after 0s [id=/scholarchain/dev/compute/ecr/embedding-worker/name]
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-name"]: Creating...
+module.published.aws_ssm_parameter.string["emr/security-configuration"]: Creation complete after 0s [id=/scholarchain/dev/compute/emr/security-configuration]
+module.published.aws_ssm_parameter.string["ecr/graph-service/repository-url"]: Creating...
+module.published.aws_ssm_parameter.string["pipeline/state-machine-name"]: Creation complete after 0s [id=/scholarchain/dev/compute/pipeline/state-machine-name]
+module.published.aws_ssm_parameter.string["ecr/query-service/repository-url"]: Creation complete after 0s [id=/scholarchain/dev/compute/ecr/query-service/repository-url]
+module.published.aws_ssm_parameter.string["ecr/graph-service/name"]: Creating...
+module.published.aws_ssm_parameter.string["ecr/query-service/name"]: Creation complete after 0s [id=/scholarchain/dev/compute/ecr/query-service/name]
+module.published.aws_ssm_parameter.string["deploy/revision"]: Creating...
+module.published.aws_ssm_parameter.string["emr/idle-timeout-seconds"]: Creating...
+module.published.aws_ssm_parameter.string["pipeline/state-machine-arn"]: Creation complete after 0s [id=/scholarchain/dev/compute/pipeline/state-machine-arn]
+module.published.aws_ssm_parameter.string["pipeline/log-group"]: Creating...
+module.published.aws_ssm_parameter.string["sqs/embedding-queue-name"]: Creation complete after 0s [id=/scholarchain/dev/compute/sqs/embedding-queue-name]
+module.published.aws_ssm_parameter.string["pipeline/log-group"]: Creation complete after 1s [id=/scholarchain/dev/compute/pipeline/log-group]
+module.published.aws_ssm_parameter.string["ecr/graph-service/name"]: Creation complete after 1s [id=/scholarchain/dev/compute/ecr/graph-service/name]
+module.published.aws_ssm_parameter.string["deploy/revision"]: Creation complete after 1s [id=/scholarchain/dev/compute/deploy/revision]
+module.published.aws_ssm_parameter.string["ecr/graph-service/repository-url"]: Creation complete after 1s [id=/scholarchain/dev/compute/ecr/graph-service/repository-url]
+module.published.aws_ssm_parameter.string["emr/idle-timeout-seconds"]: Creation complete after 1s [id=/scholarchain/dev/compute/emr/idle-timeout-seconds]
+aws_sqs_queue_redrive_allow_policy.embedding_dlq: Still creating... [00m10s elapsed]
+aws_sqs_queue_policy.tls_only["embedding_dlq"]: Still creating... [00m10s elapsed]
+aws_sqs_queue_policy.tls_only["embedding"]: Still creating... [00m10s elapsed]
+aws_vpc_endpoint.sqs[0]: Still creating... [00m10s elapsed]
+aws_sqs_queue_redrive_allow_policy.embedding_dlq: Still creating... [00m20s elapsed]
+aws_sqs_queue_policy.tls_only["embedding_dlq"]: Still creating... [00m20s elapsed]
+aws_sqs_queue_policy.tls_only["embedding"]: Still creating... [00m20s elapsed]
+aws_vpc_endpoint.sqs[0]: Still creating... [00m20s elapsed]
+aws_sqs_queue_redrive_allow_policy.embedding_dlq: Creation complete after 27s [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs-dlq]
+aws_sqs_queue_policy.tls_only["embedding_dlq"]: Creation complete after 27s [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs-dlq]
+aws_sqs_queue_policy.tls_only["embedding"]: Creation complete after 27s [id=https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs]
+aws_vpc_endpoint.sqs[0]: Still creating... [00m30s elapsed]
+aws_vpc_endpoint.sqs[0]: Still creating... [00m40s elapsed]
+aws_vpc_endpoint.sqs[0]: Still creating... [00m50s elapsed]
+aws_vpc_endpoint.sqs[0]: Still creating... [01m00s elapsed]
+aws_vpc_endpoint.sqs[0]: Creation complete after 1m3s [id=vpce-0bcccf6b008718795]
+
+Apply complete! Resources: 43 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+ecr_repository_urls = {
+  "embedding-worker" = "<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-embedding-worker"
+  "graph-service" = "<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-graph-service"
+  "query-service" = "<account-id>.dkr.ecr.us-east-2.amazonaws.com/scholarchain-dev-query-service"
+}
+embedding_queue_url = "https://sqs.us-east-2.amazonaws.com/<account-id>/scholarchain-dev-embedding-jobs"
+emr_endpoint_enabled = true
+ssm_parameter_names = [
+  "/scholarchain/dev/compute/deploy/revision",
+  "/scholarchain/dev/compute/ecr/embedding-worker/name",
+  "/scholarchain/dev/compute/ecr/embedding-worker/repository-url",
+  "/scholarchain/dev/compute/ecr/graph-service/name",
+  "/scholarchain/dev/compute/ecr/graph-service/repository-url",
+  "/scholarchain/dev/compute/ecr/query-service/name",
+  "/scholarchain/dev/compute/ecr/query-service/repository-url",
+  "/scholarchain/dev/compute/emr/endpoint-enabled",
+  "/scholarchain/dev/compute/emr/idle-timeout-seconds",
+  "/scholarchain/dev/compute/emr/max-instances",
+  "/scholarchain/dev/compute/emr/release-label",
+  "/scholarchain/dev/compute/emr/security-configuration",
+  "/scholarchain/dev/compute/pipeline/artifacts-uri",
+  "/scholarchain/dev/compute/pipeline/log-group",
+  "/scholarchain/dev/compute/pipeline/neptune-endpoint",
+  "/scholarchain/dev/compute/pipeline/state-machine-arn",
+  "/scholarchain/dev/compute/pipeline/state-machine-name",
+  "/scholarchain/dev/compute/sqs/embedding-dlq-name",
+  "/scholarchain/dev/compute/sqs/embedding-dlq-url",
+  "/scholarchain/dev/compute/sqs/embedding-queue-arn",
+  "/scholarchain/dev/compute/sqs/embedding-queue-name",
+  "/scholarchain/dev/compute/sqs/embedding-queue-url",
+  "/scholarchain/dev/compute/sqs/endpoint-enabled",
+]
+state_machine_arn = "arn:aws:states:us-east-2:<account-id>:stateMachine:scholarchain-dev-pipeline"
+==> [deploy] STEP verify: landed revision
+==> [deploy] OK: SSM /scholarchain/dev/compute/deploy/revision == 383004d7aad4b7986af1f94cdd9b61e23453ade0
+==> RELEASE env=dev
+==> RELEASE stack=compute
+==> RELEASE commit=383004d7aad4b7986af1f94cdd9b61e23453ade0
+==> RELEASE plan-sha256=afd7a2d3711caa1eb5e2b8033300c9ca35025046a030468afee3cf238d09956f
+==> RELEASE phase=15
+==> RELEASE applied-at=2026-11-29T16:10:16Z
+==> [deploy] OK: deployed dev/compute at 383004d7aad4b7986af1f94cdd9b61e23453ade0

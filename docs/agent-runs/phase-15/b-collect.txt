@@ -1,0 +1,58 @@
+==> [run-experiment] STEP preflight: experiment b-emr-burst
+==> [run-experiment] OK: manifest experiments/b-emr-burst/manifest.json sha256=bfb4f97929827b8fd88fcbc7de6284a8922451676becf408c26fdc2a4d0e6090, entrypoint experiments/b-emr-burst/run.sh
+==> [run-experiment] STEP tree: refuse a dirty source tree
+==> [run-experiment] OK: source tree is clean at 383004d7aad4b7986af1f94cdd9b61e23453ade0 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [run-experiment] STEP gate: the human gate approves this commit, environment, cost and manifest
+==> [run-experiment] OK: human gate phase-15: commit=383004d7aad4b7986af1f94cdd9b61e23453ade0 env=dev cost=6.00 remaining=6.00 approved-plans=4
+==> [run-experiment] OK: APPROVED-EXPERIMENT-SHA256 bfb4f97929827b8fd88fcbc7de6284a8922451676becf408c26fdc2a4d0e6090, cost 4.75 <= 6.00
+==> [run-experiment] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [run-experiment] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [run-experiment] OK: caller is the deployment role scholarchain-dev-deployment (covered by the budget deny action)
+==> [run-experiment] INFO: exit guard armed: every exit from here on runs the EMR cluster check and the ECS scale to zero
+==> [run-experiment] STEP run: timeout 240m bash experiments/b-emr-burst/run.sh
+2026-11-30T04:16:03.714Z watching pipeline run run-20261129t161529z-383004d
+2026-11-30T04:16:03.715Z ABORT PROCEDURE (the human, in this order; experiments/README.md 'Abort'):
+  1) stop: aws stepfunctions stop-execution --region us-east-2 --execution-arn <execution= line of run-start.txt with the account ID restored>
+  2) terminate and park: AWS_PROFILE=sc2-admin scripts/run-bounded-pipeline.sh --env dev --finish run-20261129t161529z-383004d
+  3) the Neptune loader job outlives the cluster: AWS_PROFILE=sc2-admin aws neptune stop-db-cluster --region us-east-2 --db-cluster-identifier scholarchain-dev-graph
+2026-11-30T04:16:09.574Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-30T04:16:12.908Z status=TIMED_OUT state=NeptuneBulkLoad minutes=240 instances=0 groups=- ncu=1.0 cost-emr=2.67 cost-neptune=2.18
+2026-11-30T04:16:12.908Z execution ended TIMED_OUT; waiting 300s for metrics and EMR logs
+2026-11-30T04:21:11.487Z GAP aws emr describe-cluster failed rc=254: aws: [ERROR]: An error occurred (AccessDeniedException) when calling the ListBootstrapActions operation: User: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session> is not authorized to perform: elasticmapreduce:ListBootstrapActions on resource: arn:aws:elasticmapreduce:us-east-2:<account-id>:cluster/j-00958253RGZVH6EVRQG6 because no identity-based policy allows the elasticmapreduce:ListBootstrapActions action
+2026-11-30T04:21:12.189Z GAP aws emr list-instance-groups failed rc=252: aws: [ERROR]: An error occurred (ParamValidation): argument operation: Found invalid choice 'list-instance-groups'
+
+Maybe you meant:
+
+  * list-instances
+  * add-instance-groups
+  * modify-instance-groups
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+2026-11-30T04:21:32.934Z ==> next: scripts/run-bounded-pipeline.sh --env dev --finish run-20261129t161529z-383004d
+2026-11-30T04:21:32.935Z run exp-20261130t041558z failed: pipeline execution run-20261129t161529z-383004d ended TIMED_OUT (collected; this is a failed run and stays in the results)
+==> EXPERIMENT id=b-emr-burst run=exp-20261130t041558z commit=383004d7aad4b7986af1f94cdd9b61e23453ade0 exit=1 record=target/experiments/b-emr-burst/exp-20261130t041558z/experiment-record.txt
+==> [run-experiment] FAILED step=run: experiment b-emr-burst exited 1 (124 = timeout after 240 minutes); its record is kept
+==> [run-experiment] STEP exit-guard: exit=1; EMR cluster check, then ECS scale to zero
+==> [run-experiment] OK: no active EMR cluster (starts_with(Name, 'scholarchain-dev-'))
+
+aws: [ERROR]: An error occurred (ParameterNotFound) when calling the GetParameter operation:
+==> [run-experiment] GUARD-FAILED: could not read the ECS cluster name: the services were NOT scaled to zero and may still be billing
+==> [run-experiment] EXIT-GUARD exit=1 guard=FAILED

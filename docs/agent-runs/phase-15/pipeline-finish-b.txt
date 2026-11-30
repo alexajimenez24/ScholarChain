@@ -1,0 +1,22 @@
+==> [run-bounded-pipeline] INFO: exit guard armed: every exit from here on runs the EMR cluster check and the ECS scale to zero
+==> [run-bounded-pipeline] STEP identity: caller identity
+==> [run-bounded-pipeline] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [run-bounded-pipeline] STEP ended: the execution must have ended
+==> [run-bounded-pipeline] OK: execution run-20261129t161529z-383004d ended with TIMED_OUT
+==> [run-bounded-pipeline] STEP evidence: archive the execution description and history
+==> [run-bounded-pipeline] OK: evidence in ~/scholarchain/target/pipeline-evidence/run-20261129t161529z-383004d
+==> [run-bounded-pipeline] STEP run-manifests: run IDs: the run manifests the jobs wrote
+    s3://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/run-manifests/run-8f46260ecd2efb18-summary.json
+    s3://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/hadoop/run-manifests/run-8f46260ecd2efb18.json
+    s3://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er/run-manifests/run-5c802b508ee56a63-summary.json
+    s3://scholarchain-dev-curated-be27bcf8bc8c262b067db29900/runs/run-20261129t161529z-383004d/er/run-manifests/run-5c802b508ee56a63.json
+    s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark/run-manifests/run-72330a1a8e651ef2-summary.json
+    s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark/run-manifests/run-72330a1a8e651ef2.json
+==> SERVING-MANIFEST s3://scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf/runs/run-20261129t161529z-383004d/spark/run-manifests/run-72330a1a8e651ef2.json
+==> [run-bounded-pipeline] STEP leftovers: the exit guard checks the clusters of run-20261129t161529z-383004d and scales ECS to zero
+==> [run-bounded-pipeline] STEP exit-guard: exit=0; EMR cluster check, then ECS scale to zero
+==> [run-bounded-pipeline] INFO: exit guard caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [run-bounded-pipeline] OK: no active EMR cluster (Name=='scholarchain-dev-run-20261129t161529z-383004d')
+==> SERVICES-KEPT env=dev: the ECS services keep running (--keep-services); scale them to zero with --finish <run> (without --keep-services) when done
+==> PIPELINE-FINISHED env=dev run=run-20261129t161529z-383004d status=TIMED_OUT
+==> [run-bounded-pipeline] EXIT-GUARD exit=0 guard=ok

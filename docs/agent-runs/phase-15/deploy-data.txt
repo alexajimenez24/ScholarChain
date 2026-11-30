@@ -1,0 +1,458 @@
+==> [deploy] STEP preflight: env=dev stack=data phase=15
+==> [deploy] INFO: plan ~/.scholarchain/plans/dev/data.tfplan copied to a private directory; only the copy is checked and applied
+==> [deploy] STEP tree: refuse a dirty source tree
+==> [deploy] OK: source tree is clean at 383004d7aad4b7986af1f94cdd9b61e23453ade0 (evidence exempt: docs/agent-runs/phase-NN/, new files under releases/)
+==> [deploy] STEP gate: read the human gate
+==> [deploy] OK: human gate phase-15: commit=383004d7aad4b7986af1f94cdd9b61e23453ade0 env=dev cost=10 remaining=18.00 approved-plans=2
+==> [deploy] STEP plan-check: plan SHA-256 against APPROVED-PLAN-SHA256
+==> [deploy] OK: plan 1065fb29a2b92edfecde1eb262c5438e54712b5741418448e40bf4dc203860e0 approved for dev/data at 383004d7aad4b7986af1f94cdd9b61e23453ade0
+==> [deploy] STEP identity: caller identity (the deployment role, so the budget deny action applies)
+==> [deploy] INFO: caller: arn:aws:sts::<account-id>:assumed-role/scholarchain-dev-deployment/<session>
+==> [deploy] OK: caller is the deployment role scholarchain-dev-deployment (covered by the budget deny action)
+==> [deploy] STEP init: terraform init (S3 backend)
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing version 6.74.0 of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.74.0
+
+Terraform has been successfully initialized!
+==> [deploy] STEP apply-check: re-verify the plan copy against the signed SHA-256 immediately before the apply
+==> [deploy] OK: applying exactly 1065fb29a2b92edfecde1eb262c5438e54712b5741418448e40bf4dc203860e0
+==> [deploy] STEP apply: terraform apply of the approved saved plan (full output follows)
+module.neptune.aws_neptune_cluster_parameter_group.this[0]: Creating...
+module.neptune.aws_neptune_parameter_group.this[0]: Creating...
+module.data_lake.aws_s3_bucket.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket.this["graph"]: Creating...
+module.tables.aws_dynamodb_table.this["evidence-bundle"]: Creating...
+module.tables.aws_dynamodb_table.this["entity-link-cache"]: Creating...
+module.tables.aws_dynamodb_table.this["researcher-metric"]: Creating...
+module.tables.aws_dynamodb_table.this["run-ledger"]: Creating...
+module.tables.aws_dynamodb_table.this["artifact-registry"]: Creating...
+module.tables.aws_dynamodb_table.this["query-session"]: Creating...
+module.neptune.aws_neptune_parameter_group.this[0]: Creation complete after 1s [id=scholarchain-dev-neptune-instance]
+module.data_lake.aws_s3_bucket.this["rag"]: Creating...
+module.neptune.aws_neptune_cluster_parameter_group.this[0]: Creation complete after 1s [id=scholarchain-dev-neptune-cluster]
+module.data_lake.aws_s3_bucket.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket.this["artifacts"]: Creation complete after 3s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket.this["logs"]: Creating...
+module.data_lake.aws_s3_bucket.this["graph"]: Creation complete after 3s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket.this["raw"]: Creating...
+module.data_lake.aws_s3_bucket.this["curated"]: Creation complete after 3s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.vectors.aws_s3vectors_vector_bucket.this: Creating...
+module.data_lake.aws_s3_bucket.this["rag"]: Creation complete after 3s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.neptune.aws_neptune_subnet_group.this[0]: Creating...
+module.vectors.aws_s3vectors_vector_bucket.this: Creation complete after 1s
+module.vectors.data.aws_iam_policy_document.bucket: Reading...
+module.vectors.data.aws_iam_policy_document.bucket: Read complete after 0s [id=3583996586]
+module.vectors.aws_s3vectors_index.this["abstracts"]: Creating...
+module.vectors.aws_s3vectors_index.this["abstracts"]: Creation complete after 0s
+module.vectors.aws_s3vectors_index.this["communities"]: Creating...
+module.neptune.aws_neptune_subnet_group.this[0]: Creation complete after 1s [id=scholarchain-dev-neptune]
+module.vectors.aws_s3vectors_index.this["communities"]: Creation complete after 0s
+module.vectors.aws_s3vectors_index.this["paths"]: Creating...
+module.vectors.aws_s3vectors_index.this["topicInstitutions"]: Creating...
+module.vectors.aws_s3vectors_index.this["paths"]: Creation complete after 1s
+module.vectors.aws_s3vectors_index.this["topicInstitutions"]: Creation complete after 1s
+module.vectors.aws_s3vectors_vector_bucket_policy.this: Creating...
+module.vectors.aws_s3vectors_index.this["researchers"]: Creating...
+module.vectors.aws_s3vectors_vector_bucket_policy.this: Creation complete after 0s
+module.neptune.aws_neptune_cluster.this[0]: Creating...
+module.vectors.aws_s3vectors_index.this["researchers"]: Creation complete after 0s
+module.data_lake.aws_s3_bucket.this["raw"]: Creation complete after 3s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.aws_s3_bucket.this["logs"]: Creation complete after 3s [id=scholarchain-dev-logs-185d65b756f676dfded279b9c5]
+module.data_lake.aws_s3_bucket_logging.this["graph"]: Creating...
+module.data_lake.aws_s3_bucket_logging.this["raw"]: Creating...
+module.data_lake.aws_s3_bucket_logging.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket_logging.this["artifacts"]: Creation complete after 0s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_logging.this["raw"]: Creation complete after 0s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.aws_s3_bucket_logging.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_logging.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket_logging.this["graph"]: Creation complete after 1s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_versioning.this["graph"]: Creating...
+module.data_lake.aws_s3_bucket_logging.this["curated"]: Creation complete after 0s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.data_lake.aws_s3_bucket_logging.this["rag"]: Creation complete after 0s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.aws_s3_bucket_versioning.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket_versioning.this["raw"]: Creating...
+module.data_lake.aws_s3_bucket_versioning.this["graph"]: Creation complete after 1s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_versioning.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_versioning.this["raw"]: Creation complete after 2s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.aws_s3_bucket_versioning.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket_versioning.this["artifacts"]: Creation complete after 2s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_ownership_controls.this["graph"]: Creating...
+module.data_lake.aws_s3_bucket_ownership_controls.this["graph"]: Creation complete after 0s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_ownership_controls.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_ownership_controls.this["rag"]: Creation complete after 1s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.aws_s3_bucket_ownership_controls.this["logs"]: Creating...
+module.data_lake.aws_s3_bucket_ownership_controls.this["logs"]: Creation complete after 0s [id=scholarchain-dev-logs-185d65b756f676dfded279b9c5]
+module.data_lake.aws_s3_bucket_ownership_controls.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket_versioning.this["rag"]: Creation complete after 2s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.aws_s3_bucket_ownership_controls.this["raw"]: Creating...
+module.data_lake.aws_s3_bucket_versioning.this["curated"]: Creation complete after 1s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.data_lake.aws_s3_bucket_ownership_controls.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket_ownership_controls.this["artifacts"]: Creation complete after 0s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["logs"]: Creating...
+module.data_lake.aws_s3_bucket_ownership_controls.this["raw"]: Creation complete after 0s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["raw"]: Creating...
+module.tables.aws_dynamodb_table.this["researcher-metric"]: Still creating... [00m10s elapsed]
+module.tables.aws_dynamodb_table.this["entity-link-cache"]: Still creating... [00m10s elapsed]
+module.tables.aws_dynamodb_table.this["artifact-registry"]: Still creating... [00m10s elapsed]
+module.tables.aws_dynamodb_table.this["run-ledger"]: Still creating... [00m10s elapsed]
+module.tables.aws_dynamodb_table.this["evidence-bundle"]: Still creating... [00m10s elapsed]
+module.tables.aws_dynamodb_table.this["query-session"]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_ownership_controls.this["curated"]: Creation complete after 1s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.data_lake.aws_s3_bucket_public_access_block.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["logs"]: Creation complete after 1s [id=scholarchain-dev-logs-185d65b756f676dfded279b9c5]
+module.data_lake.aws_s3_bucket_public_access_block.this["graph"]: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.this["curated"]: Creation complete after 0s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["raw"]: Creation complete after 1s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.data.aws_iam_policy_document.bucket["logs"]: Reading...
+module.data_lake.data.aws_iam_policy_document.bucket["logs"]: Read complete after 0s [id=1770416157]
+module.data_lake.aws_s3_bucket_public_access_block.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.this["graph"]: Creation complete after 0s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["rag"]: Creation complete after 0s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.data.aws_iam_policy_document.bucket["graph"]: Reading...
+module.data_lake.data.aws_iam_policy_document.bucket["graph"]: Read complete after 0s [id=2026066349]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["artifacts"]: Creation complete after 1s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_public_access_block.this["rag"]: Creation complete after 1s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.data.aws_iam_policy_document.bucket["rag"]: Reading...
+module.data_lake.data.aws_iam_policy_document.bucket["artifacts"]: Reading...
+module.data_lake.data.aws_iam_policy_document.bucket["rag"]: Read complete after 0s [id=1818691384]
+module.data_lake.data.aws_iam_policy_document.bucket["artifacts"]: Read complete after 0s [id=3354857744]
+module.data_lake.aws_s3_bucket_public_access_block.this["logs"]: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.this["artifacts"]: Creation complete after 0s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_public_access_block.this["logs"]: Creation complete after 0s [id=scholarchain-dev-logs-185d65b756f676dfded279b9c5]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["curated"]: Creation complete after 1s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.tables.aws_dynamodb_table.this["entity-link-cache"]: Creation complete after 12s [id=scholarchain-dev-entity-link-cache]
+module.tables.aws_dynamodb_table.this["researcher-metric"]: Creation complete after 12s [id=scholarchain-dev-researcher-metric]
+module.data_lake.data.aws_iam_policy_document.bucket["curated"]: Reading...
+module.data_lake.data.aws_iam_policy_document.bucket["raw"]: Reading...
+module.data_lake.aws_s3_bucket_public_access_block.this["raw"]: Creating...
+module.data_lake.data.aws_iam_policy_document.bucket["curated"]: Read complete after 0s [id=2149521468]
+module.data_lake.data.aws_iam_policy_document.bucket["raw"]: Read complete after 0s [id=990523920]
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["graph"]: Creating...
+module.tables.aws_dynamodb_table.this["run-ledger"]: Creation complete after 12s [id=scholarchain-dev-run-ledger]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Creating...
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Creating...
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Creating...
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Creating...
+module.tables.aws_dynamodb_table.this["query-session"]: Creation complete after 12s [id=scholarchain-dev-query-session]
+module.tables.aws_dynamodb_table.this["evidence-bundle"]: Creation complete after 12s [id=scholarchain-dev-evidence-bundle]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Creating...
+module.tables.aws_dynamodb_table.this["artifact-registry"]: Creation complete after 12s [id=scholarchain-dev-artifact-registry]
+module.neptune.data.aws_iam_policy_document.loader: Reading...
+module.neptune.data.aws_iam_policy_document.loader: Read complete after 0s [id=350547223]
+module.neptune.aws_iam_role_policy.loader: Creating...
+module.data_lake.aws_s3_bucket_public_access_block.this["raw"]: Creation complete after 0s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.roles.data.aws_iam_policy_document.worker: Reading...
+module.roles.data.aws_iam_policy_document.worker: Read complete after 0s [id=952282190]
+module.data_lake.aws_s3_bucket_policy.this["graph"]: Creating...
+module.data_lake.aws_s3_bucket_server_side_encryption_configuration.this["graph"]: Creation complete after 1s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_policy.this["artifacts"]: Creating...
+module.neptune.aws_iam_role_policy.loader: Creation complete after 1s [id=scholarchain-dev-neptune-loader:read-graph-bucket]
+module.data_lake.aws_s3_bucket_policy.this["rag"]: Creating...
+module.data_lake.aws_s3_bucket_policy.this["graph"]: Creation complete after 1s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_policy.this["raw"]: Creating...
+module.data_lake.aws_s3_bucket_policy.this["artifacts"]: Creation complete after 0s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_policy.this["curated"]: Creating...
+module.data_lake.aws_s3_bucket_policy.this["rag"]: Creation complete after 0s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.aws_s3_bucket_policy.this["logs"]: Creating...
+module.data_lake.aws_s3_bucket_policy.this["raw"]: Creation complete after 0s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.aws_s3_bucket_policy.this["curated"]: Creation complete after 1s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.data_lake.aws_s3_bucket_policy.this["logs"]: Creation complete after 2s [id=scholarchain-dev-logs-185d65b756f676dfded279b9c5]
+module.neptune.aws_neptune_cluster.this[0]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Still creating... [00m10s elapsed]
+module.neptune.aws_neptune_cluster.this[0]: Still creating... [00m20s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Still creating... [00m18s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Still creating... [00m18s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Still creating... [00m18s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Still creating... [00m18s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Still creating... [00m18s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Still creating... [00m18s elapsed]
+module.neptune.aws_neptune_cluster.this[0]: Still creating... [00m28s elapsed]
+module.neptune.aws_neptune_cluster.this[0]: Creation complete after 30s [id=scholarchain-dev-graph]
+module.roles.data.aws_iam_policy_document.graph: Reading...
+module.roles.data.aws_iam_policy_document.query: Reading...
+module.neptune.aws_neptune_cluster_instance.this[0]: Creating...
+module.roles.data.aws_iam_policy_document.graph: Read complete after 0s [id=1160785463]
+module.roles.data.aws_iam_policy_document.emr_instance: Reading...
+module.roles.data.aws_iam_policy_document.query: Read complete after 0s [id=3713215253]
+module.roles.data.aws_iam_policy_document.emr_instance: Read complete after 0s [id=4229795817]
+module.published.aws_ssm_parameter.string["vectors/index/topicInstitutions"]: Creating...
+module.published.aws_ssm_parameter.string["reports/location"]: Creating...
+module.published.aws_ssm_parameter.string["roles/runtime-query-arn"]: Creating...
+module.published.aws_ssm_parameter.string["roles/runtime-query-arn"]: Creation complete after 1s [id=/scholarchain/dev/data/roles/runtime-query-arn]
+module.published.aws_ssm_parameter.string["vectors/bucket-name"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/index/topicInstitutions"]: Creation complete after 1s [id=/scholarchain/dev/data/vectors/index/topicInstitutions]
+module.published.aws_ssm_parameter.string["reports/location"]: Creation complete after 1s [id=/scholarchain/dev/data/reports/location]
+module.published.aws_ssm_parameter.string["buckets/artifacts"]: Creating...
+module.published.aws_ssm_parameter.string["neptune/max-ncu"]: Creating...
+module.published.aws_ssm_parameter.string["buckets/artifacts"]: Creation complete after 1s [id=/scholarchain/dev/data/buckets/artifacts]
+module.published.aws_ssm_parameter.string["neptune/max-ncu"]: Creation complete after 1s [id=/scholarchain/dev/data/neptune/max-ncu]
+module.published.aws_ssm_parameter.string["vectors/bucket-name"]: Creation complete after 1s [id=/scholarchain/dev/data/vectors/bucket-name]
+module.published.aws_ssm_parameter.string["vectors/index/researchers"]: Creating...
+module.published.aws_ssm_parameter.string["buckets/graph"]: Creating...
+module.published.aws_ssm_parameter.string["deploy/revision"]: Creating...
+module.published.aws_ssm_parameter.string["deploy/revision"]: Creation complete after 0s [id=/scholarchain/dev/data/deploy/revision]
+module.published.aws_ssm_parameter.string["buckets/graph"]: Creation complete after 0s [id=/scholarchain/dev/data/buckets/graph]
+module.published.aws_ssm_parameter.string["roles/emr-instance-profile-name"]: Creating...
+module.published.aws_ssm_parameter.string["dynamodb/entity-link-cache"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/index/researchers"]: Creation complete after 0s [id=/scholarchain/dev/data/vectors/index/researchers]
+module.published.aws_ssm_parameter.string["neptune/reader-endpoint"]: Creating...
+module.published.aws_ssm_parameter.string["roles/emr-instance-profile-name"]: Creation complete after 0s [id=/scholarchain/dev/data/roles/emr-instance-profile-name]
+module.published.aws_ssm_parameter.string["neptune/cluster-resource-id"]: Creating...
+module.published.aws_ssm_parameter.string["dynamodb/entity-link-cache"]: Creation complete after 0s [id=/scholarchain/dev/data/dynamodb/entity-link-cache]
+module.published.aws_ssm_parameter.string["roles/runtime-worker-arn"]: Creating...
+module.published.aws_ssm_parameter.string["neptune/reader-endpoint"]: Creation complete after 0s [id=/scholarchain/dev/data/neptune/reader-endpoint]
+module.published.aws_ssm_parameter.string["neptune/port"]: Creating...
+module.published.aws_ssm_parameter.string["roles/runtime-worker-arn"]: Creation complete after 1s [id=/scholarchain/dev/data/roles/runtime-worker-arn]
+module.published.aws_ssm_parameter.string["neptune/loader-role-arn"]: Creating...
+module.published.aws_ssm_parameter.string["neptune/cluster-resource-id"]: Creation complete after 1s [id=/scholarchain/dev/data/neptune/cluster-resource-id]
+module.published.aws_ssm_parameter.string["neptune/port"]: Creation complete after 1s [id=/scholarchain/dev/data/neptune/port]
+module.published.aws_ssm_parameter.string["vectors/bucket-arn"]: Creating...
+module.published.aws_ssm_parameter.string["buckets/logs"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/bucket-arn"]: Creation complete after 0s [id=/scholarchain/dev/data/vectors/bucket-arn]
+module.published.aws_ssm_parameter.string["neptune/loader-role-arn"]: Creation complete after 0s [id=/scholarchain/dev/data/neptune/loader-role-arn]
+module.published.aws_ssm_parameter.string["buckets/logs"]: Creation complete after 0s [id=/scholarchain/dev/data/buckets/logs]
+module.published.aws_ssm_parameter.string["roles/emr-instance-arn"]: Creating...
+module.published.aws_ssm_parameter.string["neptune/endpoint"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/index/paths"]: Creating...
+module.published.aws_ssm_parameter.string["neptune/endpoint"]: Creation complete after 1s [id=/scholarchain/dev/data/neptune/endpoint]
+module.published.aws_ssm_parameter.string["buckets/rag"]: Creating...
+module.published.aws_ssm_parameter.string["roles/emr-instance-arn"]: Creation complete after 1s [id=/scholarchain/dev/data/roles/emr-instance-arn]
+module.published.aws_ssm_parameter.string["vectors/index/paths"]: Creation complete after 1s [id=/scholarchain/dev/data/vectors/index/paths]
+module.published.aws_ssm_parameter.string["buckets/curated"]: Creating...
+module.published.aws_ssm_parameter.string["models/embedding-model-id"]: Creating...
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Still creating... [00m28s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Still creating... [00m28s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Still creating... [00m28s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Still creating... [00m28s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Still creating... [00m28s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Still creating... [00m28s elapsed]
+module.published.aws_ssm_parameter.string["buckets/curated"]: Creation complete after 0s [id=/scholarchain/dev/data/buckets/curated]
+module.published.aws_ssm_parameter.string["models/embedding-model-id"]: Creation complete after 0s [id=/scholarchain/dev/data/models/embedding-model-id]
+module.published.aws_ssm_parameter.string["vectors/index/abstracts"]: Creating...
+module.published.aws_ssm_parameter.string["buckets/raw"]: Creating...
+module.published.aws_ssm_parameter.string["buckets/rag"]: Creation complete after 0s [id=/scholarchain/dev/data/buckets/rag]
+module.published.aws_ssm_parameter.string["contract/embedding-queue-name"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/index/abstracts"]: Creation complete after 1s [id=/scholarchain/dev/data/vectors/index/abstracts]
+module.published.aws_ssm_parameter.string["buckets/raw"]: Creation complete after 1s [id=/scholarchain/dev/data/buckets/raw]
+module.published.aws_ssm_parameter.string["dynamodb/evidence-bundle"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/dimension"]: Creating...
+module.published.aws_ssm_parameter.string["contract/embedding-queue-name"]: Creation complete after 1s [id=/scholarchain/dev/data/contract/embedding-queue-name]
+module.published.aws_ssm_parameter.string["vectors/index/communities"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/dimension"]: Creation complete after 0s [id=/scholarchain/dev/data/vectors/dimension]
+module.published.aws_ssm_parameter.string["dynamodb/evidence-bundle"]: Creation complete after 0s [id=/scholarchain/dev/data/dynamodb/evidence-bundle]
+module.published.aws_ssm_parameter.string["dynamodb/query-session"]: Creating...
+module.published.aws_ssm_parameter.string["vectors/index/communities"]: Creation complete after 0s [id=/scholarchain/dev/data/vectors/index/communities]
+module.published.aws_ssm_parameter.string["roles/step-functions-arn"]: Creating...
+module.published.aws_ssm_parameter.string["roles/emr-service-arn"]: Creating...
+module.published.aws_ssm_parameter.string["roles/step-functions-arn"]: Creation complete after 0s [id=/scholarchain/dev/data/roles/step-functions-arn]
+module.published.aws_ssm_parameter.string["dynamodb/query-session"]: Creation complete after 0s [id=/scholarchain/dev/data/dynamodb/query-session]
+module.published.aws_ssm_parameter.string["neptune/enabled"]: Creating...
+module.published.aws_ssm_parameter.string["dynamodb/run-ledger"]: Creating...
+module.published.aws_ssm_parameter.string["roles/emr-service-arn"]: Creation complete after 1s [id=/scholarchain/dev/data/roles/emr-service-arn]
+module.published.aws_ssm_parameter.string["dynamodb/researcher-metric"]: Creating...
+module.published.aws_ssm_parameter.string["neptune/enabled"]: Creation complete after 1s [id=/scholarchain/dev/data/neptune/enabled]
+module.published.aws_ssm_parameter.string["dynamodb/researcher-metric"]: Creation complete after 0s [id=/scholarchain/dev/data/dynamodb/researcher-metric]
+module.published.aws_ssm_parameter.string["dynamodb/run-ledger"]: Creation complete after 1s [id=/scholarchain/dev/data/dynamodb/run-ledger]
+module.published.aws_ssm_parameter.string["roles/runtime-graph-arn"]: Creating...
+module.published.aws_ssm_parameter.string["dynamodb/artifact-registry"]: Creating...
+module.published.aws_ssm_parameter.string["roles/emr-instance-profile-arn"]: Creating...
+module.published.aws_ssm_parameter.string["roles/emr-instance-profile-arn"]: Creation complete after 0s [id=/scholarchain/dev/data/roles/emr-instance-profile-arn]
+module.roles.aws_iam_role_policy.this["runtime-worker"]: Creating...
+module.published.aws_ssm_parameter.string["dynamodb/artifact-registry"]: Creation complete after 0s [id=/scholarchain/dev/data/dynamodb/artifact-registry]
+module.roles.aws_iam_role_policy.this["emr-instance"]: Creating...
+module.published.aws_ssm_parameter.string["roles/runtime-graph-arn"]: Creation complete after 0s [id=/scholarchain/dev/data/roles/runtime-graph-arn]
+module.roles.aws_iam_role_policy.this["runtime-graph"]: Creating...
+module.roles.aws_iam_role_policy.this["runtime-worker"]: Creation complete after 1s [id=scholarchain-dev-runtime-worker:least-privilege]
+module.roles.aws_iam_role_policy.this["runtime-query"]: Creating...
+module.roles.aws_iam_role_policy.this["emr-instance"]: Creation complete after 1s [id=scholarchain-dev-emr-instance:least-privilege]
+module.roles.aws_iam_role_policy.this["step-functions"]: Creating...
+module.roles.aws_iam_role_policy.this["runtime-graph"]: Creation complete after 1s [id=scholarchain-dev-runtime-graph:least-privilege]
+module.roles.aws_iam_role_policy.this["runtime-query"]: Creation complete after 0s [id=scholarchain-dev-runtime-query:least-privilege]
+module.roles.aws_iam_role_policy.this["step-functions"]: Creation complete after 0s [id=scholarchain-dev-step-functions:least-privilege]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [00m10s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Still creating... [00m38s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Still creating... [00m38s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Still creating... [00m38s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Still creating... [00m38s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Still creating... [00m38s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Still creating... [00m38s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [00m20s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Still creating... [00m48s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Still creating... [00m48s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Still creating... [00m48s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Still creating... [00m48s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Still creating... [00m48s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Still creating... [00m48s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [00m28s elapsed]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["curated"]: Creation complete after 53s [id=scholarchain-dev-curated-be27bcf8bc8c262b067db29900]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["artifacts"]: Creation complete after 53s [id=scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["rag"]: Creation complete after 53s [id=scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["graph"]: Creation complete after 53s [id=scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["raw"]: Creation complete after 53s [id=scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d]
+module.data_lake.aws_s3_bucket_lifecycle_configuration.this["logs"]: Creation complete after 53s [id=scholarchain-dev-logs-185d65b756f676dfded279b9c5]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [00m38s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [00m48s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [00m56s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [01m06s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [01m16s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [01m24s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [01m34s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [01m44s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [01m54s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m02s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m12s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m22s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m30s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m40s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m50s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [02m58s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [03m08s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [03m18s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [03m26s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [03m36s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [03m46s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [03m56s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [04m04s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [04m14s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [04m24s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [04m32s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [04m42s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [04m52s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m00s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m10s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m20s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m28s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m38s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m48s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [05m58s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [06m06s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [06m16s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [06m26s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [06m34s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [06m44s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [06m54s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m02s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m12s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m22s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m30s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m40s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m50s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [07m57s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [08m07s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [08m18s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [08m28s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [08m35s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [08m46s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [08m56s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [09m04s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [09m14s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [09m24s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Still creating... [09m32s elapsed]
+module.neptune.aws_neptune_cluster_instance.this[0]: Creation complete after 9m35s [id=scholarchain-dev-graph-1]
+
+Apply complete! Resources: 109 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+bucket_names = {
+  "artifacts" = "scholarchain-dev-artifacts-5f33eb75c3f1abc735a264bbc8"
+  "curated" = "scholarchain-dev-curated-be27bcf8bc8c262b067db29900"
+  "graph" = "scholarchain-dev-graph-4aa0edfea5ade79e8a86a2bcaf"
+  "logs" = "scholarchain-dev-logs-185d65b756f676dfded279b9c5"
+  "rag" = "scholarchain-dev-rag-3b7dd0754be7b1c210b29b543a"
+  "raw" = "scholarchain-dev-raw-93c28bf0aff1b0fbe5aa2e879d"
+}
+neptune_enabled = true
+neptune_endpoint = "scholarchain-dev-graph.cluster-cn6ui0wugzrv.us-east-2.neptune.amazonaws.com"
+role_arns = tomap({
+  "emr-instance" = "arn:aws:iam::<account-id>:role/scholarchain-dev-emr-instance"
+  "emr-service" = "arn:aws:iam::<account-id>:role/scholarchain-dev-emr-service"
+  "runtime-graph" = "arn:aws:iam::<account-id>:role/scholarchain-dev-runtime-graph"
+  "runtime-query" = "arn:aws:iam::<account-id>:role/scholarchain-dev-runtime-query"
+  "runtime-worker" = "arn:aws:iam::<account-id>:role/scholarchain-dev-runtime-worker"
+  "step-functions" = "arn:aws:iam::<account-id>:role/scholarchain-dev-step-functions"
+})
+ssm_parameter_names = [
+  "/scholarchain/dev/data/buckets/artifacts",
+  "/scholarchain/dev/data/buckets/curated",
+  "/scholarchain/dev/data/buckets/graph",
+  "/scholarchain/dev/data/buckets/logs",
+  "/scholarchain/dev/data/buckets/rag",
+  "/scholarchain/dev/data/buckets/raw",
+  "/scholarchain/dev/data/contract/embedding-queue-name",
+  "/scholarchain/dev/data/deploy/revision",
+  "/scholarchain/dev/data/dynamodb/artifact-registry",
+  "/scholarchain/dev/data/dynamodb/entity-link-cache",
+  "/scholarchain/dev/data/dynamodb/evidence-bundle",
+  "/scholarchain/dev/data/dynamodb/query-session",
+  "/scholarchain/dev/data/dynamodb/researcher-metric",
+  "/scholarchain/dev/data/dynamodb/run-ledger",
+  "/scholarchain/dev/data/models/embedding-model-id",
+  "/scholarchain/dev/data/neptune/cluster-resource-id",
+  "/scholarchain/dev/data/neptune/enabled",
+  "/scholarchain/dev/data/neptune/endpoint",
+  "/scholarchain/dev/data/neptune/loader-role-arn",
+  "/scholarchain/dev/data/neptune/max-ncu",
+  "/scholarchain/dev/data/neptune/port",
+  "/scholarchain/dev/data/neptune/reader-endpoint",
+  "/scholarchain/dev/data/reports/location",
+  "/scholarchain/dev/data/roles/emr-instance-arn",
+  "/scholarchain/dev/data/roles/emr-instance-profile-arn",
+  "/scholarchain/dev/data/roles/emr-instance-profile-name",
+  "/scholarchain/dev/data/roles/emr-service-arn",
+  "/scholarchain/dev/data/roles/runtime-graph-arn",
+  "/scholarchain/dev/data/roles/runtime-query-arn",
+  "/scholarchain/dev/data/roles/runtime-worker-arn",
+  "/scholarchain/dev/data/roles/step-functions-arn",
+  "/scholarchain/dev/data/vectors/bucket-arn",
+  "/scholarchain/dev/data/vectors/bucket-name",
+  "/scholarchain/dev/data/vectors/dimension",
+  "/scholarchain/dev/data/vectors/index/abstracts",
+  "/scholarchain/dev/data/vectors/index/communities",
+  "/scholarchain/dev/data/vectors/index/paths",
+  "/scholarchain/dev/data/vectors/index/researchers",
+  "/scholarchain/dev/data/vectors/index/topicInstitutions",
+]
+table_names = {
+  "artifact-registry" = "scholarchain-dev-artifact-registry"
+  "entity-link-cache" = "scholarchain-dev-entity-link-cache"
+  "evidence-bundle" = "scholarchain-dev-evidence-bundle"
+  "query-session" = "scholarchain-dev-query-session"
+  "researcher-metric" = "scholarchain-dev-researcher-metric"
+  "run-ledger" = "scholarchain-dev-run-ledger"
+}
+vector_bucket_name = "scholarchain-dev-vectors"
+vector_index_names = {
+  "abstracts" = "paper-abstract-v1"
+  "communities" = "collaboration-community-v1"
+  "paths" = "collaboration-path-v1"
+  "researchers" = "researcher-profile-v1"
+  "topicInstitutions" = "topic-institution-summary-v1"
+}
+==> [deploy] STEP verify: landed revision
+==> [deploy] OK: SSM /scholarchain/dev/data/deploy/revision == 383004d7aad4b7986af1f94cdd9b61e23453ade0
+==> RELEASE env=dev
+==> RELEASE stack=data
+==> RELEASE commit=383004d7aad4b7986af1f94cdd9b61e23453ade0
+==> RELEASE plan-sha256=1065fb29a2b92edfecde1eb262c5438e54712b5741418448e40bf4dc203860e0
+==> RELEASE phase=15
+==> RELEASE applied-at=2026-11-29T15:52:18Z
+==> [deploy] OK: deployed dev/data at 383004d7aad4b7986af1f94cdd9b61e23453ade0
