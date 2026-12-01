@@ -1,11 +1,11 @@
 {
   "schema": "scholarchain-release-manifest-v1",
   "release_commit": {
-    "sha": "105db049f93b076eb941c8beb7675b5b12f7a5df",
+    "sha": "8f6251b0c190372a26b9a29a9fa0a36b61a54978",
     "note": "the manifest is part of the release commit, so it cannot name that commit itself; the human fills it in after the release commit (scripts/release-manifest.sh --release-commit SHA)"
   },
   "generated_from": {
-    "head": "105db049f93b076eb941c8beb7675b5b12f7a5df",
+    "head": "8f6251b0c190372a26b9a29a9fa0a36b61a54978",
     "working_tree_dirty": true
   },
   "image_digests": {
