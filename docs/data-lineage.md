@@ -1,9 +1,77 @@
 # Data lineage
 
-This file holds the Phase 08 lineage facts and the stages documented elsewhere.
+This file traces a source record to an answer.
+Part 1 (Phase 17) gives the end-to-end chain and where it was never exercised.
+The later sections hold the Phase 08 lineage facts, kept as written then.
 Every hop carries provenance: source dataset, source record ID, snapshot, run ID and
 the policy or schema version.
 Stage details are in the files linked in each row.
+
+## End-to-end chain (Phase 17)
+
+| Hop | Names and schemas | Lineage carried |
+|---|---|---|
+| 1 Source record | `dblp-sample.xml`, `openalex-works.jsonl`, `crossref-works.jsonl`, each with `retrieval.json`; [manifest](../datasets/dataset-manifest.yaml) | file SHA-256, snapshot label, source record ID (for example the DBLP key) |
+| 2 Raw upload (cloud) | `s3://<raw>/<source>/snapshot_date=<label>/`, create-only, written by `run-bounded-pipeline.sh` | SHA-256 and size checked against `retrieval.json` |
+| 3 Hadoop J01 to J07 (`hadoop-v3`) | `export/{works,mentions,teams,pairs,authorpapers,topics,institutions,venues}`; `run-manifests/run-<id>.json` and `-summary.json` | run ID derived from inputs and settings; schemas such as `work-v1`, `author-mention-v1`, `match-candidate-v1`; `norm-v1` |
+| 4 Entity resolution (`er-job-v1`) | `match-decisions/policy=er-v1/snapshot=<d>/run_id=<id>/`; its run manifest | upstream Hadoop run ID, policy `er-v1`, `match-v1` rows |
+| 5 Spark (`spark-v5` at this commit) | graph, metrics, communities, semantic summaries, paper abstracts; load manifests `neptune`, `dynamodb`, `s3`, `s3vectors` | upstream run IDs; invariant counts; evidence IDs and provenance on rows |
+| 6 Neptune | openCypher CSV files (`neptune-files-v1`, `neptune-load-manifest-v1`), bulk load | deterministic node and edge IDs; file hashes |
+| 7 DynamoDB | researcher metrics (`researcher-metrics-v1`), run ledger | run ID, logic version |
+| 8 S3 and S3 Vectors | chunk objects (`semantic-context-v1`, `chunk-v1`), vector key = chunk ID | `textUri`, `textSha256`, `embeddingModel`, run ID |
+| 9 Evidence | `evidence-v1` items in an `evidence-bundle-v1` | `evidenceId`, `sourceUri`, `textHash`, `provenance` |
+| 10 Answer | claims with evidence IDs, checked by `claim-verifier-v3`; `audit-record-v1` | query ID, plan, run IDs, model and prompt versions |
+
+The Spark logic version of each run is in that run's manifest.
+
+## Run IDs and how far each chain went
+
+| Chain | Hadoop | Entity resolution | Spark | Reached | Evidence |
+|---|---|---|---|---|---|
+| Phase 17 local, 40-record sample | `run-789d96db9a6835a0` | `run-f7fc2f7ddbf56e7d` | `run-5ae05a040a8c327f` | hop 5 | [records 17 to 19](agent-runs/phase-17/replay/d1/README.md) |
+| Phase 08 local, 25k | `run-03a81f6f54f3fc3c` | `run-cb5a0421c406737d` | `run-ccf619c509611f06` | hop 5; local ingestion tests | [phase-08](agent-runs/phase-08/human-gate.md) |
+| Phase 14 EMR, 25k (`run-20261128t195548z-bc4d671`) | `run-77ce67c69b9aa84e` | `run-808bebfabd4a9b1e` | `run-8e24fa699faa456f` | hop 6: load completed, 8,149,564 records (human-reported) | [finish log](agent-runs/phase-14/pipeline-finish-5.txt), [gate](agent-runs/phase-14/human-gate.md) |
+| Phase 15 EMR, 100k (`run-20261129t161529z-383004d`) | `run-8f46260ecd2efb18` | `run-5c802b508ee56a63` | `run-72330a1a8e651ef2` | hop 5; Neptune load failed | [INC-001](incidents/INC-001.md), [B manifests](../experiments/b-emr-burst/raw/exp-20261130t041558z/manifests/) |
+
+The 100k Spark run produced 392,350 graph nodes and 2,201,040 edges
+([phase-15 report](agent-runs/phase-15/agent-report.md),
+[Spark summary][b-spark]).
+
+[b-spark]: ../experiments/b-emr-burst/raw/exp-20261130t041558z/manifests/spark/run-72330a1a8e651ef2-summary.json
+
+## Never exercised in the cloud
+
+- Hop 7: DynamoDB metrics were never loaded (`load-dynamo` never ran, at 25k or 100k).
+- Hop 8: S3 Vectors was never populated.
+- Hops 9 and 10: the deployed system never answered a query, so it produced no
+  evidence bundle, claim or audit record.
+  It made no LLM or embedding call.
+- Causes: Bedrock was `NOT_AUTHORIZED` in the first account
+  ([phase-14 gate](agent-runs/phase-14/human-gate.md)); the Phase 14 services failed
+  to start; the second account was used only for experiment B, which timed out before
+  `load-dynamo` and the embedding enqueue
+  ([phase-15 gate](agent-runs/phase-15/human-gate.md)).
+- Hops 8 to 10 are exercised only by tests on synthetic fixtures and in-memory or stub
+  stores ([step 0b](agent-runs/phase-17/replay/step-0b/README.md)).
+- No single recorded run traces one real source record all the way to an answer.
+
+## Dataset coverage
+
+- Pipeline snapshots (25k and 100k) processed DBLP plus **two** enrichment sources:
+  OpenAlex and Crossref.
+  This is **fewer than three** enrichment datasets; none was added.
+- The manifest validator reports 5 dataset entries; its required list is `dblp`,
+  `openalex`, `crossref`, `orcid`, and it also holds `fixtures`
+  ([replay](agent-runs/phase-17/replay/d2/01-demo-readonly.txt)).
+- ORCID was not fetched for the scale-up snapshots; the 100k Hadoop manifest has an
+  empty `orcid` input.
+  DBLP's own `orcid` author attributes are not the ORCID dataset.
+- OpenAlex is partial: at 100k, 50,000 of 90,285 DOIs were requested and 49,749 works
+  returned; Crossref: 5,000 requested, 4,516 found.
+- 100k Hadoop input and accepted records: DBLP 100000 and 100000, OpenAlex 49749 and
+  49730, Crossref 4516 and 4516
+  ([phase-15 report](agent-runs/phase-15/agent-report.md)).
+- The scale is below the recommended one, without instructor approval.
 
 ## Pipeline stages
 

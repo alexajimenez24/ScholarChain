@@ -170,6 +170,11 @@ the gold set was not re-evaluated.
 
 ## Known issues
 
+- MINOR-1 (open, for a future er-v2): DBLP name variants that differ only in case,
+  accents or spacing can be rejected as different people
+  ([phase-05 gate](../../docs/agent-runs/phase-05/human-gate.md)).
+- The local runner deletes the `<output>-tmp` scratch folder only if that run created
+  it; a folder that already existed is left in place.
 - **Labeling errors in the gold set (human decision 04).**
   The 13 researcher NON_MATCH labels were judged by "different chapter", not "different
   person", and include the equal-ORCID pair `mc:researcher:10c07413d756444b3991`.

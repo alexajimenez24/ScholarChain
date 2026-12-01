@@ -1,0 +1,1688 @@
+{
+  "schema": "scholarchain-release-manifest-v1",
+  "release_commit": {
+    "sha": "<RELEASE-COMMIT-SHA: filled in by the human after the release commit>",
+    "note": "the manifest is part of the release commit, so it cannot name that commit itself; the human fills it in after the release commit (scripts/release-manifest.sh --release-commit SHA)"
+  },
+  "generated_from": {
+    "head": "c049830ed356f3440dfc81a4d4125932f694d56e",
+    "working_tree_dirty": true
+  },
+  "image_digests": {
+    "recorded_pushes": [
+      {
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "apply_result": "no completed apply recorded",
+        "failed_steps": [
+          "apply"
+        ],
+        "services": [
+          {
+            "service": "embedding-worker",
+            "digest": "sha256:95f7152d4129c8755c6affabb8aaefbdc54032ddafd97e9d8aa2d8e654025ee9",
+            "tag": "bc4d6715ed213e57c85ceef9a86a52f66310a2b1"
+          },
+          {
+            "service": "graph-service",
+            "digest": "sha256:4fac940be0960f5678f98e8bcd0cfcc38d2041ceb5244f23a50056ff48149e2b",
+            "tag": "bc4d6715ed213e57c85ceef9a86a52f66310a2b1"
+          },
+          {
+            "service": "query-service",
+            "digest": "sha256:0ff0a45317ed0c1daa7536629d6c2819b681cd2be9182f021fa3fd08cf3cd665",
+            "tag": "bc4d6715ed213e57c85ceef9a86a52f66310a2b1"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/deploy-app-4.txt"
+      },
+      {
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "apply_result": "Apply complete! Resources: 45 added, 0 changed, 3 destroyed.",
+        "failed_steps": [
+          "verify"
+        ],
+        "services": [
+          {
+            "service": "embedding-worker",
+            "digest": "sha256:7e8d1acc4aa75453342be33647987b789d8bc3ac18ff1cac9c437e216cec7fca",
+            "tag": "69daf658fe54505aa9bc2631301096fca164add9"
+          },
+          {
+            "service": "graph-service",
+            "digest": "sha256:7356cc0e96001289a3456a03bde92cc5c502ae9743cb5dfb46161794fa3d8868",
+            "tag": "69daf658fe54505aa9bc2631301096fca164add9"
+          },
+          {
+            "service": "query-service",
+            "digest": "sha256:7a9604ba0a0430b6ccdc69dbf175106a0f81ab4d267c786168579a0cc9438d33",
+            "tag": "69daf658fe54505aa9bc2631301096fca164add9"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/deploy-app-5.txt"
+      },
+      {
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "apply_result": "no completed apply recorded",
+        "failed_steps": [
+          "apply"
+        ],
+        "services": [
+          {
+            "service": "embedding-worker",
+            "digest": "sha256:2f370e66844f37412236ba58aa83309fc435ac2307b8b33459d3af6c69e686bd",
+            "tag": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e"
+          },
+          {
+            "service": "graph-service",
+            "digest": "sha256:c690e7d45e2f1fd6b3740707bd6a9248072ef6678d75dd207751ea44ec3b1764",
+            "tag": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e"
+          },
+          {
+            "service": "query-service",
+            "digest": "sha256:9e03f6e5b9f2cafb910ecc7fca5dabc441c162c3fb9f650eeff8a992accce37a",
+            "tag": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/deploy-app.txt"
+      }
+    ],
+    "health": "none of these images ever became a healthy service: the Phase 14 app deploys failed (deploy-app.txt, deploy-app-4.txt at apply; deploy-app-5.txt applied but the ECS services did not become stable), and the Phase 15 app stack was not deployed (docs/agent-runs/phase-14/human-gate.md, docs/agent-runs/phase-15/human-gate.md)",
+    "final_tree_images": "not built: sbt dockerLocal exited 1 on the Phase 17 replay (docs/agent-runs/phase-17/replay/d1/21-sbt-dockerLocal.txt); no digest exists for the release tree",
+    "base_image": "docker.io/library/amazoncorretto:17.0.21-al2023-headless@sha256:dae4ff04ffa0bca0f1daf5761dc30dfaf52156025fdf8cb5ef6f340ae61cee0c",
+    "base_image_source": "docker/services/Dockerfile"
+  },
+  "job_jars": {
+    "recorded_in_cloud_run_evidence": [
+      {
+        "run_id": "run-20261128t052312z-6493ab9",
+        "jars": [
+          {
+            "name": "hadoop",
+            "sha256": "705cccfcbfa5fb0ee25a1f25ce9936fcbef37476a5a68514ecbb04cbf810919f",
+            "path": "target/jobs/hadoop-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "entity-resolution",
+            "sha256": "3019f1696cc796a9aaa8dc199361da96a155888865b4bcd7a2e8b39c0fbd4856",
+            "path": "target/jobs/entityResolution-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "spark",
+            "sha256": "e3cbafdcfa6474dfa42c66c24a81ce95c736b8b24da82e829f948fee8a6d535f",
+            "path": "target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "query-service",
+            "sha256": "e5542bf5047ed0c82e7ff3dd87b1d7814ca6955595708dd56df5e7d41e2d8f86",
+            "path": "target/services/query-service/queryService-0.1.0-SNAPSHOT.jar"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/pipeline-start-2.txt"
+      },
+      {
+        "run_id": "run-20261128t173716z-48e171a",
+        "jars": [
+          {
+            "name": "hadoop",
+            "sha256": "ebc0cc82810372e6cf74d13780c90a712b905447b1ec6334d6afb3ba471bd017",
+            "path": "target/jobs/hadoop-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "entity-resolution",
+            "sha256": "7533f8f2441347f1e8c6a94595bbf3f30c11aaa3eb5a4c8bb3115737d1e9176a",
+            "path": "target/jobs/entityResolution-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "spark",
+            "sha256": "81d823027d58837669882335cfbf4cb5cf9ee4024ad4a53490084bf4f74d3045",
+            "path": "target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "query-service",
+            "sha256": "3109e080e77cb4b9780a943190cf702ddd97486f585e178f1301f04b7a9b5b76",
+            "path": "target/services/query-service/queryService-0.1.0-SNAPSHOT.jar"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/pipeline-start-3.txt"
+      },
+      {
+        "run_id": "run-20261128t195548z-bc4d671",
+        "jars": [
+          {
+            "name": "hadoop",
+            "sha256": "ebc0cc82810372e6cf74d13780c90a712b905447b1ec6334d6afb3ba471bd017",
+            "path": "target/jobs/hadoop-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "entity-resolution",
+            "sha256": "7533f8f2441347f1e8c6a94595bbf3f30c11aaa3eb5a4c8bb3115737d1e9176a",
+            "path": "target/jobs/entityResolution-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "spark",
+            "sha256": "81d823027d58837669882335cfbf4cb5cf9ee4024ad4a53490084bf4f74d3045",
+            "path": "target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "query-service",
+            "sha256": "3109e080e77cb4b9780a943190cf702ddd97486f585e178f1301f04b7a9b5b76",
+            "path": "target/services/query-service/queryService-0.1.0-SNAPSHOT.jar"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/pipeline-start-4.txt"
+      },
+      {
+        "run_id": "run-20261127t214149z-8e62b2a",
+        "jars": [
+          {
+            "name": "hadoop",
+            "sha256": "705cccfcbfa5fb0ee25a1f25ce9936fcbef37476a5a68514ecbb04cbf810919f",
+            "path": "target/jobs/hadoop-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "entity-resolution",
+            "sha256": "3019f1696cc796a9aaa8dc199361da96a155888865b4bcd7a2e8b39c0fbd4856",
+            "path": "target/jobs/entityResolution-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "spark",
+            "sha256": "e3cbafdcfa6474dfa42c66c24a81ce95c736b8b24da82e829f948fee8a6d535f",
+            "path": "target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "query-service",
+            "sha256": "e5542bf5047ed0c82e7ff3dd87b1d7814ca6955595708dd56df5e7d41e2d8f86",
+            "path": "target/services/query-service/queryService-0.1.0-SNAPSHOT.jar"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-14/pipeline-start.txt"
+      },
+      {
+        "run_id": "run-20261129t161529z-383004d",
+        "jars": [
+          {
+            "name": "hadoop",
+            "sha256": "ebc0cc82810372e6cf74d13780c90a712b905447b1ec6334d6afb3ba471bd017",
+            "path": "target/jobs/hadoop-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "entity-resolution",
+            "sha256": "7533f8f2441347f1e8c6a94595bbf3f30c11aaa3eb5a4c8bb3115737d1e9176a",
+            "path": "target/jobs/entityResolution-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "spark",
+            "sha256": "81d823027d58837669882335cfbf4cb5cf9ee4024ad4a53490084bf4f74d3045",
+            "path": "target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar"
+          },
+          {
+            "name": "query-service",
+            "sha256": "f79a55952a2f0c1d8e2c2da01839c6967b4a11257fae6e58325527d48fdc48c8",
+            "path": "target/services/query-service/queryService-0.1.0-SNAPSHOT.jar"
+          }
+        ],
+        "evidence": "docs/agent-runs/phase-15/pipeline-start-b.txt"
+      }
+    ],
+    "release_tree": "not recorded: the Phase 17 sbt packageJobs replay (docs/agent-runs/phase-17/replay/d1/20-sbt-packageJobs.txt) recorded JAR names and sizes only, no SHA-256, and no JAR is hashed outside saved evidence; the release commit pins the sources, not the JAR bytes"
+  },
+  "terraform": {
+    "source": "APPROVED-PLAN-SHA256 lines of docs/agent-runs/phase-14/human-gate.md and docs/agent-runs/phase-15/human-gate.md, deduplicated in first-seen order; stack, environment and plan revision only where a plan-*.txt records the same PLAN-SHA256; applied only where a deploy-*.txt applies exactly that SHA-256 and prints Apply complete",
+    "approved_plans": [
+      {
+        "sha256": "75ca42dbf92b68c6ddfd00ef5b5989c75b02484a4cb8204bfb3bf1ab313d51a6",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "foundation",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "plan_summary": "Plan: 120 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-foundation.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 120 added, 0 changed, 0 destroyed.",
+        "deployed_at": "dev/foundation at 8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-foundation.txt"
+        ]
+      },
+      {
+        "sha256": "518f738c01b523ceb92f7b40aa69f5d13eddfe9764215bdb8ab81f9846bd276c",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "data",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "plan_summary": "Plan: 108 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-data.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 108 added, 0 changed, 0 destroyed.",
+        "deployed_at": "dev/data at 8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-data.txt"
+        ]
+      },
+      {
+        "sha256": "20900f402db746a467dc6c5e3ceff25dc4208eb57edf5b9beb7318df42af9efc",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "compute",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "plan_summary": "Plan: 43 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-compute.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 43 added, 0 changed, 0 destroyed.",
+        "deployed_at": "dev/compute at 8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-compute.txt"
+        ]
+      },
+      {
+        "sha256": "0296ceff3a1e395dca31dc764ce46089ef35716e8da917aad609c104c16a39b3",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "app",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "8e62b2a7c3521d9deffbd4671410046e39a3ed5e",
+        "plan_summary": "Plan: 62 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-app-2.txt"
+        ],
+        "applied": false,
+        "apply_result": "no completed apply recorded",
+        "deployed_at": "not recorded",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-app.txt"
+        ]
+      },
+      {
+        "sha256": "bdf909445075edb39a680570662656011094955e5f4348209bf44f62d34d86c5",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "foundation",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "6493ab9719ee1856f8c103d5fc777a9d6d783ab2",
+        "plan_summary": "Plan: 0 to add, 3 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-foundation-3.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 0 added, 3 changed, 0 destroyed.",
+        "deployed_at": "dev/foundation at 6493ab9719ee1856f8c103d5fc777a9d6d783ab2",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-foundation-2.txt"
+        ]
+      },
+      {
+        "sha256": "a3b8d4b18915c771f778d4675d5b8edd5431d083dbc8e28f4bd3993b7ba2bb93",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "compute",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "6493ab9719ee1856f8c103d5fc777a9d6d783ab2",
+        "plan_summary": "Plan: 0 to add, 1 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-compute-2.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 0 added, 1 changed, 0 destroyed.",
+        "deployed_at": "dev/compute at 6493ab9719ee1856f8c103d5fc777a9d6d783ab2",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-compute-2.txt"
+        ]
+      },
+      {
+        "sha256": "3db1780cb01142ae45fb11f6872af862a68bf2b41f7048e09e48e0574e0d36e6",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "compute",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "48e171a1cf85c8b710da00cbee71233ebbae9d2e",
+        "plan_summary": "Plan: 0 to add, 1 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-compute-3.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 0 added, 1 changed, 0 destroyed.",
+        "deployed_at": "dev/compute at 48e171a1cf85c8b710da00cbee71233ebbae9d2e",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-compute-3.txt"
+        ]
+      },
+      {
+        "sha256": "41532a59a3bec24792566399a8b6746adf2e8a41fb188e243ff028de13bed9b5",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "foundation",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "bc4d6715ed213e57c85ceef9a86a52f66310a2b1",
+        "plan_summary": "Plan: 1 to add, 1 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-foundation-4.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 1 added, 1 changed, 0 destroyed.",
+        "deployed_at": "dev/foundation at bc4d6715ed213e57c85ceef9a86a52f66310a2b1",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-foundation-4.txt"
+        ]
+      },
+      {
+        "sha256": "5091c62cb0971adefe674c4047c79df429b8b60909feb413b8ef05f60f73a3d1",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "compute",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "bc4d6715ed213e57c85ceef9a86a52f66310a2b1",
+        "plan_summary": "Plan: 0 to add, 1 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-compute-4.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 0 added, 1 changed, 0 destroyed.",
+        "deployed_at": "dev/compute at bc4d6715ed213e57c85ceef9a86a52f66310a2b1",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-compute-4.txt"
+        ]
+      },
+      {
+        "sha256": "03d65c8daac467bf461b90b984454001a9255e4045ea7e1a0be5d92153c75df5",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "app",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "bc4d6715ed213e57c85ceef9a86a52f66310a2b1",
+        "plan_summary": "Plan: 48 to add, 0 to change, 1 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-app-4.txt"
+        ],
+        "applied": false,
+        "apply_result": "no completed apply recorded",
+        "deployed_at": "not recorded",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-app-4.txt"
+        ]
+      },
+      {
+        "sha256": "4724efaca45ab4431f87ef740830775f50ac5f82dd873046846b57a8612c5546",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "foundation",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "69daf658fe54505aa9bc2631301096fca164add9",
+        "plan_summary": "Plan: 0 to add, 2 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-foundation-5.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 0 added, 2 changed, 0 destroyed.",
+        "deployed_at": "dev/foundation at 69daf658fe54505aa9bc2631301096fca164add9",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-foundation-5.txt"
+        ]
+      },
+      {
+        "sha256": "00d35d0da97dd2df882dfa78b44e981008badfdf1e654f02d9f09420841db8e0",
+        "approved_in": [
+          "docs/agent-runs/phase-14/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "app",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "69daf658fe54505aa9bc2631301096fca164add9",
+        "plan_summary": "Plan: 45 to add, 0 to change, 3 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-14/plan-app-5.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 45 added, 0 changed, 3 destroyed.",
+        "deployed_at": "not recorded",
+        "post_apply_failed_steps": [
+          "verify"
+        ],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-14/deploy-app-5.txt"
+        ]
+      },
+      {
+        "sha256": "16be55dc55e729c83ad197eeab4f85e53f816aca472f61eb5c2356d78f48703c",
+        "approved_in": [
+          "docs/agent-runs/phase-15/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "foundation",
+        "environment": "dev",
+        "account": "sc2 (second account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "383004d7aad4b7986af1f94cdd9b61e23453ade0",
+        "plan_summary": "Plan: 121 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-15/plan-foundation.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 121 added, 0 changed, 0 destroyed.",
+        "deployed_at": "dev/foundation at 383004d7aad4b7986af1f94cdd9b61e23453ade0",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-15/deploy-foundation.txt"
+        ]
+      },
+      {
+        "sha256": "1065fb29a2b92edfecde1eb262c5438e54712b5741418448e40bf4dc203860e0",
+        "approved_in": [
+          "docs/agent-runs/phase-15/human-gate.md"
+        ],
+        "approval_lines": 2,
+        "stack": "data",
+        "environment": "dev",
+        "account": "sc2 (second account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "383004d7aad4b7986af1f94cdd9b61e23453ade0",
+        "plan_summary": "Plan: 109 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-15/plan-data.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 109 added, 0 changed, 0 destroyed.",
+        "deployed_at": "dev/data at 383004d7aad4b7986af1f94cdd9b61e23453ade0",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-15/deploy-data.txt"
+        ]
+      },
+      {
+        "sha256": "afd7a2d3711caa1eb5e2b8033300c9ca35025046a030468afee3cf238d09956f",
+        "approved_in": [
+          "docs/agent-runs/phase-15/human-gate.md"
+        ],
+        "approval_lines": 1,
+        "stack": "compute",
+        "environment": "dev",
+        "account": "sc2 (second account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "plan_revision": "383004d7aad4b7986af1f94cdd9b61e23453ade0",
+        "plan_summary": "Plan: 43 to add, 0 to change, 0 to destroy.",
+        "plan_evidence": [
+          "docs/agent-runs/phase-15/plan-compute.txt"
+        ],
+        "applied": true,
+        "apply_result": "Apply complete! Resources: 43 added, 0 changed, 0 destroyed.",
+        "deployed_at": "dev/compute at 383004d7aad4b7986af1f94cdd9b61e23453ade0",
+        "post_apply_failed_steps": [],
+        "deploy_evidence": [
+          "docs/agent-runs/phase-15/deploy-compute.txt"
+        ]
+      }
+    ],
+    "approved_count_distinct": 15,
+    "recorded_plans_not_approved": [
+      {
+        "sha256": "1a5cc44bfb65105ab1a4bff0f13be6a80132f2712878f00cfa1cb787b7091fd3",
+        "stack": "app",
+        "evidence": "docs/agent-runs/phase-14/plan-app-3.txt"
+      },
+      {
+        "sha256": "1889bdaec61e98f71310d2d3300a56cb2b339c74d55c54931ae7b5cb3353b1e7",
+        "stack": "app",
+        "evidence": "docs/agent-runs/phase-14/plan-app.txt"
+      },
+      {
+        "sha256": "f885a215a5fc2d49905d1a789c1cefbc1a6c98aca7bbee66cc702bf1f133b11f",
+        "stack": "app",
+        "evidence": "docs/agent-runs/phase-15/plan-app.txt"
+      }
+    ],
+    "applies_of_unapproved_plans": [],
+    "new_plan_in_phase_17": "none: no terraform plan or apply was run in Phase 17",
+    "final_cloud_state": {
+      "state": "removed",
+      "detail": "both accounts torn down with scripts/cleanup.sh run by the human: temp from a git worktree at the Phase 14 commit, sc2 in Phase 15",
+      "evidence": [
+        "docs/agent-runs/phase-15/human-gate.md",
+        "docs/agent-runs/phase-15/temp-cleanup-list.txt",
+        "docs/agent-runs/phase-15/sc2-cleanup-list.txt",
+        "docs/agent-runs/phase-15/sc2-cleanup-checks.txt"
+      ]
+    }
+  },
+  "terraform_providers": [
+    {
+      "lock_file": "infra/stacks/foundation/.terraform.lock.hcl",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "version": "6.74.0"
+    },
+    {
+      "lock_file": "infra/stacks/data/.terraform.lock.hcl",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "version": "6.74.0"
+    },
+    {
+      "lock_file": "infra/stacks/compute/.terraform.lock.hcl",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "version": "6.74.0"
+    },
+    {
+      "lock_file": "infra/stacks/app/.terraform.lock.hcl",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "version": "6.74.0"
+    },
+    {
+      "lock_file": "infra/stacks/observability/.terraform.lock.hcl",
+      "provider": "registry.terraform.io/hashicorp/aws",
+      "version": "6.74.0"
+    }
+  ],
+  "datasets": {
+    "cloud_run_snapshots": [
+      {
+        "snapshot_id": "2026-11-24-25k",
+        "description": "25k DBLP-record subset of 2026-11-24 (datasets/dataset-manifest.yaml, derived_subset_25k)"
+      },
+      {
+        "snapshot_id": "2026-11-24",
+        "description": "100k DBLP-record snapshot (docs/agent-runs/phase-15/human-gate.md, experiment B)"
+      }
+    ],
+    "committed_sample": "datasets/samples/real/ (Phase 17 local sample runs)",
+    "manifest": "datasets/dataset-manifest.yaml",
+    "manifest_sha256": "ec8a901f847764d7fd20009a1a39842e59511600c3bef25587cc2a3df74a1c84"
+  },
+  "runs": {
+    "cloud_runs": [
+      {
+        "run_id": "run-20261128t052312z-6493ab9",
+        "phase": "phase-14",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "snapshot": "2026-11-24-25k",
+        "status": "FAILED",
+        "start_evidence": "docs/agent-runs/phase-14/pipeline-start-2.txt",
+        "finish_evidence": [
+          "docs/agent-runs/phase-14/pipeline-finish-2.txt"
+        ],
+        "note": "neptune-load: HttpConnectTimeoutException (docs/agent-runs/phase-14/human-gate.md)"
+      },
+      {
+        "run_id": "run-20261127t213754z-8e62b2a",
+        "phase": "phase-14",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "snapshot": "not recorded",
+        "status": "FAILED",
+        "start_evidence": "not recorded",
+        "finish_evidence": [
+          "docs/agent-runs/phase-14/pipeline-finish-213754z.txt"
+        ],
+        "note": "no pipeline-start file records it; the Phase 14 gate notes list it under the 25k snapshot heading: Hadoop, entity resolution and Spark completed, neptune-load failed on Java 8 (docs/agent-runs/phase-14/human-gate.md)"
+      },
+      {
+        "run_id": "run-20261128t173716z-48e171a",
+        "phase": "phase-14",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "snapshot": "2026-11-24-25k",
+        "status": "FAILED",
+        "start_evidence": "docs/agent-runs/phase-14/pipeline-start-3.txt",
+        "finish_evidence": [
+          "docs/agent-runs/phase-14/pipeline-finish-3.txt"
+        ],
+        "note": "neptune-load: HTTP 503 Dependency Timeout, Neptune security group had no egress (docs/agent-runs/phase-14/human-gate.md)"
+      },
+      {
+        "run_id": "run-20261128t195548z-bc4d671",
+        "phase": "phase-14",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "snapshot": "2026-11-24-25k",
+        "status": "FAILED",
+        "start_evidence": "docs/agent-runs/phase-14/pipeline-start-4.txt",
+        "finish_evidence": [
+          "docs/agent-runs/phase-14/pipeline-finish-4.txt",
+          "docs/agent-runs/phase-14/pipeline-finish-5.txt"
+        ],
+        "note": "25k: neptune-load completed (LOAD_COMPLETED); the execution failed before load-dynamo, so the DynamoDB metrics were not loaded (docs/agent-runs/phase-14/human-gate.md)"
+      },
+      {
+        "run_id": "run-20261127t214149z-8e62b2a",
+        "phase": "phase-14",
+        "environment": "dev",
+        "account": "temp (first account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "snapshot": "2026-11-24-25k",
+        "status": "FAILED",
+        "start_evidence": "docs/agent-runs/phase-14/pipeline-start.txt",
+        "finish_evidence": [
+          "docs/agent-runs/phase-14/pipeline-finish.txt"
+        ],
+        "note": "duplicate start; cluster start failed on the EC2 vCPU quota (docs/agent-runs/phase-14/human-gate.md)"
+      },
+      {
+        "run_id": "run-20261129t161529z-383004d",
+        "phase": "phase-15",
+        "environment": "dev",
+        "account": "sc2 (second account; label from docs/agent-runs/phase-15/human-gate.md)",
+        "snapshot": "2026-11-24",
+        "status": "TIMED_OUT",
+        "start_evidence": "docs/agent-runs/phase-15/pipeline-start-b.txt",
+        "finish_evidence": [
+          "docs/agent-runs/phase-15/pipeline-finish-b.txt"
+        ],
+        "note": "100k (experiment B): Hadoop, entity resolution and Spark completed; neptune-load ran out of memory; the 4 h cap ended the run (docs/agent-runs/phase-15/human-gate.md, docs/incidents/INC-001.md)"
+      }
+    ],
+    "phase_17_local_sample_runs": [
+      {
+        "stage": "hadoop",
+        "run_id": "run-789d96db9a6835a0",
+        "input": "datasets/samples/real/ (committed sample)",
+        "exit_status": "0",
+        "evidence": "docs/agent-runs/phase-17/replay/d1/17-local-run-hadoop.txt"
+      },
+      {
+        "stage": "entity-resolution",
+        "run_id": "run-f7fc2f7ddbf56e7d",
+        "input": "datasets/samples/real/ (committed sample)",
+        "exit_status": "2",
+        "evidence": "docs/agent-runs/phase-17/replay/d1/18-local-run-er.txt",
+        "note": "sbt run succeeded; exit 2 comes from an added ls proving the scratch folder was removed (docs/agent-runs/phase-17/replay/d1/README.md)"
+      },
+      {
+        "stage": "spark",
+        "run_id": "run-5ae05a040a8c327f",
+        "input": "datasets/samples/real/ (committed sample)",
+        "exit_status": "0",
+        "evidence": "docs/agent-runs/phase-17/replay/d1/19-local-run-spark.txt"
+      }
+    ]
+  },
+  "prompts": {
+    "prompts": [
+      {
+        "file": "prompts/runtime/answer-synthesis-v1.md",
+        "version": "answer-synthesis-v1",
+        "sha256": "a72a7c8896458c624a681d84f6631b6f437ef9a15f6d61ccaa4b0fc9cb1109e6"
+      },
+      {
+        "file": "prompts/runtime/answer-synthesis-v2.md",
+        "version": "answer-synthesis-v2",
+        "sha256": "12a103d6adda544af5cd701b9ed20e3eeed7cb81f2b8999011d0e99f5d717539"
+      },
+      {
+        "file": "prompts/schemas/answer-synthesis-v1.json",
+        "version": "answer-synthesis-v1",
+        "sha256": "67ef3cbd4cd91af4f2f79f2ca37700633c7114ff7fd028fe2f16a4d2587e04f4"
+      },
+      {
+        "file": "prompts/schemas/answer-synthesis-v2.json",
+        "version": "answer-synthesis-v2",
+        "sha256": "b3d0b53a817bb7f0c235669af4bada05f2fe654fa987dccdd4610c9d6048718e"
+      },
+      {
+        "file": "prompts/schemas/query-plan-v1.json",
+        "version": "query-plan-v1",
+        "sha256": "c4d246eae19d42bc282c8fe8bf8f8184e59088171a04582dab49a0922f01cde0"
+      },
+      {
+        "file": "prompts/schemas/semantic-context-v1.json",
+        "version": "semantic-context-v1",
+        "sha256": "bfea65a765c210398daabd0b4f97b31c74105db2ab9514c6434e184ed11efa80"
+      },
+      {
+        "file": "modules/entity-resolution/src/main/resources/scholarchain/er/prompts/er-adjudication-v1.md",
+        "version": "er-adjudication-v1",
+        "sha256": "fbcf4b136e72b9d1edede0060be0d4543f2459a83c0e119252284cd2ca291ac5"
+      }
+    ],
+    "er_policy_version": "er-v1",
+    "er_policy_file": "modules/entity-resolution/src/main/resources/scholarchain/er/er-policy-v1.json"
+  },
+  "models": {
+    "synthesis_model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "llm_enabled_dev": true,
+    "embedding_model_id": "amazon.titan-embed-text-v2:0",
+    "verification_model_default": "deterministic-verifier-v1",
+    "entity_resolution_adjudicator": "uses models.synthesisModel (core config)",
+    "sources": [
+      "infra/environments/dev/app.json",
+      "infra/environments/dev/data.json",
+      "modules/core/src/main/resources/scholarchain/config/scholarchain-v1.yaml"
+    ],
+    "runtime_use": "configured only: the deployed system made no LLM or embedding call (Bedrock NOT_AUTHORIZED in the first account; in the second account the app stack was not deployed and run B timed out before the embedding enqueue; docs/agent-runs/phase-15/human-gate.md)"
+  },
+  "tests": {
+    "source": "docs/agent-runs/phase-17/replay/t8/test-counts.tsv",
+    "source_sha256": "60041e4e7d79d10ffc0daad394f043864ededec91d692d7cb957b24a28a0337f",
+    "run": "sbt clean check in a fresh copy, Phase 17 task T8 (docs/agent-runs/phase-17/test-report.md)",
+    "per_project": [
+      {
+        "project": "core",
+        "total": 133,
+        "failed": 0,
+        "errors": 0,
+        "passed": 133,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "hadoop",
+        "total": 100,
+        "failed": 0,
+        "errors": 0,
+        "passed": 100,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "entityResolution",
+        "total": 119,
+        "failed": 0,
+        "errors": 0,
+        "passed": 119,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "sparkAnalytics",
+        "total": 48,
+        "failed": 0,
+        "errors": 0,
+        "passed": 48,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "storage",
+        "total": 240,
+        "failed": 0,
+        "errors": 0,
+        "passed": 240,
+        "skipped": 0,
+        "ignored": 1
+      },
+      {
+        "project": "rag",
+        "total": 179,
+        "failed": 0,
+        "errors": 0,
+        "passed": 179,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "servicesCommon",
+        "total": 31,
+        "failed": 0,
+        "errors": 0,
+        "passed": 31,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "queryService",
+        "total": 43,
+        "failed": 0,
+        "errors": 0,
+        "passed": 43,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "graphService",
+        "total": 18,
+        "failed": 0,
+        "errors": 0,
+        "passed": 18,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "embeddingWorker",
+        "total": 15,
+        "failed": 0,
+        "errors": 0,
+        "passed": 15,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "services",
+        "total": 0,
+        "failed": 0,
+        "errors": 0,
+        "passed": 0,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "contractTests",
+        "total": 0,
+        "failed": 0,
+        "errors": 0,
+        "passed": 0,
+        "skipped": 0,
+        "ignored": 0
+      },
+      {
+        "project": "adversarialTests",
+        "total": 263,
+        "failed": 0,
+        "errors": 0,
+        "passed": 106,
+        "skipped": 157,
+        "ignored": 0
+      },
+      {
+        "project": "root",
+        "total": 0,
+        "failed": 0,
+        "errors": 0,
+        "passed": 0,
+        "skipped": 0,
+        "ignored": 0
+      }
+    ],
+    "totals": {
+      "total": 1189,
+      "failed": 0,
+      "errors": 0,
+      "passed": 1032,
+      "skipped": 157,
+      "ignored": 1
+    }
+  },
+  "artifacts": {
+    "note": "SHA-256 of every release artifact listed in scripts/lib/release_manifest.py (RELEASE_ARTIFACTS), plus the safety floor (.claude/settings.json, .claude/hooks, .agents/roles) and the Terraform sources under infra/ (git tracked or new unignored files; never state, plans, .terraform or *.tfvars); the manifest file itself is excluded",
+    "manifest_path": "scripts/release/release-manifest.json",
+    "count": 145,
+    "group_counts": {
+      "release_artifacts": 73,
+      "safety_floor": 28,
+      "terraform_sources": 44
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "sha256": "5f01a79f6deb462c00e1bec3435ab5bdf7265dbe3160682807dd525f0264f219"
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "1793af6bc8d4472c61b208bbce856a32f890d71ed439062681d6d16fac75ad6e"
+      },
+      {
+        "path": "CLAUDE.md",
+        "sha256": "8f164518b41d191afd12ad9a29533c478aa28ad897d7c62dacb7909379b4cdc4"
+      },
+      {
+        "path": "docs/agents.md",
+        "sha256": "8567e060094f0cec8c7acfaa31e5bc9f6a3fc7e0742fd185bca19fa590bdecbe"
+      },
+      {
+        "path": ".agents/models.json",
+        "sha256": "f62fea54aa0b01b6241cb5faac33d47ad7737f8691d91b01a9a305fc69b96b0f"
+      },
+      {
+        "path": ".mcp.json",
+        "sha256": "fd4a427cf9ff185019cabb7528fb3b926e50f75007fc46a10e7dfa9e1a80d11f"
+      },
+      {
+        "path": "toolchain/LEDGER.md",
+        "sha256": "25455f28fb77b5cdc98f2aafa3e78d7ea95d8c4b484ece18455bde5e0f8a66ce"
+      },
+      {
+        "path": "docs/deliverables.md",
+        "sha256": "05f15c2d38b89490736ad8c465b9525980e47c12ea988932eb892553a88f19fa"
+      },
+      {
+        "path": "docs/architecture.md",
+        "sha256": "205fc747ae6ff0ccf23130371d4614f8cb5e76da9cfe83f870863e7ab057d58c"
+      },
+      {
+        "path": "docs/data-lineage.md",
+        "sha256": "d4b562a181886ca1a6235aea822b9895cef301713d2e7293b91460495aa35e7c"
+      },
+      {
+        "path": "docs/threat-model.md",
+        "sha256": "336d59f1fd19877ba62696b1e391c856923ebf75d4b25055faf363e9f9df1718"
+      },
+      {
+        "path": "docs/service-limits.md",
+        "sha256": "69408dc5b10cac87e2a4b07d451a6b2c575f5359e3a5e7d25637a6c9547092f8"
+      },
+      {
+        "path": "docs/runbook.md",
+        "sha256": "1f91680e225e2151e75559980c78371addf109ccf1694dfc1d8bdde9bec9a4b0"
+      },
+      {
+        "path": "docs/demo-script.md",
+        "sha256": "51e0a00f6377354781357354b33641030a5fd503ae2ca6201c6d54dae423677e"
+      },
+      {
+        "path": "docs/api.md",
+        "sha256": "0d737cdced1a781ae9f5e3075e73c3fec3798bb7e51e7586050e6bcdc426baef"
+      },
+      {
+        "path": "docs/evaluation.md",
+        "sha256": "310dab368189f4abcf36d0b12c1f4b5d05370aedf7675e5f8a912344f905b74d"
+      },
+      {
+        "path": "docs/entity-resolution.md",
+        "sha256": "6097b0cfc9d03e3416ef9cd237331476fdf4201329510a07dc470702a256d09d"
+      },
+      {
+        "path": "docs/hadoop-jobs.md",
+        "sha256": "694a4dd1ab7de88296c2a6d0824b167156a66588b02815679b98a5791569b46b"
+      },
+      {
+        "path": "docs/spark-jobs.md",
+        "sha256": "9b3aba102da1fb1b8fd51a9aabc3fb3dc92afa313e63805a22d00093a1f33b61"
+      },
+      {
+        "path": "docs/storage.md",
+        "sha256": "e32bfbf065d7b7a2ebae480fb307a2293c761509785e118d3ba50721a9bea92b"
+      },
+      {
+        "path": "docs/embeddings.md",
+        "sha256": "2fc465e5ad929c1ad0834b65330596580346cdfafae42d5eb6c4a927474fbe8c"
+      },
+      {
+        "path": "docs/runtime-workflow.md",
+        "sha256": "9d9be90eec869f4a0809976377dd8bed326dd46172c8b70aff93c097b233f8ea"
+      },
+      {
+        "path": "docs/incidents/INC-001.md",
+        "sha256": "55843eb6d1573b75bc696f5c906cbf7b91f7cb8681824d22dd1a6bfb69e9b196"
+      },
+      {
+        "path": "reports/final-report.md",
+        "sha256": "43db85096bbfbe83bb89a0e971f80007db97a342049139ac5ee1227786ebca76"
+      },
+      {
+        "path": "modules/core/MODULE.md",
+        "sha256": "4da1cb8f2b0a623d01c7d59276fe8eca2290271a08c92971ac5803de4af66ad2"
+      },
+      {
+        "path": "modules/hadoop/MODULE.md",
+        "sha256": "d44b6c8f92a7573920274179cbe2fe36f94e7a533af0a12de86f23d42813bfb9"
+      },
+      {
+        "path": "modules/entity-resolution/MODULE.md",
+        "sha256": "fa630afef55ec91156ef2ed45265622ebf4383c06a0402f7b242e36985b98637"
+      },
+      {
+        "path": "modules/spark/MODULE.md",
+        "sha256": "9a7fb2a83285184ab429bbdc6f2a24bb1084af88ae89b6e217345ece51dfa9da"
+      },
+      {
+        "path": "modules/storage/MODULE.md",
+        "sha256": "e013a336276689701da25e8ff3cf7f60c71604621db41cb364b53b2089e557a9"
+      },
+      {
+        "path": "modules/rag/MODULE.md",
+        "sha256": "0db9872450a47ca3a8c8192d8f42d0dbdc2861fc7848143f4fa6d7e18304e3af"
+      },
+      {
+        "path": "modules/services/MODULE.md",
+        "sha256": "e5fba5b8409e048bc4d754b2fbdbb977a9f582494f9237ce93ea226f69d92695"
+      },
+      {
+        "path": "prompts/runtime/answer-synthesis-v1.md",
+        "sha256": "a72a7c8896458c624a681d84f6631b6f437ef9a15f6d61ccaa4b0fc9cb1109e6"
+      },
+      {
+        "path": "prompts/runtime/answer-synthesis-v2.md",
+        "sha256": "12a103d6adda544af5cd701b9ed20e3eeed7cb81f2b8999011d0e99f5d717539"
+      },
+      {
+        "path": "prompts/schemas/answer-synthesis-v1.json",
+        "sha256": "67ef3cbd4cd91af4f2f79f2ca37700633c7114ff7fd028fe2f16a4d2587e04f4"
+      },
+      {
+        "path": "prompts/schemas/answer-synthesis-v2.json",
+        "sha256": "b3d0b53a817bb7f0c235669af4bada05f2fe654fa987dccdd4610c9d6048718e"
+      },
+      {
+        "path": "prompts/schemas/query-plan-v1.json",
+        "sha256": "c4d246eae19d42bc282c8fe8bf8f8184e59088171a04582dab49a0922f01cde0"
+      },
+      {
+        "path": "prompts/schemas/semantic-context-v1.json",
+        "sha256": "bfea65a765c210398daabd0b4f97b31c74105db2ab9514c6434e184ed11efa80"
+      },
+      {
+        "path": "modules/entity-resolution/src/main/resources/scholarchain/er/prompts/er-adjudication-v1.md",
+        "sha256": "fbcf4b136e72b9d1edede0060be0d4543f2459a83c0e119252284cd2ca291ac5"
+      },
+      {
+        "path": "modules/entity-resolution/src/main/resources/scholarchain/er/er-policy-v1.json",
+        "sha256": "82ce9ae5c81d998bb29fe367c4e8a824a7392acc39cd3764fb9d64a7316ce1ff"
+      },
+      {
+        "path": "modules/core/src/main/resources/scholarchain/config/scholarchain-v1.yaml",
+        "sha256": "90ed64338a44e23a0f1353a702a03d565b3ba2b5c366ae2177dc16f200f16fd8"
+      },
+      {
+        "path": "datasets/dataset-manifest.yaml",
+        "sha256": "ec8a901f847764d7fd20009a1a39842e59511600c3bef25587cc2a3df74a1c84"
+      },
+      {
+        "path": "build.sbt",
+        "sha256": "8b160bd4d80f55e2289536728a337c831df2b003f886ed644b43530dfc1311b9"
+      },
+      {
+        "path": "project/build.properties",
+        "sha256": "89a4f4ed5f0e3fecef7b59ffa64da0266edba1e8eb7819eb1af88a435acc381c"
+      },
+      {
+        "path": "project/plugins.sbt",
+        "sha256": "d25d4b3c12beabc3656959db9f209fd1fb858fa7f86f87ee8482a8a02b25e9bf"
+      },
+      {
+        "path": "project/Versions.scala",
+        "sha256": "02fec1af9ea3a9dea721a80326aa1175d8b3a8e95f250e98110d694c60469dd0"
+      },
+      {
+        "path": ".scalafmt.conf",
+        "sha256": "6c17746e3590de29572e881ce6784690d9d1a070d6d1e24242ce987c2970985a"
+      },
+      {
+        "path": "docker/services/Dockerfile",
+        "sha256": "eae7cee86f0c26beda6475b7b7b9b625e530f4d608f399fdee5f6474334a0c94"
+      },
+      {
+        "path": "infra/README.md",
+        "sha256": "c4e00fb942df82f627985cedbc2507e5de25fd2551b50fc7a23f47182f7e19a2"
+      },
+      {
+        "path": "infra/stacks/foundation/.terraform.lock.hcl",
+        "sha256": "dc5fed7e652eaae8ef950ca663fd09e5144aebabbbe2c53368ac89d6e8144359"
+      },
+      {
+        "path": "infra/stacks/data/.terraform.lock.hcl",
+        "sha256": "dc5fed7e652eaae8ef950ca663fd09e5144aebabbbe2c53368ac89d6e8144359"
+      },
+      {
+        "path": "infra/stacks/compute/.terraform.lock.hcl",
+        "sha256": "dc5fed7e652eaae8ef950ca663fd09e5144aebabbbe2c53368ac89d6e8144359"
+      },
+      {
+        "path": "infra/stacks/app/.terraform.lock.hcl",
+        "sha256": "dc5fed7e652eaae8ef950ca663fd09e5144aebabbbe2c53368ac89d6e8144359"
+      },
+      {
+        "path": "infra/stacks/observability/.terraform.lock.hcl",
+        "sha256": "dc5fed7e652eaae8ef950ca663fd09e5144aebabbbe2c53368ac89d6e8144359"
+      },
+      {
+        "path": "infra/environments/dev/foundation.json",
+        "sha256": "a7c183a82af3a614034c6db197fd783ccfe8d148fcae0081d934d90ec4c10ae0"
+      },
+      {
+        "path": "infra/environments/dev/data.json",
+        "sha256": "94cc3749979e51460623e732de908c823ce1cec6aa99f41b69e6aefc4e2a5da4"
+      },
+      {
+        "path": "infra/environments/dev/compute.json",
+        "sha256": "6974bda6683892d212f476853f88d382926e01a22761f55e4f982368c75e4551"
+      },
+      {
+        "path": "infra/environments/dev/app.json",
+        "sha256": "11ecdfb4ba09de56155fbf3efefcaaa4276c501fef2dbf34121537e562588d99"
+      },
+      {
+        "path": "infra/environments/dev/observability.json",
+        "sha256": "f9ec2d89c9d94181ee6edc0a002408f13c84e6dca0a68e044fa27caa87a78920"
+      },
+      {
+        "path": "scripts/check.sh",
+        "sha256": "ee6c2d5db24811f31d7ad7c6a8ca46b8b806ef98f5eff2d179b0a63740212c2f"
+      },
+      {
+        "path": "scripts/package.sh",
+        "sha256": "6bbd70346257b6f6e8bbe83e1e3077da9483f27a6c148554c784ada103d576a8"
+      },
+      {
+        "path": "scripts/plan.sh",
+        "sha256": "b033bb0a337f92d2e07f6887bcdf89c3741777568df56b21cc8a5023f05fd309"
+      },
+      {
+        "path": "scripts/deploy.sh",
+        "sha256": "33aa1374f7d3c60604cf95ef6e54b5c9e104d5f5ac489957f75d3db7fc7326a1"
+      },
+      {
+        "path": "scripts/rollback.sh",
+        "sha256": "269b1adb21a63d95c22cb3eb6f95a0e4913ea45ccff50815a83477d0ed7b5ad7"
+      },
+      {
+        "path": "scripts/smoke-test.sh",
+        "sha256": "9724d770cb5916eac2a0e5904451d5639f7c7cfbbbb7a0299734765e5ddfe28f"
+      },
+      {
+        "path": "scripts/run-bounded-pipeline.sh",
+        "sha256": "d0a98513f26100c8b5ecd2565d53efedc148b0379bddab4e7a07ea6886d33a11"
+      },
+      {
+        "path": "scripts/run-experiment.sh",
+        "sha256": "fa0ef90390cfa20b9f7d852e3ac35a5c3da875e3e61fe4e665354d9f8770b95d"
+      },
+      {
+        "path": "scripts/archive-evidence.sh",
+        "sha256": "7ab8289ff1f0757408b576ecb025a79917a84fec753c66c5a77bd60a16b3eb04"
+      },
+      {
+        "path": "scripts/cleanup.sh",
+        "sha256": "239f0c0a6f88eccb6a7cdaaf114b6c33498a7652e54ed2c89a21fb7ec0049a84"
+      },
+      {
+        "path": "scripts/release-manifest.sh",
+        "sha256": "8129fdc75d43514d67bc9cf9ecd3d45d343f70e92a687811ffa5f8445568615d"
+      },
+      {
+        "path": "scripts/lib/release_manifest.py",
+        "sha256": "4a62ed0ef5a79a11456f135a3d1f6aa67dd50a07ce8a242f20dbd9aa5ef93685"
+      },
+      {
+        "path": "docs/agent-runs/phase-17/test-report.md",
+        "sha256": "be6612be9623e22a9adae09d055e0e8f446a3aa2d74aafa1c5711fa9d3a8db42"
+      },
+      {
+        "path": "docs/agent-runs/phase-17/replay/t8/test-counts.tsv",
+        "sha256": "60041e4e7d79d10ffc0daad394f043864ededec91d692d7cb957b24a28a0337f"
+      },
+      {
+        "path": ".agents/roles/build-engineer.md",
+        "sha256": "25646c754b2e8091a8197d8d9de87303f1104cf293796439024dfb5609132a9d"
+      },
+      {
+        "path": ".agents/roles/code-reviewer.md",
+        "sha256": "2f3a53f9b48472b4dab85499a0cfe662ad55c00b2fb5ca63dddd12fff8d5ef0c"
+      },
+      {
+        "path": ".agents/roles/dataset-engineer.md",
+        "sha256": "cca7f3d5e9a3526ce12eb80c00f89ee94c6351e7e911d9f6f185a11804d78bca"
+      },
+      {
+        "path": ".agents/roles/dependency-updater.md",
+        "sha256": "19e1d7b0e8465228c6812ad0628a35ee57b94bbb7d0289a9ebcbda1105b3c0d7"
+      },
+      {
+        "path": ".agents/roles/deploy-engineer.md",
+        "sha256": "d0cdcd3308ed4778fa90fa1376a4c4c5e290ff93be12832667e1e5c78dc78171"
+      },
+      {
+        "path": ".agents/roles/documentation-engineer.md",
+        "sha256": "be1dcc42674434d0211117bac2d1d5ca3dc766c0117cb158be279d71b323b123"
+      },
+      {
+        "path": ".agents/roles/domain-engineer.md",
+        "sha256": "06d6a5394140bfaa0a8e2d0674ea658c762228de193254fb3fe56e0eb6e801b3"
+      },
+      {
+        "path": ".agents/roles/entity-resolution-engineer.md",
+        "sha256": "fcc80a3446a25d6d66179b02ab2083bd005be8d6e666e75fb2a2e37ea486345a"
+      },
+      {
+        "path": ".agents/roles/experiment-engineer.md",
+        "sha256": "04e971d574e6b6cb6a32dea90d18f980030e41e56b0063d053e1cf9245255841"
+      },
+      {
+        "path": ".agents/roles/factory-engineer.md",
+        "sha256": "9cae1668b8802a963c51335a8973f25fd680eded1e55344bfe2c82ccebf1afd9"
+      },
+      {
+        "path": ".agents/roles/hadoop-engineer.md",
+        "sha256": "cbc7478f7d9500532be8bc3d4a9dd9ea75fa486d85457c748f5d9973d648b868"
+      },
+      {
+        "path": ".agents/roles/incident-responder.md",
+        "sha256": "ea8a7f857ebaa6f64ca9e6475f508d2e3e4cbd284989dffe2d5d9af2fbebf394"
+      },
+      {
+        "path": ".agents/roles/infra-engineer.md",
+        "sha256": "4951c06adbbe360a1e971761f50da7b59c0d8654aa3ddf9ac294bacb411e46a9"
+      },
+      {
+        "path": ".agents/roles/rag-engineer.md",
+        "sha256": "5e086fb31a227b8cdffbdeaa787e00a2c3e7e35202c3fa478a7a6186ebc56013"
+      },
+      {
+        "path": ".agents/roles/service-engineer.md",
+        "sha256": "133587096ab57251a45a461384217bd67c602ce04850539e5f07078a15cd23d5"
+      },
+      {
+        "path": ".agents/roles/spark-engineer.md",
+        "sha256": "4b22ad96cbdb2357405e51172f514cae66964a6dad68ef1e8c29aa71785da3ed"
+      },
+      {
+        "path": ".agents/roles/storage-engineer.md",
+        "sha256": "a85b59a3977230eea52f34bbd5d35022385061ed2116fea3a4afce092f74c8fe"
+      },
+      {
+        "path": ".agents/roles/test-engineer.md",
+        "sha256": "d7d446add7012456c06ad189cc227d7b042b49fd99b15c904da35653af3c86c7"
+      },
+      {
+        "path": ".agents/roles/toolchain-engineer.md",
+        "sha256": "34a52efa04901145f96517da7fccde0532b5307bdf77c561a863bb7ee97a6664"
+      },
+      {
+        "path": ".claude/hooks/format-scala.sh",
+        "sha256": "261983b04a2f52694adbf9d6b97b34f6643158194d9bf12376114c8261238ecb"
+      },
+      {
+        "path": ".claude/hooks/guard-dangerous.sh",
+        "sha256": "6b1f0ce16d80722026d28f118b1f44b69e0e8b66d83c46bfbbae3a642a2f3a10"
+      },
+      {
+        "path": ".claude/hooks/guard-ownership.sh",
+        "sha256": "141622026d43161f1d5a43cce1776a9fa16e4e4d9c70131d298ee7df7da8787b"
+      },
+      {
+        "path": ".claude/hooks/test_guard_dangerous.py",
+        "sha256": "3e5113a97a7b7f3b13e984dda188c6e7bf6a6d4fdd768ac2ee28590650b6a6da"
+      },
+      {
+        "path": ".claude/hooks/test_guard_ownership.py",
+        "sha256": "a9d6ebecf54b1f6ed69b14447fb6fb48883bc8fe8f559f7e256823d185fc6c79"
+      },
+      {
+        "path": ".claude/hooks/test_verify_tests_ran.py",
+        "sha256": "0f7dbc13f354e93cf8df765f91aeb7b1bd61f8dc53978d31cc32ac530e9b7128"
+      },
+      {
+        "path": ".claude/hooks/validate-agent-files.sh",
+        "sha256": "c24a5aa4afc4501875e4deb6d26b28aff3d89709faf46729184fcddac64bd3e0"
+      },
+      {
+        "path": ".claude/hooks/verify-tests-ran.sh",
+        "sha256": "51572d3ccbaafef2b3b5e45fe52920a969d27c41abe1cd5c461d9a9e204a836e"
+      },
+      {
+        "path": ".claude/settings.json",
+        "sha256": "8fa0d91066a7f5819c21ecc9bdc5b9a93ef513e204bc93378dc4c072ced1bc2d"
+      },
+      {
+        "path": "infra/backend/dev.s3.tfbackend",
+        "sha256": "b3d97138d2f820ac0213c9e0156117c8b4b52990f967d649cdda26eec74b326b"
+      },
+      {
+        "path": "infra/modules/budget-guard/main.tf",
+        "sha256": "e1e8f0d8e1c92c77bc3de40010b4411aac7c6a232dfe4312eee539a487b4afe3"
+      },
+      {
+        "path": "infra/modules/data-lake/main.tf",
+        "sha256": "3447ffb1b64eab92af43f16701645857a44262a167b100206205479dd44274cf"
+      },
+      {
+        "path": "infra/modules/deployment-iam/main.tf",
+        "sha256": "35105a08efe5acfaec0f2431cae69ca0eaf4b9bfddcb3a28abb09ddeb6780e09"
+      },
+      {
+        "path": "infra/modules/dynamodb-tables/main.tf",
+        "sha256": "ec9d1084ab6abb50639e52fab525c46c84b8734921b22eb4c49794104b163321"
+      },
+      {
+        "path": "infra/modules/ecs-service/main.tf",
+        "sha256": "08aec1dfcc66bed43dfaec0120e9bfb268e28a2f7af16e191c1c265c61b73ab2"
+      },
+      {
+        "path": "infra/modules/interface-endpoints/main.tf",
+        "sha256": "270a7dbd69ab14d85bd2a80308694d11d24feb4b7f23ba60cf3a002d3a9ec52f"
+      },
+      {
+        "path": "infra/modules/neptune-serverless/main.tf",
+        "sha256": "7e3cafa4f4ea66b4f18a607591019b7a49f9d78e5a4c2c759531586d349e454a"
+      },
+      {
+        "path": "infra/modules/network/main.tf",
+        "sha256": "34dc23fe89fe3f6e194f85457a63eef7192bb1a39e4889f2a2e26300d600639e"
+      },
+      {
+        "path": "infra/modules/s3-vectors/main.tf",
+        "sha256": "e821868cfefb982f2184ce2c6e521b664bacee87e0fb90116537cd9d39404176"
+      },
+      {
+        "path": "infra/modules/security-groups/main.tf",
+        "sha256": "4a4bc1a1f5e1337c3e357a2a73d22481ff421c07d5e6fa7039df9137ef9677a9"
+      },
+      {
+        "path": "infra/modules/ssm-parameters/main.tf",
+        "sha256": "e52094a6e39887d124eb715d7e70f8df60bb76d7feafbcf3e7dcbcef933e125b"
+      },
+      {
+        "path": "infra/modules/workload-identities/main.tf",
+        "sha256": "26c90d170b719da0d48fa826f41ac551d4a23eafa39ad55ec23a92369a0a215c"
+      },
+      {
+        "path": "infra/modules/workload-roles/main.tf",
+        "sha256": "c33120f07cee7a9aba2deef3b651779f5d39b23ff7cb1b355d20305cb8698ef1"
+      },
+      {
+        "path": "infra/stacks/app/edge.tf",
+        "sha256": "2aa4d32e51818676314e661e357278d99977bd817f7124918ee49b0f66aa1506"
+      },
+      {
+        "path": "infra/stacks/app/egress.tf",
+        "sha256": "06e04ae2d7698a079441cd190b513b202a157e91253d3776a1fb4b03903002a8"
+      },
+      {
+        "path": "infra/stacks/app/main.tf",
+        "sha256": "f5177b1f24502e73b192ed471b4c03ba8b8c053f6563d0ddb6262081e93cdc4b"
+      },
+      {
+        "path": "infra/stacks/app/outputs.tf",
+        "sha256": "846ec8e18373e5d08c0a3b1f99903e9163acd05bb31506bd368565d610562c61"
+      },
+      {
+        "path": "infra/stacks/app/tests/app.tftest.hcl",
+        "sha256": "bdafa44676afc0e9225161d4e74180742e17923f462018d67ee9648f651e4ed5"
+      },
+      {
+        "path": "infra/stacks/app/variables.tf",
+        "sha256": "2380cfbd2a6fd60312d701a170ba4868119016ef89fad0e4c7146b2c0e6f30a0"
+      },
+      {
+        "path": "infra/stacks/app/versions.tf",
+        "sha256": "7ee60bd49481f62911ab9564eb83e18aabd63bfc801c7fc4dc94e9be25fa658f"
+      },
+      {
+        "path": "infra/stacks/compute/main.tf",
+        "sha256": "ffde7a9c1a0f2300bcacbe49a974dbf18638e87814aabf2a4d1096eefbb3ac0b"
+      },
+      {
+        "path": "infra/stacks/compute/outputs.tf",
+        "sha256": "50e1087fe336ff94a4d786a97308dded522799ec61ba5cacc790bc1e0ac34ff2"
+      },
+      {
+        "path": "infra/stacks/compute/pipeline.tf",
+        "sha256": "607a800674447b96b38c281d7e764bad6e4107927d5fddcc53f4379e593b151e"
+      },
+      {
+        "path": "infra/stacks/compute/tests/bounds.tftest.hcl",
+        "sha256": "3a30911538900561a3dd16af85f82758a381fd494b70db30eb98bcf1e0d6ff4b"
+      },
+      {
+        "path": "infra/stacks/compute/variables.tf",
+        "sha256": "da2641d590cbdba37f5f92abc86dd3c5b638a01064671f1fbe010aade74e7c61"
+      },
+      {
+        "path": "infra/stacks/compute/versions.tf",
+        "sha256": "39f5fe2333f1289c0734b3b3614017c312b35a084fc5b85c5dfd447147fc6862"
+      },
+      {
+        "path": "infra/stacks/data/main.tf",
+        "sha256": "b10683b030d0584ae45b5e2aa88a789d208ad3051223bb69c402a1de39ba25b0"
+      },
+      {
+        "path": "infra/stacks/data/outputs.tf",
+        "sha256": "f599a9addfea16bae4d058d21556b6af884dd3f4668148fc5f16da322f25ea7b"
+      },
+      {
+        "path": "infra/stacks/data/tests/neptune_capacity.tftest.hcl",
+        "sha256": "aca7280aff0a0bb0a8ebedfdfee770fa65aadc1b2665a0bc7dfee69c2474f3ef"
+      },
+      {
+        "path": "infra/stacks/data/variables.tf",
+        "sha256": "0f6c67c7aec4b6be93a2829b5c173ae85e470bda2ea2813b71b8cc1863eb136d"
+      },
+      {
+        "path": "infra/stacks/data/versions.tf",
+        "sha256": "e1ae3481e0b541e69297dd6d2a334cdc1902dbf7fdadc4fc8034d72290c4e897"
+      },
+      {
+        "path": "infra/stacks/foundation/main.tf",
+        "sha256": "825b3db54f4e7996d002fc1e057ccd26c14b424bbff02ee48477b429a8a68d23"
+      },
+      {
+        "path": "infra/stacks/foundation/outputs.tf",
+        "sha256": "34343b6b995d6e706042c9269291b69919aa55c227267a6985c0553993f7de3b"
+      },
+      {
+        "path": "infra/stacks/foundation/tests/budget_guard.tftest.hcl",
+        "sha256": "4f6a9b28522c4aca98f721ee0617e37fbb218ef9fdd13c0bda3a74839c0e33fc"
+      },
+      {
+        "path": "infra/stacks/foundation/tests/deployment_iam.tftest.hcl",
+        "sha256": "d3db36dc295f4aa4800b146f932f0ef4c47f299a074b81054a5f51c14fb2d784"
+      },
+      {
+        "path": "infra/stacks/foundation/tests/security_groups.tftest.hcl",
+        "sha256": "cd3d94bc66c22d1c519b8ac407463fec3da61300ab08e2205b26442db657d232"
+      },
+      {
+        "path": "infra/stacks/foundation/variables.tf",
+        "sha256": "2a97bf88288718430c5f083a3a496847db0344ffc329e568670d04922ff2476d"
+      },
+      {
+        "path": "infra/stacks/foundation/versions.tf",
+        "sha256": "93b2568ac05fdeb39029e9ca6520b12a7223563892ba193cf8915a5c5415a818"
+      },
+      {
+        "path": "infra/stacks/observability/main.tf",
+        "sha256": "d5392aa89eca8a8cc8e33fd408137e8165b777828e3206c9237b651ca7c674dd"
+      },
+      {
+        "path": "infra/stacks/observability/outputs.tf",
+        "sha256": "de5960b496249ea62236813e913223a542917db79b7afd62c77b02c87677d115"
+      },
+      {
+        "path": "infra/stacks/observability/tests/neptune_alarm.tftest.hcl",
+        "sha256": "5b2036b331852cde60f2677f3c524830835665336e91f288fe9ed368a5bcf2d8"
+      },
+      {
+        "path": "infra/stacks/observability/variables.tf",
+        "sha256": "4aa7876ee75c2138772764c4256c883433f3fabac7e634c6e59d74245328423c"
+      },
+      {
+        "path": "infra/stacks/observability/versions.tf",
+        "sha256": "03aafff7ebc5dce731759cdaba3d9b2b41ab50eefc2cbc3dc4f8daa659369725"
+      }
+    ],
+    "groups": {
+      "release_artifacts": [
+        "README.md",
+        "LICENSE",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/agents.md",
+        ".agents/models.json",
+        ".mcp.json",
+        "toolchain/LEDGER.md",
+        "docs/deliverables.md",
+        "docs/architecture.md",
+        "docs/data-lineage.md",
+        "docs/threat-model.md",
+        "docs/service-limits.md",
+        "docs/runbook.md",
+        "docs/demo-script.md",
+        "docs/api.md",
+        "docs/evaluation.md",
+        "docs/entity-resolution.md",
+        "docs/hadoop-jobs.md",
+        "docs/spark-jobs.md",
+        "docs/storage.md",
+        "docs/embeddings.md",
+        "docs/runtime-workflow.md",
+        "docs/incidents/INC-001.md",
+        "reports/final-report.md",
+        "modules/core/MODULE.md",
+        "modules/hadoop/MODULE.md",
+        "modules/entity-resolution/MODULE.md",
+        "modules/spark/MODULE.md",
+        "modules/storage/MODULE.md",
+        "modules/rag/MODULE.md",
+        "modules/services/MODULE.md",
+        "prompts/runtime/answer-synthesis-v1.md",
+        "prompts/runtime/answer-synthesis-v2.md",
+        "prompts/schemas/answer-synthesis-v1.json",
+        "prompts/schemas/answer-synthesis-v2.json",
+        "prompts/schemas/query-plan-v1.json",
+        "prompts/schemas/semantic-context-v1.json",
+        "modules/entity-resolution/src/main/resources/scholarchain/er/prompts/er-adjudication-v1.md",
+        "modules/entity-resolution/src/main/resources/scholarchain/er/er-policy-v1.json",
+        "modules/core/src/main/resources/scholarchain/config/scholarchain-v1.yaml",
+        "datasets/dataset-manifest.yaml",
+        "build.sbt",
+        "project/build.properties",
+        "project/plugins.sbt",
+        "project/Versions.scala",
+        ".scalafmt.conf",
+        "docker/services/Dockerfile",
+        "infra/README.md",
+        "infra/stacks/foundation/.terraform.lock.hcl",
+        "infra/stacks/data/.terraform.lock.hcl",
+        "infra/stacks/compute/.terraform.lock.hcl",
+        "infra/stacks/app/.terraform.lock.hcl",
+        "infra/stacks/observability/.terraform.lock.hcl",
+        "infra/environments/dev/foundation.json",
+        "infra/environments/dev/data.json",
+        "infra/environments/dev/compute.json",
+        "infra/environments/dev/app.json",
+        "infra/environments/dev/observability.json",
+        "scripts/check.sh",
+        "scripts/package.sh",
+        "scripts/plan.sh",
+        "scripts/deploy.sh",
+        "scripts/rollback.sh",
+        "scripts/smoke-test.sh",
+        "scripts/run-bounded-pipeline.sh",
+        "scripts/run-experiment.sh",
+        "scripts/archive-evidence.sh",
+        "scripts/cleanup.sh",
+        "scripts/release-manifest.sh",
+        "scripts/lib/release_manifest.py",
+        "docs/agent-runs/phase-17/test-report.md",
+        "docs/agent-runs/phase-17/replay/t8/test-counts.tsv"
+      ],
+      "safety_floor": [
+        ".agents/roles/build-engineer.md",
+        ".agents/roles/code-reviewer.md",
+        ".agents/roles/dataset-engineer.md",
+        ".agents/roles/dependency-updater.md",
+        ".agents/roles/deploy-engineer.md",
+        ".agents/roles/documentation-engineer.md",
+        ".agents/roles/domain-engineer.md",
+        ".agents/roles/entity-resolution-engineer.md",
+        ".agents/roles/experiment-engineer.md",
+        ".agents/roles/factory-engineer.md",
+        ".agents/roles/hadoop-engineer.md",
+        ".agents/roles/incident-responder.md",
+        ".agents/roles/infra-engineer.md",
+        ".agents/roles/rag-engineer.md",
+        ".agents/roles/service-engineer.md",
+        ".agents/roles/spark-engineer.md",
+        ".agents/roles/storage-engineer.md",
+        ".agents/roles/test-engineer.md",
+        ".agents/roles/toolchain-engineer.md",
+        ".claude/hooks/format-scala.sh",
+        ".claude/hooks/guard-dangerous.sh",
+        ".claude/hooks/guard-ownership.sh",
+        ".claude/hooks/test_guard_dangerous.py",
+        ".claude/hooks/test_guard_ownership.py",
+        ".claude/hooks/test_verify_tests_ran.py",
+        ".claude/hooks/validate-agent-files.sh",
+        ".claude/hooks/verify-tests-ran.sh",
+        ".claude/settings.json"
+      ],
+      "terraform_sources": [
+        "infra/backend/dev.s3.tfbackend",
+        "infra/modules/budget-guard/main.tf",
+        "infra/modules/data-lake/main.tf",
+        "infra/modules/deployment-iam/main.tf",
+        "infra/modules/dynamodb-tables/main.tf",
+        "infra/modules/ecs-service/main.tf",
+        "infra/modules/interface-endpoints/main.tf",
+        "infra/modules/neptune-serverless/main.tf",
+        "infra/modules/network/main.tf",
+        "infra/modules/s3-vectors/main.tf",
+        "infra/modules/security-groups/main.tf",
+        "infra/modules/ssm-parameters/main.tf",
+        "infra/modules/workload-identities/main.tf",
+        "infra/modules/workload-roles/main.tf",
+        "infra/stacks/app/edge.tf",
+        "infra/stacks/app/egress.tf",
+        "infra/stacks/app/main.tf",
+        "infra/stacks/app/outputs.tf",
+        "infra/stacks/app/tests/app.tftest.hcl",
+        "infra/stacks/app/variables.tf",
+        "infra/stacks/app/versions.tf",
+        "infra/stacks/compute/main.tf",
+        "infra/stacks/compute/outputs.tf",
+        "infra/stacks/compute/pipeline.tf",
+        "infra/stacks/compute/tests/bounds.tftest.hcl",
+        "infra/stacks/compute/variables.tf",
+        "infra/stacks/compute/versions.tf",
+        "infra/stacks/data/main.tf",
+        "infra/stacks/data/outputs.tf",
+        "infra/stacks/data/tests/neptune_capacity.tftest.hcl",
+        "infra/stacks/data/variables.tf",
+        "infra/stacks/data/versions.tf",
+        "infra/stacks/foundation/main.tf",
+        "infra/stacks/foundation/outputs.tf",
+        "infra/stacks/foundation/tests/budget_guard.tftest.hcl",
+        "infra/stacks/foundation/tests/deployment_iam.tftest.hcl",
+        "infra/stacks/foundation/tests/security_groups.tftest.hcl",
+        "infra/stacks/foundation/variables.tf",
+        "infra/stacks/foundation/versions.tf",
+        "infra/stacks/observability/main.tf",
+        "infra/stacks/observability/outputs.tf",
+        "infra/stacks/observability/tests/neptune_alarm.tftest.hcl",
+        "infra/stacks/observability/variables.tf",
+        "infra/stacks/observability/versions.tf"
+      ]
+    }
+  }
+}

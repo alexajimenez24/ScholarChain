@@ -15,6 +15,17 @@ The one repair round for those findings is applied here.
 The re-check result belongs in `review-report-02.md` in the same folder.
 This document states no re-check outcome.
 
+Completeness check (Phase 17, no number recomputed): methods, raw-result pointers,
+tables, uncertainty statements and threats to validity are present.
+**Plots are largely missing:** the only plots are two SVG files of sampled Neptune
+capacity for experiment B,
+[collection 1](../experiments/derived/neptune-b-emr-burst-exp-20261129t161731z.svg)
+and
+[collection 2](../experiments/derived/neptune-b-emr-burst-exp-20261130t041558z.svg).
+This document embeds neither, and there is no plot for any other group.
+Uncertainty is given for entity resolution (intervals) and agent first-pass acceptance;
+performance has no interval, variability or baseline.
+
 ## Freeze of raw inputs
 
 The raw inputs were frozen before conclusions were written.
@@ -1182,9 +1193,14 @@ This is the recorded command, where `<scratch-dir>` was a new folder:
 timeout 600 python3 -I -B experiments/analysis/analyze.py --out <scratch-dir>
 ```
 
-- Exit 0: 2 runs analyzed, 169 missing-data entries.
+- Exit 0: 2 runs analyzed, 169 missing-data entries (report only, no saved output;
+  agent report).
 - `diff -r` against [experiments/derived](../experiments/derived/) exited 0:
-  22 files (20 CSV tables and 2 SVG plots) were identical.
+  22 files (20 CSV tables and 2 SVG plots) were identical (report only, no saved
+  output).
+  A later Phase 17 replay of the same analysis has saved output
+  ([record 13](agent-runs/phase-17/replay/d1/13-experiments-analyze.txt),
+  [record 14](agent-runs/phase-17/replay/d1/14-experiments-derived-diff.txt)).
 - The two plots show sampled Neptune capacity for B's two collections.
   They were not viewed.
 - **There is no EMR capacity plot, backlog plot or task-count plot.**
@@ -1312,7 +1328,8 @@ The check returned REQUEST_CHANGES with 0 CRITICAL and 0 MAJOR.
   would have served.
 - Some of those searches covered the whole Phase 15 record folder, and the human-owned
   gate file was read (read only).
-- One frozen 100k Spark manifest in the main checkout was read (read only).
+- One frozen 100k Spark manifest in the main checkout was read and its folder was
+  listed (read only).
 - F4 was also applied to one line that the review did not list: the phone termination
   of the cluster among the Phase 15 interventions.
 - F1 was also applied to one line that the review did not list: the two identical

@@ -1,0 +1,96 @@
+$ timeout 30m sbt "rag/testOnly scholarchain.rag.WorkflowSuite scholarchain.rag.LocalRuntimeSuite scholarchain.rag.VerificationSuite -- -v"
+date: 2026-11-30T09:31:32-06:00
+commit: c049830ed356f3440dfc81a4d4125932f694d56e
+
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+Test run [36mscholarchain.rag.WorkflowSuite[0m started
+[32mscholarchain.rag.WorkflowSuite[0m:
+scholarchain.rag.WorkflowSuite.stages 1 to 10 on the deterministic path: a verified answer, exact values, stored bundle and audit started
+[32m  + [0m[32mstages 1 to 10 on the deterministic path: a verified answer, exact values, stored bundle and audit[0m [90m2.272s[0m
+scholarchain.rag.WorkflowSuite.an ambiguous or unknown name abstains, lists candidates, and calls no model started
+[32m  + [0m[32man ambiguous or unknown name abstains, lists candidates, and calls no model[0m [90m0.307s[0m
+scholarchain.rag.WorkflowSuite.malformed model output is retried with a fixed reason, then a valid reply is used started
+[32m  + [0m[32mmalformed model output is retried with a fixed reason, then a valid reply is used[0m [90m0.333s[0m
+scholarchain.rag.WorkflowSuite.model output that stays malformed ends after the bounded attempts with the deterministic answer started
+[32m  + [0m[32mmodel output that stays malformed ends after the bounded attempts with the deterministic answer[0m [90m0.126s[0m
+scholarchain.rag.WorkflowSuite.prompt injection: retrieved text stays fenced data; an obeyed injection is removed and the summary replaced started
+[32m  + [0m[32mprompt injection: retrieved text stays fenced data; an obeyed injection is removed and the summary replaced[0m [90m0.161s[0m
+scholarchain.rag.WorkflowSuite.a model claim is weakened and labeled UNVERIFIED interpretation; notes are labeled or removed started
+[32m  + [0m[32ma model claim is weakened and labeled UNVERIFIED interpretation; notes are labeled or removed[0m [90m0.259s[0m
+scholarchain.rag.WorkflowSuite.token and context budgets bound the model path started
+[32m  + [0m[32mtoken and context budgets bound the model path[0m [90m0.261s[0m
+scholarchain.rag.WorkflowSuite.a failed model call or a model that abstains despite evidence falls back to the deterministic answer started
+[32m  + [0m[32ma failed model call or a model that abstains despite evidence falls back to the deterministic answer[0m [90m0.14s[0m
+scholarchain.rag.WorkflowSuite.repair M1: a quoted pair question checks the edge, states its joint count and cites its publications started
+[32m  + [0m[32mrepair M1: a quoted pair question checks the edge, states its joint count and cites its publications[0m [90m0.286s[0m
+scholarchain.rag.WorkflowSuite.repair M4: an answer that abstains because no claim survived carries no researcher rows started
+[32m  + [0m[32mrepair M4: an answer that abstains because no claim survived carries no researcher rows[0m [90m0.229s[0m
+scholarchain.rag.WorkflowSuite.repair M5 and R4-3: a figure is checked against its own researcher's record only started
+[32m  + [0m[32mrepair M5 and R4-3: a figure is checked against its own researcher's record only[0m [90m0.145s[0m
+scholarchain.rag.WorkflowSuite.R4-1 and R4-2: model prose is an UNVERIFIED interpretation; a true figure is its owner's claim started
+[32m  + [0m[32mR4-1 and R4-2: model prose is an UNVERIFIED interpretation; a true figure is its owner's claim[0m [90m0.15s[0m
+scholarchain.rag.WorkflowSuite.v3: 'leads the ranking' is VERIFIED only as a structured ranking claim started
+[32m  + [0m[32mv3: 'leads the ranking' is VERIFIED only as a structured ranking claim[0m [90m0.117s[0m
+scholarchain.rag.WorkflowSuite.v3: model summaries and notes are labeled UNVERIFIED interpretation whatever they contain started
+[32m  + [0m[32mv3: model summaries and notes are labeled UNVERIFIED interpretation whatever they contain[0m [90m-0.325s[0m
+scholarchain.rag.WorkflowSuite.the synthesizer is chosen from configuration started
+[32m  + [0m[32mthe synthesizer is chosen from configuration[0m [90m0.006s[0m
+[32mscholarchain.rag.WorkflowSuite[0m: finished [90m4.513s[0m
+Test run [36mscholarchain.rag.WorkflowSuite[0m finished: 0 failed, 0 ignored, 15 total [90m4.543s[0m
+Test run [36mscholarchain.rag.LocalRuntimeSuite[0m started
+[32mscholarchain.rag.LocalRuntimeSuite[0m:
+scholarchain.rag.LocalRuntimeSuite.loads every partition through the manifests and answers like the in-memory world started
+[32m  + [0m[32mloads every partition through the manifests and answers like the in-memory world[0m [90m1.058s[0m
+scholarchain.rag.LocalRuntimeSuite.repair M6: a window subset is the runtime's only windows; no unloaded window is queried started
+[32m  + [0m[32mrepair M6: a window subset is the runtime's only windows; no unloaded window is queried[0m [90m0.5s[0m
+scholarchain.rag.LocalRuntimeSuite.refuses another ER run, a manifest whose name is not its hash, and a row-count mismatch started
+[32m  + [0m[32mrefuses another ER run, a manifest whose name is not its hash, and a row-count mismatch[0m [90m0.197s[0m
+scholarchain.rag.LocalRuntimeSuite.C14: the communities table feeds the community reader; sizes reach the answer started
+[32m  + [0m[32mC14: the communities table feeds the community reader; sizes reach the answer[0m [90m0.472s[0m
+scholarchain.rag.LocalRuntimeSuite.C14: an export without the communities table serves no community store (sizes missing) started
+[32m  + [0m[32mC14: an export without the communities table serves no community store (sizes missing)[0m [90m0.415s[0m
+scholarchain.rag.LocalRuntimeSuite.C14: a community row-count mismatch or a bad community row fails the load started
+[32m  + [0m[32mC14: a community row-count mismatch or a bad community row fails the load[0m [90m0.171s[0m
+[32mscholarchain.rag.LocalRuntimeSuite[0m: finished [90m2.813s[0m
+Test run [36mscholarchain.rag.LocalRuntimeSuite[0m finished: 0 failed, 0 ignored, 6 total [90m2.814s[0m
+Test run [36mscholarchain.rag.VerificationSuite[0m started
+[32mscholarchain.rag.VerificationSuite[0m:
+scholarchain.rag.VerificationSuite.every deterministic claim verifies on ranking, team, bridge, path, edge, component and temporal questions started
+[32m  + [0m[32mevery deterministic claim verifies on ranking, team, bridge, path, edge, component and temporal questions[0m [90m0.459s[0m
+scholarchain.rag.VerificationSuite.a figure is a structured claim: verified against its researcher's record, text from it started
+[32m  + [0m[32ma figure is a structured claim: verified against its researcher's record, text from it[0m [90m0.053s[0m
+scholarchain.rag.VerificationSuite.R4-3: an item backs a structured claim only for the researcher and metric at that position started
+[32m  + [0m[32mR4-3: an item backs a structured claim only for the researcher and metric at that position[0m [90m0.02s[0m
+scholarchain.rag.VerificationSuite.v3: a ranking statement is VERIFIED only as a structured ranking claim started
+[32m  + [0m[32mv3: a ranking statement is VERIFIED only as a structured ranking claim[0m [90m0.018s[0m
+scholarchain.rag.VerificationSuite.R4-1, R4-2, V5-1 and V5b: no free-text phrasing of a per-researcher number is ever VERIFIED started
+[32m  + [0m[32mR4-1, R4-2, V5-1 and V5b: no free-text phrasing of a per-researcher number is ever VERIFIED[0m [90m0.094s[0m
+scholarchain.rag.VerificationSuite.v3: a structured claim is the tuple only; it is never built from model text started
+[32m  + [0m[32mv3: a structured claim is the tuple only; it is never built from model text[0m [90m0.009s[0m
+scholarchain.rag.VerificationSuite.windows, identifiers, names and figures stay; the deterministic wording keeps the ASCII rule started
+[32m  + [0m[32mwindows, identifiers, names and figures stay; the deterministic wording keeps the ASCII rule[0m [90m0.013s[0m
+scholarchain.rag.VerificationSuite.a claim that cites nothing in the bundle, or a value no cited item holds, is unsupported started
+[32m  + [0m[32ma claim that cites nothing in the bundle, or a value no cited item holds, is unsupported[0m [90m0.012s[0m
+scholarchain.rag.VerificationSuite.semantic context never supports a graph value; the injected profile number conflicts with the metric started
+[32m  + [0m[32msemantic context never supports a graph value; the injected profile number conflicts with the metric[0m [90m0.02s[0m
+scholarchain.rag.VerificationSuite.path, edge and publication figures; hops, path and edge statements against found flags started
+[32m  + [0m[32mpath, edge and publication figures; hops, path and edge statements against found flags[0m [90m0.072s[0m
+scholarchain.rag.VerificationSuite.ranking order, quoted titles, identifiers and unknown names are checked started
+[32m  + [0m[32mranking order, quoted titles, identifiers and unknown names are checked[0m [90m0.028s[0m
+scholarchain.rag.VerificationSuite.ambiguous-name candidate claims verify against identity evidence only started
+[32m  + [0m[32mambiguous-name candidate claims verify against identity evidence only[0m [90m0.014s[0m
+scholarchain.rag.VerificationSuite.repair M3: 'communities connected' includes the researcher's own; 'other' is unverified started
+[32m  + [0m[32mrepair M3: 'communities connected' includes the researcher's own; 'other' is unverified[0m [90m0.005s[0m
+scholarchain.rag.VerificationSuite.the answer status follows the claim statuses started
+[32m  + [0m[32mthe answer status follows the claim statuses[0m [90m0.002s[0m
+[32mscholarchain.rag.VerificationSuite[0m: finished [90m0.824s[0m
+Test run [36mscholarchain.rag.VerificationSuite[0m finished: 0 failed, 0 ignored, 14 total [90m0.826s[0m
+[info] Passed: Total 35, Failed 0, Errors 0, Passed 35
+[success] Total time: 13 s, completed Nov 30, 2026, 9:32:01 AM
+
+exit status: 0

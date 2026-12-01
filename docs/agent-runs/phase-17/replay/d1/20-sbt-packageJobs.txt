@@ -1,0 +1,36 @@
+COMMAND: bash -c source\ toolchain/env.sh\ \&\&\ timeout\ 12m\ sbt\ packageJobs\ \&\&\ ls\ -l\ target/jobs/
+WORKING DIRECTORY: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy
+COMMIT (throwaway replay repo HEAD): 2fb7b77ab7ce0e3731754acf88689414940beb20
+SOURCE COMMIT: c049830ed356f3440dfc81a4d4125932f694d56e plus the uncommitted Phase 17 files
+START: 2026-11-30 11:03:52 CST
+--- OUTPUT ---
+[info] welcome to sbt 1.13.1 (Amazon.com Inc. Java 17.0.21.1)
+[info] loading settings for project replay-copy-build from plugins.sbt...
+[info] loading project definition from /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/jobs/hadoop-0.1.0-SNAPSHOT.jar
+[info] Jar hash: f988860ed1c03458ec96b85b98b54a1e56373a40
+[success] Total time: 6 s, completed Nov 30, 2026, 11:04:11 AM
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] 3 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 12 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/jobs/entityResolution-0.1.0-SNAPSHOT.jar
+[info] Jar hash: f7d65b9f0b0732bfecfd68a75be53333c2ab6024
+[success] Total time: 3 s, completed Nov 30, 2026, 11:04:14 AM
+[info] 1 file(s) merged using strategy 'Rename' (Run the task at debug level to see the details)
+[info] 11 file(s) merged using strategy 'Discard' (Run the task at debug level to see the details)
+[info] Built: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/jobs/sparkAnalytics-0.1.0-SNAPSHOT.jar
+[info] Jar hash: 4bda7537846541d5c700ab7f18ef73cc014b06fb
+[success] Total time: 2 s, completed Nov 30, 2026, 11:04:16 AM
+total 25252
+-rw-r--r-- 1 ajcreator ajcreator 11166709 Nov 30 11:04 entityResolution-0.1.0-SNAPSHOT.jar
+-rw-r--r-- 1 ajcreator ajcreator 10397352 Nov 30 11:04 hadoop-0.1.0-SNAPSHOT.jar
+-rw-r--r-- 1 ajcreator ajcreator  4288236 Nov 30 11:04 sparkAnalytics-0.1.0-SNAPSHOT.jar
+--- END OUTPUT ---
+END: 2026-11-30 11:04:17 CST
+EXIT STATUS: 0

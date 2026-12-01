@@ -1,0 +1,8 @@
+temp direct checks 2026-12-01T00:13:17Z
+neptune:
+endpoints:
+nat:
+vpc:
+emr:
+dynamodb:
+ecs:

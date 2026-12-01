@@ -1240,10 +1240,13 @@ data "aws_iam_policy_document" "guards" {
 
   # Human decision 1: EC2 launch only through the EMR service role. The deployment role
   # starts the pipeline (states:StartExecution), whose role asks EMR to launch.
-  # Repair round 3 (human, 2026-11-26): every EMR cluster write (create, steps, instance
-  # groups and fleets, scaling and auto-termination policies, protection and visibility
-  # flags, tags, terminate; Service Authorization Reference, list_emr.html, read
-  # 2026-11-26) is the step-functions role's alone. The security configuration actions stay
+  # Repair round 3 (human, 2026-11-26): the patterns below deny the EMR cluster writes the
+  # pipeline uses (create, steps, instance groups and fleets, scaling and auto-termination
+  # policies, protection and visibility flags, tags, terminate; Service Authorization
+  # Reference, list_emr.html, read 2026-11-26); those belong to the step-functions role.
+  # They do not match every Write-level EMR action (for example
+  # GetClusterSessionCredentials, AttachEditor); no Allow grants those to this role
+  # either (Phase 17, P17-06, comment only). The security configuration actions stay
   # allowed (deploy-runtime): a configuration is read only at RunJobFlow and changes no
   # running cluster.
   statement {

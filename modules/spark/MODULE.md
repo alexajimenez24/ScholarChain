@@ -286,6 +286,11 @@ Sources, in `docs/agent-runs/phase-11/`: `repair-01-spark-engineer.md`,
   (stages up to 633 tasks with 8 shuffle partitions), a likely cost at scale, not
   investigated.
 - Path documents are a bounded sample of at most 112 per window, not all pairs.
+- A BFS `coalesce` change tried on 2026-11-25 for the 100,000-work local memory failure
+  was reverted, and the full-scale run was left to EMR.
+  On EMR, Spark completed at 100k (`run-72330a1a8e651ef2`, Phase 15).
+- The 2532-node plan size above comes from the step 03 local run and its report
+  (LR0, SR3 in [docs/spark-jobs.md](../../docs/spark-jobs.md)), not the later rerun.
 - spark-engineer retried at full scale before the step-down; this is a possible
   deviation from the step-down rule, for the human.
 

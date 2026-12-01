@@ -360,15 +360,21 @@ https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html
   a state machine, and an inline policy the deployment role puts on it cannot widen it.
 - Workload boundary (`runtime-*`, `ecs-execution`, `emr-instance`, `neptune-loader`):
   explicit Deny of `elasticmapreduce:*`, `states:*` and `iam:PassRole`.
-- Deployment role: read only (ListClusters, DescribeCluster, ListSteps, DescribeStep,
-  ListInstanceGroups, GetBlockPublicAccessConfiguration) plus the security configuration
-  actions the compute stack needs (`aws_emr_security_configuration`; a configuration is
-  read only at RunJobFlow and changes no running cluster). `deploy-guards`
-  NeverLaunchOrChangeCompute denies `RunJobFlow`, `Terminate*`, `Add*`, `Cancel*`,
-  `Modify*`, `Put*`, `Remove*`, `Set*`, `Start*`, `Stop*`, `Update*`,
-  `CreatePersistentAppUI` and `CreateStudio*` (every Write-level cluster action in the
-  reference, including instance groups and fleets, scaling and auto-termination policies,
-  termination protection, keep-alive, visibility, unhealthy-node replacement and tags).
+- Deployment role: EMR reads only (ListClusters, GetBlockPublicAccessConfiguration, and on
+  clusters tagged `project=scholarchain` DescribeCluster, ListSteps, DescribeStep,
+  ListInstanceGroups, ListInstances and GetManagedScalingPolicy) plus the security
+  configuration actions the compute stack needs (`aws_emr_security_configuration`; a
+  configuration is read only at RunJobFlow and changes no running cluster). `deploy-guards`
+  NeverLaunchOrChangeCompute explicitly denies the EMR patterns `RunJobFlow`,
+  `Terminate*`, `Add*`, `Cancel*`, `Modify*`, `Put*`, `Remove*`, `Set*`, `Start*`,
+  `Stop*`, `Update*`, `CreatePersistentAppUI` and `CreateStudio*`. Those patterns cover
+  launch, steps, instance groups and fleets, scaling and auto-termination policies,
+  termination protection, keep-alive, visibility, unhealthy-node replacement and tags,
+  but not every Write-level EMR action in the Service Authorization Reference: for
+  example `GetClusterSessionCredentials` and `AttachEditor` match no pattern. Those
+  actions are not explicitly denied; the deployment role still has no right to them,
+  because no Allow statement grants them (and the workload, pipeline and `emr-service`
+  roles are capped as described here).
   It may not edit the pipeline boundary (NeverTouchTheGuards) or any role's boundary.
 - `emr-service` (assumed by EMR itself): no elasticmapreduce or states action. Its
   boundary now denies both explicitly; AmazonEMRServicePolicy_v2 (v6) holds none, so
@@ -386,8 +392,14 @@ https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html
   apply and `run-bounded-pipeline.sh` start) and the human's administrator credentials.
   Only the deployment role and the step-functions trust (states, this account, source ARN
   `<name>-*`) can pass or use the pipeline role. Residual: IAM cannot bound EMR instance
-  type or count (RunJobFlow has only tag condition keys), so the size of a cluster is
-  bounded by the state machine definition, which only a signed compute plan changes.
+  type or count (RunJobFlow has only tag condition keys), so the size of a cluster is set
+  by the state machine definition (the instance counts and the ManagedScalingPolicy
+  limits in its RunJobFlow call, `infra/stacks/compute/pipeline.tf`; the pipeline role
+  also holds PutManagedScalingPolicy on project clusters). IAM does not tie that definition
+  to a signed plan: the deployment role's `states:UpdateStateMachine` (and the human's
+  administrator credentials) can change it without one. Only `scripts/deploy.sh`
+  enforces the signed plan SHA-256, so cluster size is bounded by the deploy procedure
+  and the human gate, not by IAM.
 - Who terminates a leftover cluster: the state machine's own terminate states (success
   and every failure path), the cluster's idle auto-termination
   (`emr_idle_timeout_seconds`), and the human with administrator credentials

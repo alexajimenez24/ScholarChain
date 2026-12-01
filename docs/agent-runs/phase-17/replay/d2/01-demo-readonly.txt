@@ -1,0 +1,83 @@
+Mon Nov 30 11:09:23 AM CST 2026
+c049830ed356f3440dfc81a4d4125932f694d56e
+$ git ls-tree --name-only HEAD
+.agents
+.claude
+.codex
+.github
+.gitignore
+.mcp.json
+.scalafmt.conf
+AGENTS.md
+CLAUDE.md
+LICENSE
+PROJECT_MEMORY.md
+README.md
+STATUS.md
+build.sbt
+datasets
+docker
+docs
+experiments
+infra
+load-tests
+modules
+project
+prompts
+releases
+reports
+scripts
+tests
+toolchain
+$ ls .claude/agents
+build-engineer.md
+code-reviewer.md
+dataset-engineer.md
+dependency-updater.md
+deploy-engineer.md
+documentation-engineer.md
+domain-engineer.md
+entity-resolution-engineer.md
+experiment-engineer.md
+factory-engineer.md
+hadoop-engineer.md
+incident-responder.md
+infra-engineer.md
+rag-engineer.md
+service-engineer.md
+spark-engineer.md
+storage-engineer.md
+test-engineer.md
+toolchain-engineer.md
+$ timeout 60 python3 -I -B datasets/scripts/validate-manifest.py
+[manifest][ok] 5 datasets, required: dblp, openalex, crossref, orcid
+exit 0
+$ wc -l datasets/samples/real/*.jsonl
+    25 datasets/samples/real/crossref-works.jsonl
+    25 datasets/samples/real/openalex-works.jsonl
+    50 total
+$ grep -c "<author" datasets/samples/real/dblp-sample.xml
+97
+$ grep -m8 ...
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE dblp SYSTEM "dblp.dtd">
+<dblp>
+<incollection mdate="2020-03-11" key="reference/vision/SrivastavaPKTA14" publtype="encyclopedia">
+<author>Gaurav Srivastava 0004</author>
+<author>Johnny Park</author>
+<author>Avinash C. Kak</author>
+<author>Birgi Tamersoy</author>
+<author>J. K. Aggarwal</author>
+<title>Multi-camera Human Action Recognition.</title>
+<pages>501-511</pages>
+<year>2014</year>
+$ ls modules
+core
+entity-resolution
+hadoop
+rag
+services
+spark
+storage
+exit 0
+Mon Nov 30 11:15:28 AM CST 2026

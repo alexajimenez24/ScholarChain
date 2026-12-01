@@ -1,0 +1,996 @@
+{
+  "runId": "run-5ae05a040a8c327f",
+  "snapshot": "2026-11-22",
+  "status": "SUCCEEDED",
+  "manifest": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/run-manifests/run-5ae05a040a8c327f.json",
+  "output": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f",
+  "loadManifests": {
+    "dynamodb": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/load-manifests/dynamodb.json",
+    "neptune": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/load-manifests/neptune.json",
+    "s3": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/load-manifests/s3.json",
+    "s3vectors": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/load-manifests/s3vectors.json"
+  },
+  "invariantFailures": 0,
+  "invariantsNonZero": {},
+  "invariantsChecked": 116,
+  "spark": {
+    "master": "local[2]",
+    "version": "4.0.1",
+    "shufflePartitions": "4",
+    "adaptiveExecution": "true",
+    "checkpoints": "reliable"
+  },
+  "stageSeconds": {
+    "read": 20.79,
+    "job1-canonical": 53.24,
+    "job2-pairs": 2.57,
+    "window-1950-2026": 30.1,
+    "paths-1950-2026": 8.23,
+    "window-2000-2009": 6.47,
+    "paths-2000-2009": 2.4,
+    "window-2010-2014": 24.66,
+    "paths-2010-2014": 11.02,
+    "window-2015-2026": 6.72,
+    "paths-2015-2026": 2.51,
+    "job9-temporal": 1.93,
+    "job10-summaries": 24.07,
+    "job10-abstracts": 0.68,
+    "job11-export": 29.45
+  },
+  "report": {
+    "runId": "run-5ae05a040a8c327f",
+    "snapshot": "2026-11-22",
+    "inputs": {
+      "works": {
+        "valid": 90,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "mentions": {
+        "valid": 219,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "authorpapers": {
+        "valid": 219,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "pairs": {
+        "valid": 186,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "topics": {
+        "valid": 44,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "institutions": {
+        "valid": 37,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "venues": {
+        "valid": 1,
+        "rejected": 0,
+        "partitions": 1,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "abstracts": {
+        "valid": 0,
+        "rejected": 0,
+        "partitions": 0,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "decisions": {
+        "valid": 347,
+        "rejected": 0,
+        "partitions": 2,
+        "invariant_provenanceRunIdMismatch": 0
+      },
+      "invariant_decisionsOfAnotherPolicy": 0
+    },
+    "job1": {
+      "decisions_RESEARCHER_ACCEPTED": 267,
+      "decisions_RESEARCHER_UNRESOLVED": 5,
+      "decisions_WORK_ACCEPTED": 71,
+      "decisions_WORK_CONFLICT": 4,
+      "decisionPolicyVersions": [
+        "er-v1"
+      ],
+      "researcherDecisionLinksAccepted": 267,
+      "researcherDecisionLinksDroppedUnknownEndpoint": 0,
+      "researcherClusterIterations": 3,
+      "invariant_researcherClusterNotConverged": 0,
+      "researcherClustersCut": 2,
+      "researcherCutMaxClusterLinks": 100000,
+      "researcherLargestContradictedClusterLinks": 9,
+      "researcherClustersOverCutBound": 0,
+      "researcherDecisionLinksRefusedOverCutBound": 0,
+      "researcherDecisionLinksRefusedByCut": 3,
+      "researcherDecisionLinksApplied": 264,
+      "researcherContradictions_UNRESOLVED": 5,
+      "researcherContradictionsInOneClusterBeforeCut_UNRESOLVED": 3,
+      "researcherContradictionsKeptApart_UNRESOLVED": 5,
+      "invariant_researcherContradictionsMerged_UNRESOLVED": 0,
+      "researcherContradictions_CONFLICT": 0,
+      "researcherContradictionsInOneClusterBeforeCut_CONFLICT": 0,
+      "researcherContradictionsKeptApart_CONFLICT": 0,
+      "invariant_researcherContradictionsMerged_CONFLICT": 0,
+      "researcherContradictions_REJECTED": 0,
+      "researcherContradictionsInOneClusterBeforeCut_REJECTED": 0,
+      "researcherContradictionsKeptApart_REJECTED": 0,
+      "invariant_researcherContradictionsMerged_REJECTED": 0,
+      "researcherClustersWithSeveralOrcidsBeforeCut": 0,
+      "invariant_researcherClustersWithSeveralOrcids": 0,
+      "mentions": 219,
+      "researchers": 81,
+      "researchersMerged": 52,
+      "researchersWithOrcid": 33,
+      "researchersUnresolved": 6,
+      "researchersIdentityConflict": 4,
+      "workDecisionLinksAccepted": 71,
+      "workDecisionLinksDroppedUnknownEndpoint": 0,
+      "workClusterIterations": 2,
+      "invariant_workClusterNotConverged": 0,
+      "workClustersCut": 0,
+      "workCutMaxClusterLinks": 100000,
+      "workLargestContradictedClusterLinks": 0,
+      "workClustersOverCutBound": 0,
+      "workDecisionLinksRefusedOverCutBound": 0,
+      "workDecisionLinksRefusedByCut": 0,
+      "workDecisionLinksApplied": 71,
+      "workContradictions_UNRESOLVED": 0,
+      "workContradictionsInOneClusterBeforeCut_UNRESOLVED": 0,
+      "workContradictionsKeptApart_UNRESOLVED": 0,
+      "invariant_workContradictionsMerged_UNRESOLVED": 0,
+      "workContradictions_CONFLICT": 4,
+      "workContradictionsInOneClusterBeforeCut_CONFLICT": 0,
+      "workContradictionsKeptApart_CONFLICT": 4,
+      "invariant_workContradictionsMerged_CONFLICT": 0,
+      "workContradictions_REJECTED": 0,
+      "workContradictionsInOneClusterBeforeCut_REJECTED": 0,
+      "workContradictionsKeptApart_REJECTED": 0,
+      "invariant_workContradictionsMerged_REJECTED": 0,
+      "sourceWorks": 90,
+      "canonicalWorks": 42,
+      "canonicalWorksMerged": 25,
+      "canonicalWorksWithoutYear": 0,
+      "canonicalWorksIdentityConflict": 0,
+      "canonicalWorksUnresolved": 0,
+      "authorPaperRows": 219,
+      "authored": 106,
+      "authoredRejected": 0,
+      "authoredRejected_MENTION_WITHOUT_RESEARCHER": 0,
+      "authoredRejected_WORK_NOT_FOUND": 0,
+      "worksWithTeamAboveEverySourceList": 3,
+      "invariant_authoredMissingResearcher": 0,
+      "invariant_authoredMissingWork": 0,
+      "researchersWithoutAuthored": 0,
+      "topics": 44,
+      "institutions": 37,
+      "venues": 1,
+      "workTopicRefsMissing": 0,
+      "workInstitutionRefsMissing": 0,
+      "workVenueRefsMissing": 0,
+      "affiliations": 47,
+      "affiliationRefsMissing": 0
+    },
+    "job2": {
+      "pairCandidateRows": 186,
+      "selfPairsDropped": 0,
+      "pairsRefusedByTeamCap": 0,
+      "pairRejects_PAIR_MENTION_UNKNOWN": 0,
+      "pairRejects_PAIR_WORK_UNKNOWN": 0,
+      "pairRejects_PAIR_WITHOUT_AUTHORSHIP": 0,
+      "researcherPairWorks": 89,
+      "invariant_pairWorksUnordered": 0
+    },
+    "windows": [
+      {
+        "window": "1950-2026",
+        "researchers": 81,
+        "edges": 78,
+        "components": 29,
+        "largestComponentSize": 6,
+        "largestComponentFraction": 0.07407407407407407,
+        "singletonResearchers": 0,
+        "componentIterations": 3,
+        "invariant_componentsNotConverged": 0,
+        "communities": 29,
+        "communitiesOfTwoOrMore": 29,
+        "crossCommunityEdges": 0,
+        "communityIterations": 3,
+        "communitiesConverged": true,
+        "betweennessSources": 16,
+        "betweennessSourcePopulation": 81,
+        "betweennessMethod": "sampled-source Brandes estimate scaled by population/k",
+        "betweennessBfsTruncated": false,
+        "sampledDistancePairs": 38,
+        "sampledAveragePathLength": 1.0789473684210527,
+        "sampledEffectiveDiameter": 1,
+        "sampledMaxDistance": 3,
+        "corenessIterations": 2,
+        "invariant_corenessNotConverged": 0,
+        "corenessAtCap": 0,
+        "maxCoreness": 4,
+        "invariant_metricsRowsNotEqualNodes": 0,
+        "invariant_CrGreaterThanWr": 0,
+        "invariant_WrGreaterThanTr": 0,
+        "invariant_MrGreaterThanTr": 0,
+        "invariant_MrWithoutWorks": 0,
+        "invariant_publicationCountBelowOne": 0,
+        "invariant_edgesUnordered": 0,
+        "invariant_edgesWithoutPublication": 0,
+        "invariant_edgeYearsOutsideWindow": 0,
+        "invariant_edgeEndpointMissing": 0,
+        "invariant_duplicateEdgeIds": 0,
+        "invariant_componentSizesNotSummingToNodes": 0,
+        "invariant_communitySizesNotSummingToNodes": 0,
+        "invariant_crossCommunityEdgeEndsMismatch": 0,
+        "quantiles_p50_p90_p99_publicationCount": [
+          1,
+          2,
+          6
+        ],
+        "quantiles_p50_p90_p99_distinctCoauthorCount": [
+          2,
+          4,
+          4
+        ],
+        "quantiles_p50_p90_p99_totalCoauthorOccurrences": [
+          2,
+          5,
+          6
+        ],
+        "quantiles_p50_p90_p99_maximumCoauthorsOnOnePaper": [
+          2,
+          4,
+          5
+        ],
+        "quantiles_p50_p90_p99_weightedDegree": [
+          2,
+          4,
+          6
+        ],
+        "quantiles_p50_p90_p99_coreness": [
+          1,
+          4,
+          4
+        ],
+        "quantiles_p50_p90_p99_participationCoefficient": [
+          0,
+          0,
+          0
+        ],
+        "quantiles_p50_p90_p99_bridgeScore": [
+          0,
+          0,
+          0.0016020569620253165
+        ],
+        "pathTargetsPerSource": 7,
+        "pathPairsRequested": 34,
+        "pathPairsFound": 34,
+        "invariant_pathRequestedNotFound": 0,
+        "invariant_pathHopEdgeMissing": 0,
+        "pathDistanceHistogram": {
+          "1": 32,
+          "2": 1,
+          "3": 1
+        }
+      },
+      {
+        "window": "2000-2009",
+        "researchers": 0,
+        "edges": 0,
+        "components": 0,
+        "largestComponentSize": 0,
+        "largestComponentFraction": 0,
+        "singletonResearchers": 0,
+        "componentIterations": 1,
+        "invariant_componentsNotConverged": 0,
+        "communities": 0,
+        "communitiesOfTwoOrMore": 0,
+        "crossCommunityEdges": 0,
+        "communityIterations": 1,
+        "communitiesConverged": true,
+        "betweennessSources": 0,
+        "betweennessSourcePopulation": 0,
+        "betweennessMethod": "exact (every connected researcher is a source)",
+        "betweennessBfsTruncated": false,
+        "sampledDistancePairs": 0,
+        "sampledAveragePathLength": 0,
+        "sampledEffectiveDiameter": 0,
+        "sampledMaxDistance": 0,
+        "corenessIterations": 1,
+        "invariant_corenessNotConverged": 0,
+        "corenessAtCap": 0,
+        "maxCoreness": 0,
+        "invariant_metricsRowsNotEqualNodes": 0,
+        "invariant_CrGreaterThanWr": 0,
+        "invariant_WrGreaterThanTr": 0,
+        "invariant_MrGreaterThanTr": 0,
+        "invariant_MrWithoutWorks": 0,
+        "invariant_publicationCountBelowOne": 0,
+        "invariant_edgesUnordered": 0,
+        "invariant_edgesWithoutPublication": 0,
+        "invariant_edgeYearsOutsideWindow": 0,
+        "invariant_edgeEndpointMissing": 0,
+        "invariant_duplicateEdgeIds": 0,
+        "invariant_componentSizesNotSummingToNodes": 0,
+        "invariant_communitySizesNotSummingToNodes": 0,
+        "invariant_crossCommunityEdgeEndsMismatch": 0,
+        "pathTargetsPerSource": 7,
+        "pathPairsRequested": 0,
+        "pathPairsFound": 0,
+        "invariant_pathRequestedNotFound": 0,
+        "invariant_pathHopEdgeMissing": 0,
+        "pathDistanceHistogram": {}
+      },
+      {
+        "window": "2010-2014",
+        "researchers": 81,
+        "edges": 78,
+        "components": 29,
+        "largestComponentSize": 6,
+        "largestComponentFraction": 0.07407407407407407,
+        "singletonResearchers": 0,
+        "componentIterations": 3,
+        "invariant_componentsNotConverged": 0,
+        "communities": 29,
+        "communitiesOfTwoOrMore": 29,
+        "crossCommunityEdges": 0,
+        "communityIterations": 3,
+        "communitiesConverged": true,
+        "betweennessSources": 16,
+        "betweennessSourcePopulation": 81,
+        "betweennessMethod": "sampled-source Brandes estimate scaled by population/k",
+        "betweennessBfsTruncated": false,
+        "sampledDistancePairs": 38,
+        "sampledAveragePathLength": 1.0789473684210527,
+        "sampledEffectiveDiameter": 1,
+        "sampledMaxDistance": 3,
+        "corenessIterations": 2,
+        "invariant_corenessNotConverged": 0,
+        "corenessAtCap": 0,
+        "maxCoreness": 4,
+        "invariant_metricsRowsNotEqualNodes": 0,
+        "invariant_CrGreaterThanWr": 0,
+        "invariant_WrGreaterThanTr": 0,
+        "invariant_MrGreaterThanTr": 0,
+        "invariant_MrWithoutWorks": 0,
+        "invariant_publicationCountBelowOne": 0,
+        "invariant_edgesUnordered": 0,
+        "invariant_edgesWithoutPublication": 0,
+        "invariant_edgeYearsOutsideWindow": 0,
+        "invariant_edgeEndpointMissing": 0,
+        "invariant_duplicateEdgeIds": 0,
+        "invariant_componentSizesNotSummingToNodes": 0,
+        "invariant_communitySizesNotSummingToNodes": 0,
+        "invariant_crossCommunityEdgeEndsMismatch": 0,
+        "quantiles_p50_p90_p99_publicationCount": [
+          1,
+          2,
+          6
+        ],
+        "quantiles_p50_p90_p99_distinctCoauthorCount": [
+          2,
+          4,
+          4
+        ],
+        "quantiles_p50_p90_p99_totalCoauthorOccurrences": [
+          2,
+          5,
+          6
+        ],
+        "quantiles_p50_p90_p99_maximumCoauthorsOnOnePaper": [
+          2,
+          4,
+          5
+        ],
+        "quantiles_p50_p90_p99_weightedDegree": [
+          2,
+          4,
+          6
+        ],
+        "quantiles_p50_p90_p99_coreness": [
+          1,
+          4,
+          4
+        ],
+        "quantiles_p50_p90_p99_participationCoefficient": [
+          0,
+          0,
+          0
+        ],
+        "quantiles_p50_p90_p99_bridgeScore": [
+          0,
+          0,
+          0.0016020569620253165
+        ],
+        "pathTargetsPerSource": 7,
+        "pathPairsRequested": 34,
+        "pathPairsFound": 34,
+        "invariant_pathRequestedNotFound": 0,
+        "invariant_pathHopEdgeMissing": 0,
+        "pathDistanceHistogram": {
+          "1": 32,
+          "2": 1,
+          "3": 1
+        }
+      },
+      {
+        "window": "2015-2026",
+        "researchers": 0,
+        "edges": 0,
+        "components": 0,
+        "largestComponentSize": 0,
+        "largestComponentFraction": 0,
+        "singletonResearchers": 0,
+        "componentIterations": 1,
+        "invariant_componentsNotConverged": 0,
+        "communities": 0,
+        "communitiesOfTwoOrMore": 0,
+        "crossCommunityEdges": 0,
+        "communityIterations": 1,
+        "communitiesConverged": true,
+        "betweennessSources": 0,
+        "betweennessSourcePopulation": 0,
+        "betweennessMethod": "exact (every connected researcher is a source)",
+        "betweennessBfsTruncated": false,
+        "sampledDistancePairs": 0,
+        "sampledAveragePathLength": 0,
+        "sampledEffectiveDiameter": 0,
+        "sampledMaxDistance": 0,
+        "corenessIterations": 1,
+        "invariant_corenessNotConverged": 0,
+        "corenessAtCap": 0,
+        "maxCoreness": 0,
+        "invariant_metricsRowsNotEqualNodes": 0,
+        "invariant_CrGreaterThanWr": 0,
+        "invariant_WrGreaterThanTr": 0,
+        "invariant_MrGreaterThanTr": 0,
+        "invariant_MrWithoutWorks": 0,
+        "invariant_publicationCountBelowOne": 0,
+        "invariant_edgesUnordered": 0,
+        "invariant_edgesWithoutPublication": 0,
+        "invariant_edgeYearsOutsideWindow": 0,
+        "invariant_edgeEndpointMissing": 0,
+        "invariant_duplicateEdgeIds": 0,
+        "invariant_componentSizesNotSummingToNodes": 0,
+        "invariant_communitySizesNotSummingToNodes": 0,
+        "invariant_crossCommunityEdgeEndsMismatch": 0,
+        "pathTargetsPerSource": 7,
+        "pathPairsRequested": 0,
+        "pathPairsFound": 0,
+        "invariant_pathRequestedNotFound": 0,
+        "invariant_pathHopEdgeMissing": 0,
+        "pathDistanceHistogram": {}
+      }
+    ],
+    "job9": {
+      "skipped": [
+        {
+          "first": "1950-2026",
+          "second": "2000-2009",
+          "reason": "overlapping windows (one includes works of the other); not compared"
+        }
+      ],
+      "2000-2009_to_2010-2014": {
+        "from": "2000-2009",
+        "to": "2010-2014",
+        "researchers": 81,
+        "presentBoth": 0,
+        "componentRetained": 0,
+        "communityRetained": 0,
+        "limitations": [
+          "unequal window lengths (10 vs 5 years): counts are not normalized per year",
+          "works without a publication year are in no window",
+          "component and community IDs are window-specific; retention uses best-overlap matching",
+          "betweenness is a sampled estimate in each window; with different node sets the sampled sources differ"
+        ]
+      },
+      "2010-2014_to_2015-2026": {
+        "from": "2010-2014",
+        "to": "2015-2026",
+        "researchers": 81,
+        "presentBoth": 0,
+        "componentRetained": 0,
+        "communityRetained": 0,
+        "limitations": [
+          "unequal window lengths (5 vs 12 years): counts are not normalized per year",
+          "works without a publication year are in no window",
+          "component and community IDs are window-specific; retention uses best-overlap matching",
+          "betweenness is a sampled estimate in each window; with different node sets the sampled sources differ"
+        ]
+      }
+    },
+    "job10": {
+      "researcher-profile": 162,
+      "collaboration-community": 58,
+      "collaboration-path": 68,
+      "topic-institution-summary": 88,
+      "invariant_duplicateChunkIds": 0,
+      "invariant_emptyText": 0
+    },
+    "abstracts": {
+      "inputPresent": false,
+      "read": 0,
+      "emitted": 0,
+      "notEmitted": 0,
+      "notEmitted_ABSTRACT_EMPTY": 0,
+      "notEmitted_ABSTRACT_HASH_MISMATCH": 0,
+      "notEmitted_ABSTRACT_WORK_NOT_FOUND": 0,
+      "notEmitted_ABSTRACT_REF_MISMATCH": 0,
+      "notEmitted_ABSTRACT_WORK_NOT_CANONICAL": 0,
+      "notEmitted_ABSTRACT_SUPERSEDED_SAME_WORK": 0,
+      "invariant_abstractsUnaccounted": 0,
+      "invariant_abstractDuplicateWorkIds": 0
+    },
+    "job11": {
+      "invariant_graphNodeDuplicateIds": 0,
+      "invariant_graphEdgeDuplicateIds": 0,
+      "invariant_graphEdgeEndpointMissing": 0,
+      "jsonLinesRows_graph-nodes": 205,
+      "invariant_jsonLinesRowsDiffer_graph-nodes": 0,
+      "invariant_jsonLinesIdMismatch_graph-nodes": 0,
+      "jsonLinesRows_graph-edges": 409,
+      "invariant_jsonLinesRowsDiffer_graph-edges": 0,
+      "invariant_jsonLinesIdMismatch_graph-edges": 0,
+      "jsonLinesRows_coauthor-edges": 156,
+      "invariant_jsonLinesRowsDiffer_coauthor-edges": 0,
+      "invariant_jsonLinesIdMismatch_coauthor-edges": 0,
+      "jsonLinesRows_researcher-metrics": 162,
+      "invariant_jsonLinesRowsDiffer_researcher-metrics": 0,
+      "invariant_jsonLinesIdMismatch_researcher-metrics": 0,
+      "jsonLinesRows_communities": 58,
+      "invariant_jsonLinesRowsDiffer_communities": 0,
+      "invariant_jsonLinesIdMismatch_communities": 0,
+      "jsonLinesRows_semantic-summaries": 376,
+      "invariant_jsonLinesRowsDiffer_semantic-summaries": 0,
+      "invariant_jsonLinesIdMismatch_semantic-summaries": 0,
+      "jsonLinesRows_paper-abstracts": 0,
+      "invariant_jsonLinesRowsDiffer_paper-abstracts": 0,
+      "invariant_jsonLinesIdMismatch_paper-abstracts": 0,
+      "invariant_coauthorWindowRowsDiffer": 0,
+      "coauthorWindowsListed": [
+        "1950-2026",
+        "2000-2009",
+        "2010-2014",
+        "2015-2026"
+      ],
+      "tables": {
+        "graph-nodes": {
+          "table": "graph-nodes",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/graph-nodes",
+          "format": "parquet",
+          "recordSchema": "graph-node-v1",
+          "partitionColumns": [
+            "label"
+          ],
+          "rows": 205,
+          "files": 5,
+          "rowsByPartition": {
+            "label=Institution": 37,
+            "label=Researcher": 81,
+            "label=Topic": 44,
+            "label=Venue": 1,
+            "label=Work": 42
+          },
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/graph-nodes",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "core GraphNode",
+            "extraFields": [],
+            "identifierColumns": [
+              "nodeId"
+            ],
+            "rows": 205,
+            "rowsByPartition": {
+              "label=Institution": 37,
+              "label=Researcher": 81,
+              "label=Topic": 44,
+              "label=Venue": 1,
+              "label=Work": 42
+            },
+            "files": [
+              {
+                "file": "label=Institution/part-00000-2b1bfa73-865b-49d4-8bb0-dd94faf763c8-c000.json",
+                "bytes": 12419
+              },
+              {
+                "file": "label=Researcher/part-00000-8952a268-9c92-441b-8417-07751ab6339d-c000.json",
+                "bytes": 39780
+              },
+              {
+                "file": "label=Topic/part-00000-9d307c84-5133-4745-afc2-06b97d0daa04-c000.json",
+                "bytes": 12381
+              },
+              {
+                "file": "label=Venue/part-00000-aaeee533-41a3-4458-b947-288fd3b0d9f2-c000.json",
+                "bytes": 308
+              },
+              {
+                "file": "label=Work/part-00000-96326573-8923-4809-98c9-dde720585d64-c000.json",
+                "bytes": 21408
+              }
+            ]
+          }
+        },
+        "graph-edges": {
+          "table": "graph-edges",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/graph-edges",
+          "format": "parquet",
+          "recordSchema": "graph-edge-v1",
+          "partitionColumns": [
+            "edgeType"
+          ],
+          "rows": 409,
+          "files": 5,
+          "rowsByPartition": {
+            "edgeType=AFFILIATED_WITH": 47,
+            "edgeType=AUTHORED": 106,
+            "edgeType=COAUTHORED_WITH": 156,
+            "edgeType=HAS_TOPIC": 75,
+            "edgeType=PUBLISHED_IN": 25
+          },
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/graph-edges",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "core GraphEdge",
+            "extraFields": [],
+            "identifierColumns": [
+              "edgeId"
+            ],
+            "rows": 409,
+            "rowsByPartition": {
+              "edgeType=AFFILIATED_WITH": 47,
+              "edgeType=AUTHORED": 106,
+              "edgeType=COAUTHORED_WITH": 156,
+              "edgeType=HAS_TOPIC": 75,
+              "edgeType=PUBLISHED_IN": 25
+            },
+            "files": [
+              {
+                "file": "edgeType=AFFILIATED_WITH/part-00000-92f551ca-ef9d-4ddc-b8c7-41a73c991a57-c000.json",
+                "bytes": 18541
+              },
+              {
+                "file": "edgeType=AUTHORED/part-00000-46aad4ec-783e-435c-9b69-9898abcce1a6-c000.json",
+                "bytes": 49652
+              },
+              {
+                "file": "edgeType=COAUTHORED_WITH/part-00000-a4ef709a-8819-444c-b02e-0cc6d613cca6-c000.json",
+                "bytes": 93956
+              },
+              {
+                "file": "edgeType=HAS_TOPIC/part-00000-a79dde32-3c9e-4173-a43d-80f52bc4f8a7-c000.json",
+                "bytes": 27189
+              },
+              {
+                "file": "edgeType=PUBLISHED_IN/part-00000-c6c0d2e3-af51-4081-b32c-d2c56f12d673-c000.json",
+                "bytes": 9488
+              }
+            ]
+          }
+        },
+        "coauthor-edges": {
+          "table": "coauthor-edges",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/coauthor-edges",
+          "format": "parquet",
+          "recordSchema": "coauthor-edge-v1",
+          "partitionColumns": [
+            "windowLabel"
+          ],
+          "rows": 156,
+          "files": 2,
+          "rowsByPartition": {
+            "windowLabel=1950-2026": 78,
+            "windowLabel=2010-2014": 78
+          },
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/coauthor-edges",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "core CoauthorEdge",
+            "extraFields": [
+              "supportingWorkIds",
+              "windowLabel"
+            ],
+            "identifierColumns": [
+              "edgeId"
+            ],
+            "rows": 156,
+            "rowsByPartition": {
+              "windowLabel=1950-2026": 78,
+              "windowLabel=2010-2014": 78
+            },
+            "files": [
+              {
+                "file": "windowLabel=1950-2026/part-00000-f5f2ebed-b9d3-4deb-9fcf-9773db7d994e-c000.json",
+                "bytes": 53062
+              },
+              {
+                "file": "windowLabel=2010-2014/part-00000-c73c0e8d-a47e-4576-b189-e4c4827d5590-c000.json",
+                "bytes": 53062
+              }
+            ]
+          }
+        },
+        "researcher-metrics": {
+          "table": "researcher-metrics",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/researcher-metrics",
+          "format": "parquet",
+          "recordSchema": "researcher-metrics-v1",
+          "partitionColumns": [
+            "windowLabel"
+          ],
+          "rows": 162,
+          "files": 2,
+          "rowsByPartition": {
+            "windowLabel=1950-2026": 81,
+            "windowLabel=2010-2014": 81
+          },
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/researcher-metrics",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "core ResearcherMetrics",
+            "extraFields": [
+              "maximumTeamWorkCount",
+              "inLargestComponent",
+              "windowLabel"
+            ],
+            "identifierColumns": [
+              "researcherId",
+              "windowLabel"
+            ],
+            "rows": 162,
+            "rowsByPartition": {
+              "windowLabel=1950-2026": 81,
+              "windowLabel=2010-2014": 81
+            },
+            "files": [
+              {
+                "file": "windowLabel=1950-2026/part-00000-8ad04c2b-2c93-4e28-a81e-46075432c973-c000.json",
+                "bytes": 70919
+              },
+              {
+                "file": "windowLabel=2010-2014/part-00000-4b12f8aa-a45f-46ae-b021-1a76f02972d7-c000.json",
+                "bytes": 70919
+              }
+            ]
+          }
+        },
+        "components": {
+          "table": "components",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/components",
+          "format": "parquet",
+          "recordSchema": "evidence-v1",
+          "partitionColumns": [
+            "windowLabel"
+          ],
+          "rows": 58,
+          "files": 2,
+          "rowsByPartition": {
+            "windowLabel=1950-2026": 29,
+            "windowLabel=2010-2014": 29
+          }
+        },
+        "communities": {
+          "table": "communities",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/communities",
+          "format": "parquet",
+          "recordSchema": "evidence-v1",
+          "partitionColumns": [
+            "windowLabel",
+            "recordKind"
+          ],
+          "rows": 58,
+          "files": 2,
+          "rowsByPartition": {
+            "windowLabel=1950-2026/recordKind=community": 29,
+            "windowLabel=2010-2014/recordKind=community": 29
+          },
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/communities",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "core EvidenceItem",
+            "extraFields": [
+              "windowLabel",
+              "recordKind"
+            ],
+            "identifierColumns": [
+              "evidenceId"
+            ],
+            "rows": 58,
+            "rowsByPartition": {
+              "windowLabel=1950-2026/recordKind=community": 29,
+              "windowLabel=2010-2014/recordKind=community": 29
+            },
+            "files": [
+              {
+                "file": "windowLabel=1950-2026/recordKind=community/part-00000-c7f9ec79-4691-4f40-ab68-d281490223e0-c000.json",
+                "bytes": 27581
+              },
+              {
+                "file": "windowLabel=2010-2014/recordKind=community/part-00000-4254e1d9-164e-47a5-8c71-3f7ed8828406-c000.json",
+                "bytes": 27581
+              }
+            ]
+          }
+        },
+        "path-evidence": {
+          "table": "path-evidence",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/path-evidence",
+          "format": "parquet",
+          "recordSchema": "evidence-v1",
+          "partitionColumns": [
+            "windowLabel"
+          ],
+          "rows": 68,
+          "files": 2,
+          "rowsByPartition": {
+            "windowLabel=1950-2026": 34,
+            "windowLabel=2010-2014": 34
+          }
+        },
+        "semantic-summaries": {
+          "table": "semantic-summaries",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/semantic-summaries",
+          "format": "parquet",
+          "recordSchema": "evidence-v1",
+          "partitionColumns": [
+            "docType",
+            "windowLabel"
+          ],
+          "rows": 376,
+          "files": 8,
+          "rowsByPartition": {
+            "docType=collaboration-community/windowLabel=1950-2026": 29,
+            "docType=collaboration-community/windowLabel=2010-2014": 29,
+            "docType=collaboration-path/windowLabel=1950-2026": 34,
+            "docType=collaboration-path/windowLabel=2010-2014": 34,
+            "docType=researcher-profile/windowLabel=1950-2026": 81,
+            "docType=researcher-profile/windowLabel=2010-2014": 81,
+            "docType=topic-institution-summary/windowLabel=1950-2026": 44,
+            "docType=topic-institution-summary/windowLabel=2010-2014": 44
+          },
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/semantic-summaries",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "core EvidenceItem",
+            "extraFields": [
+              "docType",
+              "windowLabel"
+            ],
+            "identifierColumns": [
+              "chunkId"
+            ],
+            "rows": 376,
+            "rowsByPartition": {
+              "docType=collaboration-community/windowLabel=1950-2026": 29,
+              "docType=collaboration-community/windowLabel=2010-2014": 29,
+              "docType=collaboration-path/windowLabel=1950-2026": 34,
+              "docType=collaboration-path/windowLabel=2010-2014": 34,
+              "docType=researcher-profile/windowLabel=1950-2026": 81,
+              "docType=researcher-profile/windowLabel=2010-2014": 81,
+              "docType=topic-institution-summary/windowLabel=1950-2026": 44,
+              "docType=topic-institution-summary/windowLabel=2010-2014": 44
+            },
+            "files": [
+              {
+                "file": "docType=collaboration-community/windowLabel=1950-2026/part-00000-26f71907-502f-4108-b69d-1b5a130fe303-c000.json",
+                "bytes": 44285
+              },
+              {
+                "file": "docType=collaboration-community/windowLabel=2010-2014/part-00000-6dda6f23-fa04-4afa-845c-5b9438cbff3a-c000.json",
+                "bytes": 44285
+              },
+              {
+                "file": "docType=collaboration-path/windowLabel=1950-2026/part-00000-20bb57a2-7b34-4875-b696-2f2b26f68ad3-c000.json",
+                "bytes": 47205
+              },
+              {
+                "file": "docType=collaboration-path/windowLabel=2010-2014/part-00000-fd38e2e8-6166-4889-935b-fb0bc439b8f2-c000.json",
+                "bytes": 47205
+              },
+              {
+                "file": "docType=researcher-profile/windowLabel=1950-2026/part-00000-f5f4be14-1987-4364-ac87-78dbd86219b4-c000.json",
+                "bytes": 155694
+              },
+              {
+                "file": "docType=researcher-profile/windowLabel=2010-2014/part-00000-c8e12499-1b65-42bd-ab06-ab6242803201-c000.json",
+                "bytes": 155694
+              },
+              {
+                "file": "docType=topic-institution-summary/windowLabel=1950-2026/part-00000-f953221d-ec3f-4192-bf87-d399c359c698-c000.json",
+                "bytes": 58056
+              },
+              {
+                "file": "docType=topic-institution-summary/windowLabel=2010-2014/part-00000-add9daa9-83c7-4e41-8005-75ed6b69cdde-c000.json",
+                "bytes": 58056
+              }
+            ]
+          }
+        },
+        "paper-abstracts": {
+          "table": "paper-abstracts",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/paper-abstracts",
+          "format": "parquet",
+          "recordSchema": "abstract-v1",
+          "partitionColumns": [],
+          "rows": 0,
+          "files": 1,
+          "rowsByPartition": {},
+          "jsonLines": {
+            "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/jsonl/paper-abstracts",
+            "format": "json-lines",
+            "compression": "none",
+            "lineContent": "one Parquet row per line, every column including partition columns, nulls written; drop extraFields to get the core record",
+            "coreRecord": "storage PaperAbstract (hadoop AbstractRecord shape)",
+            "extraFields": [
+              "sourceWorkId",
+              "upstreamRunId"
+            ],
+            "identifierColumns": [
+              "workId"
+            ],
+            "rows": 0,
+            "rowsByPartition": {},
+            "files": [
+              {
+                "file": "part-00000-55fbaa77-6e49-4a5d-bca8-02d02579ed15-c000.json",
+                "bytes": 0
+              }
+            ]
+          }
+        },
+        "rejects": {
+          "table": "rejects",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/rejects",
+          "format": "parquet",
+          "recordSchema": "reject-record",
+          "partitionColumns": [
+            "stage"
+          ],
+          "rows": 0,
+          "files": 0,
+          "rowsByPartition": {}
+        },
+        "metric-comparisons": {
+          "table": "metric-comparisons",
+          "path": "/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/target/local-run/spark/spark/snapshot=2026-11-22/run_id=run-5ae05a040a8c327f/metric-comparisons",
+          "format": "parquet",
+          "recordSchema": "evidence-v1",
+          "partitionColumns": [
+            "comparison"
+          ],
+          "rows": 162,
+          "files": 2,
+          "rowsByPartition": {
+            "comparison=2000-2009_to_2010-2014": 81,
+            "comparison=2010-2014_to_2015-2026": 81
+          }
+        }
+      }
+    }
+  }
+}

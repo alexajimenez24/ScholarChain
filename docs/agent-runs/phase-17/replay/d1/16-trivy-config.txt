@@ -1,0 +1,640 @@
+COMMAND: timeout 300 trivy config --skip-check-update --disable-telemetry --skip-version-check infra
+WORKING DIRECTORY: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy
+COMMIT (throwaway replay repo HEAD): 2fb7b77ab7ce0e3731754acf88689414940beb20
+SOURCE COMMIT: c049830ed356f3440dfc81a4d4125932f694d56e plus the uncommitted Phase 17 files
+START: 2026-11-30 10:49:06 CST
+--- OUTPUT ---
+2026-11-30T10:49:08-06:00	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-30T10:49:08-06:00	INFO	[checks-client] No downloadable checks were loaded as --skip-check-update is enabled, loading from existing cache...
+2026-11-30T10:49:11-06:00	INFO	[terraform scanner] Scanning root module	file_path="stacks/app"
+2026-11-30T10:49:11-06:00	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="course, environment, expiration, image_tag, owner, revision"
+2026-11-30T10:49:11-06:00	INFO	[terraform scanner] Scanning root module	file_path="stacks/compute"
+2026-11-30T10:49:11-06:00	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="course, environment, expiration, owner, revision"
+2026-11-30T10:49:11-06:00	INFO	[terraform scanner] Scanning root module	file_path="stacks/data"
+2026-11-30T10:49:11-06:00	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="course, environment, expiration, owner, revision"
+2026-11-30T10:49:11-06:00	INFO	[terraform scanner] Scanning root module	file_path="stacks/foundation"
+2026-11-30T10:49:11-06:00	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="budget_alert_email, course, environment, expiration, owner, revision, state_bucket_name"
+2026-11-30T10:49:11-06:00	INFO	[terraform scanner] Scanning root module	file_path="stacks/observability"
+2026-11-30T10:49:11-06:00	WARN	[terraform parser] Variable values were not found in the environment or variable files. Evaluating may not work correctly.	module="root" variables="course, environment, expiration, owner, revision"
+2026-11-30T10:49:12-06:00	INFO	Detected config files	num=14
+
+Report Summary
+
+┌─────────────────────────────────┬───────────┬───────────────────┐
+│             Target              │   Type    │ Misconfigurations │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ modules/data-lake/main.tf       │ terraform │         2         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ modules/deployment-iam/main.tf  │ terraform │         2         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ modules/dynamodb-tables/main.tf │ terraform │         7         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ modules/network/main.tf         │ terraform │         1         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ modules/security-groups/main.tf │ terraform │         3         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/app                      │ terraform │         0         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/app/edge.tf              │ terraform │         1         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/app/main.tf              │ terraform │         4         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/compute                  │ terraform │         0         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/compute/main.tf          │ terraform │         4         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/compute/pipeline.tf      │ terraform │         1         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/data                     │ terraform │         0         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/foundation               │ terraform │         0         │
+├─────────────────────────────────┼───────────┼───────────────────┤
+│ stacks/observability            │ terraform │         0         │
+└─────────────────────────────────┴───────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+modules/data-lake/main.tf (terraform)
+=====================================
+Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+Failures: 2 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 1, CRITICAL: 0)
+
+AWS-0090 (MEDIUM): Bucket does not have versioning enabled
+════════════════════════════════════════
+Versioning in Amazon S3 is a means of keeping multiple variants of an object in the same bucket.
+
+You can use the S3 Versioning feature to preserve, retrieve, and restore every version of every object stored in your buckets.
+
+With versioning you can recover more easily from both unintended user actions and application failures.
+
+When you enable versioning, also keep in mind the potential costs of storing noncurrent versions of objects. To help manage those costs, consider setting up an S3 Lifecycle configuration.
+
+
+See https://avd.aquasec.com/misconfig/aws-0090
+────────────────────────────────────────
+ modules/data-lake/main.tf:54-61
+   via stacks/data/main.tf:66-71 (module.data_lake)
+────────────────────────────────────────
+  54 ┌ resource "aws_s3_bucket" "this" {
+  55 │   for_each = local.zones
+  56 │ 
+  57 │   bucket_prefix = "${var.name}-${each.key}-"
+  58 │   force_destroy = false
+  59 │ 
+  60 │   tags = { zone = each.key }
+  61 └ }
+────────────────────────────────────────
+
+
+AWS-0132 (HIGH): Bucket does not encrypt data with a customer managed key.
+════════════════════════════════════════
+Encryption using AWS keys provides protection for your S3 buckets. To gain greater control over encryption, such as key rotation, access policies, and auditability, use customer managed keys (CMKs) with SSE-KMS.
+Note that SSE-KMS is not supported for S3 server access logging destination buckets; in such cases, use SSE-S3 instead.
+
+
+See https://avd.aquasec.com/misconfig/aws-0132
+────────────────────────────────────────
+ modules/data-lake/main.tf:82-91
+   via stacks/data/main.tf:66-71 (module.data_lake)
+────────────────────────────────────────
+  82 ┌ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+  83 │   for_each = aws_s3_bucket.this
+  84 │ 
+  85 │   bucket = each.value.id
+  86 │   rule {
+  87 │     apply_server_side_encryption_by_default {
+  88 │       sse_algorithm = "AES256"
+  89 │     }
+  90 │   }
+  91 └ }
+────────────────────────────────────────
+
+
+
+modules/deployment-iam/main.tf (terraform)
+==========================================
+Tests: 2 (SUCCESSES: 0, FAILURES: 2)
+Failures: 2 (UNKNOWN: 0, LOW: 0, MEDIUM: 2, HIGH: 0, CRITICAL: 0)
+
+AWS-0342 (MEDIUM): IAM policy allows 'iam:PassRole' action
+════════════════════════════════════════
+Ensures any IAM pass role attached to roles are flagged and warned.
+
+See https://avd.aquasec.com/misconfig/aws-0342
+────────────────────────────────────────
+ modules/deployment-iam/main.tf:437-495
+   via stacks/foundation/main.tf:69-80 (module.deployment_iam)
+────────────────────────────────────────
+ 437 ┌ data "aws_iam_policy_document" "emr_service_boundary" {
+ 438 │   statement {
+ 439 │     sid    = "AmazonEMRServicePolicyV2Actions"
+ 440 │     effect = "Allow"
+ 441 │     actions = [
+ 442 │       "ec2:RunInstances", "ec2:CreateFleet", "ec2:CreateNetworkInterface", "ec2:CreateLaunchTemplate",
+ 443 │       "ec2:CreateLaunchTemplateVersion", "ec2:DeleteLaunchTemplate", "ec2:DeleteNetworkInterface",
+ 444 │       "ec2:ModifyInstanceAttribute", "ec2:TerminateInstances", "ec2:CreateTags", "ec2:DeleteTags",
+ 445 └       "ec2:Describe*", "ec2:AuthorizeSecurityGroupEgress", "ec2:AuthorizeSecurityGroupIngress",
+ ...   
+────────────────────────────────────────
+
+
+AWS-0342 (MEDIUM): IAM policy allows 'iam:PassRole' action
+════════════════════════════════════════
+Ensures any IAM pass role attached to roles are flagged and warned.
+
+See https://avd.aquasec.com/misconfig/aws-0342
+────────────────────────────────────────
+ modules/deployment-iam/main.tf:1027-1192
+   via stacks/foundation/main.tf:69-80 (module.deployment_iam)
+────────────────────────────────────────
+1027 ┌ data "aws_iam_policy_document" "control" {
+1028 │   statement {
+1029 │     sid       = "ReadProjectIam"
+1030 │     effect    = "Allow"
+1031 │     actions   = ["iam:GetRole", "iam:GetRolePolicy", "iam:ListRolePolicies", "iam:ListAttachedRolePolicies", "iam:ListInstanceProfilesForRole", "iam:ListRoleTags", "iam:GetPolicy", "iam:GetPolicyVersion", "iam:ListPolicyVersions", "iam:ListPolicyTags", "iam:GetInstanceProfile"]
+1032 │     resources = [local.project_roles, local.project_policies, local.project_profiles]
+1033 │   }
+1034 │ 
+1035 └   # The inline policies the data and app stacks own, on these exact roles. Never the EMR
+....   
+────────────────────────────────────────
+
+
+
+modules/dynamodb-tables/main.tf (terraform)
+===========================================
+Tests: 7 (SUCCESSES: 0, FAILURES: 7)
+Failures: 7 (UNKNOWN: 0, LOW: 1, MEDIUM: 6, HIGH: 0, CRITICAL: 0)
+
+AWS-0024 (MEDIUM): Point-in-time recovery is not enabled.
+════════════════════════════════════════
+DynamoDB tables should be protected against accidentally or malicious write/delete actions by ensuring that there is adequate protection.
+By enabling point-in-time-recovery you can restore to a known point in the event of loss of data.
+
+
+See https://avd.aquasec.com/misconfig/aws-0024
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:67
+   via modules/dynamodb-tables/main.tf:66-68 (point_in_time_recovery)
+    via modules/dynamodb-tables/main.tf:40-73 (aws_dynamodb_table.this["artifact-registry"])
+     via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40   resource "aws_dynamodb_table" "this" {
+  ..   
+  67 [     enabled = var.persistent
+  ..   
+  73   }
+────────────────────────────────────────
+
+
+AWS-0024 (MEDIUM): Point-in-time recovery is not enabled.
+════════════════════════════════════════
+DynamoDB tables should be protected against accidentally or malicious write/delete actions by ensuring that there is adequate protection.
+By enabling point-in-time-recovery you can restore to a known point in the event of loss of data.
+
+
+See https://avd.aquasec.com/misconfig/aws-0024
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:67
+   via modules/dynamodb-tables/main.tf:66-68 (point_in_time_recovery)
+    via modules/dynamodb-tables/main.tf:40-73 (aws_dynamodb_table.this["entity-link-cache"])
+     via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40   resource "aws_dynamodb_table" "this" {
+  ..   
+  67 [     enabled = var.persistent
+  ..   
+  73   }
+────────────────────────────────────────
+
+
+AWS-0024 (MEDIUM): Point-in-time recovery is not enabled.
+════════════════════════════════════════
+DynamoDB tables should be protected against accidentally or malicious write/delete actions by ensuring that there is adequate protection.
+By enabling point-in-time-recovery you can restore to a known point in the event of loss of data.
+
+
+See https://avd.aquasec.com/misconfig/aws-0024
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:67
+   via modules/dynamodb-tables/main.tf:66-68 (point_in_time_recovery)
+    via modules/dynamodb-tables/main.tf:40-73 (aws_dynamodb_table.this["evidence-bundle"])
+     via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40   resource "aws_dynamodb_table" "this" {
+  ..   
+  67 [     enabled = var.persistent
+  ..   
+  73   }
+────────────────────────────────────────
+
+
+AWS-0024 (MEDIUM): Point-in-time recovery is not enabled.
+════════════════════════════════════════
+DynamoDB tables should be protected against accidentally or malicious write/delete actions by ensuring that there is adequate protection.
+By enabling point-in-time-recovery you can restore to a known point in the event of loss of data.
+
+
+See https://avd.aquasec.com/misconfig/aws-0024
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:67
+   via modules/dynamodb-tables/main.tf:66-68 (point_in_time_recovery)
+    via modules/dynamodb-tables/main.tf:40-73 (aws_dynamodb_table.this["query-session"])
+     via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40   resource "aws_dynamodb_table" "this" {
+  ..   
+  67 [     enabled = var.persistent
+  ..   
+  73   }
+────────────────────────────────────────
+
+
+AWS-0024 (MEDIUM): Point-in-time recovery is not enabled.
+════════════════════════════════════════
+DynamoDB tables should be protected against accidentally or malicious write/delete actions by ensuring that there is adequate protection.
+By enabling point-in-time-recovery you can restore to a known point in the event of loss of data.
+
+
+See https://avd.aquasec.com/misconfig/aws-0024
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:67
+   via modules/dynamodb-tables/main.tf:66-68 (point_in_time_recovery)
+    via modules/dynamodb-tables/main.tf:40-73 (aws_dynamodb_table.this["researcher-metric"])
+     via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40   resource "aws_dynamodb_table" "this" {
+  ..   
+  67 [     enabled = var.persistent
+  ..   
+  73   }
+────────────────────────────────────────
+
+
+AWS-0024 (MEDIUM): Point-in-time recovery is not enabled.
+════════════════════════════════════════
+DynamoDB tables should be protected against accidentally or malicious write/delete actions by ensuring that there is adequate protection.
+By enabling point-in-time-recovery you can restore to a known point in the event of loss of data.
+
+
+See https://avd.aquasec.com/misconfig/aws-0024
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:67
+   via modules/dynamodb-tables/main.tf:66-68 (point_in_time_recovery)
+    via modules/dynamodb-tables/main.tf:40-73 (aws_dynamodb_table.this["run-ledger"])
+     via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40   resource "aws_dynamodb_table" "this" {
+  ..   
+  67 [     enabled = var.persistent
+  ..   
+  73   }
+────────────────────────────────────────
+
+
+AWS-0025 (LOW): Table encryption does not use a customer-managed KMS key.
+════════════════════════════════════════
+Using AWS managed keys does not allow for fine grained control. DynamoDB tables are encrypted by default using AWS managed encryption keys. To increase control of the encryption and control the management of factors like key rotation, use a Customer Managed Key.
+
+
+See https://avd.aquasec.com/misconfig/aws-0025
+────────────────────────────────────────
+ modules/dynamodb-tables/main.tf:40-73
+   via stacks/data/main.tf:73-78 (module.tables)
+────────────────────────────────────────
+  40 ┌ resource "aws_dynamodb_table" "this" {
+  41 │   for_each = local.tables
+  42 │ 
+  43 │   name         = "${var.name}-${each.key}"
+  44 │   billing_mode = "PAY_PER_REQUEST"
+  45 │   hash_key     = "pk"
+  46 │   range_key    = "sk"
+  47 │ 
+  48 └   attribute {
+  ..   
+────────────────────────────────────────
+
+
+
+modules/network/main.tf (terraform)
+===================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (UNKNOWN: 0, LOW: 0, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+AWS-0178 (MEDIUM): VPC does not have VPC Flow Logs enabled.
+════════════════════════════════════════
+VPC Flow Logs provide visibility into network traffic that traverses the VPC and can be used to detect anomalous traffic or insight during security workflows.
+
+
+See https://avd.aquasec.com/misconfig/aws-0178
+────────────────────────────────────────
+ modules/network/main.tf:51-57
+   via stacks/foundation/main.tf:43-48 (module.network)
+────────────────────────────────────────
+  51 ┌ resource "aws_vpc" "this" {
+  52 │   cidr_block           = var.cidr
+  53 │   enable_dns_support   = true
+  54 │   enable_dns_hostnames = true
+  55 │ 
+  56 │   tags = { Name = "${var.name}-vpc" }
+  57 └ }
+────────────────────────────────────────
+
+
+
+modules/security-groups/main.tf (terraform)
+===========================================
+Tests: 3 (SUCCESSES: 0, FAILURES: 3)
+Failures: 3 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 3)
+
+AWS-0104 (CRITICAL): Security group rule allows unrestricted egress to any IP address.
+════════════════════════════════════════
+Opening up ports to connect out to the public internet is generally to be avoided. You should restrict access to IP addresses or ranges that are explicitly required where possible.
+
+
+See https://avd.aquasec.com/misconfig/aws-0104
+────────────────────────────────────────
+ modules/security-groups/main.tf:188
+   via modules/security-groups/main.tf:180-189 (aws_vpc_security_group_egress_rule.service_https["embedding-worker"])
+    via stacks/foundation/main.tf:50-57 (module.security_groups)
+────────────────────────────────────────
+ 180   resource "aws_vpc_security_group_egress_rule" "service_https" {
+ 181     for_each = toset(local.https_clients)
+ 182   
+ 183     security_group_id = aws_security_group.this[each.key].id
+ 184     description       = "HTTPS to AWS service endpoints and the Cognito JWKS URL"
+ 185     ip_protocol       = "tcp"
+ 186     from_port         = 443
+ 187     to_port           = 443
+ 188 [   cidr_ipv4         = "0.0.0.0/0"
+ 189   }
+────────────────────────────────────────
+
+
+AWS-0104 (CRITICAL): Security group rule allows unrestricted egress to any IP address.
+════════════════════════════════════════
+Opening up ports to connect out to the public internet is generally to be avoided. You should restrict access to IP addresses or ranges that are explicitly required where possible.
+
+
+See https://avd.aquasec.com/misconfig/aws-0104
+────────────────────────────────────────
+ modules/security-groups/main.tf:188
+   via modules/security-groups/main.tf:180-189 (aws_vpc_security_group_egress_rule.service_https["graph-service"])
+    via stacks/foundation/main.tf:50-57 (module.security_groups)
+────────────────────────────────────────
+ 180   resource "aws_vpc_security_group_egress_rule" "service_https" {
+ 181     for_each = toset(local.https_clients)
+ 182   
+ 183     security_group_id = aws_security_group.this[each.key].id
+ 184     description       = "HTTPS to AWS service endpoints and the Cognito JWKS URL"
+ 185     ip_protocol       = "tcp"
+ 186     from_port         = 443
+ 187     to_port           = 443
+ 188 [   cidr_ipv4         = "0.0.0.0/0"
+ 189   }
+────────────────────────────────────────
+
+
+AWS-0104 (CRITICAL): Security group rule allows unrestricted egress to any IP address.
+════════════════════════════════════════
+Opening up ports to connect out to the public internet is generally to be avoided. You should restrict access to IP addresses or ranges that are explicitly required where possible.
+
+
+See https://avd.aquasec.com/misconfig/aws-0104
+────────────────────────────────────────
+ modules/security-groups/main.tf:188
+   via modules/security-groups/main.tf:180-189 (aws_vpc_security_group_egress_rule.service_https["query-service"])
+    via stacks/foundation/main.tf:50-57 (module.security_groups)
+────────────────────────────────────────
+ 180   resource "aws_vpc_security_group_egress_rule" "service_https" {
+ 181     for_each = toset(local.https_clients)
+ 182   
+ 183     security_group_id = aws_security_group.this[each.key].id
+ 184     description       = "HTTPS to AWS service endpoints and the Cognito JWKS URL"
+ 185     ip_protocol       = "tcp"
+ 186     from_port         = 443
+ 187     to_port           = 443
+ 188 [   cidr_ipv4         = "0.0.0.0/0"
+ 189   }
+────────────────────────────────────────
+
+
+
+stacks/app/edge.tf (terraform)
+==============================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+AWS-0017 (LOW): Log group is not encrypted.
+════════════════════════════════════════
+CloudWatch log groups are encrypted by default, however, to get the full benefit of controlling key rotation and other KMS aspects a KMS CMK should be used.
+
+
+See https://avd.aquasec.com/misconfig/aws-0017
+────────────────────────────────────────
+ stacks/app/edge.tf:117-120
+────────────────────────────────────────
+ 117 ┌ resource "aws_cloudwatch_log_group" "api" {
+ 118 │   name              = "/scholarchain/${var.environment}/api/access"
+ 119 │   retention_in_days = var.log_retention_days
+ 120 └ }
+────────────────────────────────────────
+
+
+
+stacks/app/main.tf (terraform)
+==============================
+Tests: 4 (SUCCESSES: 0, FAILURES: 4)
+Failures: 4 (UNKNOWN: 0, LOW: 4, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+AWS-0017 (LOW): Log group is not encrypted.
+════════════════════════════════════════
+CloudWatch log groups are encrypted by default, however, to get the full benefit of controlling key rotation and other KMS aspects a KMS CMK should be used.
+
+
+See https://avd.aquasec.com/misconfig/aws-0017
+────────────────────────────────────────
+ stacks/app/main.tf:232-237
+────────────────────────────────────────
+ 232 ┌ resource "aws_cloudwatch_log_group" "service" {
+ 233 │   for_each = local.services
+ 234 │ 
+ 235 │   name              = "/scholarchain/${var.environment}/services/${each.key}"
+ 236 │   retention_in_days = var.log_retention_days
+ 237 └ }
+────────────────────────────────────────
+
+
+AWS-0017 (LOW): Log group is not encrypted.
+════════════════════════════════════════
+CloudWatch log groups are encrypted by default, however, to get the full benefit of controlling key rotation and other KMS aspects a KMS CMK should be used.
+
+
+See https://avd.aquasec.com/misconfig/aws-0017
+────────────────────────────────────────
+ stacks/app/main.tf:232-237
+────────────────────────────────────────
+ 232 ┌ resource "aws_cloudwatch_log_group" "service" {
+ 233 │   for_each = local.services
+ 234 │ 
+ 235 │   name              = "/scholarchain/${var.environment}/services/${each.key}"
+ 236 │   retention_in_days = var.log_retention_days
+ 237 └ }
+────────────────────────────────────────
+
+
+AWS-0017 (LOW): Log group is not encrypted.
+════════════════════════════════════════
+CloudWatch log groups are encrypted by default, however, to get the full benefit of controlling key rotation and other KMS aspects a KMS CMK should be used.
+
+
+See https://avd.aquasec.com/misconfig/aws-0017
+────────────────────────────────────────
+ stacks/app/main.tf:232-237
+────────────────────────────────────────
+ 232 ┌ resource "aws_cloudwatch_log_group" "service" {
+ 233 │   for_each = local.services
+ 234 │ 
+ 235 │   name              = "/scholarchain/${var.environment}/services/${each.key}"
+ 236 │   retention_in_days = var.log_retention_days
+ 237 └ }
+────────────────────────────────────────
+
+
+AWS-0034 (LOW): Cluster does not have container insights enabled.
+════════════════════════════════════════
+Cloudwatch Container Insights provide more metrics and logs for container based applications and micro services.
+
+
+See https://avd.aquasec.com/misconfig/aws-0034
+────────────────────────────────────────
+ stacks/app/main.tf:246
+   via stacks/app/main.tf:244-247 (setting)
+    via stacks/app/main.tf:239-248 (aws_ecs_cluster.this)
+────────────────────────────────────────
+ 239   resource "aws_ecs_cluster" "this" {
+ 240     name = local.name
+ 241   
+ 242     # Container Insights off: it bills custom metrics; the dashboard uses the free AWS/ECS
+ 243     # metrics and the services' own EMF metrics.
+ 244     setting {
+ 245       name  = "containerInsights"
+ 246 [     value = "disabled"
+ 247     }
+ 248   }
+────────────────────────────────────────
+
+
+
+stacks/compute/main.tf (terraform)
+==================================
+Tests: 4 (SUCCESSES: 0, FAILURES: 4)
+Failures: 4 (UNKNOWN: 0, LOW: 3, MEDIUM: 0, HIGH: 1, CRITICAL: 0)
+
+AWS-0033 (LOW): Repository is not encrypted using KMS.
+════════════════════════════════════════
+Images in the ECR repository are encrypted by default using AWS managed encryption keys. To increase control of the encryption and control the management of factors like key rotation, use a Customer Managed Key.
+
+
+See https://avd.aquasec.com/misconfig/aws-0033
+────────────────────────────────────────
+ stacks/compute/main.tf:154
+   via stacks/compute/main.tf:153-155 (encryption_configuration)
+    via stacks/compute/main.tf:141-156 (aws_ecr_repository.image["embedding-worker"])
+────────────────────────────────────────
+ 141   resource "aws_ecr_repository" "image" {
+ ...   
+ 154 [     encryption_type = "AES256"
+ ...   
+ 156   }
+────────────────────────────────────────
+
+
+AWS-0033 (LOW): Repository is not encrypted using KMS.
+════════════════════════════════════════
+Images in the ECR repository are encrypted by default using AWS managed encryption keys. To increase control of the encryption and control the management of factors like key rotation, use a Customer Managed Key.
+
+
+See https://avd.aquasec.com/misconfig/aws-0033
+────────────────────────────────────────
+ stacks/compute/main.tf:154
+   via stacks/compute/main.tf:153-155 (encryption_configuration)
+    via stacks/compute/main.tf:141-156 (aws_ecr_repository.image["graph-service"])
+────────────────────────────────────────
+ 141   resource "aws_ecr_repository" "image" {
+ ...   
+ 154 [     encryption_type = "AES256"
+ ...   
+ 156   }
+────────────────────────────────────────
+
+
+AWS-0033 (LOW): Repository is not encrypted using KMS.
+════════════════════════════════════════
+Images in the ECR repository are encrypted by default using AWS managed encryption keys. To increase control of the encryption and control the management of factors like key rotation, use a Customer Managed Key.
+
+
+See https://avd.aquasec.com/misconfig/aws-0033
+────────────────────────────────────────
+ stacks/compute/main.tf:154
+   via stacks/compute/main.tf:153-155 (encryption_configuration)
+    via stacks/compute/main.tf:141-156 (aws_ecr_repository.image["query-service"])
+────────────────────────────────────────
+ 141   resource "aws_ecr_repository" "image" {
+ ...   
+ 154 [     encryption_type = "AES256"
+ ...   
+ 156   }
+────────────────────────────────────────
+
+
+AWS-0138 (HIGH): EMR cluster does not have in-transit encryption enabled.
+════════════════════════════════════════
+Data stored within an EMR cluster should be encrypted to ensure sensitive data is kept private.
+
+
+See https://avd.aquasec.com/misconfig/aws-0138
+────────────────────────────────────────
+ stacks/compute/main.tf:182-194
+   via stacks/compute/main.tf:179-195 (aws_emr_security_configuration.this)
+────────────────────────────────────────
+ 179   resource "aws_emr_security_configuration" "this" {
+ 180     name = "${local.name}-emr"
+ 181   
+ 182 ┌   configuration = jsonencode({
+ 183 │     EncryptionConfiguration = {
+ 184 │       EnableInTransitEncryption = false
+ 185 │       EnableAtRestEncryption    = true
+ 186 │       AtRestEncryptionConfiguration = {
+ 187 └         S3EncryptionConfiguration = { EncryptionMode = "SSE-S3" }
+ ...   
+────────────────────────────────────────
+
+
+
+stacks/compute/pipeline.tf (terraform)
+======================================
+Tests: 1 (SUCCESSES: 0, FAILURES: 1)
+Failures: 1 (UNKNOWN: 0, LOW: 1, MEDIUM: 0, HIGH: 0, CRITICAL: 0)
+
+AWS-0017 (LOW): Log group is not encrypted.
+════════════════════════════════════════
+CloudWatch log groups are encrypted by default, however, to get the full benefit of controlling key rotation and other KMS aspects a KMS CMK should be used.
+
+
+See https://avd.aquasec.com/misconfig/aws-0017
+────────────────────────────────────────
+ stacks/compute/pipeline.tf:361-364
+────────────────────────────────────────
+ 361 ┌ resource "aws_cloudwatch_log_group" "pipeline" {
+ 362 │   name              = "/scholarchain/${var.environment}/pipeline/states"
+ 363 │   retention_in_days = var.log_retention_days
+ 364 └ }
+────────────────────────────────────────
+
+
+--- END OUTPUT ---
+END: 2026-11-30 10:49:12 CST
+EXIT STATUS: 0

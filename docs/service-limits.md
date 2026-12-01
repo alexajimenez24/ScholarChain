@@ -1,7 +1,61 @@
-# Service limits relied on by the storage and entity-resolution code
+# Service limits and Region availability used by ScholarChain
 
 Region: `us-east-2`.
+
+## Phase 17 summary: infrastructure, API and Region
+
+Re-read on 2026-11-30 with the aws-docs tools (public pages, only the sections named):
+
+| Item | Used here | Page says | URL |
+|---|---|---|---|
+| S3 Vectors Region | us-east-2 | listed, endpoint `s3vectors.us-east-2.api.aws` | [regions][s3vr] |
+| HTTP API integration timeout | 30 s maximum applies to a synchronous query | 30 seconds, not increasable | [quotas][apiq] |
+| HTTP API payload | query body bounded at 16 KB | 10 MB, not increasable | [quotas][apiq] |
+| Neptune Serverless capacity | 1 to 8 NCU (dev), 1 to 2.5 in Phase 14 | minimum at least 1.0; maximum from 2.5 to 128.0 NCU | [capacity][nep] |
+| EMR release `emr-spark-8.0.0` | Spark 4, Scala 2.13 | Spark `4.0.2-amzn-0`, Scala 2.13.16 | [release][emr] |
+
+[s3vr]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html
+[apiq]: https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-quotas.html
+[nep]: https://docs.aws.amazon.com/neptune/latest/userguide/neptune-serverless-capacity-scaling.html
+[emr]: https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark800-release.html
+
+Recorded earlier with a URL and date, not re-read now:
+
+- Fargate task CPU and memory combinations, read 2026-11-29
+  (`infra/stacks/app/variables.tf`, comment with
+  https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-tasks-services.html).
+- Claude Haiku 4.5 in us-east-2: no In-Region bedrock-runtime access; only the US geo
+  and global inference profiles; the US profile routes to us-east-1, us-east-2 and
+  us-west-2. Read 2026-11-26, model card re-read 2026-11-29
+  ([infra/README.md](../infra/README.md), "Synthesis model";
+  https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-4-5.html).
+
+Account facts observed in the course, not documentation limits
+([phase-14 gate](agent-runs/phase-14/human-gate.md),
+[phase-15 gate](agent-runs/phase-15/human-gate.md)):
+
+- EC2 On-Demand Standard vCPU quota (L-1216C47A) was 8; an increase to 32 was approved
+  in the first account. The second account's quota is not recorded here.
+- Bedrock calls were `NOT_AUTHORIZED` in the first account. The human checked that
+  Haiku 4.5 and Titan Text Embeddings V2 answered in the second; the deployed system
+  never called either.
+
+Repository bounds (choices, not AWS limits): API throttle 10 per second, burst 20; EMR
+at most 4 instances (`m6g.xlarge`); ECS 1 to 3 tasks per service; pipeline cap
+14400 s; EMR idle stop 1800 s (`infra/environments/dev/*.json`, `infra/stacks/`).
+
+Unverified (no repository record of a source URL and date was found, and not re-read):
+Region availability pages for Neptune Serverless, EMR, Step Functions, ECS Fargate,
+API Gateway, Cognito and DynamoDB in us-east-2, and their other account quotas.
+Several were created in us-east-2
+([phase-14 report](agent-runs/phase-14/agent-report.md)), which is an observation, not a
+documented limit.
+All prices are unrechecked since Phase 12.
+
+## Storage, embedding and adjudication limits
+
 Checked: 2026-11-23, with the aws-docs documentation tools (read-only).
+The sections below were not re-read in Phase 17.
 Every limit below names its documentation URL.
 VERIFIED means the page was read on 2026-11-23 and says what is written here.
 UNVERIFIED means the page was not read, the page does not say it, or the value is a
@@ -33,10 +87,8 @@ Its figures (for example a batch of 200) were not carried over.
   URL: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html
   The code hides expired items on reads and takes an expired key over with a
   version-guarded replace, which is the documented pattern.
-  CORRECTION: the comment at `modules/storage/.../Tables.scala:304` says deletion "can lag
-  by up to 48 hours".
-  The page does not say that; it says "within a few days".
-  The comment is storage-engineer's to fix; behavior is unaffected.
+  The comment in `Tables.scala` that said "up to 48 hours" was fixed in Phase 07
+  repair 1.
 - Conditional writes with `attribute_not_exists` and a version condition, and strongly
   consistent reads (`ConsistentRead`): used by the adapter and proven only against the
   local stub.
@@ -249,9 +301,10 @@ A request for `https://aws.amazon.com/s3/pricing/` returned
 Resolved on 2026-11-23 against the Phase 07 step reports:
 
 - DynamoDB TTL lag: now documented as "typically within a few days" (the "48 hours"
-  comment in `Tables.scala` is wrong).
+  comment then in `Tables.scala` was wrong; it has since been fixed).
 - HTTP 409 on `CreateVectorBucket` and `CreateIndex`: documented (`ConflictException`).
 - Bedrock Titan quotas: read (6,000 requests and 300,000 tokens per minute).
 - Titan V2 dimensions: the request page lists 1024, 512 and 256.
 
-Re-verify these pages again on the day of the first cloud run (Phase 12 onward).
+The pages in the storage sections were due for a re-check on the day of the first cloud
+run; no such re-check is recorded.

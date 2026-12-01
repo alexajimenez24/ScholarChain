@@ -2,10 +2,16 @@
 
 Source of truth: the services code and the tests in `tests/module-unit/services/`.
 Facts here come from the Phase 10 reports (`docs/agent-runs/phase-10/`) and those tests.
-Nothing here was run against a server: no Main class, Ember wiring or image exists, and
-no cloud was used.
-Every example below is a request or assertion taken from a unit test, driven through
-`HttpRoutes` in memory with fakes, except the items marked "code fact".
+The route table was checked against the route definitions in `modules/services` in
+Phase 17.
+Nothing here was observed from a running server.
+Phase 13 added the three `Main` classes and images; in Phase 14 the deployed services
+failed to start ([phase-14 report](agent-runs/phase-14/agent-report.md)).
+**No deployed query was ever answered.**
+Every example below is a **request format**, not observed output.
+The stated behavior is what a unit test asserts, driving `HttpRoutes` in memory with
+fakes, except the items marked "code fact".
+"Observed in" below means "asserted by the named test"; no response body was saved.
 A code fact is read from the source and has no asserting test.
 Test names are given so the reviewer can find each one.
 
@@ -237,7 +243,17 @@ Defaults of `ResiliencePolicy` in `servicesCommon` (`Downstream`, one per port):
 
 The suites use shorter policies: the query workflow runs with 5 s and one attempt so a
 query is never re-run, a hang test uses 20 ms, and the breaker threshold is 3.
-The production policy is a wiring choice that has not been built.
+The service `Main` classes set their own policies (code fact): queryService uses one
+attempt with `services.query.requestTimeoutMs` for the workflow and two attempts with
+`neptune.queryTimeoutMs` for Neptune; graphService uses two attempts for Neptune.
+
+## Readiness of queryService (code fact)
+
+`GET /readyz` on queryService has a `serving-run` check.
+The served run is named by `SERVING_RUN_MANIFEST_URI`; until it is loaded the service
+is live but not ready, and `POST /v1/query` answers 503 `unavailable` ("no served run
+is loaded yet") after the token and scope check
+(`QueryServiceMain.scala`).
 
 ## Metrics decision
 
@@ -261,4 +277,8 @@ The production policy is a wiring choice that has not been built.
 `LLM_ENABLED` defaults to false and selects the deterministic synthesizer.
 `true` without a model synthesizer is refused; any value other than `true` or `false`
 is an error.
-Open finding R6-1 (Phase 08b) keeps the model path off until Phase 11.
+Finding R6-1 (Phase 08b) was closed in Phase 11
+([review](agent-runs/phase-11/review-report-02.md), C09).
+The committed `infra/environments/dev/app.json` sets `llm_enabled` to true; that
+configuration was never applied with a working app, and no model call was made by a
+deployed service.

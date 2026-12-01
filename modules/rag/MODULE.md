@@ -305,6 +305,14 @@ Source: `docs/agent-runs/phase-09/repair-06-rag-engineer.md`.
   for each VERIFIED figure; a non-VERIFIED figure is a separate `RemovedClaim`; summary
   and note are labeled; the overall verification of a model answer is never VERIFIED.
   The deterministic path is unchanged.
+- Related public types and helpers (names read from the source in Phase 17):
+  `ClaimFigure(researcherId, metric, value, evidenceIds)`;
+  `DraftClaim(claimId, text, evidenceIds, uncertainty, figures)` with `draftText`;
+  `object ClaimFigures` (`{figure-N}` placeholders, `placeholder`, `fill`);
+  `Verdict(check, text, unsupportedSpans, existingEvidenceIds)` with `weakened`
+  (no argument); `ClaimVerifier.metricKey` and `rankingPositions`;
+  `RemovedClaim(claimId, text, status, reasons)`.
+- The "Communities" `otherCommunityCount` weakening was not re-verified under v2 or v3.
 
 #### 5. Audit log
 

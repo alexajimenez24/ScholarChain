@@ -1,0 +1,29 @@
+$ timeout 30m sbt "queryService/testOnly scholarchain.services.query.QueryServiceSuite"
+date: 2026-11-30T09:27:57-06:00
+commit: c049830ed356f3440dfc81a4d4125932f694d56e
+
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] compiling 1 Scala source to /home/ajcreator/scholarchain/project/target/scala-2.12/sbt-1.0/classes ...
+[info] done compiling
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+[info] compiling 11 Scala sources to /home/ajcreator/scholarchain/modules/core/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] compiling 21 Scala sources to /home/ajcreator/scholarchain/modules/storage/target/scala-3.3.9/classes ...
+[info] compiling 7 Scala sources to /home/ajcreator/scholarchain/modules/services/common/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] done compiling
+[info] compiling 15 Scala sources to /home/ajcreator/scholarchain/modules/rag/target/scala-3.3.9/classes ...
+[info] done compiling
+[info] compiling 5 Scala sources to /home/ajcreator/scholarchain/modules/services/query/target/scala-3.3.9/classes ...
+[info] done compiling
+Test run [36mscholarchain.services.query.QueryServiceSuite[0m started
+[32mscholarchain.services.query.QueryServiceSuite[0m: finished [90m22.715s[0m
+Test run [36mscholarchain.services.query.QueryServiceSuite[0m finished: 0 failed, 0 ignored, 29 total [90m22.769s[0m
+[info] Passed: Total 29, Failed 0, Errors 0, Passed 29
+[success] Total time: 159 s (0:02:39.0), completed Nov 30, 2026, 9:31:18 AM
+
+exit status: 0

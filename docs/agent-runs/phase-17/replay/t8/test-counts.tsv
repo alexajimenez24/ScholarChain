@@ -1,0 +1,15 @@
+project	total	failed	errors	passed	skipped	ignored
+core	133	0	0	133	0	0
+hadoop	100	0	0	100	0	0
+entityResolution	119	0	0	119	0	0
+sparkAnalytics	48	0	0	48	0	0
+storage	240	0	0	240	0	1
+rag	179	0	0	179	0	0
+servicesCommon	31	0	0	31	0	0
+queryService	43	0	0	43	0	0
+graphService	18	0	0	18	0	0
+embeddingWorker	15	0	0	15	0	0
+services	0	0	0	0	0	0
+contractTests	0	0	0	0	0	0
+adversarialTests	263	0	0	106	157	0
+root	0	0	0	0	0	0

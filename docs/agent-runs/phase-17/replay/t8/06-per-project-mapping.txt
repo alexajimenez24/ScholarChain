@@ -1,0 +1,34 @@
+COMMAND: grep of the first <testsuite> element of every TEST-*.xml under each project's target/**/test-reports, summed per directory with awk (read-only; run after record 01)
+WORKING DIRECTORY: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/clean-checkout-t8
+SOURCE COMMIT: c049830ed356f3440dfc81a4d4125932f694d56e plus the uncommitted Phase 17 files
+DATE: 2026-11-30 12:12 CST
+PURPOSE: the sbt summary lines in record 01 carry no project names; the JUnit XML reports map each summary to its project.
+--- OUTPUT ---
+./modules/core/target/test-reports suites=9 tests=133 errors=0 failures=0 skipped=0
+./modules/entity-resolution/target/test-reports suites=13 tests=119 errors=0 failures=0 skipped=0
+./modules/hadoop/target/test-reports suites=8 tests=100 errors=0 failures=0 skipped=0
+./modules/rag/target/test-reports suites=21 tests=179 errors=0 failures=0 skipped=0
+./modules/services/common/target/test-reports suites=6 tests=31 errors=0 failures=0 skipped=0
+./modules/services/graph/target/test-reports suites=5 tests=18 errors=0 failures=0 skipped=0
+./modules/services/query/target/test-reports suites=3 tests=43 errors=0 failures=0 skipped=0
+./modules/services/worker/target/test-reports suites=3 tests=15 errors=0 failures=0 skipped=0
+./modules/spark/target/test-reports suites=9 tests=48 errors=0 failures=0 skipped=0
+./modules/storage/target/test-reports suites=35 tests=241 errors=0 failures=0 skipped=1
+./target/tests/adversarial/test-reports suites=17 tests=263 errors=0 failures=0 skipped=157
+--- END OUTPUT ---
+EXIT STATUS: 0
+
+Adversarial suites with skipped tests (name, tests, skipped), from the same XML:
+scholarchain.adversarial.rag.BenchmarkQuestionSetSuite 40 35
+scholarchain.adversarial.rag.WorkflowGateSuite 29 29
+scholarchain.adversarial.rag.WorkflowRepairD5GateSuite 2 2
+scholarchain.adversarial.rag.BenchmarkWorkflowSuite 68 68
+scholarchain.adversarial.rag.WorkflowRepairR3GateSuite 9 9
+scholarchain.adversarial.rag.WorkflowRepairGateSuite 6 6
+scholarchain.adversarial.rag.WorkflowRepairR4GateSuite 8 8
+Sum 157.
+
+Notes:
+- storage: the JUnit XML counts the ignored AwsIntegrationSuite as 1 skipped (241); sbt reports Total 240, Passed 240, Ignored 1.
+- contractTests (tests/contracts holds only .gitkeep), the services aggregate and root have no test classes and no test-reports; markTestRun counted 14 project test runs in total.
+- Records the per-suite run times: scholarchain.adversarial.hadoop.MissingFieldSuite took 1148.587 s (12 tests).

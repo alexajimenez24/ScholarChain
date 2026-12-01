@@ -1,0 +1,119 @@
+COMMAND: env PYTHONDONTWRITEBYTECODE=1 timeout 300 python3 -m unittest discover -s tests/module-unit/datasets -p test_\*.py
+WORKING DIRECTORY: /tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy
+COMMIT (throwaway replay repo HEAD): 2fb7b77ab7ce0e3731754acf88689414940beb20
+SOURCE COMMIT: c049830ed356f3440dfc81a4d4125932f694d56e plus the uncommitted Phase 17 files
+START: 2026-11-30 10:48:47 CST
+--- OUTPUT ---
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/real/dblp-sample.xml'>
+  raw = open(path, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:194: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/real/dblp-sample.xml'>
+  p.Parse(open(xml_path, "rb").read(), True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:190: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/real/dblp.dtd'>
+  q.Parse(open(os.path.join(self.REAL, "dblp.dtd"), "rb").read(), True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:207: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/fixtures/dblp-fixture.xml'>
+  raw = open(path, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:194: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/fixtures/dblp-fixture.xml'>
+  p.Parse(open(xml_path, "rb").read(), True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:198: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/real/retrieval.json' mode='r' encoding='UTF-8'>
+  info = json.load(open(os.path.join(self.REAL, "retrieval.json")))["dblp-dtd"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:199: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/real/dblp.dtd'>
+  data = open(os.path.join(self.REAL, "dblp.dtd"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpeqlvkh6c/crossref-works-fixture.jsonl'>
+  self.assertEqual(open(os.path.join(t, f), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:108: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/fixtures/crossref-works-fixture.jsonl'>
+  open(os.path.join(ROOT, "datasets", "samples", "fixtures", f), "rb").read(), f)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpeqlvkh6c/openalex-works-fixture.jsonl'>
+  self.assertEqual(open(os.path.join(t, f), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:108: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/fixtures/openalex-works-fixture.jsonl'>
+  open(os.path.join(ROOT, "datasets", "samples", "fixtures", f), "rb").read(), f)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpeqlvkh6c/orcid-records-fixture.jsonl'>
+  self.assertEqual(open(os.path.join(t, f), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:108: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/fixtures/orcid-records-fixture.jsonl'>
+  open(os.path.join(ROOT, "datasets", "samples", "fixtures", f), "rb").read(), f)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:107: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpeqlvkh6c/dblp-fixture.xml'>
+  self.assertEqual(open(os.path.join(t, f), "rb").read(),
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:108: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/samples/fixtures/dblp-fixture.xml'>
+  open(os.path.join(ROOT, "datasets", "samples", "fixtures", f), "rb").read(), f)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:88: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/scripts/fetch_samples.py' mode='r' encoding='UTF-8'>
+  self.assertNotIn("subprocess", open(os.path.join(SCRIPTS, "fetch_samples.py")).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/scripts/fetch-all-samples.sh' mode='r' encoding='UTF-8'>
+  self.assertNotIn("aws s3", open(os.path.join(SCRIPTS, "fetch-all-samples.sh")).read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:98: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpg0_b4e8a/x.jsonl' mode='w' encoding='UTF-8'>
+  open(os.path.join(t, "x.jsonl"), "w").write("a\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:99: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpg0_b4e8a/retrieval.json' mode='w' encoding='UTF-8'>
+  json.dump({"x": {"file": "x.jsonl", "sha256": "0" * 64}}, open(os.path.join(t, "retrieval.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/scripts/validate-manifest.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='datasets/dataset-manifest.yaml' mode='r' encoding='utf-8'>
+  for n, raw in enumerate(open(path, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/scripts/validate-manifest.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='datasets/dataset-manifest.yaml' mode='r' encoding='utf-8'>
+  for n, raw in enumerate(open(path, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:50: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/dataset-manifest.yaml' mode='r' encoding='UTF-8'>
+  m = open(os.path.join(ROOT, "datasets", "dataset-manifest.yaml")).read().replace("bytes=17713", "bytes=1")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:52: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpqv0buhcy/m.yaml' mode='w' encoding='UTF-8'>
+  open(p, "w").write(m)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/scripts/validate-manifest.py:19: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpqv0buhcy/m.yaml' mode='r' encoding='utf-8'>
+  for n, raw in enumerate(open(path, encoding="utf-8"), 1):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:174: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/dataset-manifest.yaml' mode='r' encoding='UTF-8'>
+  m = open(os.path.join(ROOT, "datasets", "dataset-manifest.yaml")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:169: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/datasets/scripts/fetch-all-samples.sh' mode='r' encoding='UTF-8'>
+  sh = open(os.path.join(SCRIPTS, "fetch-all-samples.sh")).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp7fzii4vk/dblp-sample.xml' mode='r' encoding='iso-8859-1'>
+  return open(os.path.join(d, "dblp-sample.xml"), encoding="iso-8859-1").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:128: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpwl1vfx5r/dblp-sample.xml' mode='r' encoding='iso-8859-1'>
+  return open(os.path.join(d, "dblp-sample.xml"), encoding="iso-8859-1").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:140: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp7fzii4vk/retrieval.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(os.path.join(d1, "retrieval.json")))["dblp"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:151: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfiw6ktex/dblp-sample.xml' mode='w' encoding='iso-8859-1'>
+  open(os.path.join(p, "dblp-sample.xml"), "w", encoding="iso-8859-1").write(xml)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfiw6ktex/dblp.dtd' mode='w' encoding='UTF-8'>
+  open(os.path.join(p, "dblp.dtd"), "w").write("<!-- dtd -->")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:155: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfiw6ktex/openalex-works.jsonl' mode='w' encoding='UTF-8'>
+  open(os.path.join(p, "openalex-works.jsonl"), "w").write("".join(json.dumps(r) + "\n" for r in oa))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:156: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfiw6ktex/crossref-works.jsonl' mode='w' encoding='UTF-8'>
+  open(os.path.join(p, "crossref-works.jsonl"), "w").write("".join(json.dumps(r) + "\n" for r in cr))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:157: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpfiw6ktex/retrieval.json' mode='w' encoding='UTF-8'>
+  json.dump({"dblp": {"sha256": "x", "minAuthors": 2}, "openalex": {"sha256": "y"}, "crossref": {"sha256": "z"}}, open(os.path.join(p, "retrieval.json"), "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/claude-1000/-home-ajcreator-scholarchain/f94c9acf-81b1-4d99-88e3-d476a51595ac/scratchpad/replay-copy/tests/module-unit/datasets/test_dataset_manifest.py:161: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp98phhsky/retrieval.json' mode='r' encoding='UTF-8'>
+  r = json.load(open(os.path.join(o, "retrieval.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 19 tests in 1.974s
+
+OK
+--- END OUTPUT ---
+END: 2026-11-30 10:48:49 CST
+EXIT STATUS: 0

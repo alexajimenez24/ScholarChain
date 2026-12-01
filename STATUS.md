@@ -5,6 +5,167 @@ resume. -->
 
 ## Where things stand
 
+### Phase 17 (documentation, final review, release manifest)
+Sources: `docs/agent-runs/phase-17/prompt.md`, `carried-items.md` and `run-log.md`.
+Harness: claude-code.
+The T2, T6 and final-state notes ran on claude-haiku-5-5 (low step-down, work order).
+Base: HEAD c049830 on main
+(`chore(agents): restore code-reviewer high tier`).
+Step 0 (factory-engineer): code-reviewer is back on the high tier, ratified in
+`human-gate.md`, and the session was restarted.
+All agent work must finish by 16:00 CST 2026-11-30.
+Rules: one sbt or Python process at a time, in the foreground under `timeout`.
+No commit, no tag, no `scripts/cleanup.sh` and no cloud access in this phase.
+Final management-account bill: $22.25 for both accounts (the authoritative total).
+Priority if time runs short: README, `reports/final-report.md`, the release
+manifest, `docs/demo-script.md`, then the other docs.
+
+Task list (owner, done means, check):
+- T0 factory-engineer, step 0: DONE (ratified, c049830).
+- T0a orchestrator, `carried-items.md`: DONE.
+- T1 documentation-engineer, this task list: DONE. Check: section read back.
+- T2 service-engineer, step 0b: DONE.
+  No documented local mode answers a query without AWS.
+  Replayed QueryServiceSuite 29/29 and WorkflowSuite, LocalRuntimeSuite and
+  VerificationSuite 35/35 (64 distinct tests).
+  No response bodies are visible; all four items are shown only by test assertions.
+  Outputs: `docs/agent-runs/phase-17/replay/step-0b/`.
+  Report: `docs/agent-runs/phase-17/step-0b-service-engineer-report.md`.
+- T3 incident-responder: DONE. `docs/incidents/INC-001.md` (Phase 15 B loader
+  out of memory, 4 h cap, cluster WAITING).
+  INC-002 was not written.
+  Its six preventive controls (section 9) are proposed, not implemented.
+  Report: `docs/agent-runs/phase-17/step-0c-incident-responder-report.md`.
+- T4 documentation-engineer D1 (opus raised): `README.md`, deliverable
+  index, and replay of local commands, including the bounded local Hadoop and Spark
+  run on `datasets/samples/`. Check: replay outputs saved.
+  First D1 agent cut off by an API usage limit at about 10:31 CST (records 00 to 04,
+  unreviewed drafts); a fresh agent reran D1 from 10:43 CST and finished it.
+  Status: DONE, with the open items below; bounded local Hadoop, entity resolution
+  and Spark run on `datasets/samples/real/` replayed (Spark run SUCCEEDED).
+  Report: `docs/agent-runs/phase-17/step-01-documentation-engineer-report.md`;
+  replay records: `docs/agent-runs/phase-17/replay/d1/` (the orchestrator copies them).
+  Results: `scripts/check.sh` 7 of 8 gates PASS (sbt PASS); its terraform FAIL was the
+  replay's offline AWS profile, and the rerun passed fmt, validate and 23 mock tests.
+  Open, owner factory-engineer: hook test `GoldAncestorTest.test_other_paths_allowed`
+  fails in a fresh copy before any sbt run and passes after one (cause under T10).
+  `sbt packageJobs` passed; `sbt dockerLocal` failed in the copy under `/tmp` (docker
+  build context not found; snap Docker suspected, unverified), so no image was built.
+  Not replayed: per-project sbt tests one by one (inside `sbt check`) and
+  `toolchain/install.sh`.
+- T5 documentation-engineer D2: `docs/architecture.md`, `data-lineage.md`,
+  `threat-model.md`, `service-limits.md`, `runbook.md`, `demo-script.md` (all 22
+  demo items), route reference, and the carried DOC items. Check: files exist and
+  items addressed.
+  Status: DONE (D2, claude-sonnet-5-5).
+  `architecture.md`, `threat-model.md`, `runbook.md` and `demo-script.md` are new
+  (demo: 8 live, 8 archived, 6 not available); `data-lineage.md`, `service-limits.md`,
+  `api.md`, `evaluation.md` (completeness note, two nits), `deliverables.md` and one
+  README line are updated.
+  Carried items: P17-01, 02, 03 and 05 fixed; P17-04 fixed in `service-limits.md`
+  (its STATUS wording part was already corrected in Phase 07); P17-06 names
+  `infra/README.md`, which is infra-engineer's, and is still open there; the P17-09
+  and P17-10 threat-model parts are in `threat-model.md`.
+  Open: evaluation plots are largely missing; several Region and quota facts are
+  marked unverified.
+  Report: `docs/agent-runs/phase-17/step-02-documentation-engineer-report.md`
+  (the orchestrator copies it, with `replay/d2/`).
+  Next task: T6 (D3, final report).
+- T6 documentation-engineer D3: `reports/final-report.md`. Check: numbers traced
+  to evidence.
+  The report must follow the assignment's "Final report structure"
+  (`docs/spec/assignment.md` from line 2860): all 25 numbered sections, in order.
+  Write coherent paragraphs; each section covers its topic or says what was not
+  done and why.
+  Explain why each major technology was chosen.
+  Give cost by major experiment and the largest cost drivers, with the total of
+  $22.25 across both accounts.
+  Keep the four-way artifact provenance distinction.
+  Write it as an individual project, with no contribution table.
+  Status: DONE (D3, opus, raised by work order).
+  `reports/final-report.md` has the 25 sections in the spec's order and titles.
+  The section 9 heading is 114 characters, over the 90 limit, to keep the exact title.
+  Also updated: `docs/deliverables.md` (D18 PRESENT, pending the final review) and
+  three README pointers to the report (final report link, cost, limitations).
+  Not stated in it: the final review, test run and release manifest (pending).
+  Report: `docs/agent-runs/phase-17/step-03-documentation-engineer-report.md`
+  (the orchestrator copies it from the scratchpad).
+- T7 factory-engineer: only if a constitutional correction is reported BLOCKED-ON.
+  Not run; no BLOCKED-ON was reported.
+- T8 test-engineer: DONE. Clean copy of the tracked and new unignored files (1197
+  files, outside the repository), `timeout 45m sbt clean check`, exit 0, run once,
+  11:26:20 to 12:12:00 CST (sbt total 41 min 10 s).
+  Result: 1189 tests, 1032 passed, 0 failed, 0 errors, 157 skipped (benchmark suites
+  that need the git-ignored 25k run), 1 ignored (live AWS suite).
+  `validate-agent-files.sh` exit 0 (19 roles, 1197 files with one writer);
+  `render.sh --check` exit 0 (44 files); the guard dangerous-command probe passed
+  95 of 95 (inert, no command executed).
+  `GoldAncestorTest.test_other_paths_allowed` failed in D1's /tmp copy and passed in
+  the T8 clean copy (record 05b, exit 0). Record 05 is a failed first attempt (wrong
+  working directory, ImportError, exit 1), kept as a negative result.
+  The T10 review later found the cause of the difference (see T10).
+  Report: `docs/agent-runs/phase-17/test-report.md`; records:
+  `docs/agent-runs/phase-17/replay/t8/` (test counts in `test-counts.tsv`).
+- T9 infra-engineer (owner of `scripts/`): DONE. `scripts/release-manifest.sh` and
+  `scripts/lib/release_manifest.py` make `scripts/release/release-manifest.json`;
+  `--check` OK with 145 hashed files (73 release artifacts, 28 safety-floor files and
+  44 Terraform source files), repair round 1 (`repair-01-infra-engineer.md`). P17-06
+  fixed in `infra/README.md`. The overstated comment in
+  `infra/modules/deployment-iam/main.tf` about lines 1242-1246 is now fixed.
+- T10 code-reviewer: review DONE (narrowed scope, human decision; the first attempt
+  died on the API usage limit). `docs/agent-runs/phase-17/review-report.md`: APPROVE
+  WITH NOTES, 0 critical, 0 major, 7 minor, 1 nit; 20 of 21 traced claims MATCH, 1 NOT
+  FOUND (finding 7).
+  Repair round DONE (findings 2 to 9; finding 1 carried to factory-engineer; the
+  deployment-iam comment and the `infra/README.md` P17-06 item are fixed).
+  Fresh re-check DONE: `docs/agent-runs/phase-17/review-report-02.md` returns APPROVE
+  WITH NOTES (0 critical, 0 major, 2 minor, 1 nit). Findings 2 to 9 MET, finding 1
+  carried.
+  The orchestrator ran on claude-sonnet-5-5 after step 0, below its tier (noticed in
+  the repair round).
+  Carried: finding 1 (guard test not hermetic: names come from the live `project/`
+  tree, so it fails before `project/target` exists) to factory-engineer.
+- T11 documentation-engineer, final notes in this section: DONE (claude-haiku-5-5,
+  low step-down, work order). Only this section of `STATUS.md` was edited.
+
+State: all Phase 17 agent tasks are DONE (T0, T0a, T1 to T6, T8, T9, T10 and its
+re-check, T11). T7 was not run (no BLOCKED-ON).
+Running: nothing.
+Next: the human's Phase 17 gate (`docs/agent-runs/phase-17/human-gate.md`).
+Half done: nothing in the agent tasks.
+
+Open for the human (not fixed; the one repair round is used):
+- N1, MINOR, documentation-engineer: `reports/final-report.md` about line 749 still
+  says P17-06 is open with infra-engineer. P17-06 is fixed in `infra/README.md`.
+- N2, MINOR, documentation-engineer: fixed here (this section no longer lists the
+  deployment-iam comment as carried).
+- N3, NIT, infra-engineer: `job_jars` entries in the release manifest have no explicit
+  commit field.
+- Stale index line: `docs/deliverables.md` about line 180 lists review-report-02 as
+  PLANNED, although the file exists.
+- Finding 1, factory-engineer: `GoldAncestorTest` fails in a fresh clone until sbt has
+  run.
+- INC-002 was not written.
+- Final gate (copied from `review-report-02.md` section E): sbt clean check MET;
+  Terraform validates PARTLY; README commands replayed PARTLY; bounded pipeline rerun
+  MET; query and evidence examples NOT MET; final reviewer APPROVE PARTLY; cleanup
+  rehearsed MET; release manifest complete PARTLY.
+- The release commit SHA in the release manifest is a placeholder; the human fills it
+  after the commit.
+- Nothing is committed.
+
+Uncommitted (`git status` at the start of the final notes):
+- Modified: `README.md`, `STATUS.md`, `docs/api.md`, `docs/data-lineage.md`,
+  `docs/entity-resolution.md`, `docs/evaluation.md`, `docs/service-limits.md`,
+  `docs/spark-jobs.md`, `infra/README.md`, `infra/modules/deployment-iam/main.tf`,
+  `modules/entity-resolution/MODULE.md`, `modules/rag/MODULE.md` and
+  `modules/spark/MODULE.md`.
+- Untracked: `docs/agent-runs/phase-17/`, `docs/architecture.md`,
+  `docs/deliverables.md`, `docs/demo-script.md`, `docs/incidents/INC-001.md`,
+  `docs/runbook.md`, `docs/threat-model.md`, `reports/final-report.md`,
+  `scripts/lib/release_manifest.py`, `scripts/release-manifest.sh` and
+  `scripts/release/`.
+
 ### Phase 16 Part 2 (worktree scholarchain-p16, branch phase-16-prep)
 Sources: `docs/agent-runs/phase-16/prompt.md`, with the human's Part 2 changes
 (2026-11-29 23:25 CST) overriding it.

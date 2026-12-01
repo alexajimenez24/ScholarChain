@@ -43,7 +43,8 @@ order forbids running sbt here; they are copied from SR3, LR0 and R1.
 Spark reads only the Phase 04 J07 export and the Phase 05 er-v1 decisions, never raw
 data or `datasets/gold/`.
 It locates both only through their run manifests.
-All code is DataFrame and SQL functions, because Dataset encoders need Scala 2 TypeTags
+The code is DataFrame and SQL functions, with two Java UDFs (`IdentityCut` and the
+reject mapping), because Dataset encoders need Scala 2 TypeTags
 (`build.sbt`, comment above `sparkAnalytics`).
 
 | Job | What it builds | Source file |
@@ -279,8 +280,8 @@ There are no explicit hints (SR2).
   Components, label propagation and k-core run up to their bounds.
   BFS and the betweenness back pass run one level per depth.
 - Driver traffic: change counts, the maximum BFS depth, the top-1 largest component row,
-  the k sampled source IDs, quantiles, at most 8 decision-count rows and the requested
-  path rows.
+  the k sampled source IDs, quantiles, at most 8 decision-count rows, the identity
+  cut's at most 3 outcome rows, the policy-version rows and the requested path rows.
   The graph is never collected (SR2).
 
 Observed in the local rerun (LR, SparkListener `phases.tsv`, sums over completed stages;
@@ -321,7 +322,7 @@ The driver sets `spark.cleaner.referenceTracking.cleanCheckpoints` to "true"
 setting).
 A cluster run must pass `--checkpoint-dir` (see Usage and exit codes).
 Job 10 builds the 16 document plans (4 kinds, 4 windows) as one checkpointed union plan
-of 2532 nodes (execution 409), which adds planning time at scale (SR3, LR).
+of 2532 nodes (execution 409), which adds planning time at scale (SR3, LR0).
 
 ## Bridge measures
 
@@ -379,7 +380,7 @@ The configured windows are 1950-2026, 2000-2009, 2010-2014 and 2015-2026
 Job 9 compares 2000-2009 to 2010-2014 and 2010-2014 to 2015-2026.
 It skips 1950-2026 against 2000-2009, because the windows overlap (LR).
 Each comparison states an unequal-length limitation: 10 vs 5 years, and 5 vs 12 years
-(LR).
+(LR0, SR3).
 
 Limits observed in the local rerun (LR):
 

@@ -272,7 +272,11 @@ sbt "entityResolution/Test/runMain scholarchain.er.LocalMatchRunner \
 ```
 
 The local runner puts Hadoop scratch in the sibling folder `<output>-tmp` and removes it
-after the run (ER only; the hadoop module's `LocalRunner` is unchanged).
+after the run only if that run created it; a folder that already existed is left in
+place (ER only; the hadoop module's `LocalRunner` is unchanged).
+Known matching issue MINOR-1 (carried to a future er-v2): DBLP name variants that
+differ only in case, accents or spacing can be rejected as different people
+([phase-05 gate](agent-runs/phase-05/human-gate.md)).
 On EMR the entry point is `MatchJob.main`; no EMR run has been done.
 These commands need sbt and were not replayed by documentation-engineer.
 

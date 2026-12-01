@@ -1,0 +1,76 @@
+$ timeout 30m sbt "queryService/testOnly scholarchain.services.query.QueryServiceSuite -- -v"
+date: 2026-11-30T09:32:09-06:00
+commit: c049830ed356f3440dfc81a4d4125932f694d56e
+
+[info] welcome to sbt 1.13.1 (Ubuntu Java 21.0.13.1)
+[info] loading settings for project scholarchain-build from plugins.sbt...
+[info] loading project definition from /home/ajcreator/scholarchain/project
+[info] loading settings for project root from build.sbt...
+[info] resolving key references (12600 settings) ...
+[info] set current project to scholarchain (in build file:/home/ajcreator/scholarchain/)
+Test run [36mscholarchain.services.query.QueryServiceSuite[0m started
+[32mscholarchain.services.query.QueryServiceSuite[0m:
+scholarchain.services.query.QueryServiceSuite.a synchronous query returns a verified, evidence-backed answer with IDs and a metric started
+[32m  + [0m[32ma synchronous query returns a verified, evidence-backed answer with IDs and a metric[0m [90m5.002s[0m
+scholarchain.services.query.QueryServiceSuite.an asynchronous query returns 202 and a job reference; the job finishes and has a result started
+[32m  + [0m[32man asynchronous query returns 202 and a job reference; the job finishes and has a result[0m [90m0.154s[0m
+scholarchain.services.query.QueryServiceSuite.invalid JSON, a non-object body, a wrong content type and a missing question are typed 4xx started
+[32m  + [0m[32minvalid JSON, a non-object body, a wrong content type and a missing question are typed 4xx[0m [90m0.134s[0m
+scholarchain.services.query.QueryServiceSuite.an unsupported query constraint is 422 with the field named started
+[32m  + [0m[32man unsupported query constraint is 422 with the field named[0m [90m0.126s[0m
+scholarchain.services.query.QueryServiceSuite.missing evidence: an unknown researcher abstains; an unknown evidence ID is 404 started
+[32m  + [0m[32mmissing evidence: an unknown researcher abstains; an unknown evidence ID is 404[0m [90m0.057s[0m
+scholarchain.services.query.QueryServiceSuite.a repeated request with the same Idempotency-Key replays; a different body conflicts started
+[32m  + [0m[32ma repeated request with the same Idempotency-Key replays; a different body conflicts[0m [90m0.158s[0m
+scholarchain.services.query.QueryServiceSuite.options.retrievalMode maps to the rag enum; absent is the unchanged default started
+[32m  + [0m[32moptions.retrievalMode maps to the rag enum; absent is the unchanged default[0m [90m0.091s[0m
+scholarchain.services.query.QueryServiceSuite.an unknown or mistyped options.retrievalMode is 422 with the field named started
+[32m  + [0m[32man unknown or mistyped options.retrievalMode is 422 with the field named[0m [90m0.108s[0m
+scholarchain.services.query.QueryServiceSuite.an Idempotency-Key is bound to the retrieval mode; absent and fused are one request started
+[32m  + [0m[32man Idempotency-Key is bound to the retrieval mode; absent and fused are one request[0m [90m0.107s[0m
+scholarchain.services.query.QueryServiceSuite.a non-default mode runs the real workflow; explain shows the skipped stages in order started
+[32m  + [0m[32ma non-default mode runs the real workflow; explain shows the skipped stages in order[0m [90m0.195s[0m
+scholarchain.services.query.QueryServiceSuite.an asynchronous replay returns the same job and schedules once started
+[32m  + [0m[32man asynchronous replay returns the same job and schedules once[0m [90m0.067s[0m
+scholarchain.services.query.QueryServiceSuite.pending asynchronous jobs are bounded: 503 and the key is released started
+[32m  + [0m[32mpending asynchronous jobs are bounded: 503 and the key is released[0m [90m0.08s[0m
+scholarchain.services.query.QueryServiceSuite.a keyless asynchronous 503 leaves no record behind started
+[32m  + [0m[32ma keyless asynchronous 503 leaves no record behind[0m [90m0.029s[0m
+scholarchain.services.query.QueryServiceSuite.terminal records are evicted, so 1001 sequential queries all succeed started
+[32m  + [0m[32mterminal records are evicted, so 1001 sequential queries all succeed[0m [90m13.552s[0m
+scholarchain.services.query.QueryServiceSuite.a store full of in-flight records still refuses with 503 started
+[32m  + [0m[32ma store full of in-flight records still refuses with 503[0m [90m0.046s[0m
+scholarchain.services.query.QueryServiceSuite.a workflow that hangs is 504; the failed key is released and can be retried started
+[32m  + [0m[32ma workflow that hangs is 504; the failed key is released and can be retried[0m [90m0.12s[0m
+scholarchain.services.query.QueryServiceSuite.a downstream failure is 502 without its message; repeated failures open the breaker (503) started
+[32m  + [0m[32ma downstream failure is 502 without its message; repeated failures open the breaker (503)[0m [90m0.048s[0m
+scholarchain.services.query.QueryServiceSuite.a failed asynchronous job reports the typed error on the job and its result started
+[32m  + [0m[32ma failed asynchronous job reports the typed error on the job and its result[0m [90m0.018s[0m
+scholarchain.services.query.QueryServiceSuite.unauthorized: no token 401, wrong scope 403, expired 401, on every route started
+[32m  + [0m[32munauthorized: no token 401, wrong scope 403, expired 401, on every route[0m [90m0.067s[0m
+scholarchain.services.query.QueryServiceSuite.a job, its result and its explanation belong to the caller that made the query started
+[32m  + [0m[32ma job, its result and its explanation belong to the caller that made the query[0m [90m0.034s[0m
+scholarchain.services.query.QueryServiceSuite.health is liveness, readiness reports failing checks, and /metrics is not served started
+[32m  + [0m[32mhealth is liveness, readiness reports failing checks, and /metrics is not served[0m [90m0.035s[0m
+scholarchain.services.query.QueryServiceSuite.explain returns the plan, stages, versions, evidence IDs, scores, counters and no reasoning started
+[32m  + [0m[32mexplain returns the plan, stages, versions, evidence IDs, scores, counters and no reasoning[0m [90m0.036s[0m
+scholarchain.services.query.QueryServiceSuite.explain shows attempt status and a fallback category, never downstream error text started
+[32m  + [0m[32mexplain shows attempt status and a fallback category, never downstream error text[0m [90m0.16s[0m
+scholarchain.services.query.QueryServiceSuite.explain of refused model replies drops each reason and names the fallback category started
+[32m  + [0m[32mexplain of refused model replies drops each reason and names the fallback category[0m [90m0.036s[0m
+scholarchain.services.query.QueryServiceSuite.every synthesis fallback text maps to a fixed category; unknown text is other started
+[32m  + [0m[32mevery synthesis fallback text maps to a fixed category; unknown text is other[0m [90m0.003s[0m
+scholarchain.services.query.QueryServiceSuite.explain of a job that has not finished is 409; a store failure on explain is 502 started
+[32m  + [0m[32mexplain of a job that has not finished is 409; a store failure on explain is 502[0m [90m0.035s[0m
+scholarchain.services.query.QueryServiceSuite.lifecycle with fakes: query, claims, evidence by ID, job, result and explanation agree started
+[32m  + [0m[32mlifecycle with fakes: query, claims, evidence by ID, job, result and explanation agree[0m [90m0.158s[0m
+scholarchain.services.query.QueryServiceSuite.end to end: a signed request, an evidence-backed answer, and each cited evidence item started
+[32m  + [0m[32mend to end: a signed request, an evidence-backed answer, and each cited evidence item[0m [90m0.037s[0m
+scholarchain.services.query.QueryServiceSuite.LLM_ENABLED defaults to false and selects the deterministic synthesizer started
+[32m  + [0m[32mLLM_ENABLED defaults to false and selects the deterministic synthesizer[0m [90m0.01s[0m
+[32mscholarchain.services.query.QueryServiceSuite[0m: finished [90m20.765s[0m
+Test run [36mscholarchain.services.query.QueryServiceSuite[0m finished: 0 failed, 0 ignored, 29 total [90m20.818s[0m
+[info] Passed: Total 29, Failed 0, Errors 0, Passed 29
+[success] Total time: 26 s, completed Nov 30, 2026, 9:32:48 AM
+
+exit status: 0
